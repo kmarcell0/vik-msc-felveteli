@@ -1,0 +1,21 @@
+% META {"id":"2010-jan-MT2","section":"feszultseg","answer":"d","key":"none"}
+\begin{feladat}{2010-jan}{Méréstechnika 2.}{2}
+$U=\qty{110}{V}$ névleges értékű feszültséget szeretnénk megmérni, de csak maximum \qty{100}{V}-os méréshatárú műszerünk van. A feladatot két azonos típusú voltmérő sorba kapcsolásával oldhatjuk meg. Mekkora lesz a mérés hibája a legkedvezőtlenebb esetben, ha a műszerek osztálypontossága 1?
+\begin{tasks}(4)
+\task $2\,\%$\task $1\,\%$\task $1{,}29\,\%$\task $1{,}82\,\%$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$U_{\mathrm{max}}$ & egy műszer méréshatára, itt \qty{100}{V} & $[\unit{V}]$\\
+$\Delta U$ & egy műszer legnagyobb hibája & $[\unit{V}]$\\
+$\Delta U_{\mathrm{ered}}$ & a két műszer együttes legnagyobb hibája & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Egy műszer hibája.} Az osztálypontosság a méréshatárra (végértékre) vonatkozó százalékos hiba: az 1-es osztály \qty{100}{V}-os határon $\Delta U=0{,}01\cdot\qty{100}{V}=\qty{1}{V}$ hibát jelent, függetlenül attól, mennyit mutat éppen.
+
+\lepes{2. Soros kapcsolás.} A két feszültség összeadódik, így a mért érték is, a hibák is. Legkedvezőtlenebb esetben (worst case) mindkét hiba ugyanabba az irányba mutat:
+\[ \Delta U_{\mathrm{ered}}=\qty{1}{V}+\qty{1}{V}=\qty{2}{V}. \]
+\lepes{3. Relatív hiba.} A hibát a mért \qty{110}{V}-ra vonatkoztatjuk:
+\[ \frac{\Delta U_{\mathrm{ered}}}{U}=\frac{\qty{2}{V}}{\qty{110}{V}}\approx1{,}82\,\%. \]
+\csapda{A $2\,\%$ (a) a hibát a \qty{100}{V}-ra vonatkoztatja, az $1{,}29\,\%$ (c) a négyzetes (valószínűségi) összegzésből adódik: $\sqrt2/110$. A feladat viszont a legkedvezőtlenebb esetet kéri.}
+\end{megoldas}
+\end{feladat}

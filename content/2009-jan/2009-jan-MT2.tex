@@ -1,0 +1,15 @@
+% META {"id":"2009-jan-MT2","section":"feszultseg","answer":"c","key":"ok"}
+\begin{feladat}{2009-jan}{Méréstechnika 2.}{2}
+Egy $R_t$ ellenálláson átfolyó áramot szeretnénk megmérni, amelynek névleges értéke $I_t=\qty{12}{A}$, de csak maximálisan \qty{10}{A} méréshatárú műszer áll rendelkezésre. Hogyan kell bekötni az áramkörbe két, azonos típusú, \qty{10}{A} méréshatárú műszert, hogy az átfolyó áram pontos értékét a két műszer által mutatott áram összegeként megmérhessük?
+\begin{tasks}(1)
+\task $R_t$-vel sorosan, egymással sorosan
+\task $R_t$-vel párhuzamosan, egymással sorosan
+\task $R_t$-vel sorosan, egymással párhuzamosan
+\task $R_t$-vel párhuzamosan, egymással párhuzamosan
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. Mit mér egy ampermérő?} Azt az áramot, ami rajta átfolyik, ezért az ellenállással sorba kell kötni. A párhuzamos bekötés ($R_t$-vel párhuzamosan) rövidre zárná vagy megváltoztatná az áramkört, és nem az $R_t$ áramát mérné. Így a b) és a d) kiesik.
+
+\lepes{2. Hogyan osszuk meg a \qty{12}{A}-t?} Ha a két műszer egymással is sorban lenne (a)), mindegyiken a teljes \qty{12}{A} folyna át, ami túllépi a \qty{10}{A} méréshatárt. Ha viszont a két műszert egymással párhuzamosan kötjük, és ezt a párt kötjük sorba $R_t$-vel, akkor a \qty{12}{A} megoszlik köztük. Azonos típusú műszerek belső ellenállása egyenlő, ezért az áram félfélre oszlik: mindkettőn $\qty{12}{A}/2=\qty{6}{A}$ folyik, ami méréshatáron belül van. Az $R_t$ árama a két mutatott érték összege: $\qty{6}{A}+\qty{6}{A}=\qty{12}{A}$.
+\end{megoldas}
+\end{feladat}

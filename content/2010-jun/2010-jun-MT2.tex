@@ -1,0 +1,19 @@
+% META {"id":"2010-jun-MT2","section":"feszultseg","answer":"a","key":"ok"}
+\begin{feladat}{2010-jun}{Méréstechnika 2.}{2}
+Egy Deprez-rendszerű ampermérő ellenállása $R_m=\qty{1}{\kilo\ohm}$, méréshatára $I_{\mathrm{max}}=\qty{100}{\micro A}$. Milyen értékű söntellenállást kell alkalmazni, hogy a méréshatárt $I'_{\mathrm{max}}=\qty{100}{mA}$-re terjeszthessük ki?
+\begin{tasks}(4)
+\task \qty{1,0010}{\ohm}\task \qty{1,0000}{\ohm}\task \qty{999}{\kilo\ohm}\task \qty{1}{\mega\ohm}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$R_{\mathrm s}$ & söntellenállás & $[\unit{\ohm}]$\\
+$I_m=I_{\mathrm{max}}$ & a műszeren folyó teljes kitérítő áram & $[\unit{A}]$\\
+$I'_{\mathrm{max}}$ & az új méréshatár & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. Elv.} A sönt a műszerrel párhuzamosan van, és elvezeti a többletáramot. Új méréshatárnál a műszeren továbbra is csak $I_m=\qty{100}{\micro A}$ folyhat, a söntön a maradék: $I'_{\mathrm{max}}-I_m$. A két ág feszültsége egyenlő: $I_mR_m=(I'_{\mathrm{max}}-I_m)R_{\mathrm s}$.
+
+\lepes{2. Számolás.}
+\[ R_{\mathrm s}=\frac{I_mR_m}{I'_{\mathrm{max}}-I_m}=\frac{\qty{100}{\micro A}\cdot\qty{1000}{\ohm}}{\qty{100}{mA}-\qty{0,1}{mA}}=\frac{\qty{0,1}{V}}{\qty{99,9}{mA}}\approx\qty{1,0010}{\ohm}. \]
+\csapda{A b) a közelítés ($R_m/1000$), ami elveszti a tizedesek közti különbséget: az áramosztásnál a söntre $99{,}9\,\mathrm{mA}$, nem $100\,\mathrm{mA}$ jut. A c) és d) nagy értékei söntnek használhatatlanok, azok előtét (soros) ellenállások nagyságrendjében vannak.}
+\end{megoldas}
+\end{feladat}
