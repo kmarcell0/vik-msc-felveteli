@@ -10,7 +10,7 @@ $U_{\mathrm{Z}}$ & a Zener-dióda feszültsége & $[\unit{V}]$\\
 $U_{\mathrm{ki}}$ & a kimenő feszültség & $[\unit{V}]$\\
 $U_-,U_+$ & az invertáló és a nem invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$
 \end{jelolesek}
-A feladat nem ad ábrát, ezért a kapcsolást kell felidézni. A Zener-dióda itt a kimenet és az invertáló bemenet között van, $R_3$ ad neki áramot. A nem invertáló bemenet az $R_1$--$R_2$ osztón át kapja vissza a kimenőfeszültség egy részét. A dióda a kimenet változását szinte teljes egészében visszavezeti az invertáló bemenetre, az osztó csak egy részét a másikra, ezért az eredő visszacsatolás negatív. (A „jelnulla” a kapcsolás földpontja.)
+A feladat nem ad ábrát, és nem írja meg, hol van a Zener-dióda. Feltesszük, hogy a kimenet és az invertáló bemenet között, az alábbi ábra szerint; a hivatalos válasz ennek felel meg. A dióda árama $R_3$-on folyik a föld felé. A nem invertáló bemenet az $R_1$--$R_2$ osztón át kapja vissza a kimenőfeszültség egy részét. A dióda a kimenet változását szinte teljes egészében visszavezeti az invertáló bemenetre, az osztó csak egy részét a másikra, ezért az eredő visszacsatolás negatív. (A „jelnulla” a kapcsolás földpontja.)
 \begin{center}
 \begin{circuitikz}[scale=.9,transform shape]
 \node[op amp](O) at (0,0){};
@@ -29,6 +29,6 @@ A feladat nem ad ábrát, ezért a kapcsolást kell felidézni. A Zener-dióda i
 \lepes{3. Mitől lesz éppen \qty{12}{V} a kimenet?} Az osztó miatt $U_+=U_{\mathrm{ki}}R_2/(R_1+R_2)$, és a dióda miatt $U_-=U_{\mathrm{ki}}-U_{\mathrm{Z}}$. A kettő egyenlőségéből
 \[ U_{\mathrm{ki}}=U_{\mathrm{Z}}\left(1+\frac{R_2}{R_1}\right), \]
 vagyis az $R_2/R_1=7/5$ arány állítja be az \qty{5}{V}-os diódából a \qty{12}{V}-ot.
-\csapda{A \qty{19}{V} (a) a két feszültség összege, a \qty{9,5}{V} (d) az átlaguk. A \qty{7}{V} (b) akkor lenne jó, ha a dióda a nem invertáló bemenet és a föld között volna: ilyen referenciaforrás is van, ott a bemeneteken közvetlenül $U_{\mathrm{Z}}$ mérhető. A szöveg ezt nem zárja ki, a hivatalos megoldás viszont a fent rajzolt kapcsolást tételezi fel.}
+\csapda{A \qty{19}{V} (a) a két feszültség összege, a \qty{9,5}{V} (d) az átlaguk. A \qty{7}{V} (b) akkor lenne jó, ha a dióda a nem invertáló bemenet és a föld között volna: ilyen referenciaforrás is van, ott a bemeneteken közvetlenül $U_{\mathrm{Z}}$ mérhető. A szöveg ezt nem zárja ki, a hivatalos \qty{5}{V} viszont a fent rajzolt kapcsolásból adódik.}
 \end{megoldas}
 \end{feladat}
