@@ -5,7 +5,7 @@ Egy folytonos idejű rendszerről csupán annyit tudunk, hogy az $u(t)=5\cos(4t)
 \task invariáns\task kauzális\task lineáris\task gerjesztés-válasz stabilis\task aszimptotikusan stabilis
 \end{tasks}
 \begin{megoldas}{c)}
-\lepes{1. Mit tesz egy lineáris rendszer a szinuszos jellel?} Egy lineáris, invariáns rendszer szinuszos gerjesztésre állandósult állapotban \emph{azonos frekvenciájú} szinuszos választ ad, csak az amplitúdó és a fázis változik. Itt a válaszban megjelent a $\qty{12}{rad/s}$, vagyis a gerjesztés harmadik harmonikusa, amely a gerjesztésben nem volt benne. Az új frekvencia, a harmonikus torzítás a nemlinearitás tipikus jele. Például $\cos^3(4t)=\frac34\cos(4t)+\frac14\cos(12t)$, tehát egy köbös karakterisztika éppen ilyen összetevőt hoz létre.
+\lepes{1. Mit tesz egy lineáris rendszer a szinuszos jellel?} Egy lineáris, invariáns rendszer szinuszos gerjesztésre állandósult állapotban \emph{azonos frekvenciájú} szinuszos választ ad, csak az amplitúdó és a fázis változik. Itt a válaszban megjelent a $\qty{12}{rad/s}$, vagyis a gerjesztés harmadik harmonikusa, amely a gerjesztésben nem volt benne. A rendszer tehát nem lehet egyszerre lineáris \emph{és} invariáns. Az új frekvencia, a harmonikus torzítás a nemlinearitás tipikus jele. Például $\cos^3(4t)=\frac34\cos(4t)+\frac14\cos(12t)$, tehát egy köbös karakterisztika éppen ilyen összetevőt hoz létre.
 
 \lepes{2. A többi tulajdonság.}
 \begin{itemize}[nosep,leftmargin=1.4em]
@@ -14,6 +14,8 @@ Egy folytonos idejű rendszerről csupán annyit tudunk, hogy az $u(t)=5\cos(4t)
 \item \emph{Gerjesztés-válasz stabilis} (d): a korlátos gerjesztésre korlátos válasz jött. Egyetlen gerjesztés nem bizonyítja a stabilitást, de nem is cáfolja.
 \item \emph{Aszimptotikusan stabilis} (e): ez a magára hagyott rendszerről szól, a megadott jelpár nem mond róla semmit.
 \end{itemize}
-\lepes{3. Megjegyzés.} Szigorúan véve a jelpár csak azt bizonyítja, hogy a rendszer nem lehet \emph{egyszerre} lineáris és invariáns. Egy lineáris, de időben változó rendszer, például egy $\cos(8t)$-vel szorzó modulátor, szintén előállíthat \qty{12}{rad/s}-os összetevőt. A felsorolt válaszok közül a vizsga a linearitás hiányát várja.
+\lepes{3. Megjegyzés: mit bizonyít a jelpár?} Szigorúan véve csak annyit, hogy a linearitás és az invariancia \emph{együtt} nem állhat fenn. Egy lineáris, de időben változó rendszer is létrehozhat új frekvenciát, például egy modulátor, amely a bemenetét $\cos(8t)$-vel szorozza:
+\[ \cos(8t)\cdot5\cos(4t)=2{,}5\cos(4t)+2{,}5\cos(12t). \]
+A kérdésnek ezért csak úgy van egyetlen jó válasza, ha a rendszert invariánsnak tekintjük, ahogy ez a vizsgán megszokott. Ezzel a jelpár összefér, és ekkor biztosan a linearitás hiányzik. A hivatalos megoldás is a c).
 \end{megoldas}
 \end{feladat}
