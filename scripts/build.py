@@ -55,7 +55,7 @@ def key_table(chosen):
            "\\markboth{Vitatott hivatalos kulcsok}{}",
            "Ezeknél a feladatoknál a közzétett megoldókulcs hibás, vagy a helyessége nem dönthető el egyértelműen. Az indoklás a feladat megoldásában olvasható.\n",
            "{\\small\\setlength{\\tabcolsep}{5pt}\\renewcommand{\\arraystretch}{1.25}",
-           "\\begin{longtable}{@{}l>{\\raggedright\\arraybackslash}p{.44\\linewidth}>{\\raggedright\\arraybackslash}p{.25\\linewidth}l@{}}",
+           "\\begin{longtable}{@{}l>{\\raggedright\\arraybackslash}p{.36\\linewidth}>{\\raggedright\\arraybackslash}p{.34\\linewidth}l@{}}",
            "\\toprule\\textbf{Feladat} & \\textbf{Forrás} & \\textbf{Megoldásunk} & \\textbf{Hivatalos kulcs}\\\\\\midrule\\endhead\\bottomrule\\endfoot"]
     for e in rows:
         state = "\\textcolor{baj}{hibás}" if e.meta["key"] == "wrong" else "bizonytalan"

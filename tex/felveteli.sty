@@ -11,7 +11,7 @@
 \RequirePackage[hungarian]{babel}
 \RequirePackage{microtype,graphicx,xcolor,booktabs,tabularx,varwidth,enumitem,tasks,needspace,etoolbox}
 \RequirePackage{siunitx}
-\sisetup{output-decimal-marker={,},group-minimum-digits=5,per-mode=symbol,inter-unit-product=\ensuremath{\cdot}}
+\sisetup{output-decimal-marker={,},group-minimum-digits=5,per-mode=symbol,inter-unit-product=\ensuremath{\cdot},exponent-product=\cdot}
 \DeclareSIUnit\Ft{Ft}\DeclareSIUnit\var{var}\DeclareSIUnit\ev{év}\DeclareSIUnit\ppm{ppm}
 \RequirePackage[european,straightvoltages]{circuitikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
@@ -52,16 +52,21 @@
 % \needspace right after a section heading could push the exercise away from it, so the heading asks for the room itself
 \pretocmd{\section}{\needspace{12\baselineskip}}{}{}
 \makeatletter\newcommand{\helyfeladatnak}{\if@nobreak\else\needspace{7\baselineskip}\fi}\makeatother
+% no single first or last line of a paragraph; LaTeX restores \clubpenalty from \@clubpenalty after every list and figure
+\makeatletter\newcommand{\arvasorok}{\clubpenalty10000 \@clubpenalty10000 \widowpenalty10000 }\makeatother
 \newenvironment{feladat}[3]{\par\helyfeladatnak\vspace{10pt}\refstepcounter{feladat}\feladathorog{#1}{#2}%
  {\color{fo}\hrule height .6pt}\nopagebreak\vspace{5pt}%
  \leavevmode{\sffamily\bfseries\color{fo}\thefeladat. feladat}\hfill
- \ifdefempty{\tovabbiforras}{\forrassor{#1}{#2}{#3}}{\parbox[t]{.76\linewidth}{\raggedleft\leavevmode\forrassor{#1}{#2}{#3}}}\par\nobreak\vspace{3pt}\global\elejetrue\clubpenalty10000 \widowpenalty10000 }{\par\vspace{6pt}}
+ \ifdefempty{\tovabbiforras}{\forrassor{#1}{#2}{#3}}{\parbox[t]{.76\linewidth}{\raggedleft\leavevmode\forrassor{#1}{#2}{#3}}}\par\nobreak\vspace{3pt}\global\elejetrue\arvasorok\postdisplaypenalty10000 }{\par\vspace{6pt}}
 % A stem of one or two lines stays on the page of the figure, table or part (1) that follows it, and a question on the page of its options.
 \newif\ifeleje% true until the first block after the stem
 \makeatletter
 \newcommand{\egyben}{\par\nobreak\@beginparpenalty10000 }
-\newcommand{\torzshoz}{\par\ifeleje\global\elejefalse\ifnum\prevgraf<3 \egyben\fi\fi}
-\AddToHook{env/center/begin}{\torzshoz}
+\newcommand{\sorvege}{\ifvmode\else\par\partopsep0pt \fi}% \par without the extra space that a list adds when it starts between paragraphs
+\newcommand{\torzshoz}{\sorvege\ifeleje\global\elejefalse\ifnum\prevgraf<3 \egyben\fi\fi}
+% a one-line paragraph (often a heading) is never left alone above its list or figure
+\newcommand{\felsorhoz}{\sorvege\ifnum\prevgraf<2 \@beginparpenalty10000 \fi}
+\AddToHook{env/center/begin}{\torzshoz\felsorhoz}\AddToHook{env/itemize/begin}{\felsorhoz}\AddToHook{env/enumerate/begin}{\felsorhoz}
 % options stay together on one page, unless they are taller than a third of it
 \NewTasksEnvironment{tasks@}[\task](1)
 \newbox\opciok
@@ -72,15 +77,19 @@
 \newcommand{\tovabbiforras}{}
 \newcommand{\forrassor}[3]{{\small\sffamily\color{szurke}Forrás: \forraslink{#1}{\forrasdatum{#1}, #2} · #3 pont\tovabbiforras}}
 \newcommand{\masikforras}[3]{;\\\forraslink{#1}{\forrasdatum{#1}, #2} · #3 pont}
-\newenvironment{abra}{\torzshoz\vspace{2pt}\begin{center}}{\end{center}\vspace{-4pt}}
+\makeatletter\newenvironment{abra}{\torzshoz\vspace{2pt}\@endparpenalty10000 \begin{center}}{\end{center}\vspace{-4pt}\aftergroup\abra@vege}
+% options stay with the figure right before them, anything else may go to the next page. \abra@vege looks past the rest of \end{abra}
+\def\abra@vege#1\if@ignore\@ignorefalse\ignorespaces\fi{#1\@ifnextchar\begin\abra@begin{\penalty0 }}
+\def\abra@begin\begin#1{\def\abra@a{#1}\def\abra@b{tasks}\ifx\abra@a\abra@b\else\penalty0 \fi\begin{#1}}
+\makeatother
 \newcommand{\resz}[1]{\par\skip0=4\baselineskip\ifeleje\ifnum\prevgraf<3 \egyben\skip0=0pt\fi\global\elejefalse\fi\vspace{4pt}\ifdim\skip0=0pt\else\needspace{\skip0}\fi\textbf{(#1)}\enspace}
 \settasks{label=\textbf{\alph*)},label-width=1.4em,item-indent=1.9em,column-sep=.6em,after-item-skip=3pt}
 % --- solution (dropped entirely in the unsolved version)
 % The last lines: a box may grow into the bottom margin by one line rather than leave that line alone on the next page.
-\NewDocumentEnvironment{megoldas}{m +b}{\global\elejefalse\ifmegoldas\needspace{4\baselineskip}%
+\NewDocumentEnvironment{megoldas}{m +b}{\global\elejefalse\ifmegoldas\needspace{8\baselineskip}% room for the list of symbols and the first step
  \begin{tcolorbox}[enhanced,breakable,enlargepage flexible=1.4\baselineskip,lines before break=3,colback=jo!4,colframe=jo!4,boxrule=0pt,arc=0pt,left=10pt,right=8pt,top=5pt,bottom=6pt,borderline west={2.5pt}{0pt}{jo}]
- \setlength{\parskip}{5pt plus 1pt}\clubpenalty10000 \widowpenalty10000 \displaywidowpenalty10000
- \leavevmode{\sffamily\bfseries\color{jo}Megoldás: #1}\par\nopagebreak #2\end{tcolorbox}\fi}{}
+ \setlength{\parskip}{5pt plus 1pt}\arvasorok\displaywidowpenalty10000 \postdisplaypenalty0 
+ \leavevmode{\sffamily\bfseries\color{jo}Megoldás: #1}\par\nopagebreak\global\elejetrue #2\end{tcolorbox}\fi}{}
 % \ragaszt: no page break before the next paragraph, not even after a displayed formula
 \newcommand{\ragaszt}{\par\ifinner\skip0=\lastskip\ifdim\skip0=0pt\else\unskip\fi\ifnum\lastpenalty=0 \unpenalty\fi\penalty10000 \vskip\skip0 \else\nopagebreak\fi}
 \newcommand{\lepes}[1]{\par\vspace{2pt}{\sffamily\bfseries\small #1}\enspace}

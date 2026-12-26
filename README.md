@@ -27,7 +27,7 @@ Needed: Linux, Python 3 with [PyMuPDF](https://pymupdf.readthedocs.io/), and the
 python3 -m venv .venv && .venv/bin/pip install pymupdf
 mkdir -p tools        # put the tectonic binary here
 . scripts/env.sh
-python3 scripts/build.py                       # both books, into pdf/; takes a while
+python3 scripts/build.py                       # both books, into pdf/; takes 5 to 10 minutes
 scripts/check.sh content/2019-maj/2019-maj-E1.tex   # one exercise, as page images in build/check/
 python3 scripts/status.py                      # compares the files with the list of all questions
 ```
