@@ -7,7 +7,8 @@ Adja meg az $u(t)=6+8\cos(3\omega t)+8\sin(3\omega t-90^\circ)-12\cos(5\omega t+
 \begin{megoldas}{d)}
 \begin{jelolesek}
 $U_0$ & az egyenösszetevő & $[\unit{V}]$\\
-$U_3,\ U_5$ & a $3\omega$-s és az $5\omega$-s összetevő csúcsértéke & $[\unit{V}]$
+$U_5$ & az $5\omega$-s összetevő csúcsértéke & $[\unit{V}]$\\
+$U_{\mathrm{eff}}$ & az eredő jel effektív értéke & $[\unit{V}]$
 \end{jelolesek}
 \lepes{1. Egyszerűsítés.} A két $3\omega$-s tag azonos frekvenciájú, ezért össze kell vonni őket, mielőtt az effektív értéket számolnánk. Mivel $\sin(x-90^\circ)=-\cos x$:
 \[ 8\cos(3\omega t)+8\sin(3\omega t-90^\circ)=8\cos(3\omega t)-8\cos(3\omega t)=0. \]
@@ -15,6 +16,6 @@ A $3\omega$-s összetevő tehát kiesik. Marad az egyenösszetevő és az $5\ome
 
 \lepes{2. Effektív érték.} Különböző frekvenciájú összetevők teljesítménye összeadódik, a szinuszé a csúcsérték négyzetének fele:
 \[ U_{\mathrm{eff}}=\sqrt{U_0^2+\frac{U_5^2}{2}}=\sqrt{6^2+\frac{12^2}{2}}\ \unit{V}=\sqrt{36+72}\ \unit{V}\approx\qty{10,39}{V}. \]
-\csapda{A \qty{13,41}{V} (a) akkor jön ki, ha az $5\omega$-s tagot nem osztjuk kettővel: $\sqrt{36+12^2}$. A \qty{13,11}{V} (c) a kiejtés elmulasztásából adódik: $\sqrt{36+\frac{8^2}{2}+\frac{8^2}{2}+\frac{12^2}{2}}=\sqrt{172}$. A két azonos frekvenciájú szinusz azonban fázisban ellentétes, nem külön összetevő.}
+\csapda{A \qty{13,41}{V} (a) akkor jön ki, ha az $5\omega$-s tag négyzetét nem osztjuk kettővel: $\sqrt{36+12^2}=\sqrt{180}\approx13{,}416$ (a válaszban lefelé kerekítve). A \qty{13,11}{V} (c) abból adódik, hogy a két $3\omega$-s tagot külön összetevőnek vesszük: $\sqrt{36+\frac{8^2}{2}+\frac{8^2}{2}+\frac{12^2}{2}}=\sqrt{172}$. A két azonos frekvenciájú, azonos amplitúdójú szinusz azonban ellenfázisú, ezért kioltja egymást.}
 \end{megoldas}
 \end{feladat}

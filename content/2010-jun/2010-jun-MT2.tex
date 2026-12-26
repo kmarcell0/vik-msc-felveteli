@@ -6,13 +6,12 @@ Egy Deprez-rendszerű ampermérő ellenállása $R_m=\qty{1}{\kilo\ohm}$, méré
 \end{tasks}
 \begin{megoldas}{a)}
 \begin{jelolesek}
-$R_{\mathrm s}$ & söntellenállás & $[\unit{\ohm}]$\\
-$I_m$ & a műszeren folyó áram teljes kitérésnél, azaz $I_{\mathrm{max}}$ & $[\unit{A}]$
+$R_{\mathrm s}$ & söntellenállás & $[\unit{\ohm}]$
 \end{jelolesek}
-\lepes{1. Elv.} A sönt a műszerrel párhuzamosan van, és elvezeti a többletáramot. Új méréshatárnál a műszeren továbbra is csak $I_m=\qty{100}{\micro A}$ folyhat, a söntön a maradék: $I'_{\mathrm{max}}-I_m$. A két ág feszültsége egyenlő: $I_mR_m=(I'_{\mathrm{max}}-I_m)R_{\mathrm s}$.
+\lepes{1. Elv.} A sönt a műszerrel párhuzamosan van, és elvezeti a többletáramot. Új méréshatárnál a műszeren továbbra is csak $I_{\mathrm{max}}=\qty{100}{\micro A}$ folyhat, a söntön a maradék: $I'_{\mathrm{max}}-I_{\mathrm{max}}$. A két ág feszültsége egyenlő: $I_{\mathrm{max}}R_m=(I'_{\mathrm{max}}-I_{\mathrm{max}})R_{\mathrm s}$.
 
 \lepes{2. Számolás.}
-\[ R_{\mathrm s}=\frac{I_mR_m}{I'_{\mathrm{max}}-I_m}=\frac{\qty{100}{\micro A}\cdot\qty{1000}{\ohm}}{\qty{100}{mA}-\qty{0,1}{mA}}=\frac{\qty{0,1}{V}}{\qty{99,9}{mA}}\approx\qty{1,0010}{\ohm}. \]
-\csapda{A b) a közelítés ($R_m/1000=\qty{1,0000}{\ohm}$): az áramosztásnál a söntre $\qty{99,9}{mA}$ jut, nem \qty{100}{mA}, ezért az eredmény kicsit nagyobb. A c) a \qty{100}{V}-os méréshatárhoz szükséges soros előtét ($\qty{100}{V}/\qty{100}{\micro A}-\qty{1}{\kilo\ohm}=\qty{999}{\kilo\ohm}$), nem sönt.}
+\[ R_{\mathrm s}=\frac{I_{\mathrm{max}}R_m}{I'_{\mathrm{max}}-I_{\mathrm{max}}}=\frac{\qty{100}{\micro A}\cdot\qty{1000}{\ohm}}{\qty{100}{mA}-\qty{0,1}{mA}}=\frac{\qty{0,1}{V}}{\qty{99,9}{mA}}\approx\qty{1,0010}{\ohm}. \]
+\csapda{A b) a közelítés ($R_m/1000=\qty{1,0000}{\ohm}$): az áramosztásnál a söntre $\qty{99,9}{mA}$ jut, nem \qty{100}{mA}, ezért az eredmény kicsit nagyobb. A c) és a d) osztás helyett szoroz: $R_m\cdot999$ és $R_m\cdot1000$. A \qty{999}{\kilo\ohm} a \emph{feszültség}méréshatár ezerszeres bővítéséhez kellő soros előtét, nem sönt.}
 \end{megoldas}
 \end{feladat}
