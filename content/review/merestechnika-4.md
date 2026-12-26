@@ -1,0 +1,32 @@
+# Review: merestechnika-4
+
+- 2009-jan-MT4: ok
+- 2009-jun-MT4: ok: same convention; the exact value with 110 periods, 10,02 ppm, is stated
+- 2010-jan-MT4: fixed: the figure is marked as not to scale (tau is 2 % of T). No official key; a) confirmed
+- 2010-jun-MT4: ok
+- 2011-jan-MT4: fixed: options c) and d) explained (units of the two errors swapped)
+- 2011-maj-MT4: ok
+- 2012-jan-MT4: ok
+- 2012-maj-MT4: ok
+- 2013-jan-MT4: fixed: only the favourable case was shown (3 periods, 8,3 mHz); if only the 2 whole periods are measured, the error is 12,5 mHz. Key d) follows from the h = 1/(f0 tm) approximation
+- 2013-maj-MT4: fixed: said why the clock resolution (also 0,01 %) is not a third term: 1 s is exactly 10^4 clock periods, so 0,21 % and not 0,22 %. Key d) confirmed
+- 2014-jan-MT4: ok
+- 2014-maj-MT4: ok
+- 2015-jan-MT4: ok
+- 2015-maj-MT4: ok
+- 2016-jan-MT4: ok
+- 2016-maj-MT4: ok
+- 2017-jan-MT4: ok
+- 2017-maj-MT4: ok: 2017-proba-MT5 compared too, identical
+- 2018-jan-MT5: fixed: option d) explained
+- 2018-jun-MT5: ok
+- 2019-jan-MT5: ok
+- 2019-maj-MT5: ok
+- 2020-jan-MT5: ok
+- 2021-jan-MT22: ok: 1/46,15 = 2,167 % confirmed; the remark that 2769 1/min cannot be shown by a 1 s count is right
+- 2022-jan-MT29: fixed: step 3 now says that h = 1/(f0 tm) is an approximation, and that a) follows the convention of the exams (2009-jun-MT4 too) and of the department study aid (example 3.2), even when only whole periods that fit are measured. Exact count with 8 periods gives 0,11 %, c). Key a) kept
+- 2023-proba-MT26: ok
+- 2009-jun-MT5: ok
+- 2010-jan-MT5: fixed: false reason for d): putting 2*pi*1000 for omega would give 3,9 Mohm, not 628 kohm. No official key; a) confirmed
+- 2012-jan-MT5: ok
+- 2012-maj-MT5: ok
