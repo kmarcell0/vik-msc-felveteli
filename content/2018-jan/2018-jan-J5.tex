@@ -1,0 +1,33 @@
+% META {"id":"2018-jan-J5","section":"fazor","answer":"a","key":"ok"}
+\begin{feladat}{2018-jan}{Jelek és rendszerek 5.}{1}
+Egy kétpólus feszültsége $u(t)=[20+10\cos(\omega_0t+30^\circ)+5\cos(2\omega_0t)]\,\unit{V}$,\\
+az árama pedig $i(t)=[3+4\cos(\omega_0t+60^\circ)+2\cos(3\omega_0t+30^\circ)]\,\unit{mA}$.\\
+Határozza meg a kétpólus pillanatnyi teljesítményének egy periódusra vett átlagát!
+\begin{tasks}(5)
+\task \qty{77,320}{mW}\task \qty{94,641}{mW}\task \qty{47,320}{mW}\task \qty{93,742}{mW}\task \qty{93,742}{W}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$P$ & a pillanatnyi teljesítmény ($u\cdot i$) átlaga, vagyis a hatásos teljesítmény & $[\unit{W}]$\\
+$U_0,\ I_0$ & az egyenáramú összetevők & $[\unit{V}],\ [\unit{A}]$\\
+$U_1,\ I_1$ & az $\omega_0$ körfrekvenciájú összetevők csúcsértéke & $[\unit{V}],\ [\unit{A}]$\\
+$\varphi_1$ & ezek fáziskülönbsége & $[{}^\circ]$
+\end{jelolesek}
+\lepes{1. Mely tagok maradnak meg?} Az $u(t)\,i(t)$ szorzat átlagában csak az azonos frekvenciájú összetevők szorzata ad nullától eltérő értéket.
+\begin{center}
+\begin{igazsagtabla}{l|cccc}
+& egyen & $\omega_0$ & $2\omega_0$ & $3\omega_0$\\\hline
+feszültség & \qty{20}{V} & \qty{10}{V} & \qty{5}{V} & 0\\
+áram & \qty{3}{mA} & \qty{4}{mA} & 0 & \qty{2}{mA}\\\hline
+teljesítmény & van & van & 0 & 0
+\end{igazsagtabla}
+\end{center}
+\lepes{2. Az egyenáramú tag.} Itt nincs 2-vel osztás:
+\[ U_0I_0=\qty{20}{V}\cdot\qty{3}{mA}=\qty{60}{mW}. \]
+\lepes{3. Az $\omega_0$ körfrekvenciájú tag.} Csúcsértékekkel számolunk, ezért kell az $\frac12$. A fáziskülönbség $\varphi_1=30^\circ-60^\circ=-30^\circ$:
+\[ \frac{U_1I_1}{2}\cos\varphi_1=\frac{\qty{10}{V}\cdot\qty{4}{mA}}{2}\cos(-30^\circ)=\qty{20}{mW}\cdot0{,}8660=\qty{17,32}{mW}. \]
+\lepes{4. Összeg.}
+\[ P=\qty{60}{mW}+\qty{17,32}{mW}=\qty{77,32}{mW}. \]
+\csapda{b) a váltakozó áramú tagnál kimaradt az $\frac12$: $60+34{,}64=94{,}64$. c) az egyenáramú tagot is megfelezték: $30+17{,}32=47{,}32$.}
+\end{megoldas}
+\end{feladat}

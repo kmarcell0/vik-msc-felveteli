@@ -1,0 +1,19 @@
+% META {"id":"2012-jan-J7","section":"fidotart","answer":"c","key":"ok"}
+\begin{feladat}{2012-jan}{Jelek és rendszerek 7.}{1}
+Egy folytonos idejű rendszerről csupán annyit tudunk, hogy az $u(t)=5\cos(4t)$ gerjesztésre $y(t)=2\cos(4t-0{,}3)+0{,}5\cos(12t+0{,}62)$ választ ad. Az alábbi tulajdonságok közül melyik az, amelyik \emph{biztosan nem} jellemzi a rendszert (azaz melyik tulajdonság \emph{hiányára} következtethetünk)?
+\begin{tasks}(3)
+\task invariáns\task kauzális\task lineáris\task gerjesztés-válasz stabilis\task aszimptotikusan stabilis
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. Mit tesz egy lineáris rendszer a szinuszos jellel?} Egy lineáris, invariáns rendszer szinuszos gerjesztésre állandósult állapotban \emph{azonos frekvenciájú} szinuszos választ ad, csak az amplitúdó és a fázis változik. Itt a válaszban megjelent a $\qty{12}{rad/s}$, vagyis a gerjesztés harmadik harmonikusa, amely a gerjesztésben nem volt benne. Az új frekvencia, a harmonikus torzítás a nemlinearitás tipikus jele. Például $\cos^3(4t)=\frac34\cos(4t)+\frac14\cos(12t)$, tehát egy köbös karakterisztika éppen ilyen összetevőt hoz létre.
+
+\lepes{2. A többi tulajdonság.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{Invariáns} (a): a válasz periódusideje megegyezik a gerjesztésével, ez összefér az invarianciával. Egy nemlineáris, de időben állandó erősítő is így torzít.
+\item \emph{Kauzális} (b): mindkét jel mindig is fennállt, nincs olyan pillanat, amelyből kiderülne, hogy a válasz megelőzi-e a gerjesztést.
+\item \emph{Gerjesztés-válasz stabilis} (d): a korlátos gerjesztésre korlátos válasz jött. Egyetlen gerjesztés nem bizonyítja a stabilitást, de nem is cáfolja.
+\item \emph{Aszimptotikusan stabilis} (e): ez a magára hagyott rendszerről szól, a megadott jelpár nem mond róla semmit.
+\end{itemize}
+\lepes{3. Megjegyzés.} Szigorúan véve a jelpár csak azt bizonyítja, hogy a rendszer nem lehet \emph{egyszerre} lineáris és invariáns. Egy lineáris, de időben változó rendszer, például egy $\cos(8t)$-vel szorzó modulátor, szintén előállíthat \qty{12}{rad/s}-os összetevőt. A felsorolt válaszok közül a vizsga a linearitás hiányát várja.
+\end{megoldas}
+\end{feladat}

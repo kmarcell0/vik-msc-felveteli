@@ -1,0 +1,22 @@
+% META {"id":"2019-maj-J10","section":"fazor","answer":"a","key":"ok"}
+\begin{feladat}{2019-maj}{Jelek és rendszerek 10.}{1}
+Egy párhuzamosan kapcsolt R-C kétpóluson periodikus feszültség esik:\\ $u(t)=[10+2\cos(\omega_0t)+6\sin(5\omega_0t+40^\circ)]\,\unit{V}$, $R=\qty{10}{\ohm}$, $C=\qty{5}{nF}$, $\omega_0=\qty{3}{krad/s}$. Adja meg a kétpólus hatásos teljesítményét!
+\begin{tasks}(5)
+\task \qty{12}{W}\task \qty{14}{W}\task \qty{16}{W}\task \qty{14}{VA}\task \qty{12}{VA}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$P$ & hatásos teljesítmény & $[\unit{W}]$\\
+$U_{\mathrm{eff}}$ & a feszültség effektív értéke & $[\unit{V}]$\\
+$U_0$ & az egyenfeszültségű összetevő & $[\unit{V}]$\\
+$U_1,\ U_5$ & az $\omega_0$ és az $5\omega_0$ körfrekvenciájú összetevő csúcsértéke & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Melyik elem fogyaszt?} A kondenzátor átlagos teljesítménye nulla, hatásos teljesítményt csak az ellenállás vesz fel. Párhuzamos kapcsolásban az ellenállásra a teljes $u(t)$ jut, ezért $C$ és $\omega_0$ értéke nem számít:
+\[ P=\frac{U_{\mathrm{eff}}^2}{R}. \]
+\lepes{2. Az effektív érték négyzete.} A három összetevő frekvenciája különböző ($0$, $\omega_0$, $5\omega_0$), ezért a négyzetes átlagaik összeadódnak. Szinuszos tagnál ez a csúcsérték négyzetének a fele, a kezdőfázis nem számít:
+\[ U_{\mathrm{eff}}^2=U_0^2+\frac{U_1^2}{2}+\frac{U_5^2}{2}=(\qty{10}{V})^2+\frac{(\qty{2}{V})^2}{2}+\frac{(\qty{6}{V})^2}{2}=(100+2+18)\,\unit{V^2}=\qty{120}{V^2}. \]
+\lepes{3. Teljesítmény.}
+\[ P=\frac{\qty{120}{V^2}}{\qty{10}{\ohm}}=\qty{12}{W}. \]
+\csapda{A \qty{14}{W} (b) úgy jön ki, ha kimarad a 2-vel való osztás: $(100+4+36)/10=14$. A \unit{VA} (d, e) a látszólagos teljesítmény egysége, a hatásosé \unit{W}.}
+\end{megoldas}
+\end{feladat}

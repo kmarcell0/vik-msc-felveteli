@@ -1,0 +1,26 @@
+% META {"id":"2019-jan-J7","section":"fazor","answer":"1. a, 2. a","key":"ok"}
+\begin{feladat}{2019-jan}{Jelek és rendszerek 7.}{2}
+Egy soros RLC kétpóluson szinuszos áram folyik: $i(t)=[4\sin(5\omega_0t+40^\circ)]\,\unit{mA}$, $R=\qty{10}{\kilo\ohm}$, $C=\qty{0,05}{\micro F}$, $L=\qty{0,2}{H}$, $\omega_0=\qty{4}{krad/s}$.
+
+\resz{1} Adja meg a kondenzátoron és a tekercsen folyó áram kezdőfázisának a különbségét!
+\begin{tasks}(5)
+\task $0^\circ$\task $90^\circ$\task $180^\circ$\task $270^\circ$\task $-90^\circ$
+\end{tasks}
+\resz{2} Adja meg a kétpólus hatásos teljesítményének az értékét!
+\begin{tasks}(5)
+\task \qty{80}{mW}\task \qty{160}{mW}\task \qty{80}{W}\task \qty{51,42}{W}\task \qty{51,42}{mW}
+\end{tasks}
+\begin{megoldas}{1. a), 2. a)}
+\begin{jelolesek}
+$I$ & az áram csúcsértéke, \qty{4}{mA} & $[\unit{A}]$\\
+$P$ & hatásos teljesítmény & $[\unit{W}]$
+\end{jelolesek}
+\resz{1} Soros kapcsolásban minden elemen \emph{ugyanaz} az áram folyik. A kondenzátor és a tekercs árama tehát azonos időfüggvény, mindkettő kezdőfázisa ugyanaz, a különbségük $0^\circ$. Az adatokra nincs szükség.
+\csapda{A $180^\circ$ a két elem \emph{feszültségének} fáziskülönbsége: a tekercsé $90^\circ$-kal siet, a kondenzátoré $90^\circ$-kal késik a közös áramhoz képest. Itt azonban az áramokról van szó.}
+
+\resz{2} Hatásos teljesítményt csak az ellenállás vesz fel, a tekercs és a kondenzátor csak tárolja és visszaadja az energiát. Az ellenállás árama az ismert $i(t)$. Csúcsértékkel számolunk, ezért 2-vel osztunk:
+\[ P=\frac{I^2}{2}\,R=\frac{(\qty{4}{mA})^2}{2}\cdot\qty{10}{\kilo\ohm}=\qty{8e-6}{A^2}\cdot\qty{10e3}{\ohm}=\qty{80}{mW}. \]
+Mivel az áram adott, a körfrekvencia, $L$, $C$ és a kezdőfázis értéke nem befolyásolja az eredményt.
+\csapda{A b) válaszból a 2-vel való osztás maradt ki. A c) számértéke jó, a nagyságrendje nem: $\unit{mA^2}\cdot\unit{\kilo\ohm}=\unit{mW}$.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,31 @@
+% META {"id":"2017-maj-J4","section":"fazor","answer":"1. c, 2. a","key":"ok"}
+\begin{feladat}{2017-maj}{Jelek és rendszerek 4.}{2}
+\resz{1} Határozza meg az $u(t)=[10+15\cos(\omega t+30^\circ)+5\sin(\omega t)+4\cos(2\omega t)]\,\unit{V}$ feszültség effektív értékét!
+\begin{tasks}(5)
+\task \qty{19,13}{V}\task \qty{15,26}{V}\task \qty{13,98}{V}\task \qty{13,52}{V}\task \qty{8,5}{V}
+\end{tasks}
+\resz{2} A fenti $u(t)$ feszültséget egy párhuzamosan kapcsolt R-C kétpólusra kapcsoljuk, ahol $R=\qty{25}{\ohm}$, $1/(\omega C)=\qty{20}{\ohm}$. Mekkora a kétpólus hatásos teljesítménye?
+\begin{tasks}(5)
+\task \qty{7,82}{W}\task \qty{782}{mW}\task \qty{1,79}{W}\task \qty{14,63}{W}\task \qty{14,63}{\var}
+\end{tasks}
+\begin{megoldas}{1. c), 2. a)}
+\begin{jelolesek}
+$U_{\mathrm{eff}}$ & a feszültség effektív értéke & $[\unit{V}]$\\
+$U_0$ & az egyenfeszültségű összetevő & $[\unit{V}]$\\
+$\overline{U}_1,\ U_2$ & az $\omega$ körfrekvenciájú összetevő komplex csúcsértéke, ill. a $2\omega$ körfrekvenciájú csúcsértéke & $[\unit{V}]$\\
+$P$ & hatásos teljesítmény & $[\unit{W}]$
+\end{jelolesek}
+\lepes{(1) Előbb össze kell vonni az azonos frekvenciájú tagokat.} A négyzetes átlagok csak \emph{különböző} frekvenciájú összetevőkre adódnak össze. A $15\cos(\omega t+30^\circ)$ és az $5\sin(\omega t)$ frekvenciája azonos, ezek egyetlen szinuszos jelet alkotnak. A szinusz koszinuszként $5\cos(\omega t-90^\circ)$, így komplex csúcsértékekkel:
+\begin{align*}
+\overline{U}_1&=\bigl[15e^{j30^\circ}+5e^{-j90^\circ}\bigr]\,\unit{V}=\bigl[(12{,}99+j7{,}5)-j5\bigr]\,\unit{V}=(12{,}99+j2{,}5)\,\unit{V},\\
+|\overline{U}_1|^2&=(12{,}99^2+2{,}5^2)\,\unit{V^2}=\qty{175}{V^2}.
+\end{align*}
+Most már három különböző frekvenciájú összetevő van ($0$, $\omega$, $2\omega$). A koszinuszos tagoknál a csúcsérték négyzetének fele számít:
+\[ U_{\mathrm{eff}}=\sqrt{U_0^2+\frac{|\overline{U}_1|^2}{2}+\frac{U_2^2}{2}}=\sqrt{100+\frac{175}{2}+\frac{16}{2}}\,\unit{V}=\sqrt{\qty{195,5}{V^2}}=\qty{13,98}{V}. \]
+\csapda{A b) úgy jön ki, ha az azonos frekvenciájú tagokat is külön számoljuk: $\sqrt{100+\frac{225}{2}+\frac{25}{2}+\frac{16}{2}}=15{,}26$. Az a) válaszból ezen felül a 2-vel való osztás is kimaradt.}
+
+\lepes{(2) Teljesítmény.} Hatásos teljesítményt csak az ellenállás vesz fel. Párhuzamos kapcsolásnál az ellenállásra a teljes $u(t)$ jut, ezért a kondenzátor semmit sem változtat, a \qty{20}{\ohm}-os reaktancia felesleges adat:
+\[ P=\frac{U_{\mathrm{eff}}^2}{R}=\frac{\qty{195,5}{V^2}}{\qty{25}{\ohm}}=\qty{7,82}{W}. \]
+\csapda{A d) és az e) az első kérdés hibás \qty{19,13}{V}-jából következik. Az e) ráadásul meddő teljesítmény egységét (\unit{\var}) használja.}
+\end{megoldas}
+\end{feladat}

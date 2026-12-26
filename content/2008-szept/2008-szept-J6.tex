@@ -1,0 +1,25 @@
+% META {"id":"2008-szept-J6","section":"fidotart","answer":"e","key":"ok"}
+\begin{feladat}{2008-szept}{Jelek és rendszerek 6.}{2}
+Valamely rendszer ugrásválasza $\varepsilon(t)$ gerjesztőjelre $g(t)=\varepsilon(t)e^{-3t}$. Határozza meg a rendszer válaszát, ha a gerjesztőjel $u(t)=2\varepsilon(t+T)$.
+\begin{tasks}(3)
+\task $2\varepsilon(t)e^{-3t}$
+\task $2\varepsilon(t+T)e^{-3t}$
+\task $2\varepsilon(t-T)e^{-3t}$
+\task $\varepsilon(t+T)e^{-3(t+T)}$
+\task $2\varepsilon(t+T)e^{-3(t+T)}$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$\varepsilon(t)$ & egységugrás: $t<0$ esetén 0, $t>0$ esetén 1 & $[-]$\\
+$y(t)$ & a rendszer válasza & $[-]$
+\end{jelolesek}
+Az ugrásválasz csak akkor használható más gerjesztésre, ha a rendszer \emph{lineáris és invariáns}. A feladat ezt hallgatólagosan feltételezi.
+
+\lepes{1. Linearitás.} Kétszeres gerjesztésre a válasz is kétszeres:
+\[ 2\varepsilon(t)\;\longrightarrow\;2g(t). \]
+\lepes{2. Invariancia.} Ha a gerjesztést eltoljuk az időben, a válasz ugyanannyival, változatlan alakban tolódik el. Az $\varepsilon(t+T)$ ugrás $T$ idővel \emph{korábban}, a $t=-T$ pillanatban következik be. A válaszban ezért \emph{minden} $t$ helyére $t+T$-t kell írni, a kitevőben is:
+\[ 2\varepsilon(t+T)\;\longrightarrow\; y(t)=2g(t+T)=2\varepsilon(t+T)e^{-3(t+T)}. \]
+Ellenőrzés: az ugrás pillanatában, $t=-T$-nél $y=2e^0=2$, ahogy $2g(0)=2$ is.
+\csapda{A b) csak az ugrást tolja el, a kitevőt nem: ott $t=-T$-nél $2e^{3T}$ lenne az érték. A c) rossz irányba tol, és a kitevője is hibás. A d) válaszból a kétszeres szorzó hiányzik, az a)-ból az eltolás.}
+\end{megoldas}
+\end{feladat}

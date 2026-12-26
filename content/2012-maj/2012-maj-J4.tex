@@ -1,0 +1,27 @@
+% META {"id":"2012-maj-J4","section":"fidotart","answer":"e","key":"ok"}
+\begin{feladat}{2012-maj}{Jelek és rendszerek 4.}{1}
+Egy folytonos idejű, lineáris, invariáns rendszer $u(t)=\varepsilon(t)$ gerjesztéshez tartozó válasza $y(t)=4\varepsilon(t)e^{-2t}$. Határozza meg a rendszer $h(t)$ impulzusválaszát!
+\begin{tasks}(3)
+\task $8\delta(t)+4\varepsilon(t)e^{-2t}$
+\task $4e^{-2|t|}$
+\task $4\delta(t)e^{-2t}$
+\task $4\varepsilon(t)e^{-2|t|}$
+\task $4\delta(t)-8\varepsilon(t)e^{-2t}$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$\varepsilon(t)$ & egységugrás: $t<0$ esetén 0, $t>0$ esetén 1 & $[-]$\\
+$\delta(t)$ & Dirac-impulzus, az egységugrás (általánosított) deriváltja & $[\unit{1/s}]$\\
+$g(t)$ & ugrásválasz: az $\varepsilon(t)$ gerjesztésre adott válasz & $[-]$\\
+$h(t)$ & impulzusválasz: a $\delta(t)$ gerjesztésre adott válasz & $[\unit{1/s}]$
+\end{jelolesek}
+\lepes{1. A két válasz kapcsolata.} Mivel $\delta(t)=\varepsilon'(t)$, és a rendszer lineáris és invariáns, a válaszok között is ugyanez a kapcsolat: $h(t)=g'(t)$. A megadott $y(t)$ éppen az ugrásválasz.
+
+\lepes{2. Deriválás.} A szorzat deriválásánál az ugrást is deriválni kell, abból lesz a Dirac-impulzus:
+\[ h(t)=\frac{\mathrm{d}}{\mathrm{d}t}\Bigl[4\varepsilon(t)e^{-2t}\Bigr]=4\delta(t)\,e^{-2t}+4\varepsilon(t)\cdot(-2)e^{-2t}. \]
+\lepes{3. Egyszerűsítés.} A $\delta(t)$ csak a $t=0$ pillanatban nem nulla, ezért a szorzójából csak a $t=0$-beli érték számít: $\delta(t)e^{-2t}=\delta(t)\,e^{0}=\delta(t)$. Így
+\[ h(t)=4\delta(t)-8\varepsilon(t)e^{-2t}. \]
+Szemléletesen: a $4\delta(t)$ az ugrásválasz $0$-ról $4$-re ugrását adja, a második tag pedig az ezt követő csökkenés meredekségét.
+\csapda{A c) csak a derivált első tagja, ami egyszerűen $4\delta(t)$. A d) maga az ugrásválasz: $t>0$-ra $|t|=t$. A b) $t<0$-ra sem nulla, tehát nem is lehet egy ilyen rendszer impulzusválasza.}
+\end{megoldas}
+\end{feladat}
