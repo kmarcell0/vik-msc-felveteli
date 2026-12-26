@@ -1,0 +1,49 @@
+% META {"id":"2021-jan-D2","section":"szamlalo","answer":"c","key":"ok"}
+\begin{feladat}{2021-jan}{Digitális technika, 2. kérdés}{1}
+Egy 4 bites bináris számlálóból (szinkron betöltés és szinkron törlés) a mellékelt hálózatot alakították ki.
+\begin{abra}
+\begin{tikzpicture}
+\blokk{U}{0,0}{A=$A\,(2^0)$,B=$B$,C=$C$,D=$D$,LD=$\overline{\mathrm{LD}}$,CL=$\overline{\mathrm{CL}}$,EP,ET,CLK={~}}{QA=$Q_A$,QB=$Q_B$,QC=$Q_C$,QD=$Q_D$,RCO}
+\kapu{nand}{G}{-2.1,0 |- U-LD}{2}
+\foreach \p/\v in {A/0,B/1,C/1,D/0,CL/1,EP/1,ET/1}{\node[left,felirat] at (U-\p){\v};}
+\node[left,felirat] at (U-CLK){CLK};
+\draw (G-o) -- (U-LD);
+\foreach \p/\n in {QA/0,QB/1,QC/2,QD/3}{\draw[nyil] (U-\p) -- (2.8,0 |- U-\p) node[right]{$N_{\n}$};}
+\draw (1.8,0 |- U-QC) -- (1.8,2.4) -| ($(G-1)+(-.15,0)$) -- (G-1);
+\draw (2.2,0 |- U-QD) -- (2.2,2.7) -| ($(G-2)+(-.4,0)$) -- (G-2);
+\pont{1.8,0 |- U-QC}\pont{2.2,0 |- U-QD}
+\end{tikzpicture}
+\end{abra}
+Válassza ki, hogy mi lesz a következő 4 órajel-periódusban a kimenet értéke decimálisan, ha az $N(N_3..N_0)$ kimenet jelenlegi értéke 10.
+\begin{tasks}(4)
+\task 11, 00, 01, 10
+\task 11, 12, 13, 14
+\task 11, 12, 6, 7
+\task 9, 8, 7, 6
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\overline{\mathrm{LD}}$ & betöltés (load), 0-ra aktív: a következő órajelélnél $D,C,B,A$ értéke kerül a számlálóba & \\
+$\overline{\mathrm{CL}}$ & törlés (clear), 0-ra aktív; itt állandó 1, tehát soha nem töröl & \\
+EP, ET & a számlálás engedélyezése: akkor számlál, ha mindkettő 1; itt mindig ez a helyzet & \\
+RCO & átviteli kimenet (a végérték jelzése); itt nincs bekötve &
+\end{jelolesek}
+\lepes{1. Mikor tölt be?} A betöltést egy NAND kapu vezérli: $\overline{\mathrm{LD}}=\overline{Q_C\cdot Q_D}$. A kapu kimenete csak akkor 0, ha mindkét bemenete 1. $Q_D$ a 8-as, $Q_C$ a 4-es helyiérték, ezért ez először $8+4=12$-nél teljesül.
+
+\lepes{2. Mit tölt be?} Az adatbemeneteket a legnagyobb helyiértéktől kezdve írjuk fel, mert $A$ a $2^0$ helyiérték: $DCBA=0110$, ami $4+2=6$.
+
+\lepes{3. Lépésről lépésre.} A betöltés szinkron, tehát megvárja a következő órajelélt. A 12 ezért egy teljes periódusig látható a kimeneten:
+\begin{center}
+\begin{igazsagtabla}{c|c|c|l}
+$N$ & $Q_DQ_CQ_BQ_A$ & $\overline{\mathrm{LD}}$ & a következő órajelélnél\\\hline
+10 & 1\,0\,1\,0 & 1 & számlál: 10 $\to$ 11\\
+11 & 1\,0\,1\,1 & 1 & számlál: 11 $\to$ 12\\
+12 & 1\,1\,0\,0 & 0 & betölt: 12 $\to$ 6\\
+6 & 0\,1\,1\,0 & 1 & számlál: 6 $\to$ 7\\
+7 & 0\,1\,1\,1 & 1 & (a kérdezett négy érték vége)
+\end{igazsagtabla}
+\end{center}
+A következő négy érték tehát 11, 12, 6, 7. Ez a \textbf{c)} válasz. A hálózat tartósan a 6, 7, \ldots, 12 értékeket ismétli, vagyis héttel osztó számláló.
+\csapda{A b) kihagyja a betöltést, és egyszerűen továbbszámol. Az a) 11 után nullázza a számlálót, de itt sem törlés, sem 0 betöltése nincs. A d) lefelé számol.}
+\end{megoldas}
+\end{feladat}

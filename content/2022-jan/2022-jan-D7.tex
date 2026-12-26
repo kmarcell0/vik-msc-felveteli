@@ -1,0 +1,49 @@
+% META {"id":"2022-jan-D7","section":"szamlalo","answer":"2, 3, 4, 5","key":"ok"}
+\begin{feladat}{2022-jan}{Digitális technika, 7. kérdés}{1}
+Adott az alábbi négybites bináris számlálóból megépített hálózat. A számláló szinkron Load (/LD) és szinkron Clear (/CL) bemenetekkel rendelkezik.
+
+Adja meg \textbf{decimálisan}, hogy a következő 4 órajel-periódusban milyen érték jelenik meg az $N_3\ldots N_0$ kimeneteken ($N_3$ a legmagasabb helyiérték), ha a pillanatnyi érték 10.
+\begin{abra}
+\begin{tikzpicture}
+\blokk[cim=Számláló]{U}{0,0}{EP,ET,>CLK={~},CL=$\overline{\mathrm{CL}}$,D=$D$,C=$C$,B=$B$,A=$A\,(2^0)$,LD=$\overline{\mathrm{LD}}$}{RCO=Rco,-,QD=$Q_D$,-,QC=$Q_C$,QB=$Q_B$,-,QA=$Q_A$}
+\foreach \p/\v in {EP/1,ET/1,CL/1,D/0,C/0,B/1,A/0}{\node[left,felirat] at (U-\p){'\v'};}
+\node[left,felirat] at (U-CLK){órajel};
+\draw[nyil] (U-RCO) -- +(.4,0);
+\foreach \p/\n in {QA/0,QB/1,QC/2,QD/3}{\draw[nyil] (U-\p) -- (2.8,0 |- U-\p) node[right]{$N_{\n}$};}
+\begin{scope}[shift={(0,-3)},xscale=-1]
+\draw (-.4,-.35) rectangle (.4,.35);\node at (0,0){\footnotesize\&};
+\draw (.47,0) circle[radius=.07] (.54,0) -- (1.8,0) coordinate(o);
+\coordinate(i1) at (-.4,.2);\coordinate(i2) at (-.4,-.2);
+\end{scope}
+\draw (o) |- (U-LD);
+\draw (1.6,0 |- U-QD) |- (i1) (2,0 |- U-QB) |- (i2);
+\pont{1.6,0 |- U-QD}\pont{2,0 |- U-QB}
+\end{tikzpicture}
+\end{abra}
+Következő értékek: \underline{\hspace{2.5cm}}\quad (Az eredetiben legördülő listából kellett választani, a lista elemei a forrásban nem láthatók.)
+\begin{megoldas}{2, 3, 4, 5}
+\begin{jelolesek}
+$\overline{\mathrm{LD}}$ & betöltés (load), 0-ra aktív: a következő órajelélnél $D,C,B,A$ értéke kerül a számlálóba & \\
+$\overline{\mathrm{CL}}$ & törlés (clear), 0-ra aktív; itt állandó 1, tehát soha nem töröl & \\
+EP, ET & a számlálás engedélyezése: akkor számlál, ha mindkettő 1; itt mindig ez a helyzet & \\
+Rco & átviteli kimenet (a végérték jelzése); itt nem használjuk &
+\end{jelolesek}
+\lepes{1. Mikor tölt be?} A kapu kimenetén körrel jelölt negálás van, tehát NAND kapu: $\overline{\mathrm{LD}}=\overline{Q_D\cdot Q_B}$. A kimenete csak akkor 0, ha $Q_D$ (8-as helyiérték) és $Q_B$ (2-es helyiérték) is 1. Felfelé számolva ez először $8+2=10$-nél teljesül.
+
+\lepes{2. Mit tölt be?} Az adatbemenetek a legnagyobb helyiértéktől kezdve: $DCBA=0010$, ami 2.
+
+\lepes{3. Lépésről lépésre.} A pillanatnyi érték éppen a 10, tehát a betöltés feltétele már most teljesül. A betöltés szinkron, ezért a 10 a periódus végéig megmarad, és a következő órajelélnél 2 lesz belőle:
+\begin{center}
+\begin{igazsagtabla}{c|c|c|l}
+$N$ & $Q_DQ_CQ_BQ_A$ & $\overline{\mathrm{LD}}$ & a következő órajelélnél\\\hline
+10 & 1\,0\,1\,0 & 0 & betölt: 10 $\to$ 2\\
+2 & 0\,0\,1\,0 & 1 & számlál: 2 $\to$ 3\\
+3 & 0\,0\,1\,1 & 1 & számlál: 3 $\to$ 4\\
+4 & 0\,1\,0\,0 & 1 & számlál: 4 $\to$ 5\\
+5 & 0\,1\,0\,1 & 1 & (a kérdezett négy érték vége)
+\end{igazsagtabla}
+\end{center}
+A következő négy érték tehát \textbf{2, 3, 4, 5}. A hálózat tartósan a 2, 3, \ldots, 10 értékeket ismétli, vagyis kilenccel osztó számláló. A forrás a legördülő listából csak ezt az elemet mutatja, és helyesnek jelöli.
+\csapda{Aki nem veszi észre, hogy a betöltés feltétele már a kiinduló értéknél teljesül, az 11-gyel folytatná a sort. Itt a lábak sorrendje is fordított a megszokotthoz képest: felül van $D$, alul $A$, ezért a $0010$ felülről lefelé olvasva adja a helyes értéket.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,44 @@
+% META {"id":"2019-jan-D3","section":"szamlalo","answer":"d","key":"ok"}
+\begin{feladat}{2019-jan}{Digitális technika 3.}{1}
+A mellékelt 4 bites BCD számlálót (szinkron /LD, szinkron /CL, felfele számláló) az ábrának megfelelően kötötték be. A számláló QD\ldots QA kimenetein a 8-as decimális érték látható. Mi lesz a következő 4 órajel-periódusban a számláló QD\ldots QA kimenetein?
+\begin{abra}
+\begin{tikzpicture}
+\blokk{U}{0,0}{A=$A\,(2^0)$,B=$B$,C=$C$,D=$D$,LD=/LD,CL=/CL,EN,>CLK={~}}{QA,QB,QC,QD,-,RCO}
+\kapu{not}{I}{2.2,0 |- U-QC}{1}
+\foreach \p/\v in {A/0,B/0,C/0,D/1,CL/1,EN/1}{\node[left,felirat] at (U-\p){\v};}
+\draw (U-QC) -- (I-1) (I-o) -- ++(.2,0) |- (0,2.3) -| (-1.8,0 |- U-LD) -- (U-LD);
+\node[left,felirat] at (U-CLK){CLK};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(4)
+\task 7, 6, 8, 7
+\task 9, 10, 11, 12
+\task 8, 9, 10, 11
+\task 9, 0, 1, 2
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+/LD & betöltés (load), 0-ra aktív: a következő órajelélnél $D,C,B,A$ értéke kerül a számlálóba & \\
+/CL & törlés (clear), 0-ra aktív; itt állandó 1, tehát soha nem töröl & \\
+EN & számlálás engedélyezése; itt állandó 1, tehát mindig engedélyezett & \\
+RCO & átviteli kimenet (a végérték jelzése); itt nincs bekötve &
+\end{jelolesek}
+\lepes{1. Mit jelent a BCD-számláló?} A BCD-számláló egyetlen decimális számjegyet számol, ezért csak a $0\ldots9$ értékeket veszi fel. A 9 után nem 10, hanem 0 következik. Ez a számláló saját tulajdonsága, nem kell hozzá külső betöltés vagy törlés.
+
+\lepes{2. Mikor tölt be?} A /LD bemenetre a $Q_C$ negáltja jut: /LD $=\overline{Q}_C$. $Q_C$ a 4-es helyiérték, tehát a betöltés feltétele $Q_C=1$. A BCD-számláló értékei közül ez a 4, 5, 6 és 7. A betöltendő érték $DCBA=1000$, azaz 8. Azt kell megnézni, hogy a kérdezett négy lépésben elérjük-e a betöltés feltételét.
+
+\lepes{3. Lépésről lépésre.} A 8-ból indulunk, ami binárisan 1000, tehát $Q_C=0$:
+\begin{center}
+\begin{igazsagtabla}{c|c|c|l}
+érték & $Q_DQ_CQ_BQ_A$ & /LD $=\overline{Q}_C$ & a következő órajelélnél\\\hline
+8 & 1\,0\,0\,0 & 1 & számlál: 8 $\to$ 9\\
+9 & 1\,0\,0\,1 & 1 & számlál: 9 $\to$ 0 (a BCD-számláló 9 után átfordul)\\
+0 & 0\,0\,0\,0 & 1 & számlál: 0 $\to$ 1\\
+1 & 0\,0\,0\,1 & 1 & számlál: 1 $\to$ 2\\
+2 & 0\,0\,1\,0 & 1 & (a kérdezett négy érték vége)
+\end{igazsagtabla}
+\end{center}
+A következő négy érték 9, 0, 1, 2. Ez a \textbf{d)} válasz. A betöltésre ebben a négy periódusban nem kerül sor. A folytatás 3, 4, majd a 4 miatt ($Q_C=1$) a következő élnél ismét 8 lenne.
+\csapda{A b) bináris számlálót feltételez, pedig a szöveg BCD-t ír. A c) ugyanígy téved, ráadásul a jelenlegi 8-cal kezd, holott a \emph{következő} négy értéket kell megadni. Az a) sorozat lefelé indul el, de ez felfelé számláló.}
+\end{megoldas}
+\end{feladat}

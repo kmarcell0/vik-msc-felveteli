@@ -1,0 +1,49 @@
+% META {"id":"2019-maj-D3","section":"szamlalo","answer":"b","key":"ok"}
+\begin{feladat}{2019-maj}{Digitális technika 3.}{1}
+A mellékelt 4 bites bináris számlálót (szinkron /LD, szinkron /CL, felfele számláló) az ábrának megfelelően kötötték be. A számláló $N_2\ldots N_0$ kimenetein a 3-as decimális érték látható. Mi lesz a következő 3 órajel-periódusban a számláló $N_2\ldots N_0$ kimenetein? $N_0$ a legkisebb helyiértéket jelöli.
+\begin{abra}
+\begin{tikzpicture}
+\blokk{U}{0,0}{A=$A\,(2^0)$,B=$B$,C=$C$,D=$D$,LD=/LD,CL=/CL,EN,>CLK={~}}{QA,QB,QC,QD,-,RCO}
+\kapu{not}{I}{2.2,0 |- U-QD}{1}
+\kapu{not}{L}{-2.1,0 |- U-LD}{1}
+\foreach \p/\v in {A/0,B/1,C/0,CL/1,EN/1}{\node[left,felirat] at (U-\p){\v};}
+\draw (L-o) -- (U-LD) (U-QD) -- (I-1) (I-o) -- ++(.1,0) coordinate(x) |- (0,2.3) -| (-1.7,0 |- U-D) -- (U-D);
+\foreach \p/\n in {QA/0,QB/1,QC/2}{\draw[nyil] (U-\p) -- (4.1,0 |- U-\p) node[right]{$N_{\n}$};}
+\draw (3.6,0 |- U-QC) -- (3.6,-2.3) -| ($(L-1)+(-.2,0)$) -- (L-1);
+\pont{3.6,0 |- U-QC}
+\node[left,felirat] at (U-CLK){CLK};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(4)
+\task 4, 5, 6
+\task 4, 2, 3
+\task 2, 1, 0
+\task 2, 3, 4
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+/LD & betöltés (load), 0-ra aktív: a következő órajelélnél $D,C,B,A$ értéke kerül a számlálóba & \\
+/CL & törlés (clear), 0-ra aktív; itt állandó 1, tehát soha nem töröl & \\
+EN & számlálás engedélyezése; itt állandó 1, tehát mindig engedélyezett & \\
+RCO & átviteli kimenet (a végérték jelzése); itt nincs bekötve &
+\end{jelolesek}
+\lepes{1. Mikor tölt be?} A /LD bemenetre az $N_2=Q_C$ kimenet negáltja jut: /LD $=\overline{N}_2$. $N_2$ a 4-es helyiérték, tehát a hárombites $N$ szám 4 és 7 között váltja ki a betöltést, 0 és 3 között a hálózat számlál.
+
+\lepes{2. Mit tölt be?} Az alsó három adatbemenet állandó: $CBA=010$, tehát az $N_2N_1N_0$ kimenetekre 2 kerül. A negyedik bemenetre $D=\overline{Q}_D$ van kötve, vagyis $Q_D$ minden betöltésnél az ellenkezőjére vált. Ez a kérdést nem befolyásolja: $Q_D$ nem szerepel sem az $N$ számban, sem a betöltés feltételében.
+
+\lepes{3. Mikor érvényesül a betöltés?} A /LD szinkron, ezért megvárja az órajelet. Amikor $N$ eléri a 4-et, /LD $=0$ lesz, de a 4 egy teljes periódusig a kimeneten marad, és csak a következő aktív élnél lesz belőle 2.
+\begin{center}
+\begin{igazsagtabla}{c|c|c|l}
+$N$ & $N_2N_1N_0$ & /LD $=\overline{N}_2$ & a következő órajelélnél\\\hline
+3 & 0\,1\,1 & 1 & számlál: 3 $\to$ 4\\
+4 & 1\,0\,0 & 0 & betölt: 4 $\to$ 2\\
+2 & 0\,1\,0 & 1 & számlál: 2 $\to$ 3\\
+3 & 0\,1\,1 & 1 & (a kérdezett három érték vége)
+\end{igazsagtabla}
+\end{center}
+A következő három érték tehát 4, 2, 3. Ez a \textbf{b)} válasz.
+
+\emph{Mire jó a $Q_D$ visszacsatolása?} $N$ a 2, 3, 4 értékeket ismétli, ez három órajel. $Q_D$ minden ciklus végén vált, ezért hat órajelenként ismétlődik: a $Q_D$ kimenet hattal osztott, szimmetrikus órajel.
+\csapda{A d) már az első élnél betöltene, de 3-nál $N_2=0$, tehát akkor még számlál. Az a) kihagyja a betöltést, a c) pedig lefelé számol.}
+\end{megoldas}
+\end{feladat}

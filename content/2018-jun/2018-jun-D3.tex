@@ -1,0 +1,44 @@
+% META {"id":"2018-jun-D3","section":"szamlalo","answer":"b","key":"ok"}
+\begin{feladat}{2018-jun}{Digitális technika 3.}{1}
+A mellékelt 4 bites bináris számlálót (szinkron /LD, szinkron /CL, felfele számláló) az ábrának megfelelően kötötték be. A számláló QD\ldots QA kimenetein a 11-es decimális érték látható. Mi lesz a következő 4 órajel-periódusban a számláló QD\ldots QA kimenetein?
+\begin{abra}
+\begin{tikzpicture}
+\blokk{U}{0,0}{A=$A\,(2^0)$,B=$B$,C=$C$,D=$D$,LD=/LD,CL=/CL,EN,>CLK={~}}{QA,QB,QC,QD,-,RCO}
+\kapu{not}{I}{2.2,0 |- U-QC}{1}
+\foreach \p/\v in {A/0,B/1,C/0,D/1,CL/1,EN/1}{\node[left,felirat] at (U-\p){\v};}
+\draw (U-QC) -- (I-1) (I-o) -- ++(.2,0) |- (0,2.3) -| (-1.8,0 |- U-LD) -- (U-LD);
+\node[left,felirat] at (U-CLK){CLK};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(4)
+\task 12, 13, 14, 15
+\task 12, 10, 11, 12
+\task 12, 11, 10, 9
+\task 10, 11, 12, 10
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+/LD & betöltés (load), 0-ra aktív: a következő órajelélnél $D,C,B,A$ értéke kerül a számlálóba & \\
+/CL & törlés (clear), 0-ra aktív; itt állandó 1, tehát soha nem töröl & \\
+EN & számlálás engedélyezése; itt állandó 1, tehát mindig engedélyezett & \\
+RCO & átviteli kimenet (a végérték jelzése); itt nincs bekötve &
+\end{jelolesek}
+\lepes{1. Mikor tölt be, és mit?} A /LD bemenetre a $Q_C$ negáltja jut: /LD $=\overline{Q}_C$. $Q_C$ a 4-es helyiérték. A betöltést tehát nem egy határ átlépése, hanem ez az egy bit dönti el, ezért a számokat binárisan kell felírni. A betöltendő érték az adatbemenetekről, a legnagyobb helyiértéktől kezdve: $DCBA=1010$, ami $8+2=10$.
+
+\lepes{2. Mit jelent a szinkron betöltés?} A „szinkron” szó azt jelenti, hogy a /LD hatása megvárja az órajelet. Ha egy periódusban /LD $=0$, akkor a kimenet a periódus végéig változatlan marad, és csak a \emph{következő} aktív élnél veszi fel a betöltendő értéket. Az az érték tehát, amely a betöltést kiváltja, egy teljes periódusig látható a kimeneten.
+
+\lepes{3. Lépésről lépésre.} A 11-ből indulunk, ami binárisan 1011, tehát itt még $Q_C=0$:
+\begin{center}
+\begin{igazsagtabla}{c|c|c|l}
+érték & $Q_DQ_CQ_BQ_A$ & /LD $=\overline{Q}_C$ & a következő órajelélnél\\\hline
+11 & 1\,0\,1\,1 & 1 & számlál: 11 $\to$ 12\\
+12 & 1\,1\,0\,0 & 0 & betölt: 12 $\to$ 10\\
+10 & 1\,0\,1\,0 & 1 & számlál: 10 $\to$ 11\\
+11 & 1\,0\,1\,1 & 1 & számlál: 11 $\to$ 12\\
+12 & 1\,1\,0\,0 & 0 & (a kérdezett négy érték vége)
+\end{igazsagtabla}
+\end{center}
+A következő négy érték tehát 12, 10, 11, 12. Ez a \textbf{b)} válasz. A hálózat ezután is a 10, 11, 12 értékeket ismétli, vagyis hárommal osztó számláló.
+\csapda{A d) ugyanezt a ciklust adja, de rossz helyről indul: 11-nél $Q_C=0$, tehát a következő élnél még nem betöltés jön, hanem számlálás 12-re. Az a) kihagyja a visszacsatolást, a c) pedig lefelé számol.}
+\end{megoldas}
+\end{feladat}
