@@ -1,0 +1,24 @@
+% META {"id":"2009-jan-J8","section":"ztranszf","answer":"d","key":"ok"}
+\begin{feladat}{2009-jan}{Jelek és rendszerek 8.}{2}
+Egy diszkrét idejű rendszer átviteli függvénye $H(z)=\dfrac{6z+4{,}8}{z+0{,}5}$. Adja meg a rendszer impulzusválaszának értékét a $k=1$ ütemre!
+\begin{tasks}(5)
+\task $1$\task $-1$\task $4{,}8$\task $1{,}8$\task $6$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$h[k]$ & impulzusválasz: az $u[k]=\delta[k]$ gerjesztésre adott válasz & \\
+$z^{-1}$ & a $z$-tartományban az együtemnyi késleltetés szorzója &
+\end{jelolesek}
+\lepes{1. Rendszeregyenlet.} Egyetlen érték kell, ezért gyorsabb lépésenként számolni, mint visszatranszformálni. A törtet $z^{-1}$-nel bővítjük, és visszaolvassuk belőle az egyenletet:
+\[ H(z)=\frac{Y(z)}{U(z)}=\frac{6+4{,}8z^{-1}}{1+0{,}5z^{-1}}\;\Rightarrow\;y[k]+0{,}5y[k-1]=6u[k]+4{,}8u[k-1]. \]
+\lepes{2. Lépésenként.} $u[k]=\delta[k]$, és az impulzus előtt a rendszer nyugalomban van, $h[-1]=0$:
+\begin{align*}
+h[0]&=-0{,}5\cdot0+6\cdot1+4{,}8\cdot0=6,\\
+h[1]&=-0{,}5\cdot6+6\cdot0+4{,}8\cdot1=1{,}8.
+\end{align*}
+\lepes{3. Ellenőrzés másképp.} Az állandó részt leválasztva
+\[ H(z)=\frac{6(z+0{,}5)+1{,}8}{z+0{,}5}=6+\frac{1{,}8}{z+0{,}5}\;\Rightarrow\;h[k]=6\delta[k]+1{,}8\,\varepsilon[k-1]\,(-0{,}5)^{k-1}, \]
+amiből $h[1]=1{,}8$.
+\csapda{A 6 (e) a $h[0]$ értéke. A 4,8 (c) csak a gerjesztés késleltetett tagját veszi, a visszacsatolás $-0{,}5\cdot6=-3$ járulékát elhagyja.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,47 @@
+% META {"id":"2015-maj-J7","section":"dfrek","answer":"(i) a, (ii) d","key":"ok"}
+\begin{feladat}{2015-maj}{Jelek és rendszerek 7. (i)--(ii)}{2}
+Egy diszkrét idejű rendszer átviteli függvénye $H(z)=\dfrac{1-0{,}8z^{-1}+1{,}95z^{-2}}{1-0{,}3z^{-1}-0{,}4z^{-2}}$.
+
+\resz{i} Adja meg az átviteli tényezőket a gerjesztés összetevőinek körfrekvenciáin! (A gerjesztés a (ii) részben szerepel.)
+\begin{tasks}(3)
+\task $7{,}167$ és $4{,}167$
+\task $21{,}5$ és $0{,}867e^{j2{,}23}$
+\task $7{,}167$ és $4{,}167e^{-j1{,}31}$
+\task $21{,}5$ és $4{,}167e^{-j1{,}31}$
+\task* Nem létezik, mert nem G-V stabil a rendszer.
+\end{tasks}
+\resz{ii} Keressük a rendszer válaszát az $u[k]=3+0{,}4\cdot\cos(\pi k)$ gerjesztésre. Adja meg a válaszjelet!
+\begin{tasks}(2)
+\task $y[k]=7{,}167+4{,}167\cdot\cos(\pi k+2{,}23)$
+\task $y[k]=21{,}5+1{,}667\cdot\cos\left(\frac{\pi}{8}k-1{,}31\right)$
+\task $y[k]=7{,}167+1{,}667\cdot\cos(\pi k-1{,}31)$
+\task $y[k]=21{,}5+1{,}667\cdot\cos(\pi k)$
+\task A válasz nem korlátos.
+\end{tasks}
+\begin{megoldas}{(i) a), (ii) d)}
+\begin{jelolesek}
+$\vartheta$ & diszkrét idejű körfrekvencia & $[\unit{rad}]$\\
+$H(e^{j\vartheta})$ & átviteli karakterisztika; egy adott $\vartheta$-nál vett értéke az átviteli tényező & \\
+$p_{1,2}$ & az átviteli függvény pólusai &
+\end{jelolesek}
+\lepes{(i) Létezik-e az átviteli karakterisztika?} A rendszernek gerjesztés-válasz stabilisnak kell lennie, vagyis a pólusoknak az egységkörön belül kell lenniük. A nevezőt $z^2$-tel szorozva:
+\[ z^2-0{,}3z-0{,}4=(z-0{,}8)(z+0{,}5)=0\;\Rightarrow\;p_1=0{,}8,\quad p_2=-0{,}5. \]
+Mindkettő belül van, a rendszer stabilis. Az e) hamis, és $H(e^{j\vartheta})$-t a $z=e^{j\vartheta}$ helyettesítés adja.
+
+\lepes{A két körfrekvencia.} A gerjesztésben a 3 állandó összetevő, ehhez $\vartheta=0$, azaz $z=e^{j0}=1$ tartozik. A $\cos(\pi k)$ körfrekvenciája $\vartheta=\pi$, ehhez $z=e^{j\pi}=-1$:
+\begin{align*}
+H(e^{j0})&=\frac{1-0{,}8+1{,}95}{1-0{,}3-0{,}4}=\frac{2{,}15}{0{,}3}\approx7{,}167,\\
+H(e^{j\pi})&=\frac{1+0{,}8+1{,}95}{1+0{,}3-0{,}4}=\frac{3{,}75}{0{,}9}\approx4{,}167.
+\end{align*}
+A $-1$ páratlan hatványa előjelet vált, a páros nem. Mindkét átviteli tényező pozitív valós, tehát a fázisuk nulla. Ez az a) válasz.
+\csapda{A többi válasz más frekvenciák értékeit keveri be. A $0{,}867e^{j2{,}23}$ a $\vartheta=\pi/2$-höz tartozik, a $-1{,}31$ fázis pedig a $\vartheta=\pi/8$-hoz (ott $H\approx3{,}30e^{-j1{,}31}$). A 21,5 a (ii) rész állandó összetevője: $3\cdot7{,}167$, nem átviteli tényező.}
+
+\lepes{(ii) A válasz.} Lineáris rendszernél az összetevőket külön számolhatjuk. Az amplitúdót az átviteli tényező abszolút értéke szorozza, a fázishoz a szöge adódik hozzá (itt nulla):
+\begin{align*}
+\text{állandó:}&\quad 3\cdot7{,}167=21{,}5,\\
+\text{koszinuszos:}&\quad 0{,}4\cdot4{,}167=1{,}667.
+\end{align*}
+\[ y[k]=21{,}5+1{,}667\cos(\pi k). \]
+\csapda{Az a) nem szorozza meg az átviteli tényezőket a gerjesztés amplitúdóival (3 és 0,4), a c) csak az állandó tagnál felejti el. Mindkettőben hibás a fázis is. A b)-ben a frekvencia változik meg $\pi/8$-ra, ami lineáris, invariáns rendszernél lehetetlen. Az e) hamis, mert stabilis rendszer korlátos gerjesztésre korlátos választ ad.}
+\end{megoldas}
+\end{feladat}

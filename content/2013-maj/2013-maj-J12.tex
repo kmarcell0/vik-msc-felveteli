@@ -1,0 +1,32 @@
+% META {"id":"2013-maj-J12","section":"dfrek","answer":"e","key":"ok"}
+\begin{feladat}{2013-maj}{Jelek és rendszerek 12.}{1}
+Egy diszkrét idejű rendszer átviteli karakterisztikája: $H\left(e^{j\vartheta}\right)=e^{j2\vartheta}+2+3e^{-j\vartheta}+4e^{-j2\vartheta}$. Adja meg a rendszer impulzusválaszát!
+\begin{tasks}(2)
+\task $2\delta[k]+3\delta[k-1]+4\delta[k-2]$
+\task $\delta[k]+2\delta[k-1]+3\delta[k-2]+4\delta[k-3]$
+\task $2\delta[k]$
+\task Nem értelmezhető: a rendszer akauzális
+\task $\delta[k+2]+2\delta[k]+3\delta[k-1]+4\delta[k-2]$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$h[k]$ & impulzusválasz: az $u[k]=\delta[k]$ gerjesztésre adott válasz & \\
+$\delta[k]$ & egységimpulzus: a $k=0$ ütemben 1, máskor 0 &
+\end{jelolesek}
+\lepes{1. A két leírás kapcsolata.} Az átviteli karakterisztika az impulzusválasz Fourier-transzformáltja:
+\[ H(e^{j\vartheta})=\sum_{k=-\infty}^{\infty}h[k]\,e^{-j\vartheta k}. \]
+Az $e^{-j\vartheta m}$ tag szorzója tehát éppen a $h[m]$ érték.
+
+\lepes{2. Leolvasás tagonként.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $e^{j2\vartheta}=e^{-j\vartheta(-2)}$, a szorzója 1: $h[-2]=1$, ez a $\delta[k+2]$ tag;
+\item $2=2e^{-j\vartheta\cdot0}$: $h[0]=2$, ez a $2\delta[k]$ tag;
+\item $3e^{-j\vartheta}$: $h[1]=3$, ez a $3\delta[k-1]$ tag;
+\item $4e^{-j2\vartheta}$: $h[2]=4$, ez a $4\delta[k-2]$ tag.
+\end{itemize}
+Az $e^{j\vartheta}$ hatvány hiányzik, ezért $h[-1]=0$. Összegezve
+\[ h[k]=\delta[k+2]+2\delta[k]+3\delta[k-1]+4\delta[k-2]. \]
+\lepes{3. Baj-e, hogy $h[-2]\ne0$?} Nem. Ez azt jelenti, hogy a rendszer két ütemmel az impulzus előtt is válaszol, vagyis nem kauzális. Impulzusválasza ettől még van, csak valós időben nem valósítható meg. Ezért hamis a d).
+\csapda{Az a) elhagyja az $e^{j2\vartheta}$ tagot, a c) csak az állandó tagot tartja meg. A b) az 1, 2, 3, 4 együtthatókat egymás utáni ütemekre írja $k=0$-tól, pedig az ütemet a kitevő adja meg, nem a tagok sorrendje.}
+\end{megoldas}
+\end{feladat}

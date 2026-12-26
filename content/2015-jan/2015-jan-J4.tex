@@ -1,0 +1,23 @@
+% META {"id":"2015-jan-J4","section":"dfrek","answer":"a","key":"ok"}
+\begin{feladat}{2015-jan}{Jelek és rendszerek 4.}{1}
+Egy diszkrét idejű késleltető $q[k]$ kimeneti jelének spektruma $Q(e^{j\vartheta})$. Fejezze ki ezzel a késleltető $p[k]$ bemeneti jelének spektrumát!
+\begin{tasks}(3)
+\task $e^{j\vartheta}\cdot Q(e^{j\vartheta})$
+\task $Q\left(e^{j(\vartheta+1)}\right)$
+\task $e^{-j\vartheta}\cdot Q(e^{j\vartheta})$
+\task $j\vartheta\cdot Q(e^{j\vartheta})-q[0]$
+\task $[Q(e^{j\vartheta})]^{-1}$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$P(e^{j\vartheta})$ & a $p[k]$ bemeneti jel spektruma (Fourier-transzformáltja) &
+\end{jelolesek}
+\lepes{1. A késleltető egyenlete.} A késleltető kimenetén az előző ütem bemenete jelenik meg: $q[k]=p[k-1]$. Ebből a bemenet a kimenet egy ütemmel \emph{siettetett} változata: $p[k]=q[k+1]$.
+
+\lepes{2. Az eltolás a spektrumban.} A késleltetés minden $\vartheta$ körfrekvenciájú összetevő fázisát $\vartheta$-val csökkenti, az amplitúdóját nem változtatja. Ezért
+\[ Q(e^{j\vartheta})=e^{-j\vartheta}\,P(e^{j\vartheta}). \]
+\lepes{3. Átrendezés.} A kérdés $P$, ezért $e^{j\vartheta}$-val szorzunk:
+\[ P(e^{j\vartheta})=e^{j\vartheta}\,Q(e^{j\vartheta}). \]
+\csapda{A c) még egyszer késleltet: az a $q[k-1]$ spektruma. Ez akkor jön ki, ha a kimenetet és a bemenetet felcseréljük. A b)-ben a \emph{frekvencia} van eltolva 1-gyel, nem az idő: ez a $q[k]e^{-jk}$ jel spektruma. A d) a deriválás Laplace-transzformációs szabályára hasonlít, az folytonos időben érvényes. Az e) a spektrum reciproka, ennek nincs köze az eltoláshoz.}
+\end{megoldas}
+\end{feladat}

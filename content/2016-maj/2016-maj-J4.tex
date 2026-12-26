@@ -1,0 +1,22 @@
+% META {"id":"2016-maj-J4","section":"dfrek","answer":"d","key":"ok"}
+\begin{feladat}{2016-maj}{Jelek és rendszerek 4.}{1}
+Adja meg az $y[k]+0{,}5y[k-1]=u[k]$ rendszeregyenletű diszkrét idejű rendszer erősítését a $\vartheta=\pi$ körfrekvencián!
+\begin{tasks}(5)
+\task $e^{-j\pi}$\task $0$\task $0{,}5$\task $2$\task $1$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$H(e^{j\vartheta})$ & átviteli karakterisztika, az abszolút értéke az erősítés & \\
+$Y,\ U$ & a válasz és a gerjesztés komplex amplitúdója &
+\end{jelolesek}
+\lepes{1. Átviteli karakterisztika.} Szinuszos állandósult állapotban az egy ütemnyi késleltetés $e^{-j\vartheta}$-val való szorzást jelent. A rendszeregyenletből így
+\[ Y+0{,}5\,e^{-j\vartheta}\,Y=U\;\Rightarrow\;H(e^{j\vartheta})=\frac{Y}{U}=\frac{1}{1+0{,}5e^{-j\vartheta}}. \]
+A karakterisztika létezik, mert a rendszer stabilis: egyetlen pólusa $-0{,}5$, az egységkörön belül van.
+
+\lepes{2. Behelyettesítés.} $\vartheta=\pi$-nél $e^{-j\pi}=-1$, ezért
+\[ |H(e^{j\pi})|=\left|\frac{1}{1-0{,}5}\right|=2. \]
+\lepes{3. Ellenőrzés időtartományban.} A $\vartheta=\pi$ körfrekvenciájú jel $u[k]=\cos(\pi k)=(-1)^k$, ütemenként előjelet vált. Az $y[k]=2(-1)^k$ jelre $y[k-1]=-2(-1)^k$, így
+\[ y[k]+0{,}5y[k-1]=2(-1)^k-(-1)^k=(-1)^k=u[k]. \]
+\csapda{A 0,5 (c) az átviteli karakterisztika nevezője, vagyis az erősítés reciproka. Az $e^{-j\pi}$ (a) csak a késleltetés szorzója ezen a frekvencián, az értéke $-1$. Az erősítés abszolút érték, negatív nem lehet. Az 1 (e) akkor jönne ki, ha a visszacsatolást figyelmen kívül hagynánk.}
+\end{megoldas}
+\end{feladat}

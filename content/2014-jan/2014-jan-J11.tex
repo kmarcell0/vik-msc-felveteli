@@ -1,0 +1,28 @@
+% META {"id":"2014-jan-J11","section":"dfrek","answer":"a","key":"ok"}
+\begin{feladat}{2014-jan}{Jelek és rendszerek 11.}{1}
+Egy 20 ütem periódusú, diszkrét idejű jel egy periódusa a következő: $x[0]=40$, $x[5]=-40$, valamint $x[k]=0$ az $1\le k\le4$ és $6\le k\le19$ ütemekre. Adja meg a jel alapharmonikusának időfüggvényét!
+\begin{tasks}(3)
+\task $5{,}66\cos\left(\dfrac{\pi}{10}k+\dfrac{\pi}{4}\right)$
+\task $8\cos\left(\dfrac{\pi}{10}k+\dfrac{\pi}{2}\right)$
+\task $2{,}83\cos\left(\dfrac{\pi}{10}k+\dfrac{\pi}{4}\right)$
+\task $0$
+\task $4\cos\left(\dfrac{\pi}{10}k\right)$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$L$ & periódus, itt 20 ütem & \\
+$\vartheta_0$ & alapharmonikus diszkrét idejű körfrekvenciája & $[\unit{rad}]$\\
+$X_1$ & az alapharmonikus komplex Fourier-együtthatója & \\
+$x_1[k]$ & az alapharmonikus időfüggvénye &
+\end{jelolesek}
+\lepes{1. Az alapharmonikus körfrekvenciája.} Egy periódus alatt egy teljes kört tesz meg a szög:
+\[ \vartheta_0=\frac{2\pi}{L}=\frac{2\pi}{20}=\frac{\pi}{10}. \]
+\lepes{2. A Fourier-együttható.} A definícióban csak a két nem nulla érték ad tagot:
+\[ X_1=\frac1L\sum_{k=0}^{L-1}x[k]\,e^{-j\vartheta_0k}=\frac{1}{20}\left(40-40\,e^{-j\frac{\pi}{10}\cdot5}\right)=2-2e^{-j\pi/2}. \]
+Mivel $e^{-j\pi/2}=-j$,
+\[ X_1=2+2j=2\sqrt2\,e^{j\pi/4}\approx2{,}83\,e^{j\pi/4}. \]
+\lepes{3. Vissza az időtartományba.} Valós jelnél az $X_1$-hez tartozik egy konjugált pár is ($X_{19}=X_{-1}=X_1^*$). A kettő együtt ad egy koszinuszt, ezért az amplitúdó $2|X_1|$, a kezdőfázis pedig $X_1$ szöge:
+\[ x_1[k]=2|X_1|\cos(\vartheta_0k+\pi/4)\approx5{,}66\cos\left(\frac{\pi}{10}k+\frac{\pi}{4}\right). \]
+\csapda{A c) kihagyja a kettes szorzót, $|X_1|$-et írja amplitúdónak. Az e) csak az $x[0]=40$ mintával számol: $2\cdot40/20=4$. A b) a két minta 4--4 nagyságú járulékát egyszerűen összeadja, pedig ezek között \ang{90} a fáziskülönbség, így az összeg csak $4\sqrt2\approx5{,}66$. A $\pi/2$ fázis is csak a második mintáé. A d) a jel középértéke: a két minta összege valóban 0, de az a nulladik együttható, nem az alapharmonikus.}
+\end{megoldas}
+\end{feladat}

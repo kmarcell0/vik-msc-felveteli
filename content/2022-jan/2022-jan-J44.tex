@@ -1,0 +1,21 @@
+% META {"id":"2022-jan-J44","section":"dfrek","answer":"a","key":"ok"}
+\begin{feladat}{2022-jan}{Jelek és rendszerek, 44. kérdés}{1}
+Egy $L=4$ periódusú diszkrét idejű, valós jel komplex Fourier-sorának együtthatói:
+\[ X_0=2,\qquad X_1=8+4j,\qquad X_2=0,\qquad X_3=(X_1)^* \]
+Határozza meg a jel értékét a $k=0$ ütemben.
+\begin{tasks}(5)
+\task $18$\task $15$\task $17$\task $16$\task $19$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$x[k]$ & a keresett jel & \\
+$(X_1)^*$ & az $X_1$ komplex konjugáltja, itt $8-4j$ &
+\end{jelolesek}
+\lepes{1. A Fourier-sor.} A jelet az együtthatóiból így kapjuk vissza:
+\[ x[k]=\sum_{p=0}^{L-1}X_p\,e^{jp\frac{2\pi}{L}k}. \]
+\lepes{2. A $k=0$ ütem.} Itt minden kitevő nulla, ezért minden exponenciális tényező 1. A jel értéke az együtthatók összege:
+\[ x[0]=X_0+X_1+X_2+X_3=2+(8+4j)+0+(8-4j)=18. \]
+A képzetes részek kiesnek, ahogy valós jelnél kell.
+\csapda{A 16 (d) akkor jön ki, ha az $X_0=2$ középértéket kihagyjuk. Az összeget nem kell 4-gyel osztani: az $1/L$ szorzó a másik irányban, az együtthatók számításánál szerepel.}
+\end{megoldas}
+\end{feladat}

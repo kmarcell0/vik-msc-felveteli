@@ -1,0 +1,17 @@
+% META {"id":"2018-jun-J10","section":"dfrek","answer":"b","key":"ok"}
+\begin{feladat}{2018-jun}{Jelek és rendszerek 10.}{1}
+Számítsa ki a $H(e^{j\vartheta})=2/(e^{j\vartheta}+0{,}6)$ átviteli karakterisztikájú rendszernek az $u[k]=1{,}5$ jelre adott válaszát!
+\begin{tasks}(5)
+\task $1$\task $1{,}875$\task $2{,}5$\task $3$\task $6$
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Melyik frekvencia kell?} Az $u[k]=1{,}5$ minden ütemben állandó, tehát olyan „szinuszos” jel, amelynek a körfrekvenciája $\vartheta=0$. Nincs benne $\varepsilon[k]$, vagyis a jel nem egyszer csak bekapcsol, hanem mindig fennáll. A válasz ezért maga az állandósult érték, tranziens nélkül.
+
+\lepes{2. Az átviteli tényező.} $\vartheta=0$-nál $e^{j0}=1$:
+\[ H(e^{j0})=\frac{2}{1+0{,}6}=1{,}25. \]
+\lepes{3. A válasz.} Az állandó jelet a rendszer ezzel a számmal szorozza:
+\[ y[k]=H(e^{j0})\cdot1{,}5=1{,}25\cdot1{,}5=1{,}875. \]
+\lepes{4. Ellenőrzés.} A karakterisztikából a rendszeregyenlet $y[k+1]+0{,}6y[k]=2u[k]$. Állandó $y$-nal $1{,}6\,y=2\cdot1{,}5=3$, ebből $y=1{,}875$.
+\csapda{A 3 (d) csak a számlálóval számol: $2\cdot1{,}5$. A $\vartheta=0$ helyettesítés nem azt jelenti, hogy $e^{j\vartheta}=0$, hanem azt, hogy $e^{j\vartheta}=1$. Az előbbi hibával 5 jönne ki.}
+\end{megoldas}
+\end{feladat}

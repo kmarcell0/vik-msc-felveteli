@@ -1,0 +1,28 @@
+% META {"id":"2012-jan-J13","section":"ztranszf","answer":"e","key":"ok"}
+\begin{feladat}{2012-jan}{Jelek és rendszerek 13.}{1}
+Egy diszkrét idejű, elsőrendű, mindentáteresztő rendszer átviteli függvényének egyetlen zérusa $z=4$. Adja meg a pólus értékét!
+\begin{tasks}(5)
+\task $2$\task $4$\task $-4$\task $-0{,}25$\task $0{,}25$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$p$ & a keresett pólus & \\
+$K$ & állandó szorzó & \\
+$H(e^{j\vartheta})$ & átviteli karakterisztika, $\vartheta$ a diszkrét idejű körfrekvencia &
+\end{jelolesek}
+\lepes{1. Mit jelent a mindentáteresztő?} Az erősítése minden frekvencián ugyanakkora. Diszkrét időben a frekvenciák az egységkör pontjai ($z=e^{j\vartheta}$). Olyan pólus kell tehát, amelynek a zérussal együtt az egységkör minden pontjára azonos a távolságaránya.
+
+\lepes{2. A szabály.} Ez akkor teljesül, ha a pólus a zérus \emph{egységkörre vett tükörképe}, azaz konjugáltjának reciproka:
+\[ p=\frac{1}{4^*}=\frac14=0{,}25. \]
+\begin{center}
+\polzer[kor,egyseg=11mm,xmin=-1.5,xmax=4.6,ymin=-1.2,ymax=1.4,xt={},yt={},rajz={\node[below right,felirat] at (1,-.03){$1$};\node[below=1.5mm,felirat] at (4,0){$4$};}]{0.25/0/{$0{,}25$}}{4/0}
+\end{center}
+\lepes{3. Ellenőrzés.} Az átviteli függvény $H(z)=K\,\dfrac{z-4}{z-0{,}25}$. Az egységkör pontjain
+\begin{align*}
+|e^{j\vartheta}-4|^2&=1+16-8\cos\vartheta=17-8\cos\vartheta,\\
+|e^{j\vartheta}-0{,}25|^2&=1+0{,}0625-0{,}5\cos\vartheta=\tfrac{1}{16}\left(17-8\cos\vartheta\right).
+\end{align*}
+A hányadosuk minden $\vartheta$-ra 16, ezért $|H(e^{j\vartheta})|=4|K|$ állandó. A pólus az egységkörön belül van, a rendszer stabilis.
+\csapda{A $-4$ (c) a képzetes tengelyre vett tükörkép, ez a \emph{folytonos} idejű mindentáteresztő szabálya. A $-0{,}25$ (d) mindkét tükrözést elvégzi. A 4 (b) pólus kiejtené a zérust: a rendszer egyszerű szorzó volna, nem elsőrendű.}
+\end{megoldas}
+\end{feladat}

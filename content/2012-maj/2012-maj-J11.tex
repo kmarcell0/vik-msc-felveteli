@@ -1,0 +1,20 @@
+% META {"id":"2012-maj-J11","section":"ztranszf","answer":"b","key":"ok"}
+\begin{feladat}{2012-maj}{Jelek és rendszerek 11.}{1}
+Egy diszkrét idejű, lineáris jelfolyamhálózat $N$ számú késleltetőt tartalmaz. A hálózat által reprezentált rendszer pólusainak száma (azaz a redukált átviteli függvény nevezőjének fokszáma) $n$. Mi az, amit \emph{biztosan} állíthat $n$ és $N$ viszonyáról?
+\begin{tasks}(5)
+\task $n=N$\task $n\le N$\task $n>N$\task $n\ge N$\task $n=N-1$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$x_1[k],\,\dots,\,x_N[k]$ & állapotváltozók, a késleltetők kimeneti jelei & \\
+$\mathbf{A}$ & rendszermátrix, mérete $N\times N$ & \\
+$H(z)$ & átviteli függvény &
+\end{jelolesek}
+\lepes{1. Felső korlát.} A hálózatban csak a késleltetők emlékeznek a múltra, ezért állapotváltozónak a kimeneti jeleiket választjuk. Ez $N$ állapotváltozó, a rendszermátrix tehát $N\times N$-es. Az átviteli függvény nevezője (egyszerűsítés előtt) a $\det(z\mathbf{E}-\mathbf{A})$ polinom, ahol $\mathbf{E}$ az egységmátrix. Ennek a fokszáma éppen $N$, több pólus nem lehet.
+
+\lepes{2. Lehet kevesebb is.} Ha a számlálónak és a nevezőnek van közös gyöke, egyszerűsíteni lehet, és a fokszám csökken. Példa: két egyforma, $x_i[k+1]=0{,}5x_i[k]+u[k]$ egyenletű ág párhuzamosan, a kimenet a két ág összege. Itt $N=2$, de
+\[ H(z)=\frac{1}{z-0{,}5}+\frac{1}{z-0{,}5}=\frac{2}{z-0{,}5}\;\Rightarrow\;n=1<N. \]
+\lepes{3. Lehet egyenlő.} Ha az előző példában az egyik ág 0,5-e helyett 0,2 áll, nincs mit egyszerűsíteni, és $n=2=N$. Biztosan tehát csak az állítható, hogy $n\le N$.
+\csapda{Az a) sokszor igaz, de nem mindig, ezt mutatja a 2. lépés példája. Az e) erre a példára véletlenül igaz, a 3. lépésére viszont nem. A d) a fordított irány: $n$ pólusú rendszerhez \emph{legalább} $n$ késleltető kell, vagyis $N\ge n$.}
+\end{megoldas}
+\end{feladat}

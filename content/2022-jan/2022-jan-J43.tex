@@ -1,0 +1,25 @@
+% META {"id":"2022-jan-J43","section":"dfrek","answer":"e","key":"ok"}
+\begin{feladat}{2022-jan}{Jelek és rendszerek, 43. kérdés}{1}
+Egy diszkrét idejű rendszer átviteli karakterisztikája:
+\[ H(e^{j\vartheta})=\frac{4{,}9}{1-0{,}3e^{-j\vartheta}} \]
+A rendszer gerjesztése $u[k]=9{,}2\cos(0{,}3k)$. Adja meg a rendszer válaszának \emph{amplitúdóját}.
+\begin{tasks}(5)
+\task $44{,}33$\task $177{,}34$\task $88{,}67$\task $125{,}42$\task $62{,}71$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$\vartheta$ & diszkrét idejű körfrekvencia, itt 0,3 & $[\unit{rad}]$\\
+$U,\ Y$ & a gerjesztés és a válasz amplitúdója &
+\end{jelolesek}
+\lepes{1. Az elv.} Lineáris, invariáns rendszer szinuszos gerjesztésre azonos frekvenciájú szinuszos választ ad. Az amplitúdót az átviteli karakterisztika abszolút értéke szorozza, a gerjesztés körfrekvenciáján: $Y=U\cdot|H(e^{j\vartheta})|$. A gerjesztésből $U=9{,}2$ és $\vartheta=\qty{0,3}{rad}$. (A nevezőben álló 0,3 ettől független, a rendszer együtthatója.)
+
+\lepes{2. A nevező.} Az $e^{-j\vartheta}=\cos\vartheta-j\sin\vartheta$ átalakítással
+\begin{align*}
+1-0{,}3e^{-j0{,}3}&=1-0{,}3\cos0{,}3+j\,0{,}3\sin0{,}3=0{,}71340+j\,0{,}08866,\\
+\left|1-0{,}3e^{-j0{,}3}\right|&=\sqrt{0{,}71340^2+0{,}08866^2}\approx0{,}71889.
+\end{align*}
+\lepes{3. Az amplitúdó.} A számláló pozitív valós szám, a tört abszolút értéke pedig a két abszolút érték hányadosa:
+\[ Y=9{,}2\cdot\frac{4{,}9}{0{,}71889}\approx9{,}2\cdot6{,}816\approx62{,}71. \]
+\csapda{A szöget radiánban kell érteni. Fokra állított számológéppel 64,40 jönne ki. A többi válasz a jó eredmény $\sqrt2$ valamelyik hatványával szorozva, legfeljebb néhány századnyi kerekítési eltéréssel. A 44,33 (a) az effektív érték ($Y/\sqrt2$), a 125,42 (d) a csúcstól csúcsig mért érték ($2Y$). A 88,67 (c) $\sqrt2$-szeres, a 177,34 (b) $2\sqrt2$-szeres érték: ott a 9,2-t effektív értéknek vették. A koszinusz előtti szorzó azonban már az amplitúdó.}
+\end{megoldas}
+\end{feladat}

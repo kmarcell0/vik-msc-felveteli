@@ -1,0 +1,26 @@
+% META {"id":"2018-jun-J6","section":"dfrek","answer":"b","key":"ok"}
+\begin{feladat}{2018-jun}{Jelek és rendszerek 6.}{1}
+Egy diszkrét idejű rendszer pólusai $-0{,}5$ és $0{,}4$, zérusa $-1$; konstans gerjesztés esetén az átviteli tényező értéke 10. Határozza meg a rendszer átviteli karakterisztikáját, ha az létezik!
+\begin{tasks}(2)
+\task $H(e^{j\vartheta})=\dfrac{4{,}5(e^{j\vartheta}-1)}{e^{2j\vartheta}+0{,}1e^{j\vartheta}-0{,}2}$
+\task $H(e^{j\vartheta})=\dfrac{4{,}5(e^{j\vartheta}+1)}{e^{2j\vartheta}+0{,}1e^{j\vartheta}-0{,}2}$
+\task $H(e^{j\vartheta})=\dfrac{10e^{j\vartheta}-1}{e^{2j\vartheta}-0{,}1e^{j\vartheta}+0{,}2}$
+\task $H(e^{j\vartheta})=\dfrac{4{,}5(e^{j\vartheta}+1)}{e^{2j\vartheta}-0{,}1e^{j\vartheta}+0{,}2}$
+\task nem létezik
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$H(z)$ & átviteli függvény & \\
+$K$ & állandó szorzó, a pólusok és a zérus nem adja meg &
+\end{jelolesek}
+\lepes{1. Létezik-e?} Az átviteli karakterisztika akkor létezik, ha a rendszer gerjesztés-válasz stabilis. Mindkét pólus az egységkörön belül van ($0{,}5<1$ és $0{,}4<1$), tehát létezik. Az e) kiesik.
+
+\lepes{2. Az átviteli függvény alakja.} A számláló a zérusnál, a nevező a pólusoknál nulla:
+\[ H(z)=K\,\frac{z-(-1)}{\left(z-(-0{,}5)\right)(z-0{,}4)}=K\,\frac{z+1}{(z+0{,}5)(z-0{,}4)}=K\,\frac{z+1}{z^2+0{,}1z-0{,}2}. \]
+\lepes{3. Az állandó szorzó.} A konstans gerjesztés körfrekvenciája $\vartheta=0$, ehhez $z=e^{j0}=1$ tartozik:
+\[ H(1)=K\,\frac{1+1}{1+0{,}1-0{,}2}=K\,\frac{2}{0{,}9}=10\;\Rightarrow\;K=\frac{10\cdot0{,}9}{2}=4{,}5. \]
+\lepes{4. Az átviteli karakterisztika.} $z=e^{j\vartheta}$ helyettesítéssel
+\[ H(e^{j\vartheta})=\frac{4{,}5(e^{j\vartheta}+1)}{e^{2j\vartheta}+0{,}1e^{j\vartheta}-0{,}2}. \]
+\csapda{A $-1$ zérushoz a $z+1$ tényező tartozik. Az a)-ban $z-1$ áll, az a konstans jelet teljesen elnyomná: $H(1)=0$. A c) és a d) nevezőjében két előjel hibás, a gyökei nem a megadott pólusok. Náluk konstans gerjesztésre $9/1{,}1\approx8{,}18$ lenne az átviteli tényező, nem 10. A c) számlálója is rossz: a zérusa $0{,}1$ volna.}
+\end{megoldas}
+\end{feladat}

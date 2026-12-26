@@ -1,0 +1,30 @@
+% META {"id":"2013-maj-J13","section":"ztranszf","answer":"b","key":"ok"}
+\begin{feladat}{2013-maj}{Jelek és rendszerek 13.}{1}
+Adja meg az $y[k]-2y[k-1]=0{,}5u[k-1]-u[k-2]$ rendszeregyenlettel leírt diszkrét idejű rendszer átviteli függvényét!
+\begin{tasks}(3)
+\task* Nem létezik: a rendszer nem GV-stabilis
+\task $\dfrac{0{,}5z^{-1}-z^{-2}}{1-2z^{-1}}$
+\task $\dfrac{0{,}5z-z^2}{1-2z}$
+\task $\dfrac{0{,}5-z^{-1}}{1-2z^{-1}}$
+\task $\dfrac{2-4z^{-1}}{z^{-1}-2z^{-2}}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U(z),\ Y(z)$ & a gerjesztés és a válasz $z$-transzformáltja & \\
+$H(z)$ & átviteli függvény: $Y(z)/U(z)$ & \\
+$z^{-1}$ & a $z$-tartományban az együtemnyi késleltetés szorzója &
+\end{jelolesek}
+\lepes{1. Transzformálás.} Egy ütemnyi késleltetés $z^{-1}$, két ütemnyi $z^{-2}$ szorzót jelent:
+\[ \left(1-2z^{-1}\right)Y(z)=\left(0{,}5z^{-1}-z^{-2}\right)U(z). \]
+\lepes{2. Az átviteli függvény.}
+\[ H(z)=\frac{Y(z)}{U(z)}=\frac{0{,}5z^{-1}-z^{-2}}{1-2z^{-1}}. \]
+\lepes{3. Mi a helyzet az a) válasszal?} Két okból is hamis.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Az átviteli \emph{függvény} nem stabilis rendszernél is létezik. Stabilitás az átviteli \emph{karakterisztikához}, $H(e^{j\vartheta})$-hoz kell.
+\item Ez a rendszer ráadásul gerjesztés-válasz stabilis. A nevezőből a $z=2$ pólus olvasható ki, de a számláló ugyanott nulla, ezért kiesik:
+\[ H(z)=\frac{0{,}5z^{-1}\left(1-2z^{-1}\right)}{1-2z^{-1}}=0{,}5z^{-1}\;\Rightarrow\;h[k]=0{,}5\,\delta[k-1]. \]
+\end{itemize}
+A b) a nem egyszerűsített alak, értéke ugyanez.
+\csapda{A c) $z^{-1}$ helyére $z$-t ír, vagyis késleltetés helyett siettet. A d) a jobb oldalon egy ütemnyi késleltetést elhagy, a $0{,}5u[k]-u[k-1]$ jobb oldalhoz tartozna. Az e) a helyes tört reciproka (2-vel bővítve), ott a gerjesztés és a válasz fel van cserélve.}
+\end{megoldas}
+\end{feladat}

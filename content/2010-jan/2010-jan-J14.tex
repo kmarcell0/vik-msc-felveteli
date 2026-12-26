@@ -1,0 +1,19 @@
+% META {"id":"2010-jan-J14","section":"ztranszf","answer":"b","key":"none"}
+\begin{feladat}{2010-jan}{Jelek és rendszerek 14.}{2}
+Adja meg az $x[k]=1$ jel $z$-transzformáltját!
+\begin{tasks}(5)
+\task $\dfrac{1}{z}$\task $\dfrac{z}{z-1}$\task $\pi\cdot\delta(z)$\task $\dfrac{1}{z-1}$\task $1$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$X(z)$ & az $x[k]$ jel $z$-transzformáltja &
+\end{jelolesek}
+\lepes{1. A definíció.} A (szokásos, egyoldalas) $z$-transzformált csak a $k\ge0$ ütemeket nézi:
+\[ X(z)=\sum_{k=0}^{\infty}x[k]\,z^{-k}. \]
+Az $x[k]=1$ jel ezért ugyanazt adja, mint az $\varepsilon[k]$ egységugrás: a kettő csak $k<0$-ra tér el.
+
+\lepes{2. Az összeg.} Minden érték 1, így egy mértani sort kapunk, amelynek a hányadosa $z^{-1}$. Ez $|z|>1$ esetén konvergens:
+\[ X(z)=1+z^{-1}+z^{-2}+\dots=\frac{1}{1-z^{-1}}=\frac{z}{z-1}. \]
+\csapda{Az 1 (e) az egységimpulzus, a $\delta[k]$ transzformáltja, az $1/z$ (a) pedig a $\delta[k-1]$-é. Az $1/(z-1)$ (d) $z^{-1}$-szerese a jó válasznak, vagyis az egy ütemmel késleltetett $\varepsilon[k-1]$ transzformáltja. A c) az állandó jel \emph{Fourier}-transzformáltjára hasonlít, amelyben valóban Dirac-impulzus van. Ha a jel összes ütemét összegeznénk $-\infty$-től, az összeg egyetlen $z$-re sem volna konvergens.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,25 @@
+% META {"id":"2021-jan-J38","section":"dfrek","answer":"a","key":"ok"}
+\begin{feladat}{2021-jan}{Jelek és rendszerek, 38. kérdés}{1}
+Egy diszkrét idejű rendszer átviteli karakterisztikája:
+\[ H(e^{j\vartheta})=\frac{6}{1-0{,}5e^{-j\vartheta}} \]
+A rendszer gerjesztése $u[k]=8{,}8\cos(0{,}6k)$. Adja meg a rendszer válaszának \emph{amplitúdóját}.
+\begin{tasks}(5)
+\task $81{,}02$\task $57{,}28$\task $162{,}05$\task $114{,}57$\task $229{,}13$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\vartheta$ & diszkrét idejű körfrekvencia, itt 0,6 & $[\unit{rad}]$\\
+$U,\ Y$ & a gerjesztés és a válasz amplitúdója &
+\end{jelolesek}
+\lepes{1. Az elv.} Lineáris, invariáns rendszer szinuszos gerjesztésre azonos frekvenciájú szinuszos választ ad. Az amplitúdót az átviteli karakterisztika abszolút értéke szorozza, a gerjesztés körfrekvenciáján: $Y=U\cdot|H(e^{j\vartheta})|$. A gerjesztésből $U=8{,}8$ és $\vartheta=\qty{0,6}{rad}$.
+
+\lepes{2. A nevező.} Az $e^{-j\vartheta}=\cos\vartheta-j\sin\vartheta$ átalakítással
+\begin{align*}
+1-0{,}5e^{-j0{,}6}&=1-0{,}5\cos0{,}6+j\,0{,}5\sin0{,}6=0{,}58733+j\,0{,}28232,\\
+\left|1-0{,}5e^{-j0{,}6}\right|&=\sqrt{0{,}58733^2+0{,}28232^2}\approx0{,}65166.
+\end{align*}
+\lepes{3. Az amplitúdó.} A számláló pozitív valós szám, a tört abszolút értéke pedig a két abszolút érték hányadosa:
+\[ Y=8{,}8\cdot\frac{6}{0{,}65166}\approx8{,}8\cdot9{,}207\approx81{,}02. \]
+\csapda{A szöget radiánban kell érteni. Fokra állított számológéppel 105,6 jönne ki. A többi válasz a jó eredmény $\sqrt2$ valamelyik hatványával szorozva, legfeljebb néhány századnyi kerekítési eltéréssel. Az 57,28 (b) az effektív érték ($Y/\sqrt2$), a 162,05 (c) a csúcstól csúcsig mért érték ($2Y$). A 114,57 (d) $\sqrt2$-szeres, a 229,13 (e) $2\sqrt2$-szeres érték: ott a 8,8-at effektív értéknek vették. A koszinusz előtti szorzó azonban már az amplitúdó.}
+\end{megoldas}
+\end{feladat}

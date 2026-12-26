@@ -1,0 +1,21 @@
+% META {"id":"2009-jun-J12","section":"ztranszf","answer":"d","key":"ok"}
+\begin{feladat}{2009-jun}{Jelek és rendszerek 12.}{2}
+Valamely diszkrét idejű jel $z$-transzformáltja: $F(z)=\dfrac{1-2z}{z^2}$. Adja meg a jel értékét a $k=2$ ütemre!
+\begin{tasks}(4)
+\task $0$\task $2$\task $-2$\task $1$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$f[k]$ & a keresett jel & \\
+$\delta[k-m]$ & késleltetett egységimpulzus: a $k=m$ ütemben 1, máskor 0 &
+\end{jelolesek}
+\lepes{1. A definíció.} A $z$-transzformált a jel értékeiből álló hatványsor:
+\[ F(z)=\sum_{k=0}^{\infty}f[k]\,z^{-k}=f[0]+f[1]\,z^{-1}+f[2]\,z^{-2}+\dots \]
+A $z^{-k}$ szorzója tehát maga az $f[k]$ érték.
+
+\lepes{2. Felbontás $z^{-1}$ hatványaira.} A nevező csak $z$ hatványa, ezért tagonként oszthatunk vele:
+\[ F(z)=\frac{1}{z^2}-\frac{2z}{z^2}=-2z^{-1}+z^{-2}. \]
+\lepes{3. Leolvasás.} A $z^{-2}$ szorzója 1, tehát $f[2]=1$. A teljes jel $f[k]=-2\delta[k-1]+\delta[k-2]$.
+\csapda{A $-2$ (c) a $z^{-1}$ szorzója, vagyis az $f[1]$ érték. A 2 (b) ugyanez, elrontott előjellel. A 0 (a) az $f[0]$ értéke, mert $F(z)$-ben nincs állandó tag.}
+\end{megoldas}
+\end{feladat}

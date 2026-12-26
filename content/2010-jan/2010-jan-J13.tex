@@ -1,0 +1,22 @@
+% META {"id":"2010-jan-J13","section":"ztranszf","answer":"a","key":"none"}
+\begin{feladat}{2010-jan}{Jelek és rendszerek 13.}{2}
+Egy másodrendű, diszkrét idejű, lineáris, invariáns rendszer átviteli függvényének két komplex-konjugált pólusa $p_{12}=3\pm j3$. Adja meg az impulzusválasz oszcillálásának diszkrét idejű körfrekvenciáját!
+\begin{tasks}(5)
+\task $\dfrac{\pi}{4}$\task $3$\task $\dfrac{\pi}{2}$\task $\dfrac{\pi}{3}$\task $3\sqrt2$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$r$ & a pólusok abszolút értéke & \\
+$\vartheta$ & a pólus szöge, egyben az oszcillálás diszkrét idejű körfrekvenciája & $[\unit{rad}]$\\
+$A,\ \varphi$ & a zérusoktól és a szorzótól függő állandók &
+\end{jelolesek}
+\lepes{1. Mit ad egy pólus az impulzusválaszba?} Diszkrét időben a $p$ pólushoz $p^k$ alakú tag tartozik. A pólust exponenciális alakban írva látszik, mi mit határoz meg:
+\[ p=r\,e^{j\vartheta}\;\Rightarrow\;p^k=r^k\,e^{j\vartheta k}. \]
+A konjugált pár két tagja együtt valós jelet ad, amelynek az alakja $A\,r^k\cos(\vartheta k+\varphi)$. Az abszolút érték tehát a burkolót, a \emph{szög} a körfrekvenciát adja meg.
+
+\lepes{2. A pólusok exponenciális alakja.}
+\[ r=\sqrt{3^2+3^2}=3\sqrt2\approx4{,}24,\qquad \vartheta=\operatorname{arctg}\frac{3}{3}=\frac{\pi}{4}. \]
+Az oszcillálás körfrekvenciája $\pi/4$, vagyis egy teljes hullám $2\pi/(\pi/4)=8$ ütem. Mivel $r>1$, a burkoló nő, a rendszer nem stabilis, de ez a körfrekvenciát nem befolyásolja.
+\csapda{A 3 (b) a pólus képzetes része. \emph{Folytonos} idejű rendszernél valóban ez volna a körfrekvencia, mert ott $e^{pt}$ alakú a tag, diszkrét időben viszont $p^k$. A $3\sqrt2$ (e) az abszolút érték, a $\pi/2$ (c) a két pólus közötti szög.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,24 @@
+% META {"id":"2023-proba-J35","section":"dfrek","answer":"e","key":"ok"}
+\begin{feladat}{2023-proba}{Jelek és rendszerek, 35. kérdés}{1}
+Egy diszkrét idejű, valós jel spektruma a $\vartheta=\pi/3$ diszkrét körfrekvencián $1+j2$ értékű. Határozza meg e jel spektrumát a $\vartheta=5\pi/3$ diszkrét körfrekvencián.
+\begin{tasks}(3)
+\task $-(1+j2)$\task Nem meghatározható.\task $-1+j2$\task $2-j$\task $1-j2$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$x[k]$ & a valós jel & \\
+$X(e^{j\vartheta})$ & a jel spektruma (Fourier-transzformáltja) & \\
+${}^*$ & komplex konjugált: a képzetes rész előjele megfordul &
+\end{jelolesek}
+Diszkrét idejű valós jel spektrumának két szimmetriája van, ezek kötik össze a két körfrekvenciát.
+
+\lepes{1. Periodicitás.} A spektrum
+\[ X(e^{j\vartheta})=\sum_{k=-\infty}^{\infty}x[k]\,e^{-j\vartheta k}. \]
+Ha $\vartheta$-hoz $2\pi$-t adunk, semmi nem változik, mert $e^{-j2\pi k}=1$ minden egész $k$-ra. Ezért
+\[ \frac{5\pi}{3}-2\pi=-\frac{\pi}{3}\;\Rightarrow\;X(e^{j5\pi/3})=X(e^{-j\pi/3}). \]
+\lepes{2. Valós jel.} Ha $x[k]$ valós, akkor $\vartheta$ előjelét megfordítva az összeg minden tagja a konjugáltjába megy át. Az egész összeg is a konjugált lesz:
+\[ X(e^{-j\pi/3})=\left(X(e^{j\pi/3})\right)^*=(1+j2)^*=1-j2. \]
+A spektrum értéke tehát $5\pi/3$-nál $1-j2$.
+\csapda{Konjugáláskor csak a képzetes rész vált előjelet. Az a) az egész számot, a c) a valós részt fordítja meg, a d) pedig a konjugálás mellett a két rész nagyságát is felcseréli. A b) akkor volna igaz, ha a jelről nem tudnánk, hogy valós.}
+\end{megoldas}
+\end{feladat}

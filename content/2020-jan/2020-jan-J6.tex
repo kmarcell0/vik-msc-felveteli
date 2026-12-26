@@ -1,0 +1,25 @@
+% META {"id":"2020-jan-J6","section":"dfrek","answer":"e","key":"ok"}
+\begin{feladat}{2020-jan}{Jelek és rendszerek 6.}{1}
+Egy diszkrét idejű rendszer rendszeregyenlete: $y[k]+0{,}5y[k-1]=b_0u[k]+b_1u[k-1]$. Az átviteli tényező 0 illetve $\pi$ diszkrét körfrekvencián 4 illetve $-4$. Mekkora a $b_0$ és a $b_1$ együttható?
+\begin{tasks}(3)
+\task $b_0=-0{,}5$ és $b_1=2$
+\task $b_0=1$ és $b_1=4$
+\task $b_0=4$ és $b_1=-4$
+\task $b_0=0$ és $b_1=4$
+\task $b_0=2$ és $b_1=4$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$H(e^{j\vartheta})$ & átviteli karakterisztika; egy adott $\vartheta$ körfrekvencián vett értéke az átviteli tényező &
+\end{jelolesek}
+\lepes{1. Átviteli karakterisztika.} Az egy ütemnyi késleltetés szorzója $e^{-j\vartheta}$, ezért a rendszeregyenletből
+\[ H(e^{j\vartheta})=\frac{b_0+b_1e^{-j\vartheta}}{1+0{,}5e^{-j\vartheta}}. \]
+\lepes{2. A két feltétel.} $\vartheta=0$-nál $e^{-j0}=1$, $\vartheta=\pi$-nél $e^{-j\pi}=-1$:
+\begin{align*}
+H(e^{j0})&=\frac{b_0+b_1}{1+0{,}5}=4&&\Rightarrow\quad b_0+b_1=4\cdot1{,}5=6,\\
+H(e^{j\pi})&=\frac{b_0-b_1}{1-0{,}5}=-4&&\Rightarrow\quad b_0-b_1=-4\cdot0{,}5=-2.
+\end{align*}
+\lepes{3. Megoldás.} A két egyenletet összeadva $2b_0=4$, azaz $b_0=2$. Kivonva $2b_1=8$, azaz $b_1=4$.
+\csapda{A d) akkor jön ki, ha a nevezőt kihagyjuk, és $b_0+b_1=4$, $b_0-b_1=-4$ alapján számolunk. A c) a két átviteli tényezőt írja be együtthatónak.}
+\end{megoldas}
+\end{feladat}

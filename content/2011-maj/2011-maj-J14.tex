@@ -1,0 +1,19 @@
+% META {"id":"2011-maj-J14","section":"ztranszf","answer":"b","key":"ok"}
+\begin{feladat}{2011-maj}{Jelek és rendszerek 14.}{2}
+Egy diszkrét idejű rendszer állapotváltozós leírása a következő: $x[k+1]=-0{,}7x[k]+2u[k]$, és $y[k]=3x[k]$. Határozza meg a rendszer átviteli függvényét!
+\begin{tasks}(5)
+\task $\dfrac{2}{z+0{,}7}$\task $\dfrac{6}{z+0{,}7}$\task $\dfrac{6}{z-0{,}7}$\task nem létezik\task $\dfrac{z-0{,}7}{6z}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$X(z),\ U(z),\ Y(z)$ & az állapotváltozó, a gerjesztés és a válasz $z$-transzformáltja & \\
+$H(z)$ & átviteli függvény: $Y(z)/U(z)$ &
+\end{jelolesek}
+\lepes{1. Az állapotegyenlet transzformálása.} Az átviteli függvényt nulla kezdeti állapotból számoljuk, ezért $x[k+1]$ transzformáltja egyszerűen $z\,X(z)$:
+\[ z\,X(z)=-0{,}7X(z)+2U(z)\;\Rightarrow\;(z+0{,}7)\,X(z)=2U(z)\;\Rightarrow\;X(z)=\frac{2}{z+0{,}7}\,U(z). \]
+\lepes{2. A válasz.} A kimeneti egyenlet szerint $Y(z)=3X(z)$:
+\[ H(z)=\frac{Y(z)}{U(z)}=3\cdot\frac{2}{z+0{,}7}=\frac{6}{z+0{,}7}. \]
+\lepes{3. Ellenőrzés.} $u[k]=\delta[k]$-val, $x[0]=0$-ról indulva: $x[1]=2$, $y[1]=6$, majd $x[2]=-1{,}4$, $y[2]=-4{,}2$. Az impulzusválasz tehát 6-tal indul, és ütemenként $-0{,}7$-szeresére változik, ahogy a $z=-0{,}7$ pólus mutatja.
+\csapda{Az a) az állapotváltozó és a gerjesztés hányadosa, a kimenet 3-as szorzója nélkül. A c)-ben a $-0{,}7$ nem váltott előjelet a másik oldalra átvitelkor. A d) hamis: az átviteli függvény létezik. Az e) nem lehet jó, mert $z\to\infty$ esetén nem tart nullához, pedig a rendszernek nincs késleltetés nélküli, közvetlen útja a gerjesztéstől a válaszig.}
+\end{megoldas}
+\end{feladat}

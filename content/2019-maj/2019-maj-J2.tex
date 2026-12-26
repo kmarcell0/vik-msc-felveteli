@@ -1,0 +1,33 @@
+% META {"id":"2019-maj-J2","section":"dfrek","answer":"1. a, 2. a","key":"ok"}
+\begin{feladat}{2019-maj}{Jelek és rendszerek 2.}{2}
+\resz{1} Egy diszkrét idejű rendszer átviteli karakterisztikája $H\left(e^{j\vartheta}\right)=\dfrac{e^{j\vartheta}+2}{e^{j\vartheta}+0{,}7}$. Adja meg a rendszer válaszának \emph{gerjesztett} összetevőjét az $u[k]=5\varepsilon[k]$ gerjesztésre!
+\begin{tasks}(3)
+\task $8{,}82$\task $1{,}76$\task $4{,}12\varepsilon[k]$\task $2{,}16\cdot0{,}7^k$\task nem megadható
+\end{tasks}
+\resz{2} Adja meg ugyanezen rendszer impulzusválaszát!
+\begin{tasks}(3)
+\task $\delta[k]+1{,}3\varepsilon[k-1](-0{,}7)^{k-1}$
+\task $\delta[k]+1{,}3\varepsilon[k]0{,}7^k$
+\task $2\varepsilon[k]0{,}7^k$
+\task $2\varepsilon[k-1](-0{,}7)^{k-1}$
+\task $5\varepsilon[k]$
+\end{tasks}
+\begin{megoldas}{1. a), 2. a)}
+\begin{jelolesek}
+$y_{\mathrm{g}}[k]$ & gerjesztett összetevő: a válasz azon része, amelynek alakja a gerjesztését követi & \\
+$H(z)$ & átviteli függvény & \\
+$h[k]$ & impulzusválasz: az $u[k]=\delta[k]$ gerjesztésre adott válasz &
+\end{jelolesek}
+\lepes{(1) Gerjesztett összetevő.} A gerjesztés $k\ge0$-ra állandó, az értéke 5. A gerjesztett összetevő ezért szintén állandó, és az értékét a $\vartheta=0$-hoz tartozó átviteli tényező adja meg. Itt $e^{j0}=1$:
+\[ y_{\mathrm{g}}=5\cdot H(e^{j0})=5\cdot\frac{1+2}{1+0{,}7}=5\cdot\frac{3}{1{,}7}\approx8{,}82. \]
+A rendszer stabilis (a pólusa $-0{,}7$, az egységkörön belül), ezért a szabad összetevő lecseng, és a válasz is a 8,82-hoz tart.
+\csapda{Az 1,76 (b) az átviteli tényező ($3/1{,}7$), a gerjesztés 5 szorzója nélkül. A d) nem lehet jó, mert csökken, márpedig állandó gerjesztéshez állandó gerjesztett összetevő tartozik.}
+
+\lepes{(2) Impulzusválasz.} $e^{j\vartheta}$ helyére $z$-t írva megkapjuk az átviteli függvényt. A számláló és a nevező fokszáma egyenlő, ezért először leválasztjuk az állandó részt:
+\[ H(z)=\frac{z+2}{z+0{,}7}=\frac{(z+0{,}7)+1{,}3}{z+0{,}7}=1+\frac{1{,}3}{z+0{,}7}=1+1{,}3\,z^{-1}\,\frac{z}{z+0{,}7}. \]
+Az állandó 1 visszatranszformáltja $\delta[k]$. A $z/(z+0{,}7)$-hez $\varepsilon[k](-0{,}7)^k$ tartozik, a $z^{-1}$ szorzó pedig ezt egy ütemmel késlelteti:
+\[ h[k]=\delta[k]+1{,}3\,\varepsilon[k-1]\,(-0{,}7)^{k-1}. \]
+\lepes{Ellenőrzés.} A rendszeregyenlet $y[k]+0{,}7y[k-1]=u[k]+2u[k-1]$. $u[k]=\delta[k]$-val $h[0]=1$ és $h[1]=2-0{,}7\cdot1=1{,}3$, majd $h[2]=-0{,}7\cdot1{,}3=-0{,}91$. A képlet ugyanezeket adja.
+\csapda{A b) elhagyja a késleltetést, és a pólus előjelét is elrontja: nála $h[0]=2{,}3$ volna. A c) $h[0]=2$-t, a d) $h[0]=0$-t adna, pedig $h[0]=H(\infty)=1$. Az e) maga az első kérdés gerjesztése.}
+\end{megoldas}
+\end{feladat}

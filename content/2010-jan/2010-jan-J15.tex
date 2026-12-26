@@ -1,0 +1,26 @@
+% META {"id":"2010-jan-J15","section":"ztranszf","answer":"d","key":"none"}
+\begin{feladat}{2010-jan}{Jelek és rendszerek 15.}{2}
+Az $x[k]$ jel $z$-transzformáltját jelölje $X(z)$. Írja fel ennek felhasználásával az egy ütemmel siettetett ${x[k+1]}$ jel $z$-transzformáltját általánosan érvényes alakban!
+\begin{tasks}(3)
+\task $z\cdot X(z)$
+\task $z\cdot X(z)-x[0]$
+\task $z^{-1}\cdot X(z)$
+\task $z\cdot X(z)-z\cdot x[0]$
+\task $z^{-1}(X(z)-x[0])$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$m$ & új összegző változó, $m=k+1$ &
+\end{jelolesek}
+\lepes{1. A definíció.} A (szokásos, egyoldalas) $z$-transzformált a $k\ge0$ ütemeket összegzi. A siettetett jelre
+\[ \sum_{k=0}^{\infty}x[k+1]\,z^{-k}=x[1]+x[2]\,z^{-1}+x[3]\,z^{-2}+\dots \]
+Az eredeti jel $x[0]$ értéke a $k=-1$ ütembe csúszott, ezért ebből az összegből \emph{kimarad}.
+
+\lepes{2. Kifejezés $X(z)$-vel.} $m=k+1$ helyettesítéssel $z^{-k}=z\cdot z^{-m}$, és az összegzés $m=1$-től indul. Ez $X(z)$ az $m=0$ tag nélkül:
+\[ \sum_{m=1}^{\infty}x[m]\,z\cdot z^{-m}=z\left(X(z)-x[0]\right)=z\cdot X(z)-z\cdot x[0]. \]
+\lepes{3. Ellenőrzés példán.} Legyen $x[k]=\varepsilon[k]\,0{,}5^k$, ekkor $X(z)=\dfrac{z}{z-0{,}5}$ és $x[0]=1$. A képlet szerint
+\[ z\cdot\frac{z}{z-0{,}5}-z=\frac{0{,}5z}{z-0{,}5}. \]
+Ez valóban a $0{,}5\cdot0{,}5^k=0{,}5^{k+1}$ jel ($k\ge0$) transzformáltja.
+\csapda{Az a) csak akkor igaz, ha $x[0]=0$, tehát nem általános. A b) a deriválás Laplace-transzformációs szabályát ($sX(s)-x(0)$) másolja, de itt $x[0]$-t is szorozni kell $z$-vel. A c) az egy ütemmel \emph{késleltetett} belépő jel transzformáltja. Az e) a zárójelben jól kivonja $x[0]$-t, de $z$ helyett $z^{-1}$-gyel szoroz.}
+\end{megoldas}
+\end{feladat}

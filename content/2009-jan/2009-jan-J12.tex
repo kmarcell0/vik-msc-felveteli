@@ -1,0 +1,21 @@
+% META {"id":"2009-jan-J12","section":"ztranszf","answer":"d","key":"ok"}
+\begin{feladat}{2009-jan}{Jelek és rendszerek 12.}{2}
+Valamely diszkrét idejű jel $z$-transzformáltja: $F(z)=\dfrac{1+2z}{z^3}$. Adja meg a jel értékét a $k=2$ ütemre!
+\begin{tasks}(5)
+\task $-3$\task $-9$\task $0$\task $2$\task $1$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$f[k]$ & a keresett jel & \\
+$\delta[k-m]$ & késleltetett egységimpulzus: a $k=m$ ütemben 1, máskor 0 &
+\end{jelolesek}
+\lepes{1. A definíció.} A $z$-transzformált a jel értékeiből álló hatványsor:
+\[ F(z)=\sum_{k=0}^{\infty}f[k]\,z^{-k}=f[0]+f[1]\,z^{-1}+f[2]\,z^{-2}+f[3]\,z^{-3}+\dots \]
+A $z^{-k}$ szorzója tehát maga az $f[k]$ érték.
+
+\lepes{2. Felbontás $z^{-1}$ hatványaira.} A nevező csak $z$ hatványa, ezért tagonként oszthatunk vele:
+\[ F(z)=\frac{1}{z^3}+\frac{2z}{z^3}=2z^{-2}+z^{-3}. \]
+\lepes{3. Leolvasás.} A $z^{-2}$ szorzója 2, tehát $f[2]=2$. A teljes jel $f[k]=2\delta[k-2]+\delta[k-3]$.
+\csapda{Az 1 (e) a $z^{-3}$ szorzója, vagyis az $f[3]$ érték. A 0 (c) az $f[0]$ és az $f[1]$: ezek a hatványok hiányoznak $F(z)$-ből. A kitevőt az osztás \emph{után} kell leolvasni, nem a számlálóból.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,21 @@
+% META {"id":"2020-jan-J7","section":"dfrek","answer":"c","key":"ok"}
+\begin{feladat}{2020-jan}{Jelek és rendszerek 7.}{1}
+A diszkrét idejű, 4 periódusú $f[k]$ jel komplex Fourier-együtthatói: $F^{C}_0=1$, $F^{C}_1=j$, $F^{C}_2=-1$. Adja meg $f[0]$ értékét!
+\begin{tasks}(5)
+\task $-2$\task $-1$\task $0$\task $1$\task $2$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$F^{C}_p$ & a $p$-edik komplex Fourier-együttható, a $\vartheta_p=p\cdot2\pi/4$ körfrekvenciához & \\
+$L$ & a periódus, itt 4 ütem &
+\end{jelolesek}
+\lepes{1. A hiányzó együttható.} A 4 periódusú jelnek 4 Fourier-együtthatója van, a feladat csak hármat ad meg. A negyediket abból kapjuk, hogy a jel valós. Ezt a feladat nem írja, de nélküle nem oldható meg. Valós jelnél a szimmetrikus együtthatók egymás konjugáltjai:
+\[ F^{C}_{L-p}=\left(F^{C}_p\right)^*\;\Rightarrow\;F^{C}_3=\left(F^{C}_1\right)^*=-j. \]
+\lepes{2. A Fourier-sor a $k=0$ ütemben.} Általában
+\[ f[k]=\sum_{p=0}^{3}F^{C}_p\,e^{jp\frac{2\pi}{4}k}. \]
+$k=0$-nál minden exponenciális tényező 1, ezért $f[0]$ egyszerűen az együtthatók összege:
+\[ f[0]=1+j+(-1)+(-j)=0. \]
+\lepes{3. Ellenőrzés.} A teljes jel: $f[k]=1-2\sin\left(\frac{\pi}{2}k\right)-(-1)^k$. Egy periódusának értékei $0,\,0,\,0,\,4$. A középértékük 1, ez valóban $F^{C}_0$.
+\csapda{Az $F^{C}_3$-ról könnyű megfeledkezni. A három megadott szám összege $j$, ami valós jel értéke nem lehet: ez figyelmeztet a hiányzó tagra. Az 1 (d) csak a középérték, a 2 (e) pedig akkor jön ki, ha $j$ és $-j$ helyett az abszolút értéküket adjuk össze: $1+1-1+1$.}
+\end{megoldas}
+\end{feladat}
