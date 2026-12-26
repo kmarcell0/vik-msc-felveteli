@@ -1,0 +1,38 @@
+% META {"id":"2020-jan-J1","section":"halozat","answer":"1. b, 2. c","key":"ok"}
+\begin{feladat}{2020-jan}{Jelek és rendszerek 1.}{2}
+Egy $U_0$ feszültségre feltöltött, $C$ kapacitású kondenzátorra a $t=0$ pillanatban $R$ rezisztenciájú ellenállást kapcsolunk.
+
+Adja meg a kondenzátor feszültségének időfüggvényét $t\ge0$-ra!
+\begin{tasks}(3)
+\task $u_C(t)=U_0$
+\task $u_C(t)=U_0e^{-t/(CR)}$
+\task $u_C(t)=U_0\left(1-e^{-t/(CR)}\right)$
+\task $u_C(t)=U_0e^{tCR}$
+\task $u_C(t)=\dfrac{U_0}{R}e^{-t/(CR)}$
+\end{tasks}
+Adja meg a kondenzátor áramának Laplace-transzformáltját! (A kondenzátoráram referenciairánya megegyezik $U_0$ referenciairányával.)
+\begin{tasks}(3)
+\task \rule[-3.2ex]{0pt}{7ex}$I_C(s)=\dfrac{U_0}{s+\frac{1}{CR}}$
+\task \rule[-3.2ex]{0pt}{7ex}$I_C(s)=-\dfrac{U_0}{s+\frac{1}{CR}}$
+\task \rule[-3.2ex]{0pt}{7ex}$I_C(s)=\dfrac{-U_0/R}{s+\frac{1}{CR}}$
+\task \rule[-3.2ex]{0pt}{7ex}$I_C(s)=\dfrac{U_0}{s\left(s-\frac{1}{CR}\right)}$
+\task \rule[-3.2ex]{0pt}{7ex}$I_C(s)=-\dfrac{U_0}{s}\left(R+\dfrac{1}{sC}\right)$
+\end{tasks}
+\begin{megoldas}{1. b), 2. c)}
+\lepes{1. kérdés: a feszültség.} A kondenzátor az ellenálláson keresztül kisül, külső forrás nincs. Három adat elég:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Kezdeti érték: a kondenzátor feszültsége nem tud ugrani, ezért $u_C(+0)=U_0$.
+\item Végérték: a teljes energia az ellenálláson hővé alakul, ezért $u_C(\infty)=0$.
+\item Időállandó: $\tau=RC$.
+\end{itemize}
+A kettő között az átmenet exponenciális, tehát
+\[ u_C(t)=U_0\,e^{-t/(CR)}. \]
+\lepes{2. kérdés: az áram időfüggvénye.} Az áram és a feszültség referenciairánya azonos, ezért $i_C=C\,\frac{\mathrm{d}u_C}{\mathrm{d}t}$:
+\[ i_C(t)=C\cdot U_0\cdot\left(-\frac{1}{CR}\right)e^{-t/(CR)}=-\frac{U_0}{R}\,e^{-t/(CR)}. \]
+A negatív előjel azt jelenti, hogy kisütéskor az áram a referenciairánnyal szemben, a pozitív kapocsból kifelé folyik.
+
+\lepes{Laplace-transzformálás.} Az $e^{-\alpha t}$ transzformáltja $\frac{1}{s+\alpha}$, itt $\alpha=\frac{1}{CR}$:
+\[ I_C(s)=-\frac{U_0}{R}\cdot\frac{1}{s+\frac{1}{CR}}=\frac{-U_0/R}{s+\frac{1}{CR}}. \]
+\csapda{Az 1. kérdésnél a c) a \emph{feltöltődés} képlete, a d) pedig minden határon túl nő. A 2. kérdésnél a b) válaszból hiányzik az $R$-rel való osztás: az a feszültség transzformáltjának ellentettje, nem áram.}
+\end{megoldas}
+\end{feladat}

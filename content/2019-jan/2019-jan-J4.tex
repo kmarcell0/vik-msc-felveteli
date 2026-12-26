@@ -1,0 +1,18 @@
+% META {"id":"2019-jan-J4","section":"halozat","answer":"d","key":"ok"}
+\begin{feladat}{2019-jan}{Jelek és rendszerek 4.}{1}
+Egy áramforrásra egy párhuzamosan kapcsolt $R=\qty{5}{\kilo\ohm}$ ellenállás és egy $C=\qty{4}{nF}$ kondenzátor csatlakozik. Határozza meg az áramkör időállandóját!
+\begin{tasks}(5)
+\task \qty{20}{s}
+\task \qty{20}{ms}
+\task \qty{1,25}{ps}
+\task \qty{20}{\micro s}
+\task \qty{0,8}{ps}
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Milyen ellenállást lát a kondenzátor?} Az időállandót a forrás kiiktatásával (dezaktiválásával) kapjuk. Az áramforrás kiiktatva szakadás, tehát elhagyható. A kondenzátor kapcsai között csak $R$ marad, azon keresztül sül ki:
+\[ \tau=RC. \]
+\lepes{2. Behelyettesítés.}
+\[ \tau=\qty{5}{\kilo\ohm}\cdot\qty{4}{nF}=5\cdot10^{3}\,\unit{\ohm}\cdot4\cdot10^{-9}\,\unit{F}=20\cdot10^{-6}\,\unit{s}=\qty{20}{\micro s}. \]
+\csapda{A b) válasz a $\unit{\kilo\ohm}\cdot\unit{\micro F}=\unit{ms}$ szabályt alkalmazza, itt azonban \unit{nF} szerepel: $\unit{\kilo\ohm}\cdot\unit{nF}=\unit{\micro s}$. A c) és az e) válasz számértéke az $R/C=1{,}25$ és a $C/R=0{,}8$ hányados, ezek nem idő egységűek.}
+\end{megoldas}
+\end{feladat}

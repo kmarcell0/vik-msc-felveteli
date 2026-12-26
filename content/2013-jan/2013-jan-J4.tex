@@ -1,0 +1,21 @@
+% META {"id":"2013-jan-J4","section":"halozat","answer":"d","key":"ok"}
+\begin{feladat}{2013-jan}{Jelek és rendszerek 4.}{1}
+Egészítse ki a \unit{mV}, \unit{\ohm}, \unit{\micro F}, \ldots\ mértékegységrendszert az \emph{áram} és az \emph{idő} koherens mértékegységével!
+\begin{tasks}(5)
+\task \unit{A}, \unit{ns}
+\task \unit{mA}, \unit{ms}
+\task \unit{kA}, \unit{s}
+\task \unit{mA}, \unit{\micro s}
+\task \unit{A}, \unit{\micro s}
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{Mit jelent a koherens?} Egy mértékegységrendszer akkor koherens, ha a fizikai képletekbe a puszta számértékeket írhatjuk, és nem kell közben 10-hatványokkal átváltani. A hiányzó egységeket ezért úgy kapjuk meg, hogy a képletekbe a megadott egységeket helyettesítjük.
+
+\lepes{1. Áram.} Az Ohm-törvényből:
+\[ [i]=\frac{[u]}{[R]}=\frac{\unit{mV}}{\unit{\ohm}}=\frac{10^{-3}\,\unit{V}}{\unit{\ohm}}=10^{-3}\,\unit{A}=\unit{mA}. \]
+\lepes{2. Idő.} Az $RC$ szorzat időállandó, tehát idő egységű:
+\[ [t]=[R]\,[C]=\unit{\ohm}\cdot\unit{\micro F}=10^{-6}\,\unit{\ohm.F}=10^{-6}\,\unit{s}=\unit{\micro s}. \]
+\lepes{3. Ellenőrzés.} A kondenzátor egyenlete, $i=C\,\frac{\mathrm{d}u}{\mathrm{d}t}$, ugyanezt adja: $\unit{\micro F}\cdot\unit{mV}/\unit{\micro s}=\unit{mA}$.
+\csapda{A b) válasz a megszokott \unit{mA}--\unit{ms} páros, de az \unit{\kilo\ohm}-hoz és \unit{\micro F}-hoz tartozik. Itt az ellenállás egysége \unit{\ohm}, ezért az időé ezerszer kisebb.}
+\end{megoldas}
+\end{feladat}

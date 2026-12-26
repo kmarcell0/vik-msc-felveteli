@@ -1,0 +1,26 @@
+% META {"id":"2018-jun-J4","section":"halozat","answer":"a","key":"ok"}
+\begin{feladat}{2018-jun}{Jelek és rendszerek 4.}{1}
+Egy nemlineáris ellenállás karakterisztikája az $u_{\mathrm{n}}>0$ tartományban, \unit{V} és \unit{mA} egységekben kifejezve: $i_{\mathrm{n}}=u_{\mathrm{n}}^3-2u_{\mathrm{n}}^2+4u_{\mathrm{n}}$. Határozza meg a dinamikus rezisztenciáját az $u_{\mathrm{n}}=\qty{2}{V}$, $i_{\mathrm{n}}=\qty{8}{mA}$ munkapontban!
+\begin{tasks}(5)
+\task \qty{125}{\ohm}
+\task \qty{0,25}{\kilo\ohm}
+\task \qty{8}{\kilo\ohm}
+\task \qty{1}{\kilo\ohm}
+\task \qty{4}{\kilo\ohm}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$r_{\mathrm{d}}$ & dinamikus rezisztencia: kis változásoknál a feszültség- és az áramváltozás hányadosa & $[\unit{\ohm}]$\\
+$g_{\mathrm{d}}$ & dinamikus konduktancia, $g_{\mathrm{d}}=1/r_{\mathrm{d}}$ & $[\unit{S}]$
+\end{jelolesek}
+\lepes{1. Mit keresünk?} A dinamikus rezisztencia a karakterisztika meredeksége a munkapontban, $r_{\mathrm{d}}=\frac{\mathrm{d}u_{\mathrm{n}}}{\mathrm{d}i_{\mathrm{n}}}$. Itt az áram van megadva a feszültség függvényeként, ezért egyszerűbb a konduktanciát deriválni, és a végén a reciprokát venni.
+
+\lepes{2. Deriválás a munkapontban.}
+\[ g_{\mathrm{d}}=\left.\frac{\mathrm{d}i_{\mathrm{n}}}{\mathrm{d}u_{\mathrm{n}}}\right|_{\qty{2}{V}}=3u_{\mathrm{n}}^2-4u_{\mathrm{n}}+4=3\cdot2^2-4\cdot2+4=8. \]
+Az áram \unit{mA}-ben, a feszültség \unit{V}-ban van, tehát ez $\qty{8}{mA/V}=\qty{8}{mS}$.
+
+\lepes{3. Reciprok.}
+\[ r_{\mathrm{d}}=\frac{1}{g_{\mathrm{d}}}=\frac{1}{\qty{8}{mS}}=\qty{0,125}{\kilo\ohm}=\qty{125}{\ohm}. \]
+\csapda{A b) válasz a \emph{statikus} ellenállás, $u_{\mathrm{n}}/i_{\mathrm{n}}=\qty{2}{V}/\qty{8}{mA}=\qty{0,25}{\kilo\ohm}$. Nemlineáris elemnél a kettő nem egyenlő. A c) válasznál a reciprok maradt el.}
+\end{megoldas}
+\end{feladat}

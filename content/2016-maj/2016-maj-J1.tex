@@ -1,0 +1,19 @@
+% META {"id":"2016-maj-J1","section":"halozat","answer":"b","key":"ok"}
+\begin{feladat}{2016-maj}{Jelek és rendszerek 1.}{1}
+Egy feszültségforrásra soros RC-tag csatlakozik. Az ellenállás $R=\qty{10}{\kilo\ohm}$, a kapacitás $C=\qty{33}{\micro F}$. Adja meg az így realizált rendszer időállandóját!
+\begin{tasks}(5)
+\task $\tau=\qty{0,303}{s}$
+\task $\tau=\qty{330}{ms}$
+\task $\tau=\qty{0,033}{s}$
+\task $\tau=\qty{3,3}{ms}$
+\task $\tau=\qty{3300}{\micro s}$
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Milyen ellenállást lát a kondenzátor?} Az időállandót a forrás kiiktatásával (dezaktiválásával) kapjuk. Az ideális feszültségforrás kiiktatva rövidzár, ezért a kondenzátor pontosan az $R$ ellenálláson keresztül tud kisülni:
+\[ \tau=RC. \]
+\lepes{2. Behelyettesítés.}
+\[ \tau=\qty{10}{\kilo\ohm}\cdot\qty{33}{\micro F}=10\cdot10^{3}\,\unit{\ohm}\cdot33\cdot10^{-6}\,\unit{F}=\qty{0,33}{s}=\qty{330}{ms}. \]
+Fejben gyorsabb: $\unit{\kilo\ohm}\cdot\unit{\micro F}=\unit{ms}$, tehát $10\cdot33=330$, és az egység \unit{ms}.
+\csapda{A c), a d) és az e) válasz 10-hatvány-hiba. A d) és az e) ugyanaz az érték (\qty{3300}{\micro s} = \qty{3,3}{ms}), ezért egyik sem lehet az egyetlen jó válasz.}
+\end{megoldas}
+\end{feladat}

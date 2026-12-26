@@ -1,0 +1,29 @@
+% META {"id":"2017-maj-J5","section":"halozat","answer":"d","key":"ok"}
+\begin{feladat}{2017-maj}{Jelek és rendszerek 5.}{1}
+Párhuzamosan kapcsolt áramforráshoz és \qty{6}{\kilo\ohm}-os ellenálláshoz párhuzamos R-L kétpólus ($R=\qty{4}{\kilo\ohm}$, $L=\qty{5}{mH}$) csatlakozik. Mekkora a hálózat időállandója?
+\begin{tasks}(5)
+\task $\tau=\qty{12}{s}$
+\task $\tau=\qty{0,48}{Ms}$
+\task $\tau=\qty{2,08}{s}$
+\task $\tau=\qty{2,08}{\micro s}$
+\task $\tau=\qty{12}{\micro s}$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$R_{\mathrm{b}}$ & a \qty{6}{\kilo\ohm}-os ellenállás & $[\unit{\ohm}]$\\
+$R_{\mathrm{e}}$ & a tekercs kapcsairól látott eredő ellenállás & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{1. A hálózat.} Mind a négy elem párhuzamosan van kötve:
+\begin{center}
+\begin{circuitikz}[scale=.85,transform shape]
+\draw (0,0) to[I,l=$i_{\mathrm{S}}$] (0,2) -- (6,2) (0,0) -- (6,0);
+\draw (2,2) to[R,l=$R_{\mathrm{b}}$,*-*] (2,0) (4,2) to[R,l=$R$,*-*] (4,0) (6,2) to[L,l=$L$] (6,0);
+\end{circuitikz}
+\end{center}
+\lepes{2. Mekkora ellenállást lát a tekercs?} Az időállandóhoz a forrást kiiktatjuk. Az áramforrás kiiktatva szakadás, tehát egyszerűen elhagyható. A tekercs kapcsai között így a két ellenállás párhuzamos eredője marad:
+\[ R_{\mathrm{e}}=\frac{R_{\mathrm{b}}\,R}{R_{\mathrm{b}}+R}=\frac{\qty{6}{\kilo\ohm}\cdot\qty{4}{\kilo\ohm}}{\qty{6}{\kilo\ohm}+\qty{4}{\kilo\ohm}}=\qty{2,4}{\kilo\ohm}. \]
+\lepes{3. Időállandó.} Induktív körben
+\[ \tau=\frac{L}{R_{\mathrm{e}}}=\frac{\qty{5}{mH}}{\qty{2,4}{\kilo\ohm}}=\frac{5\cdot10^{-3}\,\unit{H}}{2{,}4\cdot10^{3}\,\unit{\ohm}}\approx2{,}08\cdot10^{-6}\,\unit{s}=\qty{2,08}{\micro s}. \]
+\csapda{Az a) és az e) válasz $L\cdot R_{\mathrm{e}}=5\cdot2{,}4=12$ számértéke, vagyis $L/R$ helyett szorzás. A c) számértéke jó, de a \unit{mH}/\unit{\kilo\ohm} egység \unit{\micro s}, nem \unit{s}.}
+\end{megoldas}
+\end{feladat}

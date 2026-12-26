@@ -1,0 +1,26 @@
+% META {"id":"2011-maj-J10","section":"halozat","answer":"e","key":"ok"}
+\begin{feladat}{2011-maj}{Jelek és rendszerek 10.}{2}
+Egy $R$ ellenállást és egy $L$ induktivitású tekercset sorba kötünk, és az így létrejött kétpólusra a $t=0$ pillanatban $U_0$ egyenfeszültséget kapcsolunk. Adja meg az áram időfüggvényét!
+\begin{tasks}(3)
+\task $\varepsilon(t)\dfrac{U_0}{R}e^{-\frac{R}{L}t}$
+\task $\varepsilon(t)U_0\left(1-e^{-\frac{R}{L}t}\right)$
+\task $\varepsilon(t)U_0e^{-\frac{R}{L}t}$
+\task $\dfrac{U_0}{R}\delta(t)$
+\task $\varepsilon(t)\dfrac{U_0}{R}\left(1-e^{-\frac{R}{L}t}\right)$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$\varepsilon(t)$ & egységugrás: $t<0$ esetén 0, $t>0$ esetén 1 & $[-]$\\
+$\tau$ & időállandó & $[\unit{s}]$
+\end{jelolesek}
+Az elsőrendű hálózat áramát három adat határozza meg: a kezdeti érték, a végérték és az időállandó. Nem kell differenciálegyenletet megoldani.
+
+\lepes{1. Közvetlenül a bekapcsolás után ($t=+0$).} A tekercs árama nem tud ugrani, mert $u_L=L\,\frac{\mathrm{d}i}{\mathrm{d}t}$ szerint ahhoz végtelen feszültség kellene. A bekapcsolás előtt nem folyt áram, így $i(+0)=0$. A tekercs ekkor szakadásként viselkedik.
+
+\lepes{2. Hosszú idő után ($t\to\infty$).} Az áram már nem változik, ezért $u_L=0$: a tekercs rövidzár, és csak az ellenállás korlátozza az áramot:
+\[ i(\infty)=\frac{U_0}{R}. \]
+\lepes{3. Időállandó.} Soros $RL$-körben $\tau=L/R$, tehát a kitevő $-t/\tau=-\frac{R}{L}t$. A két érték között az átmenet exponenciális:
+\[ i(t)=\varepsilon(t)\Bigl[i(\infty)+\bigl(i(+0)-i(\infty)\bigr)e^{-t/\tau}\Bigr]=\varepsilon(t)\,\frac{U_0}{R}\left(1-e^{-\frac{R}{L}t}\right). \]
+\csapda{Az a) válasz ugrással indul és nullára csökken: ez a soros $RC$-kör áramának alakja, nem az $RL$-köré. A b) és a c) \unit{V} egységű, tehát nem lehet áram: ezek az ellenállás, illetve a tekercs feszültségei.}
+\end{megoldas}
+\end{feladat}

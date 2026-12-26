@@ -1,0 +1,23 @@
+% META {"id":"2014-maj-J7","section":"halozat","answer":"d","key":"ok"}
+\begin{feladat}{2014-maj}{Jelek és rendszerek 7.}{1}
+Egy $C$ kapacitású kondenzátor áramának Laplace-transzformáltja $I(s)=\dfrac{I_0}{s}$. Adja meg a kondenzátor $u(t)$ feszültségének időfüggvényét a $0<t$ tartományon, ha $u(0)=U_0$! ($I_0$ és $U_0$ valós paraméterek. A kondenzátor feszültségének és áramának a referenciairánya azonos.)
+\begin{tasks}(5)
+\task $\dfrac{I_0}{C}t$
+\task $U_0-\dfrac{I_0}{C}t$
+\task $\dfrac{U_0}{C}+\dfrac{I_0}{C}t$
+\task $U_0+\dfrac{I_0}{C}t$
+\task $\dfrac{U_0}{C}$
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Az áram időfüggvénye.} Az $1/s$ az egységugrás Laplace-transzformáltja, tehát $i(t)=\varepsilon(t)\,I_0$. A kondenzátoron $t>0$ esetén állandó $I_0$ áram folyik.
+
+\lepes{2. A feszültség az áramból.} Azonos referenciairánynál $i=C\,\frac{\mathrm{d}u}{\mathrm{d}t}$. A feszültség ezért a kezdeti értéktől indul, és az áram integráljával változik:
+\[ u(t)=u(0)+\frac1C\int_0^t i(\tau)\,\mathrm{d}\tau=U_0+\frac1C\int_0^t I_0\,\mathrm{d}\tau=U_0+\frac{I_0}{C}\,t. \]
+Állandó áram tehát egyenletesen tölti a kondenzátort.
+
+\lepes{3. Ugyanez Laplace-tartományban.} A deriválás szabálya szerint $I(s)=C\,\bigl(sU(s)-U_0\bigr)$, ebből
+\[ U(s)=\frac{U_0}{s}+\frac{I(s)}{sC}=\frac{U_0}{s}+\frac{I_0}{C}\cdot\frac{1}{s^2}. \]
+Az $1/s^2$ a $t$ függvény transzformáltja, így visszakapjuk az előbbi eredményt.
+\csapda{Az a) válasz kihagyja a kezdeti feltételt. A b) előjele akkor lenne helyes, ha az áram és a feszültség referenciairánya ellentétes volna. A c) és az e) első tagja $\unit{V/F}$ egységű, tehát nem lehet feszültség.}
+\end{megoldas}
+\end{feladat}

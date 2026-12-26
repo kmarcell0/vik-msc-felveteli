@@ -1,0 +1,22 @@
+% META {"id":"2014-jan-J4","section":"halozat","answer":"b","key":"ok"}
+\begin{feladat}{2014-jan}{Jelek és rendszerek 4.}{1}
+Egészítse ki a \unit{V}, \unit{\kilo\ohm}, \unit{\micro F}, \ldots\ mértékegységrendszert az \emph{áram} és az \emph{induktivitás} koherens mértékegységével!
+\begin{tasks}(5)
+\task \unit{A}, \unit{\micro H}
+\task \unit{mA}, \unit{H}
+\task \unit{kA}, \unit{mH}
+\task \unit{mA}, \unit{mH}
+\task \unit{A}, \unit{H}
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{Mit jelent a koherens?} Egy mértékegységrendszer akkor koherens, ha a fizikai képletekbe a puszta számértékeket írhatjuk, és nem kell közben 10-hatványokkal átváltani. A hiányzó egységeket ezért úgy kapjuk meg, hogy a képletekbe a megadott egységeket helyettesítjük.
+
+\lepes{1. Áram.} Az Ohm-törvényből:
+\[ [i]=\frac{[u]}{[R]}=\frac{\unit{V}}{\unit{\kilo\ohm}}=10^{-3}\,\unit{A}=\unit{mA}. \]
+\lepes{2. Idő.} Az induktivitáshoz szükség van az idő egységére. Ezt az $RC$ időállandó adja meg:
+\[ [t]=[R]\,[C]=\unit{\kilo\ohm}\cdot\unit{\micro F}=10^{3}\cdot10^{-6}\,\unit{s}=\unit{ms}. \]
+\lepes{3. Induktivitás.} Az $L/R$ hányados is időállandó, ezért:
+\[ [L]=[R]\,[t]=\unit{\kilo\ohm}\cdot\unit{ms}=10^{3}\,\unit{\ohm}\cdot10^{-3}\,\unit{s}=\unit{\ohm.s}=\unit{H}. \]
+\csapda{A d) válasz azt sugallja, hogy a \unit{mA} mellé minden „millis”. Az $[L]=[u]\,[t]/[i]=\unit{V}\cdot\unit{ms}/\unit{mA}$ képletben azonban a két $10^{-3}$ kiesik.}
+\end{megoldas}
+\end{feladat}

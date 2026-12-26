@@ -1,0 +1,20 @@
+% META {"id":"2017-jan-J1","section":"halozat","answer":"c","key":"ok"}
+\begin{feladat}{2017-jan}{Jelek és rendszerek 1.}{1}
+Egy feszültségforrásra soros RL-tag csatlakozik. Az ellenállás $R=\qty{5}{\kilo\ohm}$, az induktivitás $L=\qty{10}{mH}$. Adja meg az így realizált rendszer időállandóját!
+\begin{tasks}(5)
+\task $\tau=\qty{0,5}{\micro s}$
+\task $\tau=\qty{5}{ms}$
+\task $\tau=\qty{0,002}{ms}$
+\task $\tau=\qty{0,2}{ms}$
+\task $\tau=\qty{50}{\micro s}$
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. Milyen ellenállást lát a tekercs?} Az időállandót a forrás kiiktatásával (dezaktiválásával) kapjuk. Az ideális feszültségforrás kiiktatva rövidzár, ezért a tekercs árama az $R$ ellenálláson át csökken nullára. Tekercsnél az ellenállás a nevezőben van:
+\[ \tau=\frac{L}{R}. \]
+Nagyobb ellenálláson ugyanis gyorsabban emésztődik fel a tekercsben tárolt energia.
+
+\lepes{2. Behelyettesítés.}
+\[ \tau=\frac{\qty{10}{mH}}{\qty{5}{\kilo\ohm}}=\frac{10\cdot10^{-3}\,\unit{H}}{5\cdot10^{3}\,\unit{\ohm}}=2\cdot10^{-6}\,\unit{s}=\qty{2}{\micro s}=\qty{0,002}{ms}. \]
+\csapda{Az a) válasz a fordított hányados ($5/10=0{,}5$), az e) pedig az $L\cdot R$ szorzat ($5\cdot10=50$) számértéke. A d) válasznál a számjegy jó, de a 10-hatvány nem.}
+\end{megoldas}
+\end{feladat}
