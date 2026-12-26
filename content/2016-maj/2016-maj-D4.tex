@@ -1,0 +1,35 @@
+% META {"id":"2016-maj-D4","section":"aritmetika","answer":"A3=b3, A2..A0=a2,a1,a0; B3=a2, B2..B0=b2,b1,b0; kaszkádbemenetek 0,1,0","key":"ok"}
+\begin{feladat}{2016-maj}{Digitális technika 4.}{1}
+Adott az $A(a_2,a_1,a_0)$ hárombites 2-es komplemens kódban ábrázolt szám és a $B(b_3,b_2,b_1,b_0)$ négybites kettes komplemens kódban ábrázolt szám. A nulla index a legkisebb helyiértéket jelöli. Rajzolja fel az $A=B$, $A<B$, $A>B$ kimeneteket előállító áramkört 74LS85 komparátor és minimális kiegészítő hálózat felhasználásával!
+\begin{abra}
+\begin{tikzpicture}
+\blokk[cim={\textquotesingle85},szel=2.3,osztas=.38]{K}{0,0}{A3,A2,A1,A0,-,l=$A{<}B$,e=$A{=}B$,g=$A{>}B$,-,B3,B2,B1,B0}{-,-,-,-,-,L=$A{<}B$,E=$A{=}B$,G=$A{>}B$}
+\foreach \p in {A3,A2,A1,A0,l,e,g,B3,B2,B1,B0}{\draw[nyil] ($(K-\p)+(-.2,0)$) -- ($(K-\p)+(.3,0)$);}
+\foreach \p in {L,E,G}{\draw[nyil] (K-\p) -- +(.2,0);}
+\end{tikzpicture}
+\end{abra}
+\begin{megoldas}{előjelkiterjesztés, majd az előjelbitek cseréje (ábra)}
+A kisbetűk a számok bitjei, a nagybetűs A3, B3 stb. a komparátor lábai.
+
+\lepes{1. Mit tud a 74LS85?} Négybites \emph{előjel nélküli} számokat hasonlít össze: az A3, illetve a B3 láb a legnagyobb helyiérték ($+8$). A három kimenet közül az ad 1-et, amelyik a két számra igaz. A bal oldali $A<B$, $A=B$, $A>B$ láb kaszkádbemenet: ide egy alacsonyabb helyiértékeket vizsgáló másik komparátor eredménye kerülne. Ezek csak akkor számítanak, ha a négy bit páronként egyezik. Most nincs másik komparátor, ezért egyezésnél „egyenlő” választ kell adni: \emph{az $A=B$ bemenet 1, a másik kettő 0}.
+
+\lepes{2. Azonos hosszra hozás.} Az $A$ hárombites, a $B$ négybites. Kettes komplemens számot úgy hosszabbítunk meg, hogy az \emph{előjelbitjét} ismételjük meg a bővített helyen (előjelkiterjesztés). A negyedik bit tehát $a_3=a_2$. Például $-3=101$ négy biten $1101$, és ez $-8+4+1=-3$, az érték nem változott.
+
+\lepes{3. Az előjel kezelése.} Négybites kettes komplemens számnál a legfelső bit súlya $-8$, a komparátor viszont $+8$-nak veszi:
+\[ A=-8a_2+4a_2+2a_1+a_0,\qquad B=-8b_3+4b_2+2b_1+b_0. \]
+Az összehasonlítás eredménye nem változik, ha mindkét oldalhoz $8a_2+8b_3$-at adunk:
+\[ A<B\quad\Longleftrightarrow\quad 8b_3+4a_2+2a_1+a_0\;<\;8a_2+4b_2+2b_1+b_0. \]
+Mindkét oldalon előjel nélküli négybites szám áll, ezt a 74LS85 már jól hasonlítja össze. Ugyanez igaz az $=$ és a $>$ jelre is. A két előjelbit tehát helyet cserél: az A3 lábra $b_3$, a B3 lábra $a_2$ kerül. Az $a_2$ az A2 lábon is ott marad. Kapu nem kell.
+\begin{center}
+\begin{tikzpicture}
+\blokk[cim={\textquotesingle85},szel=2.3,osztas=.38]{K}{0,0}{A3,A2,A1,A0,-,l=$A{<}B$,e=$A{=}B$,g=$A{>}B$,-,B3,B2,B1,B0}{-,-,-,-,-,L=$A{<}B$,E=$A{=}B$,G=$A{>}B$}
+\node[left,felirat,jo] at (K-A3){$b_3$}; \node[left,felirat,fo] at (K-A2){$a_2$}; \node[left,felirat,fo] at (K-A1){$a_1$}; \node[left,felirat,fo] at (K-A0){$a_0$}; \node[left,felirat,fo] at (K-l){0}; \node[left,felirat,fo] at (K-e){1}; \node[left,felirat,fo] at (K-g){0}; \node[left,felirat,jo] at (K-B3){$a_2$}; \node[left,felirat,fo] at (K-B2){$b_2$}; \node[left,felirat,fo] at (K-B1){$b_1$}; \node[left,felirat,fo] at (K-B0){$b_0$};
+\foreach \p/\t in {L/<,E/=,G/>}{\draw[nyil,fo] (K-\p) -- +(.4,0) node[right,felirat]{$A\t B$};}
+\end{tikzpicture}
+\end{center}
+\lepes{4. Próba.} $A=-3$ (101), $B=-6$ (1010). A komparátor $A$ oldala $b_3a_2a_1a_0=1101$, vagyis 13, a $B$ oldala $a_2b_2b_1b_0=1010$, vagyis 10. Mivel $13>10$, az $A>B$ kimenet lesz 1, ez helyes.
+
+\csapda{Ha a rövidebb szám elé 0-t írunk ($a_3=0$), a negatív $A$-ból pozitív szám lesz: $-3$ helyett $0101=5$. A 0-val kiegészítés csak előjel nélküli számoknál jó.}
+\csapda{A kaszkádbemeneteket is be kell kötni. Ha az $A=B$ bemenet 0, akkor egyenlő számoknál az $A=B$ kimenet sem lesz 1.}
+\end{megoldas}
+\end{feladat}

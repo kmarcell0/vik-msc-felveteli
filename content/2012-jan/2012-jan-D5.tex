@@ -1,0 +1,65 @@
+% META {"id":"2012-jan-D5","section":"aritmetika","answer":"három lehetőség: a3 és b3 felcserélése; a3 és b3 negálása; a kimenetek kapuzása (a3 XOR b3); kaszkádbemenetek 0,1,0","key":"ok"}
+\begin{feladat}{2012-jan}{Digitális technika 5.}{1}
+Az $A(a_3,\ldots,a_0)$ és $B(b_3,\ldots,b_0)$ két négybites 2-es komplemens kódban ábrázolt szám ($a_0$ és $b_0$ a legalacsonyabb helyiérték). Rajzolja fel az $A=B$, $A<B$, $A>B$ kimeneteket előállító áramkört 74LS85 komparátor és minimális kiegészítő hálózat felhasználásával.
+\begin{abra}
+\begin{tikzpicture}
+\blokk[cim={\textquotesingle85},szel=2.3,osztas=.38]{K}{0,0}{A3,A2,A1,A0,-,l=$A{<}B$,e=$A{=}B$,g=$A{>}B$,-,B3,B2,B1,B0}{-,-,-,-,-,L=$A{<}B$,E=$A{=}B$,G=$A{>}B$}
+\foreach \p in {A3,A2,A1,A0,l,e,g,B3,B2,B1,B0}{\draw[nyil] ($(K-\p)+(-.2,0)$) -- ($(K-\p)+(.3,0)$);}
+\foreach \p in {L,E,G}{\draw[nyil] (K-\p) -- +(.2,0);}
+\end{tikzpicture}
+\end{abra}
+\begin{megoldas}{három lehetőség; a legegyszerűbb az előjelbitek felcserélése (ábrák)}
+A kisbetűk a számok bitjei, a nagybetűs A3, B3 stb. a komparátor lábai.
+
+\lepes{1. Mit tud a 74LS85?} Négybites \emph{előjel nélküli} számokat hasonlít össze: az A3, illetve a B3 láb a legnagyobb helyiérték ($+8$). A három kimenet közül az ad 1-et, amelyik a két számra igaz. A bal oldali $A<B$, $A=B$, $A>B$ láb kaszkádbemenet: ide egy alacsonyabb helyiértékeket vizsgáló másik komparátor eredménye kerülne. Ezek csak akkor számítanak, ha a négy bit páronként egyezik. Most nincs másik komparátor, ezért egyezésnél „egyenlő” választ kell adni: \emph{az $A=B$ bemenet 1, a másik kettő 0}.
+
+\lepes{2. Miért nem jó a közvetlen bekötés?} Kettes komplemensben a legfelső bit súlya nem $+8$, hanem $-8$:
+\[ A=-8a_3+4a_2+2a_1+a_0,\qquad B=-8b_3+4b_2+2b_1+b_0. \]
+Ha a biteket a megfelelő lábakra kötnénk, a komparátor a negatív számot (legfelső bitje 1) nagynak látná. Például a $-1$ kódja 1111, ezt 15-nek venné, és nagyobbnak mondaná a 0-nál.
+
+\lepes{3. Az ötlet: az előjelbitek cseréje.} Az összehasonlítás eredménye nem változik, ha mindkét oldalhoz ugyanazt adjuk. Adjunk hozzá $8a_3+8b_3$-at:
+\[ A<B\quad\Longleftrightarrow\quad 8b_3+4a_2+2a_1+a_0\;<\;8a_3+4b_2+2b_1+b_0. \]
+Mindkét oldalon egy szabályos, előjel nélküli négybites szám áll, csak a két előjelbit helyet cserélt. Ugyanez igaz az $=$ és a $>$ jelre is. Az A3 lábra tehát $b_3$, a B3 lábra $a_3$ kerül, a többi bit a helyén marad. Kiegészítő kapu nem kell.
+
+\lepes{4. Másik út: az előjelbitek negálása.} Ha mindkét számhoz 8-at adunk, a $-8\ldots7$ tartományból $0\ldots15$ lesz, a sorrend pedig nem változik. A 8 hozzáadása négy biten éppen az előjelbitet fordítja meg, tehát az A3 lábra $\overline{a}_3$, a B3 lábra $\overline{b}_3$ kerül. Ehhez két inverter kell, a cseréhez egy sem.
+\begin{center}
+\begin{tikzpicture}
+\blokk[cim={\textquotesingle85},szel=2.3,osztas=.38]{K}{0,0}{A3,A2,A1,A0,-,l=$A{<}B$,e=$A{=}B$,g=$A{>}B$,-,B3,B2,B1,B0}{-,-,-,-,-,L=$A{<}B$,E=$A{=}B$,G=$A{>}B$}
+\node[left,felirat,jo] at (K-A3){$b_3$}; \node[left,felirat,fo] at (K-A2){$a_2$}; \node[left,felirat,fo] at (K-A1){$a_1$}; \node[left,felirat,fo] at (K-A0){$a_0$}; \node[left,felirat,fo] at (K-l){0}; \node[left,felirat,fo] at (K-e){1}; \node[left,felirat,fo] at (K-g){0}; \node[left,felirat,jo] at (K-B3){$a_3$}; \node[left,felirat,fo] at (K-B2){$b_2$}; \node[left,felirat,fo] at (K-B1){$b_1$}; \node[left,felirat,fo] at (K-B0){$b_0$};
+\foreach \p/\t in {L/<,E/=,G/>}{\draw[nyil,fo] (K-\p) -- +(.4,0) node[right,felirat]{$A\t B$};}
+\node[felirat] at (0,-3.1){I. csere};
+\blokk[cim={\textquotesingle85},szel=2.3,osztas=.38]{N}{5.2,0}{A3,A2,A1,A0,-,l=$A{<}B$,e=$A{=}B$,g=$A{>}B$,-,B3,B2,B1,B0}{-,-,-,-,-,L=$A{<}B$,E=$A{=}B$,G=$A{>}B$}
+\node[left,felirat,fo] at (N-A3){}; \node[left,felirat,fo] at (N-A2){$a_2$}; \node[left,felirat,fo] at (N-A1){$a_1$}; \node[left,felirat,fo] at (N-A0){$a_0$}; \node[left,felirat,fo] at (N-l){0}; \node[left,felirat,fo] at (N-e){1}; \node[left,felirat,fo] at (N-g){0}; \node[left,felirat,fo] at (N-B3){}; \node[left,felirat,fo] at (N-B2){$b_2$}; \node[left,felirat,fo] at (N-B1){$b_1$}; \node[left,felirat,fo] at (N-B0){$b_0$};
+\foreach \p/\t in {L/<,E/=,G/>}{\draw[nyil,fo] (N-\p) -- +(.4,0) node[right,felirat]{$A\t B$};}
+\kapu{not}{i}{2.95,0 |- N-A3}{1}\kapu{not}{j}{2.95,0 |- N-B3}{1}
+\draw[jo] (i-o) -- (N-A3) (j-o) -- (N-B3);
+\node[left,felirat,jo] at (i-1){$a_3$};\node[left,felirat,jo] at (j-1){$b_3$};
+\node[felirat] at (5.2,-3.1){II. negálás};
+\end{tikzpicture}
+\end{center}
+\lepes{5. Harmadik út: a kimenetek javítása.} Közvetlen bekötésnél a komparátor csak akkor téved, ha a két előjel különbözik ($a_3\oplus b_3=1$). Ekkor pont fordítva válaszol, tehát az $A<B$ és az $A>B$ kimenetet kell negálni. Az XOR kapu vezérelhető inverter: ha az egyik bemenete 1, a másikat negálja, ha 0, változatlanul átengedi. Ez három XOR kapu:
+\begin{center}
+\begin{tikzpicture}
+\blokk[cim={\textquotesingle85},szel=2.3,osztas=.38]{K}{0,0}{A3,A2,A1,A0,-,l=$A{<}B$,e=$A{=}B$,g=$A{>}B$,-,B3,B2,B1,B0}{-,-,-,-,-,L=$A{<}B$,E=$A{=}B$,G=$A{>}B$}
+\node[left,felirat,fo] at (K-A3){}; \node[left,felirat,fo] at (K-A2){}; \node[left,felirat,fo] at (K-A1){}; \node[left,felirat,fo] at (K-A0){}; \node[left,felirat,fo] at (K-l){0}; \node[left,felirat,fo] at (K-e){1}; \node[left,felirat,fo] at (K-g){0}; \node[left,felirat,fo] at (K-B3){}; \node[left,felirat,fo] at (K-B2){}; \node[left,felirat,fo] at (K-B1){}; \node[left,felirat,fo] at (K-B0){};
+\kapu{xor}{x}{2.6,2.1}{2}
+\kapu{xor}{y}{4.4,1.05}{2}
+\kapu{xor}{z}{4.4,-.95}{2}
+\coordinate(p) at ($(K-A3)+(-.1,0)$);\coordinate(r) at ($(K-B3)+(-.1,0)$);
+\foreach \i in {0,...,3}{\draw (K-A\i) -- +(-.3,0) node[left,felirat,fo]{$a_\i$} (K-B\i) -- +(-.3,0) node[left,felirat,fo]{$b_\i$};}
+\draw[jo] (p) -- ++(0,.75) -| ($(x-1)+(-.15,0)$) -- (x-1);
+\draw[jo] (r) -- (r |- 0,-2.9) -| ($(x-2)+(-.05,0)$) -- (x-2);
+\pont{p}\pont{r}
+\draw[jo] (x-o) -- (3.4,2.1) |- (y-1) (3.4,1.25) |- (z-1);
+\pont{3.4,1.25}
+\draw (K-L) -- (1.6,0 |- K-L) |- (y-2);
+\draw (K-G) -- (1.6,0 |- K-G) |- (z-2);
+\draw[nyil] (y-o) -- +(.4,0) node[right,felirat]{$A<B$};
+\draw[nyil] (z-o) -- +(.4,0) node[right,felirat]{$A>B$};
+\draw[nyil] (K-E) -- (5.4,0 |- K-E) node[right,felirat]{$A=B$};
+\end{tikzpicture}
+\end{center}
+Mindhárom megoldás helyes. A \emph{minimális} az első, mert egyetlen kaput sem igényel.
+\csapda{A kaszkádbemeneteket is be kell kötni. Ha az $A=B$ bemenet 0, akkor egyenlő számoknál az $A=B$ kimenet sem lesz 1.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,68 @@
+% META {"id":"2011-jan-D4","section":"aritmetika","answer":"B negatív (b3=1) esetén A>B: A<B és A=B ÉS-kapuzva b3 negáltjával, A>B VAGY-kapcsolatban b3-mal; kaszkádbemenetek 0,1,0","key":"ok"}
+\begin{feladat}{2011-jan}{Digitális technika 4.}{2}
+Adott az A négybites előjel nélküli és B négybites 2-es komplemens kódban ábrázolt szám. Rajzolja fel az $A=B$, $A<B$, $A>B$ kimeneteket előállító áramkört 74LS85 komparátor és minimális kiegészítő hálózat felhasználásával!
+\begin{abra}
+\begin{tikzpicture}
+\blokk[cim={\textquotesingle85},szel=2.3,osztas=.38]{K}{0,0}{A3,A2,A1,A0,-,l=$A{<}B$,e=$A{=}B$,g=$A{>}B$,-,B3,B2,B1,B0}{-,-,-,-,-,L=$A{<}B$,E=$A{=}B$,G=$A{>}B$}
+\foreach \p in {A3,A2,A1,A0,l,e,g,B3,B2,B1,B0}{\draw[nyil] ($(K-\p)+(-.2,0)$) -- ($(K-\p)+(.3,0)$);}
+\foreach \p in {L,E,G}{\draw[nyil] (K-\p) -- +(.2,0);}
+\end{tikzpicture}
+\end{abra}
+\begin{megoldas}{ha $B$ negatív, a kimenetet $A>B$-re kell kényszeríteni (ábra)}
+\begin{jelolesek}
+$a_3,\ldots,a_0$ & az $A$ szám bitjei, $a_3$ a legnagyobb helyiérték ($+8$) & \\
+$b_3,\ldots,b_0$ & a $B$ szám bitjei, $b_3$ az előjelbit ($-8$) &
+\end{jelolesek}
+A kisbetűk a számok bitjei, a nagybetűs A3, B3 stb. a komparátor lábai.
+
+\lepes{1. Mit tud a 74LS85?} Négybites \emph{előjel nélküli} számokat hasonlít össze: az A3, illetve a B3 láb a legnagyobb helyiérték ($+8$). A három kimenet közül az ad 1-et, amelyik a két számra igaz. A bal oldali $A<B$, $A=B$, $A>B$ láb kaszkádbemenet: ide egy alacsonyabb helyiértékeket vizsgáló másik komparátor eredménye kerülne. Ezek csak akkor számítanak, ha a négy bit páronként egyezik. Most nincs másik komparátor, ezért egyezésnél „egyenlő” választ kell adni: \emph{az $A=B$ bemenet 1, a másik kettő 0}.
+
+\lepes{2. A két eset.} Az $A$ előjel nélküli, tehát $0\ldots15$, a $B$ kettes komplemens, tehát $-8\ldots7$. A $B$ előjelbitje, $b_3$ szétválasztja az eseteket:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $b_3=0$: a $B$ nemnegatív, és a kódja ugyanaz, mint előjel nélküli számként. A közvetlenül bekötött komparátor jól dönt.
+\item $b_3=1$: a $B$ negatív, az $A$ pedig legalább 0. Az eredmény tehát bármilyen $A$-ra $A>B$. A komparátor ezt nem tudja, mert $B$-t 8 és 15 közötti számnak látja.
+\end{itemize}
+
+\lepes{3. A kimenetek javítása.} Ha $b_3=1$, az $A<B$ és az $A=B$ kimenetet 0-ra, az $A>B$ kimenetet 1-re kell kényszeríteni. 0-ra ÉS kapuval, 1-re VAGY kapuval lehet kényszeríteni:
+\[ (A<B)=(A<B)_{85}\cdot\overline{b}_3,\qquad (A=B)=(A=B)_{85}\cdot\overline{b}_3,\qquad (A>B)=(A>B)_{85}+b_3. \]
+A 85-ös index a komparátor kimenetét jelöli.
+\begin{center}
+\begin{tikzpicture}
+\blokk[cim={\textquotesingle85},szel=2.3,osztas=.38]{K}{0,0}{A3,A2,A1,A0,-,l=$A{<}B$,e=$A{=}B$,g=$A{>}B$,-,B3,B2,B1,B0}{-,-,-,-,-,L=$A{<}B$,E=$A{=}B$,G=$A{>}B$}
+\node[left,felirat,fo] at (K-A3){}; \node[left,felirat,fo] at (K-A2){}; \node[left,felirat,fo] at (K-A1){}; \node[left,felirat,fo] at (K-A0){}; \node[left,felirat,fo] at (K-l){0}; \node[left,felirat,fo] at (K-e){1}; \node[left,felirat,fo] at (K-g){0}; \node[left,felirat,fo] at (K-B3){}; \node[left,felirat,fo] at (K-B2){}; \node[left,felirat,fo] at (K-B1){}; \node[left,felirat,fo] at (K-B0){};
+\kapu{and}{l}{3.4,1.2}{2}\kapu{and}{e}{3.4,.1}{2}\kapu{or}{g}{3.4,-1}{2}
+\draw (K-L) -- (1.6,0 |- K-L) |- (l-1);
+\draw (K-E) -- (1.85,0 |- K-E) |- (e-1);
+\draw (K-G) -- (1.6,0 |- K-G) |- (g-1);
+\kapu{not}{i}{2.05,-2.1}{1}
+\coordinate(p) at ($(K-B3)+(-.1,0)$);
+\foreach \i in {0,...,3}{\draw (K-A\i) -- +(-.3,0) node[left,felirat,fo]{$a_\i$} (K-B\i) -- +(-.3,0) node[left,felirat,fo]{$b_\i$};}
+\draw[jo] (p) -- (p |- 0,-2.9) -| (1.45,-2.1) -- (i-1) (1.45,-2.1) |- (2.3,-1.6) |- (g-2);
+\draw[jo] (i-o) -- (i-o |- 0,-.1) coordinate(c) |- (e-2) (c) |- (l-2);
+\pont{p}\pont{1.45,-2.1}\pont{c}
+\draw[nyil] (l-o) -- +(.4,0) node[right,felirat]{$A<B$};
+\draw[nyil] (e-o) -- +(.4,0) node[right,felirat]{$A=B$};
+\draw[nyil] (g-o) -- +(.4,0) node[right,felirat]{$A>B$};
+\end{tikzpicture}
+\end{center}
+Ez a hivatalos megoldás is.
+
+\lepes{4. Ugyanez egyetlen kapuval.} A bemeneten is lehet kényszeríteni. Kerüljön a B3 lábra 0, az A3 lábra $a_3+b_3$ (VAGY kapu):
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item ha $b_3=0$, akkor A3 $=a_3$ és B3 $=0=b_3$, tehát semmi sem változott;
+\item ha $b_3=1$, akkor A3 $=1$ és B3 $=0$, a legfelső bit eldönti, hogy $A>B$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\blokk[cim={\textquotesingle85},szel=2.3,osztas=.38]{K}{0,0}{A3,A2,A1,A0,-,l=$A{<}B$,e=$A{=}B$,g=$A{>}B$,-,B3,B2,B1,B0}{-,-,-,-,-,L=$A{<}B$,E=$A{=}B$,G=$A{>}B$}
+\node[left,felirat,jo] at (K-A3){}; \node[left,felirat,fo] at (K-A2){$a_2$}; \node[left,felirat,fo] at (K-A1){$a_1$}; \node[left,felirat,fo] at (K-A0){$a_0$}; \node[left,felirat,fo] at (K-l){0}; \node[left,felirat,fo] at (K-e){1}; \node[left,felirat,fo] at (K-g){0}; \node[left,felirat,jo] at (K-B3){0}; \node[left,felirat,fo] at (K-B2){$b_2$}; \node[left,felirat,fo] at (K-B1){$b_1$}; \node[left,felirat,fo] at (K-B0){$b_0$};
+\foreach \p/\t in {L/<,E/=,G/>}{\draw[nyil,fo] (K-\p) -- +(.4,0) node[right,felirat]{$A\t B$};}
+\kapu{or}{o}{-2.4,0 |- K-A3}{2}
+\draw[jo] (o-o) -- (K-A3);
+\node[left,felirat,jo] at (o-1){$a_3$};\node[left,felirat,jo] at (o-2){$b_3$};
+\end{tikzpicture}
+\end{center}
+\csapda{Az előjelbitek cseréje itt nem jó, mert az csak akkor működik, ha mindkét szám kettes komplemens. Itt $a_3$ súlya $+8$, nem $-8$.}
+\csapda{A kaszkádbemeneteket is be kell kötni. Ha az $A=B$ bemenet 0, akkor egyenlő számoknál az $A=B$ kimenet sem lesz 1.}
+\end{megoldas}
+\end{feladat}

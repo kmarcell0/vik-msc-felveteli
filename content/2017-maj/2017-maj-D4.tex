@@ -1,0 +1,40 @@
+% META {"id":"2017-maj-D4","section":"aritmetika","answer":"A3=1, A2=b2, A1=b1, A0=b0; B3=b3, B2=1, B1=0, B0=0; kaszkádbemenetek 0,1,0; F az A<B kimenet","key":"wrong"}
+\begin{feladat}{2017-maj}{Digitális technika 4.}{1}
+Adott a $B(b_3,\ldots,b_0)$ négybites, kettes komplemens kódban ábrázolt szám ($b_0$ a legalacsonyabb helyiérték). Rajzoljon fel egy 74LS85 komparátor és minimális kiegészítő hálózat felhasználásával egy olyan hálózatot, amelynek kimenete $F=1$, ha a bemenetére kapcsolt $B$ szám kisebb $(-4)$-nél!
+\begin{abra}
+\begin{tikzpicture}
+\blokk[cim={\textquotesingle85},szel=2.3,osztas=.38]{K}{0,0}{A3,A2,A1,A0,-,l=$A{<}B$,e=$A{=}B$,g=$A{>}B$,-,B3,B2,B1,B0}{-,-,-,-,-,L=$A{<}B$,E=$A{=}B$,G=$A{>}B$}
+\foreach \p in {A3,A2,A1,A0,l,e,g,B3,B2,B1,B0}{\draw[nyil] ($(K-\p)+(-.2,0)$) -- ($(K-\p)+(.3,0)$);}
+\foreach \p in {L,E,G}{\draw[nyil] (K-\p) -- +(.2,0);}
+\end{tikzpicture}
+\end{abra}
+\begin{megoldas}{A3\,\ldots\,A0 $=1,b_2,b_1,b_0$, B3\,\ldots\,B0 $=b_3,1,0,0$, $F$ az $A<B$ kimenet (ábra)}
+A kisbetűk a $B$ szám bitjei, a nagybetűs A3, B3 stb. a komparátor lábai.
+
+\lepes{1. Mit tud a 74LS85?} Négybites \emph{előjel nélküli} számokat hasonlít össze: az A3, illetve a B3 láb a legnagyobb helyiérték ($+8$). A három kimenet közül az ad 1-et, amelyik a két számra igaz. A bal oldali $A<B$, $A=B$, $A>B$ láb kaszkádbemenet: ide egy alacsonyabb helyiértékeket vizsgáló másik komparátor eredménye kerülne. Ezek csak akkor számítanak, ha a négy bit páronként egyezik. Most nincs másik komparátor, ezért egyezésnél „egyenlő” választ kell adni: \emph{az $A=B$ bemenet 1, a másik kettő 0}.
+
+\lepes{2. A két összehasonlítandó szám.} A vizsgált szám $B$, a másik az állandó $-4$. Ennek kettes komplemens kódja négy biten 1100, mert $-8+4=-4$. A komparátor $A$ oldalára a vizsgált szám, a $B$ oldalára az állandó kerül. Így a „kisebb” választ az $A<B$ kimenet adja.
+
+\lepes{3. Az előjelbitek cseréje.} Kettes komplemensben a legfelső bit súlya $-8$, a komparátor viszont $+8$-nak veszi. Írjuk fel a feltételt, és adjunk mindkét oldalhoz $8b_3+8$-at:
+\begin{align*}
+-8b_3+4b_2+2b_1+b_0\;&<\;-8+4\\
+8+4b_2+2b_1+b_0\;&<\;8b_3+4.
+\end{align*}
+Mindkét oldalon előjel nélküli négybites szám áll. A bal oldal bitjei $1,b_2,b_1,b_0$, ezek kerülnek az A3, A2, A1, A0 lábra. A jobb oldal bitjei $b_3,1,0,0$, ezek kerülnek a B3, B2, B1, B0 lábra. Vagyis csak a két előjelbit cserélt helyet, kapu nem kell.
+\begin{center}
+\begin{tikzpicture}
+\blokk[cim={\textquotesingle85},szel=2.3,osztas=.38]{K}{0,0}{A3,A2,A1,A0,-,l=$A{<}B$,e=$A{=}B$,g=$A{>}B$,-,B3,B2,B1,B0}{-,-,-,-,-,L=$A{<}B$,E=$A{=}B$,G=$A{>}B$}
+\node[left,felirat,jo] at (K-A3){1}; \node[left,felirat,fo] at (K-A2){$b_2$}; \node[left,felirat,fo] at (K-A1){$b_1$}; \node[left,felirat,fo] at (K-A0){$b_0$}; \node[left,felirat,fo] at (K-l){0}; \node[left,felirat,fo] at (K-e){1}; \node[left,felirat,fo] at (K-g){0}; \node[left,felirat,jo] at (K-B3){$b_3$}; \node[left,felirat,fo] at (K-B2){1}; \node[left,felirat,fo] at (K-B1){0}; \node[left,felirat,fo] at (K-B0){0};
+\draw[nyil,fo] (K-L) -- +(.4,0) node[right,felirat]{$F$};
+\end{tikzpicture}
+\end{center}
+\lepes{4. Ellenőrzés.} A feltétel a $-8,-7,-6,-5$ számokra teljesül, ezek kódja 1000, 1001, 1010, 1011.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Ha $b_3=0$, a jobb oldal 4, a bal oldal legalább 8, tehát $F=0$.
+\item Ha $b_3=1$, a jobb oldal 12, a bal oldal $8+4b_2+2b_1+b_0$. Ez akkor kisebb 12-nél, ha $b_2=0$. Ekkor $F=1$, és éppen a fenti négy számot kaptuk.
+\end{itemize}
+\kulcshiba{A hivatalos ábra elve jó, de a bitek sorrendje fordított: az A3\,\ldots\,A0 lábakon $b_0,b_1,b_2,1$, a B3\,\ldots\,B0 lábakon $0,0,1,b_3$ áll. A 74LS85-nél A3 és B3 a legnagyobb helyiérték. Lerajzolva és kiszámolva a hivatalos kapcsolás a $B=0$ és a $B=-8$ értéknél adna 1-et, a $-7,-6,-5$ értéknél pedig 0-t. Az itteni ábra ugyanez a megoldás a helyes sorrendben.}
+\csapda{Ha az előjelbiteket nem cseréljük fel (A oldal: $b_3b_2b_1b_0$, B oldal: 1100), a komparátor a $0\ldots7$ számokat is kisebbnek látja a 12-nek vett $-4$-nél, tehát ezekre is $F=1$ lenne.}
+\csapda{A kaszkádbemeneteket is be kell kötni. Ha az $A=B$ bemenet 0, akkor egyenlő számoknál az $A=B$ kimenet sem lesz 1.}
+\end{megoldas}
+\end{feladat}
