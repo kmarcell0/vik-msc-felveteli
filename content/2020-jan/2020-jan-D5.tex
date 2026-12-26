@@ -1,0 +1,40 @@
+% META {"id":"2020-jan-D5","section":"logfv","answer":"1. a, 2. a és d","key":"ok"}
+\begin{feladat}{2020-jan}{Digitális technika 5.}{2}
+Egy háromváltozós függvény legegyszerűbb kétszintű, diszjunktív algebrai alakja: $F(A,B,C)=AB+BC$.
+
+\resz{1} Jelölje meg, hogy melyek a függvény minterm indexei! (Az $A$ változó jelöli a legmagasabb helyiértéket.)
+\begin{tasks}(2)
+\task (3,6,7)
+\task (2,3,5,6,7)
+\task (6,7,12,13,14,15)
+\task (4,5,6,7,10,11,12,13,14,15)
+\end{tasks}
+\resz{2} Jelölje meg, hogy melyik bemeneti kombináció esetén ad 0 kimeneti értéket a fenti függvény! (Több helyes válasz is lehetséges.)
+\begin{tasks}(4)
+\task $ABC=000$
+\task $ABC=011$
+\task $ABC=111$
+\task $ABC=101$
+\end{tasks}
+\begin{megoldas}{1. a), 2. a) és d)}
+\resz{1} A minterm indexek azoknak a bemeneti kombinációknak a sorszámai, ahol a függvény 1. Az összeg akkor 1, ha legalább az egyik szorzat 1. A szorzatból hiányzó változó értéke mindegy, ezért mindkét szorzat két kombinációt fed le:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $AB=1$, ha $A=B=1$: ez $110=6$ és $111=7$.
+\item $BC=1$, ha $B=C=1$: ez $011=3$ és $111=7$.
+\end{itemize}
+A 7 kétszer jött ki, de csak egyszer számít. A minterm indexek tehát 3, 6, 7: ez az \textbf{a)} válasz.
+
+\resz{2} A függvény csak a 3, 6 és 7 sorszámú helyen 1, a többin 0. A felsorolt kombinációk:
+\begin{center}
+\begin{igazsagtabla}{c|c|c|c}
+válasz & $ABC$ & sorszám & $F=AB+BC$\\\hline
+a) & 000 & 0 & $0+0=\mathbf{0}$\\
+b) & 011 & 3 & $0+1=1$\\
+c) & 111 & 7 & $1+1=1$\\
+d) & 101 & 5 & $0+0=\mathbf{0}$
+\end{igazsagtabla}
+\end{center}
+Tehát az \textbf{a)} és a \textbf{d)} a jó válasz. A d)-nél hiába két 1-es van a bemeneten: mindkét szorzathoz kell $B=1$.
+\csapda{Az első kérdés c) és d) válasza már ránézésre kizárható. Három változóval csak $2^3=8$ kombináció van, ezért a legnagyobb index 7, a 10 és a 15 négyváltozós függvényé lenne.}
+\end{megoldas}
+\end{feladat}

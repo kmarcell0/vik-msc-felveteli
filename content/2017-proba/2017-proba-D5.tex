@@ -1,0 +1,38 @@
+% META {"id":"2017-proba-D5","section":"logfv","answer":"1. b, 2. a","key":"ok"}
+\begin{feladat}{2017-proba}{Digitális technika 5.}{2}
+Adott az $F(A,B,C)=AB+AC$ logikai függvény.
+
+\resz{1} Jelölje meg, hogy melyik a függvény \textbf{konjunktív kanonikus algebrai} alakja.
+\begin{tasks}(1)
+\task $F=ABC+AB\overline{C}+A\overline{B}C$
+\task $F=(A+B+C)(A+B+\overline{C})(A+\overline{B}+C)(A+\overline{B}+\overline{C})(\overline{A}+B+C)$
+\task $F=A\cdot(BC+B\overline{C}+\overline{B}C)$
+\task $F=(A+B)(A+\overline{B}+C)(A+\overline{B}+\overline{C})(\overline{A}+B+C)$
+\end{tasks}
+\resz{2} Jelölje meg, hogy melyik a függvény \textbf{diszjunktív kanonikus algebrai} alakja.
+\begin{tasks}(1)
+\task $F=ABC+AB\overline{C}+A\overline{B}C$
+\task $F=(A+B+C)(A+B+\overline{C})(A+\overline{B}+C)(A+\overline{B}+\overline{C})(\overline{A}+B+C)$
+\task $F=A\cdot(BC+B\overline{C}+\overline{B}C)$
+\task $F=(A+B)(A+\overline{B}+C)(A+\overline{B}+\overline{C})(\overline{A}+B+C)$
+\end{tasks}
+\begin{megoldas}{1. b), 2. a)}
+\lepes{A két fogalom.} \emph{Konjunktív} alak: összegek szorzata. \emph{Diszjunktív} alak: szorzatok összege. \emph{Kanonikus} akkor, ha minden tényezőben, illetve minden tagban az összes változó ($A$, $B$ és $C$ is) szerepel, egyenesen vagy negálva.
+
+\lepes{Hol 0 és hol 1 a függvény?} $F=A(B+C)$, ezért $F=1$, ha $A=1$, és $B$ és $C$ közül legalább az egyik 1:
+\begin{center}
+\begin{igazsagtabla}{l|cccccccc}
+$ABC$ & 000 & 001 & 010 & 011 & 100 & 101 & 110 & 111\\\hline
+$F$ & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 1
+\end{igazsagtabla}
+\end{center}
+\resz{1} A konjunktív kanonikus alakban minden 0-hoz egy olyan összeg tartozik, amely csak ott 0: ahol a változó 0, ott egyenesen, ahol 1, ott negálva írjuk. Öt nulla van, tehát öt zárójel kell:
+\[ F=\underbrace{(A+B+C)}_{000}\underbrace{(A+B+\overline{C})}_{001}\underbrace{(A+\overline{B}+C)}_{010}\underbrace{(A+\overline{B}+\overline{C})}_{011}\underbrace{(\overline{A}+B+C)}_{100}. \]
+Ez a \textbf{b)} válasz.
+
+\resz{2} A diszjunktív kanonikus alakban minden 1-hez egy olyan szorzat tartozik, amely csak ott 1: ahol a változó 1, ott egyenesen, ahol 0, ott negálva írjuk. Három ilyen hely van:
+\[ F=\underbrace{ABC}_{111}+\underbrace{AB\overline{C}}_{110}+\underbrace{A\overline{B}C}_{101}. \]
+Ez az \textbf{a)} válasz.
+\csapda{A c) és a d) is ugyanezt a függvényt írja le, mégsem kanonikus. A c) háromszintű, $A$ ki van emelve belőle. A d) első tényezőjéből, az $(A+B)$-ből hiányzik $C$.}
+\end{megoldas}
+\end{feladat}

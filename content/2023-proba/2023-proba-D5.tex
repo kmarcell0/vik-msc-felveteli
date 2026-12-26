@@ -1,0 +1,27 @@
+% META {"id":"2023-proba-D5","section":"logfv","answer":"b","key":"ok"}
+\begin{feladat}{2023-proba}{Digitális technika, 5. kérdés}{1}
+Egy háromváltozós logikai függvény a következő alakban van megadva:
+\[ F=AB+\overline{A}BC \]
+Az alábbiak közül melyik a függvény konjunktív kanonikus algebrai alakja?
+\begin{tasks}(1)
+\task $F=AB+BC$
+\task $F=(A+B+C)(A+B+\overline{C})(A+\overline{B}+C)(\overline{A}+B+C)(\overline{A}+B+\overline{C})$
+\task $F=B(A+\overline{B}+C)(A+C)$
+\task $F=\overline{A}BC+ABC+AB\overline{C}$
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Mit keresünk?} \emph{Konjunktív} alak: összegek szorzata. \emph{Kanonikus} akkor, ha minden zárójelben mindhárom változó szerepel, egyenesen vagy negálva. Minden ilyen zárójel a függvény egy nulláját adja meg.
+
+\lepes{2. Hol 0 a függvény?} $AB=1$ a 110 és a 111 kombinációnál, $\overline{A}BC=1$ a 011-nél. A többi öt helyen $F=0$:
+\begin{center}
+\begin{igazsagtabla}{l|cccccccc}
+$ABC$ & 000 & 001 & 010 & 011 & 100 & 101 & 110 & 111\\\hline
+$F$ & 0 & 0 & 0 & 1 & 0 & 0 & 1 & 1
+\end{igazsagtabla}
+\end{center}
+\lepes{3. Zárójelek felírása.} Minden 0-hoz olyan összeg kell, amely csak ott 0: ahol a változó 0, ott egyenesen, ahol 1, ott negálva írjuk.
+\[ F=\underbrace{(A+B+C)}_{000}\underbrace{(A+B+\overline{C})}_{001}\underbrace{(A+\overline{B}+C)}_{010}\underbrace{(\overline{A}+B+C)}_{100}\underbrace{(\overline{A}+B+\overline{C})}_{101}. \]
+Ez a \textbf{b)} válasz.
+\csapda{Mind a négy lehetőség ugyanazt a függvényt írja le, csak az alakjuk más. Az a) a legegyszerűbb diszjunktív alak. A c) összegek szorzata, de a $B$ és az $(A+C)$ tényező nem tartalmaz minden változót. A d) kanonikus, de diszjunktív.}
+\end{megoldas}
+\end{feladat}

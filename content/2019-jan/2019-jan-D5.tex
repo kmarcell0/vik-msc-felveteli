@@ -1,0 +1,42 @@
+% META {"id":"2019-jan-D5","section":"logfv","answer":"1. a, 2. a","key":"ok"}
+\begin{feladat}{2019-jan}{Digitális technika 5.}{2}
+Adott az $F(A,B,C)=(A+B)(A+C)$ logikai függvény.
+
+\resz{1} Jelölje meg, hogy melyik a függvény mintermindexes alakja!
+\begin{tasks}(2)
+\task $F=\Sigma^3(3,4,5,6,7)$
+\task $F=\Pi^3(3,4,5,6,7)$
+\task $F=\Sigma^3[(3,6,7)+(4,5)]$
+\task $F=\Pi^3[(3,6,7)+(4,5)]$
+\end{tasks}
+\resz{2} Jelölje meg, hogy melyik a függvény legegyszerűbb kétszintű konjunktív algebrai alakja!
+\begin{tasks}(1)
+\task $F=(A+B+C)(A+B+\overline{C})(A+\overline{B}+C)$
+\task $F=A(B+C)$
+\task $F=ABC+AB\overline{C}+A\overline{B}C+A\overline{B}\,\overline{C}+\overline{A}BC$
+\task $F=(A+\overline{B}+C)(A+\overline{B}+\overline{C})(\overline{A}+B+C)$
+\end{tasks}
+\begin{megoldas}{1. a), 2. a)}
+\lepes{Hol 1 a függvény?} Beszorozva $(A+B)(A+C)=A+BC$, mert $AA=A$, és $A$ elnyeli az $AB$ és $AC$ tagot. Tehát $F=1$, ha $A=1$, vagy ha $B$ és $C$ egyszerre 1. $A$ a legnagyobb helyiérték ($2^2$):
+\begin{center}
+\begin{igazsagtabla}{l|cccccccc}
+sorszám & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+$ABC$ & 000 & 001 & 010 & 011 & 100 & 101 & 110 & 111\\\hline
+$F$ & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 1
+\end{igazsagtabla}
+\end{center}
+\resz{1} A mintermindexes alak azoknak a helyeknek a sorszámait sorolja fel, ahol a függvény 1. A szorzatok (mintermek) összegét $\Sigma$ jelöli, a felső 3-as a változók száma. Így $F=\Sigma^3(3,4,5,6,7)$, ez az \textbf{a)} válasz.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item A b) és a d) $\Pi$ jele szorzatot jelent, az maxtermekhez tartozik, nem mintermekhez.
+\item A c)-ben a külön zárójelbe tett $(4,5)$ a közömbös helyeket jelöli. Itt $F$ minden kombinációra meg van adva, a 4 és az 5 helyen biztosan 1, tehát nincs közömbös hely.
+\end{itemize}
+\resz{2} A konjunktív alak összegek szorzata. Két feltételt kell megnézni: ilyen alakú-e a kifejezés, és ugyanazt a függvényt adja-e.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) Összegek szorzata, és a nullái 000, 001, 010, ahogy a táblában. \textbf{Ez a jó válasz.}
+\item b) Összegek szorzata, de másik függvény: például $ABC=011$-nél 0-t ad, pedig ott $F=1$.
+\item c) Ugyanez a függvény, de szorzatok összege, tehát diszjunktív alak.
+\item d) Összegek szorzata, de a nullái 010, 011 és 100, tehát másik függvény.
+\end{itemize}
+\csapda{A valóban legegyszerűbb kétszintű konjunktív alak maga a megadott $(A+B)(A+C)$, de ez nincs a válaszok között. (A megoldókulcs már így pontosítja a kérdést: „az alábbiak közül melyik”.) Az a) ennek a kanonikus, hosszabb változata: a négy lehetőség közül csak ez konjunktív és helyes egyszerre. A b) azért csábító, mert rövid.}
+\end{megoldas}
+\end{feladat}

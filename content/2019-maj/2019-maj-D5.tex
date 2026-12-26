@@ -1,0 +1,38 @@
+% META {"id":"2019-maj-D5","section":"logfv","answer":"1. b, 2. a","key":"ok"}
+\begin{feladat}{2019-maj}{Digitális technika 5.}{2}
+Egy háromváltozós függvény legegyszerűbb diszjunktív algebrai alakja $F(A,B,C)=AB$.
+
+\resz{1} Jelölje meg, hogy melyik a függvény konjunktív kanonikus algebrai alakja!
+\begin{tasks}(1)
+\task $F=ABC+AB\overline{C}$
+\task $F=(A+B+C)(A+B+\overline{C})(A+\overline{B}+\overline{C})(A+\overline{B}+C)(\overline{A}+B+C)(\overline{A}+B+\overline{C})$
+\task $\overline{A}+B$
+\task $(A+B)(\overline{A}+B)(\overline{A}+\overline{C})(\overline{A}+\overline{B})$
+\end{tasks}
+\resz{2} Jelölje meg, hogy melyik a függvény diszjunktív kanonikus algebrai alakja!
+\begin{tasks}(1)
+\task $F=ABC+AB\overline{C}$
+\task $F=(A+B+C)(A+B+\overline{C})(A+\overline{B}+\overline{C})(A+\overline{B}+C)(\overline{A}+B+C)(\overline{A}+B+\overline{C})$
+\task $A\cdot B$
+\task $(A+B)(\overline{A}+B)(\overline{A}+\overline{C})(\overline{A}+\overline{B})$
+\end{tasks}
+\begin{megoldas}{1. b), 2. a)}
+\lepes{A két fogalom.} \emph{Konjunktív} alak: összegek szorzata. \emph{Diszjunktív} alak: szorzatok összege. \emph{Kanonikus} akkor, ha minden tényezőben, illetve minden tagban az összes változó szerepel, egyenesen vagy negálva. A függvény háromváltozós, ezért $C$-nek is szerepelnie kell, pedig az $AB$ alakban nem látszik.
+
+\lepes{Hol 0 és hol 1 a függvény?} $F=1$, ha $A=1$ és $B=1$, a $C$ értéke mindegy:
+\begin{center}
+\begin{igazsagtabla}{l|cccccccc}
+$ABC$ & 000 & 001 & 010 & 011 & 100 & 101 & 110 & 111\\\hline
+$F$ & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1
+\end{igazsagtabla}
+\end{center}
+\resz{1} A konjunktív kanonikus alakban minden 0-hoz egy olyan összeg tartozik, amely csak ott 0: ahol a változó 0, ott egyenesen, ahol 1, ott negálva írjuk. Hat nulla van, tehát hat zárójel kell:
+\[ F=\underbrace{(A+B+C)}_{000}\underbrace{(A+B+\overline{C})}_{001}\underbrace{(A+\overline{B}+\overline{C})}_{011}\underbrace{(A+\overline{B}+C)}_{010}\underbrace{(\overline{A}+B+C)}_{100}\underbrace{(\overline{A}+B+\overline{C})}_{101}. \]
+Ez a \textbf{b)} válasz.
+
+\resz{2} A diszjunktív kanonikus alakban minden 1-hez egy szorzat tartozik. Ugyanezt adja, ha a hiányzó $C$-t az $1=C+\overline{C}$ szorzótényezővel pótoljuk:
+\[ F=AB=AB(C+\overline{C})=ABC+AB\overline{C}. \]
+Ez az \textbf{a)} válasz.
+\csapda{A második kérdés c) válasza, az $A\cdot B$ helyes és a legegyszerűbb, de nem kanonikus, mert hiányzik belőle $C$. Az első kérdés c) válasza ($\overline{A}+B$) és a d) nem is ez a függvény: $ABC=110$-nál a d) utolsó tényezője, az $(\overline{A}+\overline{B})$ 0, pedig ott $F=1$. Az $\overline{A}+B$ pedig $000$-nál 1-et ad.}
+\end{megoldas}
+\end{feladat}
