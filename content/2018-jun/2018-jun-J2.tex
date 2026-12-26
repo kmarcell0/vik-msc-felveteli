@@ -1,0 +1,33 @@
+% META {"id":"2018-jun-J2","section":"fourier","answer":"1. c, 2. e","key":"ok"}
+\begin{feladat}{2018-jun}{Jelek és rendszerek 2.}{2}
+Határozza meg az $f(t)=\varepsilon(t)4t\,\mathrm{e}^{-\alpha t}$ ($\alpha=\qty{6}{ms^{-1}}$) jel Fourier-transzformáltját!
+\begin{tasks}(5)
+\task $\dfrac{4}{\omega^2+6}$
+\task $\dfrac{6}{\omega^2+4}$
+\task $\dfrac{4}{(\mathrm{j}\omega+6)^2}$
+\task $\dfrac{6}{(\mathrm{j}\omega+4)^2}$
+\task $\dfrac{4}{\mathrm{j}\omega+6}\mathrm{e}^{-2\mathrm{j}}$
+\end{tasks}
+Számítsa ki a fenti jel sávszélességét, feltéve, hogy a spektrum elhanyagolható, ha az amplitúdóspektrum kisebb a maximumának \qty{2}{\percent}-ánál!
+\begin{tasks}(5)
+\task \qty{42}{rad/s}\task \qty{0,42}{Mrad/s}\task \qty{28}{krad/s}\task \qty{17,32}{rad/s}\task \qty{42}{krad/s}
+\end{tasks}
+\begin{megoldas}{1. c), 2. e)}
+\begin{jelolesek}
+$F(\mathrm{j}\omega)$ & a jel spektruma, $|F(\mathrm{j}\omega)|$ az amplitúdóspektruma & \\
+$\omega_{\mathrm{s}}$ & sávszélesség: e fölött az amplitúdóspektrum elhanyagolható & $[\unit{krad/s}]$
+\end{jelolesek}
+\lepes{1. Fourier-transzformált.} A jel belépő és lecsengő, ezért a spektruma a Laplace-transzformáltból $s=\mathrm{j}\omega$ helyettesítéssel adódik. A $4t$ transzformáltja $4/s^2$, az $\mathrm{e}^{-\alpha t}$ szorzó pedig $s$-et $s+\alpha$-ra cseréli:
+\[ F(s)=\frac{4}{(s+\alpha)^2}\;\Rightarrow\; F(\mathrm{j}\omega)=\frac{4}{(\mathrm{j}\omega+6)^2}. \]
+Mivel $\alpha$ egysége $\unit{1/ms}$, itt $\omega$ egysége $\unit{rad/ms}=\unit{krad/s}$.
+
+\lepes{2. Amplitúdóspektrum.} Egy komplex szám négyzetének abszolút értéke az abszolút érték négyzete, ezért eltűnik a gyök:
+\[ |F(\mathrm{j}\omega)|=\frac{4}{|\mathrm{j}\omega+6|^2}=\frac{4}{\omega^2+6^2}. \]
+A legnagyobb értékét $\omega=0$-nál veszi fel: $|F|_{\max}=4/36$.
+
+\lepes{3. Sávszélesség.} Azt a körfrekvenciát keressük, ahol a spektrum a maximum \qty{2}{\percent}-ára, azaz ötvenedére csökken:
+\[ \frac{4}{\omega_{\mathrm{s}}^2+36}=\frac{1}{50}\cdot\frac{4}{36}\;\Rightarrow\;\omega_{\mathrm{s}}^2+36=50\cdot36\;\Rightarrow\;\omega_{\mathrm{s}}=\sqrt{49\cdot36}=7\cdot6=42. \]
+Az egység \unit{krad/s}, tehát $\omega_{\mathrm{s}}=\qty{42}{krad/s}$.
+\csapda{A \qty{42}{rad/s} (a) válasz) csak a mértékegységet téveszti el: $\alpha$ nem $\unit{1/s}$-ban, hanem $\unit{1/ms}$-ban adott. A \qty{28}{krad/s} (c) válasz) akkor jön ki, ha a 4-es szorzót és a 6-os kitevőt felcseréljük, mert $7\cdot4=28$.}
+\end{megoldas}
+\end{feladat}

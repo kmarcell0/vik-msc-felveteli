@@ -1,0 +1,23 @@
+% META {"id":"2019-jan-J6","section":"fourier","answer":"b","key":"ok"}
+\begin{feladat}{2019-jan}{Jelek és rendszerek 6.}{1}
+Adja meg az $f(t)=8\varepsilon(t)\mathrm{e}^{-4t}$ ($[t]=\unit{ms}$) jel sávszélességét, ha az amplitúdóspektrumban a maximum \qty{1}{\percent}-ánál kisebb összetevőket elhanyagoljuk!
+\begin{tasks}(5)
+\task \qty{2,513}{krad/s}\task \qty{0,4}{Mrad/s}\task \qty{2,513}{Mrad/s}\task \qty{0,4}{krad/s}\task \qty{4}{Mrad/s}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$F(\mathrm{j}\omega)$ & a jel spektruma, $|F(\mathrm{j}\omega)|$ az amplitúdóspektruma & \\
+$\omega_{\mathrm{s}}$ & sávszélesség: e fölött az amplitúdóspektrum elhanyagolható & $[\unit{krad/s}]$
+\end{jelolesek}
+\lepes{1. Az egységek.} Az idő \unit{ms}-ban értendő, ezért a kitevőben a 4 egysége $\unit{1/ms}$, az $\omega$ egysége pedig $\unit{rad/ms}=\unit{krad/s}$.
+
+\lepes{2. Amplitúdóspektrum.} Az exponenciális belépő jel spektruma és annak abszolút értéke:
+\[ F(\mathrm{j}\omega)=\frac{8}{\mathrm{j}\omega+4},\qquad |F(\mathrm{j}\omega)|=\frac{8}{\sqrt{\omega^2+4^2}}. \]
+A nevező a frekvenciával nő, tehát a maximum $\omega=0$-nál van: $|F|_{\max}=8/4=2$.
+
+\lepes{3. Hol csökken a maximum \qty{1}{\percent}-ára?}
+\[ \frac{8}{\sqrt{\omega_{\mathrm{s}}^2+4^2}}=0{,}01\cdot2 \;\Rightarrow\; \sqrt{\omega_{\mathrm{s}}^2+4^2}=400 \;\Rightarrow\; \omega_{\mathrm{s}}=\sqrt{400^2-4^2}\approx400. \]
+Az egység \unit{krad/s}, vagyis $\omega_{\mathrm{s}}\approx\qty{400}{krad/s}=\qty{0,4}{Mrad/s}$. A 8-as szorzó nem számít, mert a maximumban is benne van.
+\csapda{A \qty{0,4}{krad/s} (d) válasz) akkor jön ki, ha elfelejtjük, hogy az idő \unit{ms}-ban van. A \qty{2,513}{Mrad/s} (c) válasz) a helyes érték $2\pi$-szerese: itt $\omega$ már körfrekvencia, nem kell $2\pi$-vel szorozni.}
+\end{megoldas}
+\end{feladat}

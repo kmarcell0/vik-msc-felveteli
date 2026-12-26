@@ -1,0 +1,31 @@
+% META {"id":"2015-maj-J3","section":"fourier","answer":"b","key":"ok"}
+\begin{feladat}{2015-maj}{Jelek és rendszerek 3.}{1}
+Az alábbiak közül melyik az $f(t)=2\cdot\varepsilon(t+3)-2\cdot\varepsilon(t-3)$ jel spektruma?
+\begin{tasks}(3)
+\task $2e^{-j3\omega}+2e^{j3\omega}$
+\task $12\,\dfrac{\sin3\omega}{3\omega}$
+\task $2\pi\delta(\omega-3)+2\pi\delta(\omega+3)$
+\task $6\left[\dfrac{\sin3\omega}{3\omega}\right]^2$
+\task* nem létezik, mert nem belépő a jel
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$\varepsilon(t)$ & egységugrás: $t<0$-ra 0, $t>0$-ra 1 & $[-]$\\
+$F(j\omega)$ & az $f(t)$ jel spektruma, azaz Fourier-transzformáltja & az $f$ egysége szorozva $[\unit{s}]$-mal
+\end{jelolesek}
+\lepes{1. Milyen ez a jel?} Az első tag $t=-3$-nál bekapcsol 2-t, a második $t=3$-nál kikapcsolja. A jel tehát egy négyszögimpulzus: $-3<t<3$ között 2, máshol 0.
+\begin{center}
+\begin{tengely}[xmin=-5,xmax=5.2,ymin=-0.3,ymax=2.8,xt={-3,3},egyseg=6mm,xcim=$t$,ycim={$f(t)$}]
+\draw[fo,line width=1.2pt] (-4.7,0) -- (-3,0) -- (-3,2) -- (3,2) -- (3,0) -- (4.7,0);
+\node[felirat,above left] at (0,2){2};
+\end{tengely}
+\end{center}
+\lepes{2. A spektrum a definícióból.} Az integrált csak ott kell venni, ahol a jel nem nulla:
+\[ F(j\omega)=\int_{-\infty}^{\infty}f(t)e^{-j\omega t}\,\mathrm{d}t=\int_{-3}^{3}2e^{-j\omega t}\,\mathrm{d}t=2\,\frac{e^{j3\omega}-e^{-j3\omega}}{j\omega}. \]
+Az Euler-képlet szerint $e^{j3\omega}-e^{-j3\omega}=2j\sin3\omega$, ezért
+\[ F(j\omega)=\frac{4\sin3\omega}{\omega}=12\,\frac{\sin3\omega}{3\omega}. \]
+\lepes{3. Ellenőrzés.} A spektrum értéke $\omega=0$-nál a jel alatti terület: $2\cdot6=12$. A b) kifejezés itt valóban 12, mert $\sin x/x\to1$, ha $x\to0$.
+
+\lepes{4. A többi válasz.} Az a) a $2\delta(t-3)+2\delta(t+3)$ jel, azaz két Dirac-impulzus spektruma. A c) a $2\cos3t$ jelé, amely végtelen hosszú. A d) egy háromszögimpulzusé, a négyszög spektrumában nincs négyzet. Az e) indoklása hamis: a Fourier-transzformációhoz nem kell belépő jel. Elég, ha a jel abszolút integrálható, és ez itt teljesül.
+\end{megoldas}
+\end{feladat}

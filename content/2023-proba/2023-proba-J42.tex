@@ -1,0 +1,26 @@
+% META {"id":"2023-proba-J42","section":"fourier","answer":"e","key":"ok"}
+\begin{feladat}{2023-proba}{Jelek és rendszerek, 42. kérdés}{1}
+Egy folytonos idejű, periodikus jel egyenösszetevője \qty{3}{V}, alapharmonikusának amplitúdója \qty{2}{V}, effektív értéke pedig \qty{4,359}{V}. Legfeljebb mekkora lehet a második harmonikus amplitúdója?
+\begin{tasks}(5)
+\task \qty{0,718}{V}
+\task \qty{0,359}{V}
+\task \qty{6,1}{V}
+\task \qty{4,8}{V}
+\task \qty{4,0}{V}
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$U_0$ & egyenösszetevő & $[\unit{V}]$\\
+$\hat U_k$ & a $k$-adik harmonikus amplitúdója (csúcsértéke) & $[\unit{V}]$\\
+$U_{\mathrm{eff}}$ & a teljes jel effektív értéke & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Az effektív érték az összetevőkből.} Különböző frekvenciájú összetevők effektív értékének a négyzete adódik össze (Parseval-tétel). Egy szinuszos összetevő effektív értéke $\hat U_k/\sqrt2$, a négyzete tehát $\hat U_k^2/2$:
+\[ U_{\mathrm{eff}}^2=U_0^2+\frac{\hat U_1^2}{2}+\frac{\hat U_2^2}{2}+\frac{\hat U_3^2}{2}+\dots \]
+\lepes{2. Mikor a legnagyobb a második harmonikus?} A bal oldal adott, a jobb oldalon minden tag nemnegatív. $\hat U_2$ akkor a legnagyobb, ha a többi felharmonikus mind nulla, azaz a teljes maradék rá jut:
+\[ \frac{\hat U_{2,\max}^2}{2}=U_{\mathrm{eff}}^2-U_0^2-\frac{\hat U_1^2}{2}=(\qty{4,359}{V})^2-(\qty{3}{V})^2-\frac{(\qty{2}{V})^2}{2}=(19-9-2)\,\unit{V^2}=\qty{8}{V^2}. \]
+\lepes{3. Az amplitúdó.}
+\[ \hat U_{2,\max}=\sqrt{2\cdot\qty{8}{V^2}}=\qty{4}{V}. \]
+A \qty{4,8}{V} (d) válasz) már túl sok: azzal az effektív érték legalább $\sqrt{9+2+4{,}8^2/2}\ \unit{V}=\qty{4,75}{V}$ lenne.
+\csapda{Az amplitúdó és az effektív érték nem ugyanaz. Ha a $\sqrt2$-es átváltás a végén kimarad, $\sqrt8\approx\qty{2,83}{V}$ jön ki, ez a második harmonikus effektív értéke.}
+\end{megoldas}
+\end{feladat}

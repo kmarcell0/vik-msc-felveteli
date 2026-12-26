@@ -1,0 +1,24 @@
+% META {"id":"2022-jan-J34","section":"fourier","answer":"e","key":"ok"}
+\begin{feladat}{2022-jan}{Jelek és rendszerek, 34. kérdés}{1}
+Határozza meg az $x(t)=\varepsilon(t-2)\,4\,\mathrm{e}^{-0{,}8t}$ folytonos idejű jel Fourier-transzformáltját.
+\begin{tasks}(5)
+\task $\dfrac{4}{\mathrm{j}\omega+0{,}8}\mathrm{e}^{+\mathrm{j}2\omega}$
+\task $\dfrac{0{,}808}{\mathrm{j}\omega+0{,}8}\mathrm{e}^{+\mathrm{j}2\omega}$
+\task $\dfrac{4}{\mathrm{j}\omega+0{,}8}$
+\task $\dfrac{4}{\mathrm{j}\omega+0{,}8}\mathrm{e}^{-\mathrm{j}2\omega}$
+\task $\dfrac{0{,}808}{\mathrm{j}\omega+0{,}8}\mathrm{e}^{-\mathrm{j}2\omega}$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$X(\mathrm{j}\omega)$ & az $x(t)$ jel spektruma (Fourier-transzformáltja) & 
+\end{jelolesek}
+\lepes{1. A jel átírása eltolt alakra.} Az eltolási tétel szerint az $f(t-2)$ jel spektruma $F(\mathrm{j}\omega)\,\mathrm{e}^{-\mathrm{j}2\omega}$. Ehhez a jelben mindenhol $(t-2)$-nek kell állnia. Az ugrásban már így van, az exponenciálisban viszont még nem, ezért a kitevőt felbontjuk: $t=(t-2)+2$.
+\[ x(t)=\varepsilon(t-2)\,4\,\mathrm{e}^{-0{,}8\cdot2}\,\mathrm{e}^{-0{,}8(t-2)}=0{,}808\;\varepsilon(t-2)\,\mathrm{e}^{-0{,}8(t-2)}, \]
+mert $4\,\mathrm{e}^{-1{,}6}=4\cdot0{,}2019\approx0{,}808$. Ez a jel értéke közvetlenül a $t=2$-beli bekapcsolás után.
+
+\lepes{2. Transzformálás.} Az eltolás nélküli $\varepsilon(t)\,\mathrm{e}^{-0{,}8t}$ jel spektruma $\dfrac{1}{\mathrm{j}\omega+0{,}8}$. A 2 egységnyi késleltetés $\mathrm{e}^{-\mathrm{j}2\omega}$ szorzót ad:
+\[ X(\mathrm{j}\omega)=\frac{0{,}808}{\mathrm{j}\omega+0{,}8}\,\mathrm{e}^{-\mathrm{j}2\omega}. \]
+\lepes{3. Ellenőrzés.} $\omega=0$-nál a spektrum a jel alatti terület: $\int_2^\infty4\mathrm{e}^{-0{,}8t}\,\mathrm{d}t=\dfrac{4\,\mathrm{e}^{-1{,}6}}{0{,}8}=1{,}01$, és $0{,}808/0{,}8=1{,}01$.
+\csapda{A d) válasz a $4\,\varepsilon(t-2)\,\mathrm{e}^{-0{,}8(t-2)}$ jelé. Ott az exponenciális is eltolódik, a feladatban viszont csak az ugrás van eltolva. A pozitív kitevő (a) és b) válasz) siettetést jelentene, nem késleltetést.}
+\end{megoldas}
+\end{feladat}

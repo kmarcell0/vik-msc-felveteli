@@ -1,0 +1,25 @@
+% META {"id":"2021-jan-J32","section":"fourier","answer":"a","key":"ok"}
+\begin{feladat}{2021-jan}{Jelek és rendszerek, 32. kérdés}{1}
+Egy folytonos idejű jel időfüggvénye: $x(t)=\varepsilon(t)\cos(3t)\exp(-0{,}2t)$. Adja meg a jel Fourier-transz\-for\-mált\-já\-nak (azaz spektrumának) értékét az $\omega=0$ körfrekvencián.
+\begin{tasks}(5)
+\task $0{,}02212$
+\task $0{,}01564$
+\task $0$
+\task $0{,}3319$
+\task $0{,}4692$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$X(s)$ & az $x(t)$ jel Laplace-transzformáltja & \\
+$X(\mathrm{j}\omega)$ & az $x(t)$ jel spektruma & 
+\end{jelolesek}
+\lepes{1. Út a spektrumhoz.} A jel belépő, és az $\exp(-0{,}2t)$ tényező miatt lecseng, tehát abszolút integrálható. Ilyenkor a spektrum a Laplace-transzformáltból $s=\mathrm{j}\omega$ helyettesítéssel adódik. Az $\omega=0$ körfrekvencia az $s=0$ pontot jelenti.
+
+\lepes{2. Laplace-transzformált.} A koszinuszé $\mathcal{L}\{\varepsilon(t)\cos3t\}=\dfrac{s}{s^2+3^2}$. Az $\exp(-0{,}2t)$ szorzó $s$ minden előfordulását $(s+0{,}2)$-re cseréli:
+\[ X(s)=\frac{s+0{,}2}{(s+0{,}2)^2+9}. \]
+\lepes{3. Behelyettesítés.}
+\[ X(\mathrm{j}0)=X(s)\big|_{s=0}=\frac{0{,}2}{0{,}2^2+9}=\frac{0{,}2}{9{,}04}\approx0{,}02212. \]
+Az eredmény szemléletesen a jel alatti előjeles terület, $\int_0^\infty x(t)\,\mathrm{d}t$. Azért kicsi, mert a pozitív és a negatív félhullámok nagyrészt kiejtik egymást. A csillapítás miatt azonban nem teljesen, ezért a 0 (c) válasz) hibás.
+\csapda{A $0{,}3319$ (d) válasz) a \emph{szinuszos} jelé: annak számlálójában $s+0{,}2$ helyett 3 áll, így $3/9{,}04=0{,}3319$.}
+\end{megoldas}
+\end{feladat}

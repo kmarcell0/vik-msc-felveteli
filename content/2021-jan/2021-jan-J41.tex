@@ -1,0 +1,35 @@
+% META {"id":"2021-jan-J41","section":"fourier","answer":"d","key":"ok"}
+\begin{feladat}{2021-jan}{Jelek és rendszerek, 41. kérdés}{1}
+Egy jel spektruma a következő:
+\[ X(j\omega)=\begin{cases}A\left(1-(\omega/\Omega)^2\right), & \text{ha } |\omega|\le\Omega,\\ 0, & \text{ha } |\omega|>\Omega.\end{cases} \]
+(Lásd az ábrát.) Adja meg a jel amplitúdóspektrum alapján értelmezett sávszélességét $\sigma=0{,}05$ választással, ha $A=2$ és $\Omega=11$.
+\begin{abra}
+\begin{tengely}[xmin=-2.7,xmax=2.8,ymin=-0.35,ymax=1.5,egyseg=11mm,yegyseg=20mm,xcim=$\omega$,ycim={$X(j\omega)$}]
+\draw[line width=1.2pt] (-2.1,0) -- plot[domain=-1:1,samples=61] (\x,{1-\x*\x}) -- (2.1,0);
+\node[below,felirat] at (-1,0){$-\Omega$};\node[below,felirat] at (1,0){$\Omega$};\node[below left,felirat] at (0,0){0};
+\node[above left,felirat] at (0,1){$A$};
+\end{tengely}
+\end{abra}
+\begin{tasks}(3)
+\task $0{,}5500$
+\task nem meghatározható
+\task $10{,}45$
+\task $10{,}72$
+\task $9{,}928$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$\sigma$ & küszöb: az amplitúdóspektrum maximumának ekkora hányada alatti összetevőket elhanyagoljuk & $[-]$\\
+$\omega_{\mathrm{s}}$ & a jel sávszélessége & \unit{rad/s}, ha az idő \unit{s}-ban van
+\end{jelolesek}
+\lepes{1. A sávszélesség fogalma.} Az $\omega_{\mathrm{s}}$ sávszélesség az a legkisebb körfrekvencia, amely fölött az amplitúdóspektrum már sehol sem nagyobb a maximum $\sigma$-szorosánál. Itt a maximum $\omega=0$-nál van, értéke $A$, a küszöb tehát $\sigma A=0{,}05\cdot2=0{,}1$.
+
+\lepes{2. Hol éri el a görbe a küszöböt?} A spektrum $\omega>0$-ra $\Omega$-ig folyamatosan csökken, ezért egyetlen metszéspont van:
+\[ A\left(1-\frac{\omega_{\mathrm{s}}^2}{\Omega^2}\right)=\sigma A \;\Rightarrow\; \frac{\omega_{\mathrm{s}}^2}{\Omega^2}=1-\sigma \;\Rightarrow\; \omega_{\mathrm{s}}=\Omega\sqrt{1-\sigma}. \]
+Az $A$ kiesik, az értéke nem számít.
+
+\lepes{3. Behelyettesítés.}
+\[ \omega_{\mathrm{s}}=11\cdot\sqrt{1-0{,}05}=11\cdot0{,}9747\approx10{,}72. \]
+\csapda{A $10{,}45=11\cdot0{,}95$ (c) válasz) akkor jön ki, ha elfelejtünk gyököt vonni. A $0{,}55=11\cdot0{,}05$ (a) válasz) az $\Omega$-t szorozza a küszöbbel, pedig a küszöb a spektrum \emph{magasságára} vonatkozik.}
+\end{megoldas}
+\end{feladat}

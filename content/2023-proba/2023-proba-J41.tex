@@ -1,0 +1,30 @@
+% META {"id":"2023-proba-J41","section":"fourier","answer":"e","key":"ok"}
+\begin{feladat}{2023-proba}{Jelek és rendszerek, 41. kérdés}{1}
+Az alábbiak közül melyik lehet egy folytonos idejű, valós, páros jel Fourier-transzformáltja? ($\omega$ jelöli a körfrekvenciát, $T$ pedig egy pozitív valós paraméter.)
+\begin{tasks}(5)
+\task $\dfrac{T}{1+j\omega T}$
+\task $\delta(\omega-1/T)$
+\task $\dfrac{jT}{1+(\omega T)^2}$
+\task $\dfrac{T\sin(\omega T)}{1+(\omega T)^2}$
+\task $T\cos(\omega T)$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$x(t)$ & a keresett valós, páros jel, $x(-t)=x(t)$ & \\
+$X(j\omega)$ & a jel spektruma & 
+\end{jelolesek}
+\lepes{1. Milyen lehet a spektrum?} Írjuk fel a definíciót, és az exponenciálist bontsuk koszinuszra és szinuszra:
+\[ X(j\omega)=\int_{-\infty}^{\infty}x(t)\cos(\omega t)\,\mathrm{d}t-j\int_{-\infty}^{\infty}x(t)\sin(\omega t)\,\mathrm{d}t. \]
+Páros $x(t)$ esetén a második integrál nulla, mert páros és páratlan függvény szorzata páratlan. Marad az első tag. Ez valós $x(t)$-re \emph{valós}, és $\omega$-nak \emph{páros} függvénye, mert $\cos(\omega t)=\cos(-\omega t)$. Valós, páros jel spektruma tehát valós és páros.
+
+\lepes{2. A válaszok ellenőrzése.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) Komplex értékű: ez a belépő $\varepsilon(t)e^{-t/T}$ jel spektruma, az pedig nem páros.
+\item b) Valós, de csak pozitív frekvencián van összetevője, ezért nem páros. Komplex jelhez tartozik: $\frac{1}{2\pi}e^{jt/T}$.
+\item c) Páros, de tisztán képzetes, ezért a hozzá tartozó időfüggvény is képzetes.
+\item d) Valós, de páratlan, mert a számlálója páratlan, a nevezője páros.
+\item e) Valós és páros, tehát megfelel.
+\end{itemize}
+\lepes{3. Melyik jelé az e)?} A koszinuszt két exponenciálisra bontva $T\cos(\omega T)=\frac T2\left(e^{j\omega T}+e^{-j\omega T}\right)$. Ez két Dirac-impulzus spektruma: $x(t)=\frac T2\left[\delta(t+T)+\delta(t-T)\right]$, ami valóban valós és páros.
+\end{megoldas}
+\end{feladat}

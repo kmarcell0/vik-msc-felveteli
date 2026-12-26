@@ -1,0 +1,29 @@
+% META {"id":"2016-maj-J8","section":"fourier","answer":"(i) e, (ii) d","key":"ok"}
+\begin{feladat}{2016-maj}{Jelek és rendszerek 8. (i)--(ii)}{2}
+Egy $R=\qty{2,2}{\ohm}$ értékű ellenálláson átfolyó áram Fourier-transzformáltja:
+\[ I(\mathrm{j}\omega)=\begin{cases}\qty{5}{mAs}, & |\omega|\le\qty{30}{rad/s}\\ 0, & |\omega|>\qty{30}{rad/s}\end{cases} \]
+\resz{i} Határozza meg az ellenálláson folyó áram értékét a $t=0$ pillanatban!
+\begin{tasks}(5)
+\task \qty{300}{mA}\task \qty{150}{mA}\task \qty{6,28}{mA}\task \qty{16,25}{mA}\task \qty{47,75}{mA}
+\end{tasks}
+\resz{ii} Határozza meg az ellenálláson disszipálódó összes energiát!
+\begin{tasks}(5)
+\task \qty{628}{\micro J}\task \qty{225,4}{\micro W}\task \qty{8,25}{mJ}\task \qty{525,2}{\micro J}\task \qty{200}{\micro W}
+\end{tasks}
+\begin{megoldas}{(i) e), (ii) d)}
+\begin{jelolesek}
+$i(t)$ & az ellenállás áramának időfüggvénye & $[\unit{A}]$\\
+$W$ & az ellenálláson hővé alakuló teljes energia & $[\unit{J}]$
+\end{jelolesek}
+\lepes{(i) Az időfüggvény a spektrumból.} Az inverz Fourier-transzformáció:
+\[ i(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}I(\mathrm{j}\omega)\,e^{\mathrm{j}\omega t}\,\mathrm{d}\omega. \]
+$t=0$-ban az exponenciális tényező 1, ezért az integrál egyszerűen a spektrum alatti terület. A spektrum egy \qty{5}{mAs} magas téglalap $\qty{-30}{rad/s}$ és $\qty{30}{rad/s}$ között, szélessége \qty{60}{rad/s}:
+\[ i(0)=\frac{1}{2\pi}\cdot\qty{5}{mAs}\cdot\qty{60}{rad/s}\approx\qty{47,75}{mA}. \]
+\lepes{(ii) Energia a spektrumból.} Az ellenállás pillanatnyi teljesítménye $R\,i^2(t)$, az összes energia ennek az időintegrálja. A Parseval-tétel szerint az integrál a frekvenciatartományban is kiszámítható, így nem kell $i(t)$-t meghatározni:
+\[ W=R\int_{-\infty}^{\infty}i^2(t)\,\mathrm{d}t=\frac{R}{2\pi}\int_{-\infty}^{\infty}|I(\mathrm{j}\omega)|^2\,\mathrm{d}\omega. \]
+A spektrum négyzete szintén téglalap, ezért
+\[ W=\frac{\qty{2,2}{\ohm}}{2\pi}\cdot(\qty{5e-3}{As})^2\cdot\qty{60}{rad/s}\approx\qty{5,252e-4}{J}=\qty{525,2}{\micro J}. \]
+A b) és az e) eleve kizárható, mert \unit{\micro W}-ban teljesítményt ad meg, nem energiát.
+\csapda{Az (i) kérdésben a \qty{300}{mA} (a) válasz) akkor jön ki, ha lemarad az $1/2\pi$ szorzó. A \qty{150}{mA} (b) válasz) úgy, ha a negatív frekvenciák is kimaradnak.}
+\end{megoldas}
+\end{feladat}

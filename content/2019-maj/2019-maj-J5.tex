@@ -1,0 +1,27 @@
+% META {"id":"2019-maj-J5","section":"fourier","answer":"b","key":"ok"}
+\begin{feladat}{2019-maj}{Jelek és rendszerek 5.}{1}
+Adja meg az $f(t)=8\varepsilon(t)e^{-4t}$ ($[t]=\unit{ms}$) jel sávszélességét, ha az amplitúdóspektrumban a maximális értéktől \qty{30}{dB}-lel kisebb összetevőket elhanyagoljuk!
+\begin{tasks}(5)
+\task \qty{126,4}{Mrad/s}\task \qty{126,4}{krad/s}\task \qty{126,4}{rad/s}\task \qty{239,9}{krad/s}\task \qty{239,9}{krad/s}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$F(j\omega)$ & a jel spektruma, $|F(j\omega)|$ az amplitúdóspektruma & \\
+$\omega_{\mathrm{s}}$ & sávszélesség: e fölött az amplitúdóspektrum elhanyagolható & $[\unit{krad/s}]$
+\end{jelolesek}
+\lepes{1. Az egységek.} Az idő \unit{ms}-ban értendő, ezért a kitevőben a 4 egysége $\unit{1/ms}$, az $\omega$ egysége pedig $\unit{rad/ms}=\unit{krad/s}$.
+
+\lepes{2. Mekkora arány a \qty{30}{dB}?} Az amplitúdók arányát $20\lg$-vel számítjuk decibelbe. A \qty{30}{dB}-es csökkenés tehát ennyiszeres osztást jelent:
+\[ 10^{30/20}=\sqrt{1000}\approx31{,}62. \]
+\lepes{3. Amplitúdóspektrum.}
+\[ F(j\omega)=\frac{8}{j\omega+4},\qquad |F(j\omega)|=\frac{8}{\sqrt{\omega^2+4^2}}. \]
+A nevező a frekvenciával nő, tehát a maximum $\omega=0$-nál van: $|F|_{\max}=8/4=2$.
+
+\lepes{4. Sávszélesség.} Azt a körfrekvenciát keressük, ahol a spektrum a maximum $\sqrt{1000}$-ed része:
+\[ \frac{8}{\sqrt{\omega_{\mathrm{s}}^2+4^2}}=\frac{2}{\sqrt{1000}} \;\Rightarrow\; \omega_{\mathrm{s}}^2+4^2=1000\cdot4^2 \;\Rightarrow\; \omega_{\mathrm{s}}=4\sqrt{999}\approx126{,}4. \]
+Az egység \unit{krad/s}, tehát $\omega_{\mathrm{s}}\approx\qty{126,4}{krad/s}$.
+
+(A d) és az e) válasz az eredeti feladatlapon is azonos.)
+\csapda{A \qty{126,4}{rad/s} (c) válasz) akkor jön ki, ha elfelejtjük, hogy az idő \unit{ms}-ban van. A másik gyakori hiba a $10\lg$ használata: az teljesítményre való, az amplitúdóspektrumra $20\lg$ kell.}
+\end{megoldas}
+\end{feladat}

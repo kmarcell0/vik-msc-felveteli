@@ -1,0 +1,27 @@
+% META {"id":"2017-jan-J8","section":"fourier","answer":"d","key":"ok"}
+\begin{feladat}{2017-jan}{Jelek és rendszerek 8.}{1}
+Adja meg az $f(t)=5\varepsilon(t)e^{-4t}$ ($[t]=\unit{ms}$) jel sávszélességét, ha az amplitúdóspektrumnak a maximum \qty{1}{\percent}-ánál kisebb összetevői elhanyagolhatóak!
+\begin{tasks}(3)
+\task $\omega_s=\qty{0,8}{Mrad/s}$
+\task $\omega_s=\qty{0,8}{krad/s}$
+\task $\omega_s=\qty{0,4}{krad/s}$
+\task $\omega_s=\qty{0,4}{Mrad/s}$
+\task $\omega_s=\qty{4}{krad/s}$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$F(j\omega)$ & a jel spektruma, $|F(j\omega)|$ az amplitúdóspektruma & \\
+$\omega_s$ & sávszélesség: e fölött az amplitúdóspektrum elhanyagolható & $[\unit{krad/s}]$
+\end{jelolesek}
+\lepes{1. Az egységek.} Az idő \unit{ms}-ban értendő, ezért az $e^{-4t}$ kitevőjében a 4 egysége $\unit{1/ms}$. Az $\omega t$ szorzat radián, így az $\omega$ egysége $\unit{rad/ms}=\unit{krad/s}$.
+
+\lepes{2. Amplitúdóspektrum.} Az exponenciális belépő jel spektruma és annak abszolút értéke:
+\[ F(j\omega)=\frac{5}{j\omega+4},\qquad |F(j\omega)|=\frac{5}{\sqrt{\omega^2+4^2}}. \]
+Ez a frekvenciával végig csökken, tehát $\omega=0$-nál a legnagyobb: $|F|_{\max}=5/4$.
+
+\lepes{3. Hol csökken a maximum \qty{1}{\percent}-ára?} Az 5-ös szorzó kiesik:
+\[ \frac{5}{\sqrt{\omega_s^2+4^2}}=0{,}01\cdot\frac54 \;\Rightarrow\; \sqrt{\omega_s^2+4^2}=100\cdot4=400 \;\Rightarrow\; \omega_s=\sqrt{400^2-4^2}\approx400. \]
+Az egység \unit{krad/s}, vagyis $\omega_s\approx\qty{400}{krad/s}=\qty{0,4}{Mrad/s}$.
+\csapda{A \qty{0,4}{krad/s} (c) válasz) akkor jön ki, ha a 400-at \unit{rad/s}-nak olvassuk, pedig az idő \unit{ms}-ban van. A \qty{4}{krad/s} (e) válasz) a \qty{3}{dB}-es határ: ott még a maximum $1/\sqrt2$-szerese, kb.\ \qty{71}{\percent}-a van meg.}
+\end{megoldas}
+\end{feladat}
