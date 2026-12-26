@@ -1,0 +1,26 @@
+% META {"id":"2019-maj-J8","section":"haromfazis","answer":"c","key":"ok"}
+\begin{feladat}{2019-maj}{Jelek és rendszerek 8.}{1}
+Egy \qty{50}{Hz}-es, $\qty{400}{V}_{\text{eff}}$ vonali feszültségű hálózatról táplált szimmetrikus, háromfázisú fogyasztó L1--N feszültségét és L1 áramát az oszcilloszkóp az alábbi ábra szerint jeleníti meg. Határozza meg a fogyasztó 1 éves (365 nap) folyamatos üzemeltetésének villamosenergia-költségét, ha az energia egységára: \qty{38}{\Ft/kWh}!
+\begin{abra}\includegraphics[width=.74\linewidth]{2019-maj-J8.png}\end{abra}
+\begin{tasks}(5)
+\task 433 eFt\task 500 eFt\task 1,3 MFt\task 1,5 MFt\task 3 MFt
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{f}},\ I_{\mathrm{f}}$ & fázisfeszültség és fázisáram effektív értéke & $[\unit{V}],\ [\unit{A}]$\\
+$\Delta t$ & az áram késése a feszültséghez képest & $[\unit{s}]$\\
+$T$ & periódusidő, \qty{50}{Hz}-en \qty{20}{ms} & $[\unit{s}]$\\
+$P_{\mathrm{3f}}$ & háromfázisú hatásos teljesítmény & $[\unit{W}]$\\
+$W$ & éves energiafogyasztás & $[\unit{kWh}]$
+\end{jelolesek}
+\lepes{1. Leolvasás az ábráról.} Az ábra \emph{csúcsértékeket} mutat, a teljesítményhez effektív érték kell, ezért $\sqrt2$-vel osztunk:
+\[ U_{\mathrm{f}}=\frac{\qty{326,6}{V}}{\sqrt2}\approx\qty{231}{V},\qquad I_{\mathrm{f}}=\frac{\qty{9,19}{A}}{\sqrt2}\approx\qty{6,5}{A}. \]
+Az áram $\Delta t=\qty{1,67}{ms}$-mal később megy át nullán, mint a feszültség. Egy teljes periódus $360^\circ$, így
+\[ \varphi=\frac{\Delta t}{T}\cdot 360^\circ=\frac{\qty{1,67}{ms}}{\qty{20}{ms}}\cdot 360^\circ\approx 30^\circ. \]
+\lepes{2. Teljesítmény.} Szimmetrikus fogyasztónál mindhárom fázis ugyanannyit vesz fel, ezért egy fázis teljesítményét hárommal szorozzuk:
+\[ P_{\mathrm{3f}}=3\,U_{\mathrm{f}}I_{\mathrm{f}}\cos\varphi=3\cdot\qty{231}{V}\cdot\qty{6,5}{A}\cdot\cos 30^\circ\approx\qty{3,9}{kW}. \]
+\lepes{3. Energia és költség.} Egy év $365\cdot 24=\qty{8760}{h}$:
+\[ W=\qty{3,9}{kW}\cdot\qty{8760}{h}\approx\qty{34160}{kWh},\qquad \text{költség}=\qty{34160}{kWh}\cdot\qty{38}{\Ft/kWh}\approx 1{,}3\ \text{MFt}. \]
+\csapda{A 433 eFt (a) akkor jön ki, ha csak egy fázissal számolunk, az 1,5 MFt (d) pedig akkor, ha kimarad a $\cos\varphi$.}
+\end{megoldas}
+\end{feladat}

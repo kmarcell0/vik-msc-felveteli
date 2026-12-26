@@ -1,0 +1,19 @@
+% META {"id":"2013-maj-MT1","section":"hibaszamitas","answer":"b","key":"wrong"}
+\begin{feladat}{2013-maj}{Méréstechnika 1.}{1}
+Egy impedanciamérés során a keresett kapacitás értéke így fejezhető ki: $C=\dfrac{\sin\varphi}{|Z|\,\omega}$. Az impedancia abszolút értéke és a körfrekvencia mérésének relatív hibája \qty{0,1}{\percent}, a fázismérés abszolút hibája $\Delta\varphi=\qty{0,01}{rad}$. Az impedancia fázisa $\varphi=\qty{1,46}{rad}$. Adja meg a kapacitás mérése relatív hibájának legvalószínűbb értékét!
+\begin{tasks}(4)
+\task \qty{0,1}{\percent}\task \qty{0,18}{\percent}\task \qty{0,3}{\percent}\task \qty{0,31}{\percent}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$\Delta C/C$ & a kapacitás relatív hibája & $[-]$ vagy $[\unit{\percent}]$\\
+$h_\varphi$ & a fázismérés hibájának hozzájárulása $\Delta C/C$-hez & $[-]$ vagy $[\unit{\percent}]$
+\end{jelolesek}
+\lepes{1. Az egyes hibák hatása.} $|Z|$ és $\omega$ szorzótényezőként, első hatványon szerepel a képletben, ezért relatív hibájuk egy az egyben jelenik meg: \qty{0,1}{\percent} és \qty{0,1}{\percent}. A fázis a szinuszon belül van, ott deriválni kell:
+\[ h_\varphi=\frac{1}{C}\,\frac{\partial C}{\partial\varphi}\,\Delta\varphi=\frac{\cos\varphi}{\sin\varphi}\,\Delta\varphi=\cot(\qty{1,46}{rad})\cdot\qty{0,01}{rad}=0{,}1113\cdot 0{,}01\approx\qty{0,11}{\percent}. \]
+\lepes{2. Összegzés.} A „legvalószínűbb” érték a valószínűségi (négyzetes) összegzést jelenti: a független hibák ritkán adódnak össze mind a legrosszabb irányban.
+\[ \frac{\Delta C}{C}=\sqrt{h_\varphi^2+\left(\frac{\Delta|Z|}{|Z|}\right)^{2}+\left(\frac{\Delta\omega}{\omega}\right)^{2}}=\sqrt{0{,}11^2+0{,}1^2+0{,}1^2}\;\unit{\percent}\approx\qty{0,18}{\percent}. \]
+\csapda{A sima összeadás ($0{,}11+0{,}1+0{,}1=\qty{0,31}{\percent}$, d) válasz) a legrosszabb eset, nem a legvalószínűbb.}
+\kulcshiba{A közzétett megoldókulcs c)-t jelöl. A számítás b)-t ad, és a VIK Wiki hibalistája is b)-re javítja.}
+\end{megoldas}
+\end{feladat}
