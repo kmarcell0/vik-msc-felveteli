@@ -40,7 +40,8 @@ A további, nem specifikált paraméterek alapértelmezés szerinti (extrém) é
 $U_{\mathrm{GS0}}$ & gate--source feszültség a munkapontban & $[\unit{V}]$\\
 $U_{\mathrm{G0}},U_{\mathrm{S0}},U_{\mathrm{D0}}$ & a gate, a source és a drain egyenszintje a földhöz képest & $[\unit{V}]$\\
 $P_{\mathrm{D}}$ & a tranzisztoron hővé alakuló teljesítmény & $[\unit{W}]$\\
-$g_{\mathrm{m}}$ & meredekség: a drain-áram változása egységnyi $u_{\mathrm{GS}}$ változásra & $[\unit{S}=\unit{A/V}]$
+$g_{\mathrm{m}}$ & meredekség: a drain-áram változása egységnyi $u_{\mathrm{GS}}$ változásra & $[\unit{S}=\unit{A/V}]$\\
+$\omega_{\mathrm{z}},\ \omega_{\mathrm{p}}$ & az átvitel zérusához és pólusához tartozó törésponti körfrekvencia & $[\unit{rad/s}]$
 \end{jelolesek}
 \lepes{(i) Először $U_{\mathrm{GS0}}$, abból $R_{\mathrm{S}}$.} A karakterisztika megmondja, mekkora gate--source feszültség kell a \qty{2}{mA}-hez:
 \[ \qty{2}{mA}=\qty{2}{mA}\left(\frac{U_{\mathrm{GS0}}-\qty{2}{V}}{\qty{2}{V}}\right)^2 \;\Rightarrow\; \frac{U_{\mathrm{GS0}}-\qty{2}{V}}{\qty{2}{V}}=1 \;\Rightarrow\; U_{\mathrm{GS0}}=\qty{4}{V}. \]
@@ -59,10 +60,10 @@ Mivel $U_{\mathrm{DS0}}=\qty{7}{V}>U_{\mathrm{GS0}}-U_{\mathrm{p}}=\qty{2}{V}$, 
 \begin{itemize}[nosep,leftmargin=1.4em]
 \item Nagyfrekvencián $C_{\mathrm{S}}$ rövidzár: az erősítés nagysága 7, mint az előbb.
 \item Kisfrekvencián $C_{\mathrm{S}}$ szakadás: $R_{\mathrm{S}}$ visszacsatol, ez csökkenti az erősítést, de nem nullára:
-\[ \left|\frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}\right|=\frac{g_{\mathrm{m}}R_D}{1+g_{\mathrm{m}}R_{\mathrm{S}}}=\frac{7}{1+\qty{2}{mS}\cdot\qty{3}{\kilo\ohm}}=1. \]
+\[ \left|\frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}\right|=\frac{g_{\mathrm{m}}R_{\mathrm{D}}}{1+g_{\mathrm{m}}R_{\mathrm{S}}}=\frac{7}{1+\qty{2}{mS}\cdot\qty{3}{\kilo\ohm}}=1. \]
 \end{itemize}
 Vízszintes szakasz, emelkedés, majd egy magasabb vízszintes szakasz: ez a \textbf{c)} ábra. A két töréspont:
 \[ \omega_{\mathrm{z}}=\frac{1}{R_{\mathrm{S}}C_{\mathrm{S}}}=\frac{1}{\qty{3}{\kilo\ohm}\cdot\qty{10}{\micro F}}\approx\qty{33}{rad/s},\qquad \omega_{\mathrm{p}}=(1+g_{\mathrm{m}}R_{\mathrm{S}})\,\omega_{\mathrm{z}}=7\,\omega_{\mathrm{z}}\approx\qty{233}{rad/s}. \]
-\csapda{Az e) ábra a sorba kötött csatolókondenzátoré: ott kisfrekvencián az erősítés nullára csökken. Itt a jel egyenáramon is átjut.}
+\csapda{Az e) ábra a sorba kötött csatolókondenzátoré: ott kisfrekvencián az erősítés nullára csökken. Itt a jel egyenáramon is átjut. Az a), a b) és a d) ábrán a frekvencia növelésével csökken az erősítés: ehhez a jelet a föld felé elvezető kapacitás kellene, de ilyen itt nincs.}
 \end{megoldas}
 \end{feladat}
