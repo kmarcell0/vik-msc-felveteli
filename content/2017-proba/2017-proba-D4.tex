@@ -1,0 +1,57 @@
+% META {"id":"2017-proba-D4","section":"hazard","answer":"funkcionális: igen, dinamikus: igen, lényeges: nem, statikus: igen","key":"ok"}
+\begin{feladat}{2017-proba}{Digitális technika 4.}{1}
+Jelölje meg, hogy a felsorolt hazárdok közül elméletileg melyek fordulhatnak elő és melyek nem az alábbi kombinációs hálózatban!
+\begin{abra}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\kapu{nor}{G1}{2,1}{2}\kapu[osztas=.55]{nor}{G2}{3.8,.725}{2}\kapu[osztas=.75]{nor}{G3}{5.6,.35}{2}
+\draw (0,1.2) node[left]{$A$} -- (G1-1) (0,.45) node[left]{$B$} -- (G2-2);
+\draw (.8,.45) |- (G1-2) (.8,.45) |- (G3-2);\pont{.8,.45}
+\draw (G1-o) -- (G2-1) (G2-o) -- (G3-1) (G3-o) -- +(.3,0) node[right]{$F$};
+\end{tikzpicture}
+\qquad\qquad
+\begin{igennem}
+\sor{Funkcionális hazárd}
+\sor{Dinamikus hazárd}
+\sor{Lényeges hazárd}
+\sor{Statikus hazárd}
+\end{igennem}
+\end{abra}
+\begin{megoldas}{funkcionális: igen, dinamikus: igen, lényeges: nem, statikus: igen}
+\begin{center}
+\begin{igennem}
+\sor[i]{Funkcionális hazárd}
+\sor[i]{Dinamikus hazárd}
+\sor[n]{Lényeges hazárd}
+\sor[i]{Statikus hazárd}
+\end{igennem}
+\end{center}
+\lepes{1. A függvény.} Legyen $g_1$ az első, $g_2$ a második kapu kimenete. A NOR kapu kimenete akkor 1, ha minden bemenete 0:
+\[ g_1=\overline{A+B}=\overline{A}\,\overline{B},\qquad g_2=\overline{g_1+B}=(A+B)\overline{B}=A\overline{B},\qquad F=\overline{g_2+B}=(\overline{A}+B)\overline{B}=\overline{A}\,\overline{B}. \]
+\lepes{2. Hány úton ér $B$ a kimenetre?} Három úton: közvetlenül az utolsó kapura, a második kapun át, illetve mindhárom kapun át. Az utak késleltetése eltérő, ezért $B$ egyetlen váltása három különböző időpontban érhet $F$-re.
+
+\lepes{3. Statikus és dinamikus hazárd.} Mindkettőnél \emph{egy} bemenet változik. Statikusnál a kimenetnek állandónak kellene maradnia, dinamikusnál egyszer kellene váltania. Legyen minden kapu késleltetése egy rácsköznyi, és váltson $B$ 1-ről 0-ra:
+\begin{center}
+\begin{idodiagram}[egyseg=4mm,racs={1,2,...,7}]
+\jelalak{$B$}{11000000}
+\jelalak{$g_1$}{00000000}
+\jelalak{$g_2$}{00011111}
+\jelalak[baj]{$F$}{00010000}
+\end{idodiagram}\qquad\qquad
+\begin{idodiagram}[egyseg=4mm,racs={1,2,...,7}]
+\jelalak{$B$}{11000000}
+\jelalak{$g_1$}{00011111}
+\jelalak{$g_2$}{00010000}
+\jelalak[baj]{$F$}{00010111}
+\end{idodiagram}
+\end{center}
+Bal oldalt $A=1$: $F=0$ volna végig, mégis megjelenik egy tüske, ez \textbf{statikus} hazárd. Jobb oldalt $A=0$: $F$-nek egyszer kellene $0\to1$-re váltania, de a $0\to1\to0\to1$ utat járja be, ez \textbf{dinamikus} hazárd.
+
+\lepes{4. Funkcionális hazárd.} Ez akkor lép fel, ha \emph{több} bemenet változik egyszerre. Váltson $AB$ a $01$-ből $10$-ba: mindkét helyen $F=0$. A két bemenet a valóságban nem pontosan egyszerre vált, és ha $B$ a gyorsabb, közben $AB=00$ lép fel, ahol $F=1$. A kimeneten tehát tüske lehet. \textbf{Igen.}
+
+\lepes{5. Lényeges hazárd.} Ez \emph{aszinkron sorrendi} hálózatban fordul elő: a bemenet változása egyes helyekre később ér, mint az általa okozott, visszacsatolt állapotváltozás. Itt nincs visszacsatolás és nincs állapot, ezért \textbf{nem} fordulhat elő.
+
+\csapda{A statikus hazárdot nem elég egyetlen $A$ értéknél keresni: $A=0$-nál csak a dinamikus, $A=1$-nél csak a statikus látszik.}
+
+\emph{Megjegyzés az ábrához.} Az eredeti rajz régi, félkör alakú kapujeleket használ. A bemenő vonalak a félkör belsejében is folytatódnak, ez a VAGY művelet jele, ezért a kapuk itt NOR kapuk. Ha NAND kapuknak olvasnánk őket, a négy válasz akkor is ugyanez lenne.
+\end{megoldas}
+\end{feladat}

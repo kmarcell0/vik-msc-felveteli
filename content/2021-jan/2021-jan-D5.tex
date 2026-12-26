@@ -1,0 +1,30 @@
+% META {"id":"2021-jan-D5","section":"hazard","answer":"d","key":"ok"}
+\begin{feladat}{2021-jan}{Digitális technika, 5. kérdés}{1}
+Egy háromváltozós logikai függvényt az alábbi algebrai alakkal valósítottak meg:
+\[ F(A,B,C)=B\cdot C+\overline{A}\cdot\overline{B} \]
+Jelölje meg, hogy mely bemeneti kombinációváltozásnál léphet fel ebben a hálózatban statikus hazárd!
+\begin{tasks}(4)
+\task $ABC$: $010\to011$
+\task $ABC$: $000\to011$
+\task $ABC$: $000\to001$
+\task $ABC$: $001\to011$
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. A statikus hazárd.} \emph{Egy} bemenet változik, a kimenetnek állandónak kellene maradnia, mégis rövid időre átbillenhet. Két szorzat összegénél ($F=1$) ez akkor lehetséges, ha a változás előtt csak az egyik, utána csak a másik szorzat értéke 1: ha az egyik előbb szűnik meg, mint ahogy a másik megjelenik, a kimenet egy pillanatra 0.
+
+\lepes{2. A függvény Karnaugh-táblán.} A sorok $A=0,\,1$, az oszlopok $BC=00,\,01,\,11,\,10$. A kék hurok a $BC$, a zöld az $\overline{A}\,\overline{B}$ szorzat:
+\begin{center}
+\kmapx[cella=8mm,sor=2,fent={B/3/4},lent={C/2/3},bal={A/2/2},jobb={},rajz={\hurok{1-2}{3}\hurok[jo]{1}{1-2}\draw[{Stealth}-{Stealth},baj,line width=1pt] (1.45,-.8) -- (2.55,-.8);}]{F}{1,1,1,0,0,0,1,0}
+\end{center}
+Hazárd ott van, ahol két szomszédos 1-est nem fed közös hurok. Itt egyetlen ilyen pár van: $ABC=001$ és $011$ (piros nyíl).
+
+\lepes{3. A válaszok sorban.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) $010\to011$: $F$ 0-ról 1-re vált, tehát nem kell állandónak maradnia. Nem statikus hazárd.
+\item b) $000\to011$: $F$ mindkét helyen 1, de két bemenet változik. Ha $B$ a gyorsabb, közben $010$ lép fel, ahol $F=0$. Ez \emph{funkcionális} hazárd.
+\item c) $000\to001$: csak $C$ változik, és $\overline{A}\,\overline{B}=1$ végig. A kimenetet ugyanaz a szorzat tartja 1-en, nincs hazárd.
+\item d) $001\to011$: csak $B$ változik. Előtte csak $\overline{A}\,\overline{B}=1$, utána csak $BC=1$. Ez \textbf{statikus hazárd}.
+\end{itemize}
+\csapda{A b) válasznál is lehet tüske a kimeneten, és $F$ ott is $1\to1$. A különbség az, hogy ott két bemenet változik, ezért az funkcionális hazárd, amelyet a hálózat bővítése nem szüntet meg. A d) hazárdja viszont megszűnik, ha hozzáadjuk a két cellát közösen fedő $\overline{A}C$ szorzatot.}
+\end{megoldas}
+\end{feladat}

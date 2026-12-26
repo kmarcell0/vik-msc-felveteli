@@ -1,0 +1,53 @@
+% META {"id":"2018-jun-D4","section":"hazard","answer":"funkcionális: igen, dinamikus: igen, lényeges: nem, rendszer: nem","key":"ok"}
+\begin{feladat}{2018-jun}{Digitális technika 4.}{1}
+Jelölje meg, hogy a felsorolt hazárdok közül elméletileg melyek fordulhatnak elő, és melyek nem az alábbi kombinációs hálózatban!
+\begin{abra}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\kapu{nand}{G1}{1.8,1}{2}\kapu{nand}{G2}{3.6,.8}{2}\kapu{and}{G3}{5.4,.6}{2}
+\draw (0,1.2) node[left]{$A$} -- (G1-1) (0,.8) node[left]{$B$} -- (G1-2);
+\draw (G1-o) -- (G2-1) (G2-o) -- (G3-1) (G3-o) -- +(.3,0) node[right]{$F$};
+\draw (.5,.8) -- (.5,0) -| (4.5,.4) -- (G3-2) (2.7,0) |- (G2-2);
+\pont{.5,.8}\pont{2.7,0}
+\end{tikzpicture}
+\qquad\qquad
+\begin{igennem}
+\sor{Funkcionális hazárd}
+\sor{Dinamikus hazárd}
+\sor{Lényeges hazárd}
+\sor{Rendszer hazárd}
+\end{igennem}
+\end{abra}
+\begin{megoldas}{funkcionális: igen, dinamikus: igen, lényeges: nem, rendszer: nem}
+\begin{center}
+\begin{igennem}
+\sor[i]{Funkcionális hazárd}
+\sor[i]{Dinamikus hazárd}
+\sor[n]{Lényeges hazárd}
+\sor[n]{Rendszer hazárd}
+\end{igennem}
+\end{center}
+\lepes{1. A függvény.} Legyen $g_1$ az első, $g_2$ a második NAND kapu kimenete:
+\[ g_1=\overline{AB},\qquad g_2=\overline{g_1B}=AB+\overline{B}=A+\overline{B},\qquad F=g_2B=AB. \]
+\lepes{2. Dinamikus hazárd.} \emph{Egy} bemenet változik, a kimenetnek egyszer kellene váltania, de legalább háromszor vált. Ehhez a jelnek legalább három, eltérő késleltetésű úton kell a kimenetre érnie. $B$ éppen három úton jut el oda: közvetlenül az ÉS kapura, a második kapun át, illetve mindhárom kapun át. Legyen $A=1$, minden kapu késleltetése egy rácsköznyi, és váltson $B$ 0-ról 1-re:
+\begin{center}
+\begin{idodiagram}[egyseg=4mm,racs={1,2,...,7}]
+\jelalak{$B$}{00111111}
+\jelalak{$g_1$}{11100000}
+\jelalak{$g_2$}{11101111}
+\jelalak[baj]{$F$}{00010111}
+\end{idodiagram}
+\end{center}
+$F$-nek $0\to1$ váltást kellene adnia, de a $0\to1\to0\to1$ utat járja be. \textbf{Igen.}
+
+\lepes{3. Funkcionális hazárd.} \emph{Több} bemenet változik egyszerre. Váltson $AB$ a $01$-ből $10$-ba: mindkét helyen $F=0$. A két bemenet a valóságban nem pontosan egyszerre vált, és ha $A$ a gyorsabb, közben $AB=11$ lép fel, ahol $F=1$. A kimeneten tüske lehet. \textbf{Igen.}
+
+\lepes{4. Lényeges és rendszerhazárd.} Mindkettő \emph{sorrendi} hálózat hibája, mert tárolt állapot kell hozzájuk:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item lényeges hazárd (aszinkron hálózat): a bemenet változása egyes helyekre később ér, mint az általa okozott állapotváltozás;
+\item rendszerhazárd (szinkron hálózat): az órajel nem egyszerre ér a flip-flopokhoz, így az egyik már a másik új állapotát veheti figyelembe.
+\end{itemize}
+Itt nincs visszacsatolás, flip-flop vagy órajel, ezért egyik sem fordulhat elő. \textbf{Nem} és \textbf{nem.}
+
+\csapda{A függvény egyszerű, $F=AB$, egyetlen ÉS kapuval egyetlen bemenet váltásakor hazárd nélkül megvalósítható lenne. A dinamikus hazárd nem a függvényből, hanem a felépítésből következik, a funkcionális viszont a függvényből, ezért az az egykapus változatnál is megmaradna.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,47 @@
+% META {"id":"2020-jan-D4","section":"hazard","answer":"000→001: nem, 000→010: igen, 000→011: nem, 100→110: igen","key":"ok"}
+\begin{feladat}{2020-jan}{Digitális technika 4.}{1}
+Egy háromváltozós logikai függvény algebrai alakja: $F(A,B,C)=\overline{B}\cdot(A+B)\cdot(B+C)$. A függvényt kizárólag NOR kapukkal valósítjuk meg. Jelölje meg, hogy a megadott bemeneti kombináció változások közül melyek esetében léphet fel statikus hazárd a hálózatban, és melyek esetében nem!
+\begin{center}
+\begin{igennem}
+\sor{$ABC$:\quad $000\to001$}
+\sor{$ABC$:\quad $000\to010$}
+\sor{$ABC$:\quad $000\to011$}
+\sor{$ABC$:\quad $100\to110$}
+\end{igennem}
+\end{center}
+\begin{megoldas}{nem, igen, nem, igen}
+\begin{center}
+\begin{igennem}
+\sor[n]{$ABC$:\quad $000\to001$}
+\sor[i]{$ABC$:\quad $000\to010$}
+\sor[n]{$ABC$:\quad $000\to011$}
+\sor[i]{$ABC$:\quad $100\to110$}
+\end{igennem}
+\end{center}
+\lepes{1. A NOR kapus hálózat.} Kétszeres negálással és a De~Morgan-szabállyal:
+\[ F=\overline{\overline{\,\overline{B}\,(A+B)(B+C)\,}}=\overline{\,B+\overline{A+B}+\overline{B+C}\,}. \]
+Két NOR kapu előállítja a $g_1=\overline{A+B}$ és a $g_2=\overline{B+C}$ jelet, a harmadik ezeket és közvetlenül $B$-t fogadja:
+\begin{center}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\kapu{nor}{G1}{2,1.4}{2}\kapu{nor}{G2}{2,-.2}{2}\kapu{nor}{G3}{4.4,.6}{3}
+\draw (0,1.6) node[left]{$A$} -- (G1-1) (0,.6) node[left]{$B$} -- (G3-2) (0,-.4) node[left]{$C$} -- (G2-2);
+\draw (.8,.6) |- (G1-2) (.8,.6) |- (G2-1);\pont{.8,.6}
+\draw (G1-o) -| (3.3,1) -- (G3-1) (G2-o) -| (3.3,.2) -- (G3-3) (G3-o) -- +(.3,0) node[right]{$F$};
+\node[above,felirat] at (2.95,1.4){$g_1$};\node[below,felirat] at (2.95,-.2){$g_2$};
+\end{tikzpicture}\qquad\qquad
+\kmaph[\hurok{1-2}{3-4}\hurok[jo]{1}{1-2}\hurok[baj]{1-2}{4-1}]{F}{0,0,0,0,0,1,0,0}
+\end{center}
+\lepes{2. Mi tartja 0-n a kimenetet?} A NOR kapu kimenete 0, ha \emph{legalább egy} bemenete 1. A három bemenet a Karnaugh-tábla egy-egy 0-s hurkának felel meg: $B=1$ (kék), $g_1=1$, ha $A=B=0$ (zöld), $g_2=1$, ha $B=C=0$ (piros). $F$ csak $ABC=101$-nél 1.
+
+\lepes{3. A statikus hazárd feltétele.} \emph{Egy} bemenet változik, a kimenet előtte és utána azonos. Ha a két szomszédos cellát \emph{közös} hurok fedi, akkor a kimeneti kapu egyik bemenete végig 1, a kimenet biztosan 0 marad. Ha nincs közös hurok, a 0-t az egyik kapu „átadja” a másiknak. Ha közben a kimeneti kapu minden bemenete egy pillanatra 0, akkor $F$-en tüske jelenik meg.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $000\to001$: csak $C$ változik. $A=B=0$ miatt $g_1=1$ végig. \textbf{Nem.}
+\item $000\to010$: csak $B$ változik. Előtte $g_1=g_2=1$, utána csak a közvetlen $B=1$ tartja a 0-t, közös hurok nincs. \textbf{Igen.}
+\item $000\to011$: két bemenet változik egyszerre, a statikus hazárd viszont \emph{egyetlen} bemenet változására értelmezett fogalom. \textbf{Nem.}
+\item $100\to110$: csak $B$ változik. $A=1$ miatt $g_1=0$. Előtte $g_2=1$, utána $B=1$ tartja a 0-t, közös hurok nincs. \textbf{Igen.}
+\end{itemize}
+\csapda{A $000\to011$ változásnál is $F=0$ a két végponton, ezért könnyű „igen”-t jelölni. Ha több bemenet változik, a funkcionális hazárdot kell vizsgálni. Az sem áll fenn, mert $A=0$ mellett $F$ mindenhol 0.}
+
+\emph{Megjegyzés.} A hazárd csak lehetőség. $B$ $0\to1$ váltásakor a tüske csak akkor látszik, ha a közvetlen $B$ vezeték lassabb a kapun átvezető útnál. Az ellenkező irányban ($B$: $1\to0$) már egyforma kapuknál is megjelenik. A késleltetéseket nem ismerjük, ezért mindkét irányt hazárdosnak tekintjük.
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,30 @@
+% META {"id":"2023-proba-D9","section":"hazard","answer":"b","key":"ok"}
+\begin{feladat}{2023-proba}{Digitális technika, 9. kérdés}{1}
+Egy négyváltozós logikai függvény algebrai alakja a következő: $F(A,B,C,D)=AB+\overline{A}CD$.
+
+Jelölje meg, hogy a megadott bemeneti kombináció változások közül melyek hatására léphet fel statikus hazárd az $F$ kimeneten! (Több válasz is jelölhető.)
+\begin{tasks}(4)
+\task $0000\to1000$
+\task $1111\to0111$
+\task $0011\to1011$
+\task $1100\to1110$
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. A statikus hazárd.} \emph{Egy} bemenet változik, a kimenetnek állandónak kellene maradnia, mégis rövid időre átbillenhet. Szorzatok összegénél ez akkor lehetséges, ha $F=1$, és a változás előtt csak az egyik, utána csak a másik szorzat értéke 1.
+
+\lepes{2. A függvény Karnaugh-táblán.} A sorok $AB=00,\,01,\,11,\,10$, az oszlopok $CD=00,\,01,\,11,\,10$. A kék hurok az $AB$, a zöld az $\overline{A}CD$ szorzat:
+\begin{center}
+\kmapx[cella=8mm,rajz={\hurok{3}{1-4}\hurok[jo]{1-2}{3}\draw[{Stealth}-{Stealth},baj,line width=1pt] (2.8,-2.55) -- (2.8,-1.45);}]{F}{0,0,1,0,0,0,1,0,1,1,1,1,0,0,0,0}
+\end{center}
+Hazárd ott van, ahol két szomszédos 1-est nem fed közös hurok. Itt egyetlen ilyen pár van: $ABCD=1111$ és $0111$ (piros nyíl).
+
+\lepes{3. A válaszok sorban.} Mind a négy esetben egy bemenet változik.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) $0000\to1000$: $F=0$ mindkét helyen. $B=0$ miatt $AB=0$, $C=D=0$ miatt $\overline{A}CD=0$ végig, így nincs mitől átbillennie.
+\item b) $1111\to0111$: $F=1$ mindkét helyen. Előtte csak $AB=1$, utána csak $\overline{A}CD=1$. Az $\overline{A}$ jelet egy inverter állítja elő, ezért később vált, mint $A$: az első szorzat már 0, a második még nem 1. $F$ egy pillanatra 0. \textbf{Statikus hazárd.}
+\item c) $0011\to1011$: $F$ 1-ről 0-ra vált, tehát nem kell állandónak maradnia. Nem statikus hazárd.
+\item d) $1100\to1110$: csak $C$ változik, és $AB=1$ végig. Ugyanaz a szorzat tartja 1-en a kimenetet, nincs hazárd.
+\end{itemize}
+\csapda{Az a) és a c) esetben is $A$ változik, amely egyenesen és negálva is szerepel a képletben. Ez önmagában nem elég: az is kell, hogy a \emph{többi} bemenet mindkét szorzatot engedélyezze ($B=1$ és $C=D=1$). A hazárd a két cellát közösen fedő $BCD$ szorzat hozzáadásával szűnik meg.}
+\end{megoldas}
+\end{feladat}

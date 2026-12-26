@@ -1,0 +1,46 @@
+% META {"id":"2019-jan-D4","section":"hazard","answer":"funkcionális: igen, dinamikus: nem, lényeges: nem, rendszer: nem","key":"ok"}
+\begin{feladat}{2019-jan}{Digitális technika 4.}{1}
+Jelölje meg, hogy a felsorolt hazárdok közül elméletileg melyek fordulhatnak elő, és melyek nem az alábbi kombinációs hálózatban!
+\begin{abra}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\kapu{nand}{G1}{1.8,1}{2}\kapu{nand}{G2}{3.6,.8}{2}
+\draw (0,1.2) node[left]{$A$} -- (G1-1) (0,.8) node[left]{$B$} -- (G1-2);
+\draw (G1-o) -- (G2-1) (G2-o) -- +(.3,0) node[right]{$F$};
+\draw (.5,.8) -- (.5,0.1) -| (2.7,.6) -- (G2-2);
+\pont{.5,.8}
+\end{tikzpicture}
+\qquad\qquad
+\begin{igennem}
+\sor{Funkcionális hazárd}
+\sor{Dinamikus hazárd}
+\sor{Lényeges hazárd}
+\sor{Rendszer hazárd}
+\end{igennem}
+\end{abra}
+\begin{megoldas}{funkcionális: igen, dinamikus: nem, lényeges: nem, rendszer: nem}
+\begin{center}
+\begin{igennem}
+\sor[i]{Funkcionális hazárd}
+\sor[n]{Dinamikus hazárd}
+\sor[n]{Lényeges hazárd}
+\sor[n]{Rendszer hazárd}
+\end{igennem}
+\end{center}
+\lepes{1. A függvény.} Legyen $g_1$ az első NAND kapu kimenete. A De~Morgan-szabállyal:
+\[ g_1=\overline{AB},\qquad F=\overline{g_1B}=AB+\overline{B}=A+\overline{B}. \]
+A függvény egyetlen helyen 0: $AB=01$-nél.
+
+\lepes{2. Funkcionális hazárd.} \emph{Több} bemenet változik egyszerre. Váltson $AB$ a $00$-ból $11$-be: mindkét helyen $F=1$. A két bemenet a valóságban nem pontosan egyszerre vált, és ha $B$ a gyorsabb, közben $AB=01$ lép fel, ahol $F=0$. A kimeneten $1\to0\to1$ tüske lehet. \textbf{Igen.}
+
+\lepes{3. Dinamikus hazárd.} \emph{Egy} bemenet változik, a kimenetnek egyszer kellene váltania, de legalább háromszor vált (például $0\to1\to0\to1$). Ehhez a jelnek legalább három különböző úton kell a kimenetre érnie. Itt $A$ egy úton, $B$ két úton jut el $F$-re (közvetlenül és az első kapun át), ezért a kimenet legfeljebb kétszer válthat. \textbf{Nem.}
+
+\lepes{4. Lényeges és rendszerhazárd.} Mindkettő \emph{sorrendi} hálózat hibája, mert tárolt állapot kell hozzájuk:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item lényeges hazárd (aszinkron hálózat): a bemenet változása egyes helyekre később ér, mint az általa okozott állapotváltozás;
+\item rendszerhazárd (szinkron hálózat): az órajel nem egyszerre ér a flip-flopokhoz, így az egyik már a másik új állapotát veheti figyelembe.
+\end{itemize}
+Itt nincs visszacsatolás, flip-flop vagy órajel. \textbf{Nem} és \textbf{nem.}
+
+\csapda{A két út miatt a hálózat nem hazárdmentes: \emph{statikus} hazárd van benne, csak azt itt nem kérdezik. $A=1$-nél $F=1$ állandó volna, de ha $B$ 0-ról 1-re vált, egy kapukésleltetésnyi ideig $g_1$ és $B$ egyszerre 1, ezért $F$ rövid időre 0 lesz. Két út statikus hazárdot okozhat, dinamikusat nem.}
+\end{megoldas}
+\end{feladat}

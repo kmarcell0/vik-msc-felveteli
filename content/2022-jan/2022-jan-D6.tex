@@ -1,0 +1,29 @@
+% META {"id":"2022-jan-D6","section":"hazard","answer":"d","key":"ok"}
+\begin{feladat}{2022-jan}{Digitális technika, 6. kérdés}{1}
+Egy háromváltozós logikai függvényt az alábbi algebrai alakkal valósítottak meg:
+\[ F(A,B,C)=(B+C)\cdot(\overline{A}+\overline{B}) \]
+Jelölje meg, hogy mely bemeneti kombinációváltozásnál léphet fel ebben a hálózatban statikus hazárd!
+\begin{tasks}(4)
+\task $ABC$: $000\to100$
+\task $ABC$: $000\to011$
+\task $ABC$: $110\to011$
+\task $ABC$: $110\to100$
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. A statikus hazárd.} \emph{Egy} bemenet változik, a kimenetnek állandónak kellene maradnia, mégis rövid időre átbillenhet. Itt két összeg szorzata a függvény, és a szorzat 0, ha legalább az egyik zárójel 0. A 0-s kimenet akkor veszélyes, ha a változás előtt csak az egyik, utána csak a másik zárójel értéke 0: ha közben egy pillanatra mindkettő 1, a kimeneten tüske jelenik meg.
+
+\lepes{2. A függvény Karnaugh-táblán.} A sorok $A=0,\,1$, az oszlopok $BC=00,\,01,\,11,\,10$. Most a 0-kat kell hurkolni. Az első zárójel $B=C=0$-nál 0 (kék), a második $A=B=1$-nél (zöld):
+\begin{center}
+\kmapx[cella=8mm,sor=2,fent={B/3/4},lent={C/2/3},bal={A/2/2},jobb={},rajz={\hurok{1-2}{1}\hurok[jo]{2}{3-4}\draw[{Stealth}-,baj,line width=1pt] (3.45,-1.8) -- (4.15,-1.8);\draw[{Stealth}-,baj,line width=1pt] (.55,-1.8) -- (-.15,-1.8);}]{F}{0,1,1,1,0,1,0,0}
+\end{center}
+Hazárd ott van, ahol két szomszédos 0-t nem fed közös hurok. Itt egyetlen ilyen pár van: $ABC=110$ és $100$. (Az első és az utolsó oszlop is szomszédos, a két piros nyíl ezt jelöli.)
+
+\lepes{3. A válaszok sorban.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) $000\to100$: csak $A$ változik, és $B+C=0$ végig. Ugyanaz a zárójel tartja 0-n a kimenetet, nincs hazárd.
+\item b) $000\to011$ és c) $110\to011$: $F$ 0-ról 1-re vált, tehát nem kell állandónak maradnia. Ráadásul két bemenet változik. Nem statikus hazárd.
+\item d) $110\to100$: csak $B$ változik. Előtte $\overline{A}+\overline{B}=0$, utána $B+C=0$ adja a 0-t. Ha $\overline{B}$ hamarabb lesz 1, mint ahogy $B+C$ 0-ra csökken, a kimenet rövid időre 1. Ez \textbf{statikus hazárd}.
+\end{itemize}
+\csapda{Szorzatok összegénél az 1-eseket, összegek szorzatánál a 0-kat kell vizsgálni. A hazárd itt akkor szűnik meg, ha a két cellát közösen fedő $(\overline{A}+C)$ tényezővel is megszorozzuk a függvényt. Ez az értékét nem változtatja meg.}
+\end{megoldas}
+\end{feladat}
