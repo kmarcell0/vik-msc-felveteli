@@ -1,0 +1,42 @@
+% META {"id":"2017-jan-D1","section":"karnaugh","answer":"F az ABCD=0000...1111 sorrendben: -,-,-,-,-,-,-,1,0,1,1,1,1,0,0,-","key":"ok"}
+\begin{feladat}{2017-jan}{Digitális technika 1.}{2}
+Adja meg annak a négybemenetű ($A,B,C,D$), egykimenetű ($F$) kombinációs hálózatnak az igazságtáblázatát, amelynek kimenete 0, ha legalább három bemenete 0 értékű, vagy a $D$ bemenete nem egyezik meg a $C$ bemenettel, amikor az $A$ bemenet megegyezik a $B$ bemenettel! A táblázat felírásakor vegye figyelembe, hogy a bemeneten azok a kombinációk nem fordulhatnak elő, ahol teljesül az $A=BCD$ Boole-algebrai egyenlőség!
+\begin{abra}
+\begin{igazsagtabla}{c|c|c|c|c}
+$A$ & $B$ & $C$ & $D$ & $F$\\\hline
+&&&&\\\hline &&&&\\\hline &&&&\\\hline &&&&\\\hline &&&&\\\hline &&&&\\\hline &&&&\\\hline &&&&
+\end{igazsagtabla}
+\qquad\qquad
+\begin{igazsagtabla}{c|c|c|c|c}
+$A$ & $B$ & $C$ & $D$ & $F$\\\hline
+&&&&\\\hline &&&&\\\hline &&&&\\\hline &&&&\\\hline &&&&\\\hline &&&&\\\hline &&&&\\\hline &&&&
+\end{igazsagtabla}
+\end{abra}
+\begin{megoldas}{$F$ sorban, $ABCD=0000$-tól $1111$-ig: --, --, --, --, --, --, --, 1, 0, 1, 1, 1, 1, 0, 0, --}
+\lepes{1. Közömbös helyek.} $BCD$ itt nem egy háromjegyű szám, hanem ÉS kapcsolat: csak akkor 1, ha $B=C=D=1$. Az $A=BCD$ egyenlőség két módon teljesülhet:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Mindkét oldal 0: $A=0$, és $B$, $C$, $D$ nem mind 1. Ez a 0000--0110 sorok, összesen hét.
+\item Mindkét oldal 1: $A=B=C=D=1$. Ez az 1111 sor.
+\end{itemize}
+Ez a nyolc kombináció nem fordul elő, ide „--” kerül. Csak nyolc sorral kell foglalkozni: 0111 és 1000--1110.
+
+\lepes{2. A nullák.} A kimenet két esetben 0:
+\begin{enumerate}[nosep,leftmargin=1.8em]
+\item legalább három bemenet 0: a megmaradt sorok közül csak az 1000 ilyen;
+\item $A=B$ és közben $C\neq D$: a megmaradt sorok közül 1101 és 1110. (Az „amikor” azt jelenti, hogy a kettő egyszerre teljesül.)
+\end{enumerate}
+A maradék öt sorban (0111, 1001, 1010, 1011, 1100) $F=1$. Az „ok” oszlopban a nulláknál a feltétel száma, a közömbös soroknál az $A=BCD$ egyenlőség két oldala áll:
+\begin{center}
+\begin{igazsagtabla}{cccc|c|l}
+$A$ & $B$ & $C$ & $D$ & $F$ & ok\\\hline
+0&0&0&0&--& $0=0$\\0&0&0&1&--& $0=0$\\0&0&1&0&--& $0=0$\\0&0&1&1&--& $0=0$\\0&1&0&0&--& $0=0$\\0&1&0&1&--& $0=0$\\0&1&1&0&--& $0=0$\\0&1&1&1&1&
+\end{igazsagtabla}
+\qquad
+\begin{igazsagtabla}{cccc|c|l}
+$A$ & $B$ & $C$ & $D$ & $F$ & ok\\\hline
+1&0&0&0&\textbf{0}&1.\\1&0&0&1&1&\\1&0&1&0&1&\\1&0&1&1&1&\\1&1&0&0&1&\\1&1&0&1&\textbf{0}&2.\\1&1&1&0&\textbf{0}&2.\\1&1&1&1&--& $1=1$
+\end{igazsagtabla}
+\end{center}
+\csapda{A 0000, 0001, 0010 és 0100 sorokban is legalább három 0 van, de ezek közömbösek, nem 0-k. Az eredeti pontozásban a két pontból egyet a közömbös bejegyzések értek.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,34 @@
+% META {"id":"2015-jan-D1","section":"karnaugh","answer":"Karnaugh-tábla (AB=00,01,11,10 sorok, CD=00,01,11,10 oszlopok): 1 - - 0 / 0 1 0 1 / - 0 1 - / 0 1 0 1","key":"ok"}
+\begin{feladat}{2015-jan}{Digitális technika 1.}{2}
+Adja meg annak a négy bemenetű ($ABCD$), egy kimenetű ($F$) kombinációs hálózatnak a Karnaugh-táblázatát, amelynek kimenete 0, ha
+\begin{itemize}[nosep,leftmargin=1.6em]
+\item[--] $A$ és $B$ bemenete különböző értékű, amikor a $C$ és $D$ bemenet azonos értékű,
+\end{itemize}
+vagy
+\begin{itemize}[nosep,leftmargin=1.6em]
+\item[--] a $B$ bemenete megegyezik a $D$ bemenetével, amikor az $A$ bemenete különbözik a $C$ bemenettől.
+\end{itemize}
+A táblázat felírásakor vegye figyelembe, hogy a bemeneten azok a kombinációk nem fordulhatnak elő, ahol az $A$ és $B$ bemenet azonos értéke mellett a $B$ és $D$ különböző értékű!
+\begin{abra}\kmap{F}{,,,,,,,,,,,,,,,}\end{abra}
+\begin{megoldas}{lásd a kitöltött táblát}
+\lepes{1. Közömbös helyek.} A nem előforduló kombinációknál $A=B$ és $B\neq D$, a $C$ értéke mindegy. Zárójelben a kombináció sorszáma, $A$ a legnagyobb helyiérték:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $A=B=0$, $D=1$: 0001 (1), 0011 (3).
+\item $A=B=1$, $D=0$: 1100 (12), 1110 (14).
+\end{itemize}
+Ide „--” kerül.
+
+\lepes{2. A nullák.} Az „amikor” azt jelenti, hogy a mondat két felének egyszerre kell teljesülnie. A két pont között „vagy” áll, tehát elég az egyik:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $A\neq B$ és $C=D$: 0100 (4), 0111 (7), 1000 (8), 1011 (11).
+\item $B=D$ és $A\neq C$: 0010 (2), 0111 (7), 1000 (8), 1101 (13).
+\end{itemize}
+Együtt: 2, 4, 7, 8, 11, 13. A többi helyen, vagyis a 0, 5, 6, 9, 10, 15 sorszámnál $F=1$.
+
+\lepes{3. Beírás a táblába.} A sorok $AB=00,\,01,\,11,\,10$, az oszlopok $CD=00,\,01,\,11,\,10$ sorrendben követik egymást. Balra a cellák sorszáma, jobbra a megoldás:
+\begin{center}
+\kmap{i}{0,1,3,2,4,5,7,6,12,13,15,14,8,9,11,10}\qquad\qquad\kmap{F}{1,--,--,0,0,1,0,1,--,0,1,--,0,1,0,1}
+\end{center}
+\csapda{A feladat azt adja meg, mikor \emph{0} a kimenet. Aki megszokásból 1-et ír ezekre a helyekre, a függvény negáltját kapja.}
+\end{megoldas}
+\end{feladat}

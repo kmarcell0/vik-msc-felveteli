@@ -1,0 +1,30 @@
+% META {"id":"2009-jun-D1","section":"karnaugh","answer":"G=AB+CD; prímimplikánsok: AB, CD","key":"ok"}
+\begin{feladat}{2009-jun}{Digitális technika 1.}{4}
+Adja meg annak a 4 bemenetű ($ABCD$), 1 kimenetű ($G$) kombinációs hálózatnak a \emph{Karnaugh-táblázatát}, amelyet az alábbi kétszintű hálózat valósít meg. Jelölje meg a hálózat által megvalósított prímimplikánsokat!
+\begin{abra}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\kapu{nand}{G1}{0,.9}{2}
+\kapu{nand}{G2}{0,-.9}{2}
+\kapu{nand}{G3}{2.4,0}{2}
+\draw (G1-1) -- +(-.4,0) node[left]{$A$} (G1-2) -- +(-.4,0) node[left]{$B$};
+\draw (G2-1) -- +(-.4,0) node[left]{$C$} (G2-2) -- +(-.4,0) node[left]{$D$};
+\draw (G1-o) -- (1.2,.9) |- (G3-1) (G2-o) -- (1.2,-.9) |- (G3-2) (G3-o) -- +(.3,0) node[right]{$G$};
+\end{tikzpicture}
+\qquad\qquad
+\begin{tabular}{@{}c@{}}\kmap{G}{,,,,,,,,,,,,,,,}\end{tabular}
+\end{abra}
+\begin{megoldas}{$G=AB+CD$, prímimplikánsok: $AB$ és $CD$}
+\lepes{1. A függvény felírása.} Mindhárom kapu NAND: a bemenetek ÉS kapcsolatát negálja. A két bal oldali kapu kimenete $\overline{AB}$ és $\overline{CD}$, a jobb oldalié
+\[ G=\overline{\overline{AB}\cdot\overline{CD}}. \]
+A De Morgan-azonosság szerint egy szorzat negáltja a tényezők negáltjainak összege, a kettős negálás pedig kiesik:
+\[ G=\overline{\overline{AB}}+\overline{\overline{CD}}=AB+CD. \]
+A kétszintű NAND--NAND hálózat tehát ugyanaz, mint egy ÉS--VAGY hálózat: minden első szintű kapu egy szorzatot ad.
+
+\lepes{2. A táblázat.} $AB=1$, ha $A=B=1$: ez a teljes harmadik sor. $CD=1$, ha $C=D=1$: ez a teljes harmadik oszlop. A többi cella 0:
+\begin{center}
+\kmap[\hurok{3}{1-4}\hurok[jo]{1-4}{3}]{G}{0,0,1,0,0,0,1,0,1,1,1,1,0,0,1,0}
+\end{center}
+\lepes{3. Prímimplikánsok.} A prímimplikáns olyan, csupa 1-est tartalmazó hurok (1, 2, 4, 8 vagy 16 cella), amely már nem növelhető tovább. A négy cellás sor \textbf{$AB$} (kék), a négy cellás oszlop \textbf{$CD$} (zöld). Egyikük sem bővíthető 8 cellássá, mert a szomszédos sorokban és oszlopokban 0 is van. A két hurok minden 1-est lefed, és az ábra két bal oldali kapuja éppen ezt a kettőt valósítja meg.
+\csapda{A két hurok közös cellája ($ABCD=1111$) nem hiba: egy 1-est több hurok is lefedhet.}
+\end{megoldas}
+\end{feladat}

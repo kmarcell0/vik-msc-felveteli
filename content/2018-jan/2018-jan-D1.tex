@@ -1,0 +1,34 @@
+% META {"id":"2018-jan-D1","section":"karnaugh","answer":"d","key":"ok"}
+\begin{feladat}{2018-jan}{Digitális technika 1.}{1}
+Válassza ki, hogy melyik Karnaugh-tábla felel meg az alábbi specifikációnak:
+
+Egy 4 bemenetű ($ABCD$), 1 kimenetű ($F$) kombinációs hálózatnak a kimenete 0, ha
+\begin{itemize}[nosep,leftmargin=1.6em]
+\item[--] $C$ és $D$ bemenete különböző értékű, amikor az $A$ és $B$ bemenet azonos értékű, vagy
+\item[--] $C$ bemenete megegyezik $A$ bemenetével, amikor $D$ bemenete különbözik a $B$ bemenettől.
+\item[--] A bemeneten azok a kombinációk \emph{nem} fordulhatnak elő, ahol az összes bemenet azonos értékű!
+\end{itemize}
+\begin{tasks}(4)
+\task \kmap{F}{1,0,1,0,0,1,1,1,1,0,1,0,1,1,0,1}
+\task \kmap{F}{--,1,0,1,1,0,0,0,0,1,--,1,0,0,1,0}
+\task \kmap{F}{--,1,1,0,1,1,1,1,1,0,--,0,1,1,0,1}
+\task \kmap{F}{--,0,1,0,0,1,1,1,1,0,--,0,1,1,0,1}
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Közömbös helyek.} Az összes bemenet csak $ABCD=0000$ (bal felső cella) és $1111$ (harmadik sor, harmadik oszlop) esetén azonos. Ezek nem fordulnak elő, ide „--” kell. Az a) táblában ezeken a helyeken 1 áll, így az kiesik.
+
+\lepes{2. A nullák.} Az „amikor” azt jelenti, hogy a mondat két felének egyszerre kell teljesülnie. A két feltétel között „vagy” áll, tehát elég az egyik. Zárójelben a kombináció sorszáma, $A$ a legnagyobb helyiérték:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $C\neq D$ és $A=B$: 0001 (1), 0010 (2), 1101 (13), 1110 (14).
+\item $C=A$ és $D\neq B$: 0001 (1), 0100 (4), 1011 (11), 1110 (14).
+\end{itemize}
+Együtt: 1, 2, 4, 11, 13, 14. Minden más előforduló helyen $F=1$.
+
+\lepes{3. Összevetés a táblákkal.} A sorok $AB=00,\,01,\,11,\,10$, az oszlopok $CD=00,\,01,\,11,\,10$ sorrendben követik egymást, a cellák sorszáma ezért:
+\begin{center}
+\kmap{i}{0,1,3,2,4,5,7,6,12,13,15,14,8,9,11,10}
+\end{center}
+A fenti hat helyen a \textbf{d)} táblában áll 0.
+\csapda{A b) a d) negáltja: azt adná, ha a feltétel a kimenet \emph{1} értékére vonatkozna. A c) majdnem jó, de a 0001 és a 0100 helyen 1 áll 0 helyett.}
+\end{megoldas}
+\end{feladat}

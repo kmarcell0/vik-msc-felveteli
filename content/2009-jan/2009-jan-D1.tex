@@ -1,0 +1,23 @@
+% META {"id":"2009-jan-D1","section":"karnaugh","answer":"Karnaugh-tábla (AB=00,01,11,10 sorok, CD=00,01,11,10 oszlopok): 1 0 0 0 / 1 0 0 0 / - - - - / 1 0 - -","key":"ok"}
+\begin{feladat}{2009-jan}{Digitális technika 1.}{4}
+Adja meg annak a 4 bemenetű ($ABCD$), 1 kimenetű ($F$) kombinációs hálózatnak a \emph{Karnaugh-táblázatát}, amelynek kimenete \textbf{1}, ha a bemeneteken fennáll az alábbi Boole-algebrai egyenlőség:
+\[ A\cdot B=C+D \]
+A táblázat felírásakor vegye figyelembe, hogy a bemeneten \emph{kizárólag BCD számok fordulhatnak elő}, ahol az $A$ változó a legmagasabb helyiértékű!
+\begin{abra}\kmap{F}{,,,,,,,,,,,,,,,}\end{abra}
+\begin{megoldas}{lásd a kitöltött táblát}
+\lepes{1. Közömbös helyek.} A BCD kód egy decimális számjegyet ír le, ezért a bemenet csak 0 és 9 közötti lehet. A 10, 11, 12, 13, 14, 15 kombináció nem fordul elő, ide „--” kerül.
+
+\lepes{2. Mikor teljesül az egyenlőség?} A pont ÉS, a plusz VAGY műveletet jelent. Az egyenlőség akkor áll fenn, ha a két oldal egyszerre 0 vagy egyszerre 1.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Bal oldal: $A\cdot B=1$ csak $A=B=1$ esetén lehetne, ezek a 12--15 kombinációk. BCD számnál tehát $A\cdot B$ mindig 0.
+\item Jobb oldal: $C+D=0$ csak $C=D=0$ esetén.
+\end{itemize}
+Így $F=1$ pontosan akkor, ha $CD=00$. A 0--9 tartományban ez a 0 (0000), a 4 (0100) és a 8 (1000). A többi érvényes számnál (1, 2, 3, 5, 6, 7, 9) $F=0$.
+
+\lepes{3. Beírás a táblába.} A sorok $AB=00,\,01,\,11,\,10$, az oszlopok $CD=00,\,01,\,11,\,10$ sorrendben követik egymást. Balra a cellák sorszáma, jobbra a megoldás:
+\begin{center}
+\kmap{i}{0,1,3,2,4,5,7,6,12,13,15,14,8,9,11,10}\qquad\qquad\kmap{F}{1,0,0,0,1,0,0,0,--,--,--,--,1,0,--,--}
+\end{center}
+\csapda{Az $AB=11$ sorban az egyenlőség a 13, 14 és 15 helyen papíron teljesül, de ezek nem BCD számok, ezért oda is közömbös kerül, nem 1.}
+\end{megoldas}
+\end{feladat}

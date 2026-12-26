@@ -1,0 +1,42 @@
+% META {"id":"2013-jan-D1","section":"karnaugh","answer":"F az ABCD=0000...1111 sorrendben: -,0,0,1,1,1,1,0,1,1,1,0,1,0,0,-","key":"ok"}
+\begin{feladat}{2013-jan}{Digitális technika 1.}{1}
+Adja meg annak a négy bemenetű ($A,B,C,D$), egy kimenetű ($F$) kombinációs hálózatnak az igazságtáblázatát, amelynek kimenete 0, ha legalább három bemenete 1 értékű, vagy a $D$ bemenete nem egyezik meg a $C$ bemenettel, amikor az $A$ bemenet megegyezik a $B$ bemenettel. A táblázat felírásakor vegye figyelembe, hogy a bemeneten azok a kombinációk nem fordulhatnak elő, ahol az összes bemenet azonos értékű.
+\begin{abra}
+\begin{igazsagtabla}{cccc|c}
+$A$ & $B$ & $C$ & $D$ & $F$\\\hline
+0&0&0&0&\\0&0&0&1&\\0&0&1&0&\\0&0&1&1&\\0&1&0&0&\\0&1&0&1&\\0&1&1&0&\\0&1&1&1&
+\end{igazsagtabla}
+\qquad\qquad
+\begin{igazsagtabla}{cccc|c}
+$A$ & $B$ & $C$ & $D$ & $F$\\\hline
+1&0&0&0&\\1&0&0&1&\\1&0&1&0&\\1&0&1&1&\\1&1&0&0&\\1&1&0&1&\\1&1&1&0&\\1&1&1&1&
+\end{igazsagtabla}
+\end{abra}
+\begin{megoldas}{$F$ sorban, $ABCD=0000$-tól $1111$-ig: --, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, --}
+\lepes{1. A feltételek szétválasztása.} A kimenet két esetben 0:
+\begin{enumerate}[nosep,leftmargin=1.8em]
+\item legalább három bemenet 1 értékű, vagy
+\item $A=B$, és közben $C\neq D$. (Az „amikor” azt jelenti, hogy a kettő egyszerre teljesül.)
+\end{enumerate}
+\lepes{2. Közömbös helyek.} Az összes bemenet 0000-nál és 1111-nél azonos. Ezek nem fordulnak elő, ide „--” kerül, akkor is, ha a fenti feltételek valamelyike teljesülne rájuk (1111-nél az 1. teljesül).
+
+\lepes{3. A nullák.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item 1. feltétel, pontosan három egyes: 0111, 1011, 1101, 1110.
+\item 2. feltétel, $AB=00$ vagy $11$, $CD=01$ vagy $10$: 0001, 0010, 1101, 1110.
+\end{itemize}
+Minden más előforduló kombinációnál $F=1$. A nullák mellett látszik, melyik feltétel miatt lettek azok:
+\begin{center}
+\begin{igazsagtabla}{cccc|c|l}
+$A$ & $B$ & $C$ & $D$ & $F$ & ok\\\hline
+0&0&0&0&--& nem fordul elő\\0&0&0&1&\textbf{0}&2.\\0&0&1&0&\textbf{0}&2.\\0&0&1&1&1&\\0&1&0&0&1&\\0&1&0&1&1&\\0&1&1&0&1&\\0&1&1&1&\textbf{0}&1.
+\end{igazsagtabla}
+\qquad
+\begin{igazsagtabla}{cccc|c|l}
+$A$ & $B$ & $C$ & $D$ & $F$ & ok\\\hline
+1&0&0&0&1&\\1&0&0&1&1&\\1&0&1&0&1&\\1&0&1&1&\textbf{0}&1.\\1&1&0&0&1&\\1&1&0&1&\textbf{0}&1. és 2.\\1&1&1&0&\textbf{0}&1. és 2.\\1&1&1&1&--& nem fordul elő
+\end{igazsagtabla}
+\end{center}
+\csapda{Az „amikor $A$ megegyezik $B$-vel” csak a második feltételhez tartozik. Aki az elsőre is alkalmazza, a 0111 és az 1011 sorba tévesen 1-et ír.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,21 @@
+% META {"id":"2014-jan-D1","section":"karnaugh","answer":"Karnaugh-tábla (AB=00,01,11,10 sorok, CD=00,01,11,10 oszlopok): 0 0 1 0 / - 1 - 1 / 1 0 1 0 / - 1 - 1","key":"ok"}
+\begin{feladat}{2014-jan}{Digitális technika 1.}{2}
+Adja meg annak a négy bemenetű ($A,B,C,D$), egy kimenetű ($F$) kombinációs hálózatnak a Karnaugh-táblázatát, amelynek kimenete 0, ha legalább három bemenete 0 értékű, vagy a $D$ bemenete nem egyezik meg a $C$ bemenettel, amikor az $A$ bemenet megegyezik a $B$ bemenettel! A táblázat felírásakor vegye figyelembe, hogy a bemeneten azok a kombinációk nem fordulhatnak elő, ahol a $C$ és $D$ azonos értéke mellett $A$ és $B$ különböző értékű.
+\begin{abra}\kmap{F}{,,,,,,,,,,,,,,,}\end{abra}
+\begin{megoldas}{lásd a kitöltött táblát}
+\lepes{1. Közömbös helyek.} Ezekkel érdemes kezdeni, mert ami nem fordulhat elő, oda mindenképpen „--” kerül. A feltétel: $C=D$ és $A\neq B$, tehát $AB=01$ vagy $10$, $CD=00$ vagy $11$. Zárójelben a kombináció sorszáma, $A$ a legnagyobb helyiérték: 0100 (4), 0111 (7), 1000 (8), 1011 (11).
+
+\lepes{2. A nullák.} A kimenet két esetben 0:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Legalább három bemenet 0, azaz legfeljebb egy 1-es van: 0000 (0), 0001 (1), 0010 (2). Ide tartozna a 0100 (4) és az 1000 (8) is, de azok közömbösek.
+\item $A=B$ és közben $C\neq D$: 0001 (1), 0010 (2), 1101 (13), 1110 (14). (Az „amikor” azt jelenti, hogy a kettő egyszerre teljesül.)
+\end{itemize}
+Együtt: 0, 1, 2, 13, 14. A többi helyen, vagyis a 3, 5, 6, 9, 10, 12, 15 sorszámnál $F=1$.
+
+\lepes{3. Beírás a táblába.} A sorok $AB=00,\,01,\,11,\,10$, az oszlopok $CD=00,\,01,\,11,\,10$ sorrendben követik egymást. Balra a cellák sorszáma, jobbra a megoldás:
+\begin{center}
+\kmap{i}{0,1,3,2,4,5,7,6,12,13,15,14,8,9,11,10}\qquad\qquad\kmap{F}{0,0,1,0,--,1,--,1,1,0,1,0,--,1,--,1}
+\end{center}
+\csapda{A 4-es és a 8-as helyen három bemenet is 0, mégsem 0 kerül a táblába. A közömbös hely erősebb: ott a kimenet értéke nem számít, mert a kombináció sosem jelenik meg.}
+\end{megoldas}
+\end{feladat}

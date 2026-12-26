@@ -1,0 +1,28 @@
+% META {"id":"2008-szept-D1","section":"karnaugh","answer":"Karnaugh-tábla (AB=00,01,11,10 sorok, CD=00,01,11,10 oszlopok): - 0 0 1 / 1 0 1 0 / 0 1 - 0 / 1 0 1 0","key":"ok"}
+\begin{feladat}{2008-szept}{Digitális technika 1.}{4}
+Adja meg annak a 4 bemenetű ($ABCD$), 1 kimenetű ($F$) kombinációs hálózatnak a \textbf{Karnaugh-\hspace{0pt}táblá\-za\-tát}, amelynek kimenete \textbf{1}, ha:
+\begin{itemize}[nosep,leftmargin=1.6em]
+\item[--] $A$ és $B$ bemenete különböző értékű, amikor a $C$ és $D$ bemenet azonos értékű, vagy
+\item[--] a $B$ bemenete megegyezik a $D$ bemenetével, amikor az $A$ bemenete különbözik a $C$ bemenettől.
+\end{itemize}
+A táblázat felírásakor \textbf{vegye figyelembe}, hogy a bemeneten azok a kombinációk \textbf{nem fordulhatnak elő}, ahol az összes bemenet azonos értékű!
+\begin{abra}\kmap{F}{,,,,,,,,,,,,,,,}\end{abra}
+\begin{megoldas}{lásd a kitöltött táblát}
+\lepes{1. A feltételek képletben.} Az „amikor” itt azt jelenti, hogy a mondat két felének egyszerre kell teljesülnie. A két felsorolt pont között „vagy” áll, tehát elég az egyik:
+\[ F=1,\quad\text{ha}\quad (A\neq B\ \text{és}\ C=D)\quad\text{vagy}\quad(B=D\ \text{és}\ A\neq C). \]
+\lepes{2. Közömbös helyek.} Az összes bemenet csak $ABCD=0000$ és $1111$ esetén azonos. Ezek sosem fordulnak elő, ide „--” kerül.
+
+\lepes{3. Az egyesek összegyűjtése.} Zárójelben a kombináció sorszáma áll, $A$ a legnagyobb helyiérték:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item 1. feltétel: $AB$ csak 01 vagy 10, $CD$ csak 00 vagy 11 lehet: 0100 (4), 0111 (7), 1000 (8), 1011 (11).
+\item 2. feltétel: ha $A=0$, akkor $C=1$, ha $A=1$, akkor $C=0$, és közben $B=D$: 0010 (2), 0111 (7), 1000 (8), 1101 (13).
+\end{itemize}
+Együtt: 2, 4, 7, 8, 11, 13. Minden más előforduló helyen $F=0$.
+
+\lepes{4. Beírás a táblába.} A sorok $AB=00,\,01,\,11,\,10$, az oszlopok $CD=00,\,01,\,11,\,10$ sorrendben követik egymást. Balra a cellák sorszáma, jobbra a megoldás:
+\begin{center}
+\kmap{i}{0,1,3,2,4,5,7,6,12,13,15,14,8,9,11,10}\qquad\qquad\kmap{F}{--,0,0,1,1,0,1,0,0,1,--,0,1,0,1,0}
+\end{center}
+\csapda{A közömbös helyekre nem 0-t kell írni. Az eredeti pontozásban a jó közömbös bejegyzések a 4 pontból 2-t értek.}
+\end{megoldas}
+\end{feladat}
