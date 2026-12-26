@@ -49,6 +49,6 @@ A & D5h & $1101\,0101$\\
 \end{igazsagtabla}
 \end{center}
 Csak a legfelső bit 1 mindkét számban, ezért az eredmény 80h, ez a \textbf{c)} válasz.
-\csapda{A 00h akkor jön ki, ha kimarad a \texttt{MOV A,L}, és A-t 0-nak vesszük: 55h ÉS 88h = 00h. Az 55h és a 88h csak a memória két bájtja. A \texttt{MOV A,L} a cím alsó bájtját tölti A-ba, nem a memória tartalmát (az a \texttt{MOV A,M} lenne).}
+\csapda{A \texttt{MOV A,L} a cím alsó bájtját tölti A-ba, nem a memória tartalmát (az a \texttt{MOV A,M} lenne). Aki ezt összetéveszti, annak 55h XOR 55h = 00h, és a végeredmény is 00h (d). Ugyanez jön ki akkor is, ha kimarad a \texttt{MOV A,L}, és A-t 0-nak vesszük: 55h ÉS 88h = 00h. Az 55h és a 88h csak a memória két bájtja.}
 \end{megoldas}
 \end{feladat}
