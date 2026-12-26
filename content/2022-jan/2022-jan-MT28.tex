@@ -1,0 +1,15 @@
+% META {"id":"2022-jan-MT28","section":"vezetekes","answer":"a, b","key":"ok"}
+\begin{feladat}{2022-jan}{Méréstechnika, 28. kérdés}{1}
+Egy $R_x=\qty{10}{\ohm}$ névleges értékű ellenállás értékét mérjük egyenáramon. A műszerhez csak hosszú és különböző ellenállású vezetéken tudjuk csatlakoztatni az ellenállást: az egyik vezeték ellenállása $R_1=\qty{0,1}{\ohm}$, a másiké $R_2=\qty{0,5}{\ohm}$. Az alábbi bekötési lehetőségek közül melyik esetben nem terheli a mérést a mérővezetékekből adódó rendszeres hiba? Több helyes válasz is lehetséges!
+\begin{tasks}(4)
+\task 5 vezetékes mérés\task 4 vezetékes mérés\task 2 vezetékes mérés\task 3 vezetékes mérés
+\end{tasks}
+\begin{megoldas}{a), b)}
+\lepes{1. 2 és 3 vezetékes mérés (c, d).} Mindkettőnél ugyanazon a két vezetéken folyik a mérőáram, amelyeken a feszültséget mérjük. A műszer a vezetékek ellenállását is hozzáméri:
+\[ R_x+R_1+R_2=\qty{10}{\ohm}+\qty{0,1}{\ohm}+\qty{0,5}{\ohm}=\qty{10,6}{\ohm}, \]
+ez $+6\,\%$ rendszeres hiba. A 3 vezetékes mérés harmadik vezetéke a földet köti be, ez a szórt impedanciák hatását küszöböli ki, a vezetékek ellenállásán nem segít.
+
+\lepes{2. 4 és 5 vezetékes mérés (b, a).} Itt két vezeték viszi az áramot, és másik kettő méri a feszültséget közvetlenül $R_x$ kapcsain. A feszültségmérő vezetékeken gyakorlatilag nem folyik áram, így nem esik rajtuk feszültség, az áramvezetékek feszültségesését pedig a voltmérő nem látja. Ez akkor is igaz, ha a vezetékek ellenállása különböző, ezért az eltérő $R_1$ és $R_2$ sem okoz hibát. Az 5 vezetékes mérés ezen felül a földet is beköti.
+\csapda{Ellenállás-hőmérőknél „háromvezetékesnek” neveznek egy olyan kapcsolást is, amely a vezetékek ellenállását kivonással kompenzálja. Ez csak egyforma vezetékekkel pontos, itt tehát az sem adna hibátlan eredményt (d).}
+\end{megoldas}
+\end{feladat}

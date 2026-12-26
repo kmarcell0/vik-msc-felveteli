@@ -1,0 +1,20 @@
+% META {"id":"2021-jan-MT21","section":"vezetekes","answer":"a, b","key":"ok"}
+\begin{feladat}{2021-jan}{Méréstechnika, 21. kérdés}{1}
+Egy impedanciát csak hosszú vezetékek segítségével tudunk csatlakoztatni az impedanciamérőhöz. A vezetékek ellenállása egyenként $R_s=\qty{10}{\ohm}$.
+
+Az alábbiak közül mely esetben nem okoz rendszeres hibát az impedanciamérésben a vezetékek ellenállása? Több helyes válasz is lehetséges!
+\begin{tasks}(2)
+\task 4 vezetékes mérés esetén.\task 5 vezetékes mérés esetén.\task 3 vezetékes mérés esetén.\task 2 vezetékes mérés esetén.
+\end{tasks}
+\begin{megoldas}{a), b)}
+\begin{jelolesek}
+$Z_x$ & a mérendő impedancia & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{1. Mikor számít a vezeték ellenállása?} Akkor, ha a feszültséget ugyanazon a vezetéken mérjük, amelyiken a mérőáram folyik. Ilyenkor a vezetéken eső feszültség is a mért értékbe kerül.
+
+\lepes{2. 2 és 3 vezetékes mérés (d, c).} Mindkettőnél két vezeték köti a mérendőt a műszerhez, és ezeken folyik a mérőáram. A műszer $Z_x$ helyett $Z_x+2R_s=Z_x+\qty{20}{\ohm}$ értéket mér, ez rendszeres hiba. A 3 vezetékes mérés harmadik vezetéke a földet köti be: ez a \emph{szórt impedanciák} hatását küszöböli ki, a vezetékek ellenállásán nem segít.
+
+\lepes{3. 4 és 5 vezetékes mérés (a, b).} Itt két vezeték viszi az áramot, és másik kettő méri a feszültséget közvetlenül a mérendő kapcsain. A feszültségmérő bemenet ellenállása olyan nagy, hogy ezeken a vezetékeken gyakorlatilag nem folyik áram, tehát nem is esik rajtuk feszültség. Az áramvezetékek feszültségesését pedig a voltmérő nem látja. A vezetékek ellenállása így nem okoz hibát. Az 5 vezetékes mérés ötödik vezetéke a földet köti be, tehát a szórt impedanciák ellen is véd.
+\csapda{A 3 vezetékes mérés (c) azért csábító, mert „jobb” a 2 vezetékesnél, de más hibaforrás ellen véd. Külön feszültségmérő vezetékpár csak a 4 és az 5 vezetékes bekötésben van.}
+\end{megoldas}
+\end{feladat}

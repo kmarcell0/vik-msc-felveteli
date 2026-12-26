@@ -1,0 +1,28 @@
+% META {"id":"2016-jan-MT5","section":"vezetekes","answer":"b","key":"ok"}
+\begin{feladat}{2016-jan}{Méréstechnika 5.}{1}
+Egy $R_x=\qty{100}{\ohm}$ névleges értékű ellenállást 3 vezetékes módszerrel mérünk, a mérővezetékek ellenállása egyenként $R_s=\qty{0,05}{\ohm}$. Az $R_x$ ellenállás mindkét kivezetését egyenként $R_f=\qty{20}{\kilo\ohm}$ értékű parazita ellenállás köti le a földhöz. Adja meg $R_x$ mérésének relatív rendszeres hibáját, ha a műszer rendszeres hibája elhanyagolható!
+\begin{tasks}(4)
+\task 0\,\%\task 0,1\,\%\task 0,2\,\%\task 0,25\,\%
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$R_{\mathrm{m}}$ & a műszer által mért ellenállás & $[\unit{\ohm}]$\\
+$U$ & a műszer generátorának feszültsége & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. A parazita ellenállások nem okoznak hibát.} A 3 vezetékes mérésnél a harmadik vezeték a szórt elemek közös pontját (a földet) is a műszerhez köti. Az ábrán a bal oldali szórt elem így a generátorral kerül párhuzamosan: terheli, de a mért feszültséget nem változtatja meg. A jobb oldali az árammérővel párhuzamos, amelynek a feszültsége nulla (virtuális föld), ezért rajta gyakorlatilag nem folyik áram.\begin{center}
+\begin{circuitikz}[scale=.8,transform shape]
+\draw (0,0) node[ground]{} to[sV,l=$U$] (0,2) to[R,l=$R_s$] (2.6,2) to[R,l=$R_x$] (5.4,2) to[R,l=$R_s$] (8,2);
+\draw (2.6,2) to[R,l_=$R_f$] (2.6,0) node[ground]{} (5.4,2) to[R,l=$R_f$] (5.4,0) node[ground]{};
+\node[circle,draw,inner sep=2.5pt](m) at (8,1){A};\draw (8,2) -- (m) -- (8,0) node[ground]{};
+\pont{2.6,2}\pont{5.4,2}
+\end{circuitikz}
+\end{center}
+\lepes{2. A vezetékek ellenállása viszont igen.} Az áram és a feszültség mérése ugyanazon a két vezetéken történik, a műszer az $U$ feszültségből és az A árammérő áramából számol. A két mérővezeték sorba kapcsolódik $R_x$-szel, a műszer ezért az összegüket méri:
+\[ R_{\mathrm{m}}=R_x+2R_s=\qty{100}{\ohm}+2\cdot\qty{0,05}{\ohm}=\qty{100,1}{\ohm}. \]
+A harmadik vezeték a földet köti be, annak az ellenállása nem kerül a mért értékbe.
+
+\lepes{3. A hiba.}
+\[ \frac{R_{\mathrm{m}}-R_x}{R_x}=\frac{2R_s}{R_x}=\frac{\qty{0,1}{\ohm}}{\qty{100}{\ohm}}=+0{,}1\,\%. \]
+\csapda{A 0,25\,\% (d) a parazita ellenállások hatása volna, $R_x/(R_x+2R_f)$, de ez a 2 és a 4 vezetékes mérésnél lép fel, ahol a föld nincs bekötve. A 0,2\,\% (c) négy vezeték ellenállásával számol a mérőáram útjában lévő kettő helyett. Hibamentes (a) az 5 vezetékes mérés lenne.}
+\end{megoldas}
+\end{feladat}

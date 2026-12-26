@@ -1,0 +1,33 @@
+% META {"id":"2009-jan-MT5","section":"vezetekes","answer":"b","key":"ok"}
+\begin{feladat}{2009-jan}{Méréstechnika 5.}{2}
+Egy \qty{1}{\kilo\ohm} névleges értékű ellenállás értékét szeretnénk pontosan megmérni. Az ellenállás kivezetései és a föld között azonban 100--\qty{100}{nF} értékű kapacitások vannak, és az áramkört nem bonthatjuk meg. Rendelkezésünkre áll egy impedanciamérő, amellyel 2, 3, 4 és 5 vezetékes mérést valósíthatunk meg. A műszer \qty{1}{kHz} frekvencián mér, hibáját elhanyagolhatjuk, de minden mérővezeték ellenállása \qty{50}{\milli\ohm}. Csak egyetlen mérést végezhetünk, és az ellenállás értékét legalább 1\,\% pontossággal szeretnénk megmérni. Az alábbi párosítások közül melyik az, amelynek mindkét tagja jó megoldást ad a feladatra?
+\begin{tasks}(2)
+\task 3 vagy 4 vezetékes mérés\task 3 vagy 5 vezetékes mérés\task 2 vagy 4 vezetékes mérés\task 2 vagy 3 vezetékes mérés
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$R$ & a mérendő ellenállás & $[\unit{\ohm}]$\\
+$C_{\mathrm{f}}$ & egy-egy kapacitás a kivezetés és a föld között & $[\unit{F}]$\\
+$R_{\mathrm{v}}$ & egy mérővezeték ellenállása & $[\unit{\ohm}]$\\
+$X$ & a két soros kapacitás reaktanciájának nagysága & $[\unit{\ohm}]$\\
+$|Z|$ & a mért impedancia abszolút értéke & $[\unit{\ohm}]$\\
+$U$ & a műszer generátorának feszültsége & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. A kapacitások hatása, ha a földet nem kötjük be.} Ilyenkor (2 és 4 vezetékes mérés) a két \qty{100}{nF} a földön át sorba kapcsolódik, eredőjük \qty{50}{nF}, és ez párhuzamos $R$-rel:
+\[ X=\frac{1}{2\pi\cdot\qty{1}{kHz}\cdot\qty{50}{nF}}=\qty{3183}{\ohm},\qquad |Z|=\frac{R}{\sqrt{1+(R/X)^2}}=\frac{\qty{1000}{\ohm}}{\sqrt{1+0{,}314^2}}\approx\qty{954}{\ohm}. \]
+A mért abszolút érték hibája $-4{,}6\,\%$, ez túl nagy.
+
+\lepes{2. A vezetékek hatása.} A két vezeték együtt \qty{0,1}{\ohm}, ez az \qty{1}{\kilo\ohm}-nak csak a $0{,}01\,\%$-a. Emiatt nem kell külön feszültségmérő vezeték.
+
+\lepes{3. Melyik bekötés jó?} Az, amelyik a földet is a műszerhez köti: ez a 3 és az 5 vezetékes. A 3 vezetékes mérésnél a harmadik vezeték a szórt elemek közös pontját (a földet) is a műszerhez köti. Az ábrán a bal oldali szórt elem így a generátorral kerül párhuzamosan: terheli, de a mért feszültséget nem változtatja meg. A jobb oldali az árammérővel párhuzamos, amelynek a feszültsége nulla (virtuális föld), ezért rajta gyakorlatilag nem folyik áram.\begin{center}
+\begin{circuitikz}[scale=.8,transform shape]
+\draw (0,0) node[ground]{} to[sV,l=$U$] (0,2) to[R,l=$R_{\mathrm{v}}$] (2.6,2) to[R,l=$R$] (5.4,2) to[R,l=$R_{\mathrm{v}}$] (8,2);
+\draw (2.6,2) to[C,l_=$C_{\mathrm{f}}$] (2.6,0) node[ground]{} (5.4,2) to[C,l=$C_{\mathrm{f}}$] (5.4,0) node[ground]{};
+\node[circle,draw,inner sep=2.5pt](m) at (8,1){A};\draw (8,2) -- (m) -- (8,0) node[ground]{};
+\pont{2.6,2}\pont{5.4,2}
+\end{circuitikz}
+\end{center}
+A műszer a generátor $U$ feszültségéből és az A árammérő áramából számol. Az 5 vezetékes mérés ugyanez, külön feszültségmérő vezetékekkel, tehát a vezetékek ellenállását is kiküszöböli. Ez itt nem szükséges, de jó megoldás. A válasz b).
+\csapda{A többi párosításban szerepel a 2 vagy a 4 vezetékes mérés. A 4 vezetékes csak a vezetékek ellenállása ellen véd, amely itt úgyis elhanyagolható, a kapacitások hibája megmarad. Ha a műszer $|Z|$ helyett párhuzamos RC-képet számol, a kapacitás elvileg leválasztható lenne az ellenállásról, de akkor mind a négy bekötés jó volna, a feladat tehát nem erre gondol.}
+\end{megoldas}
+\end{feladat}

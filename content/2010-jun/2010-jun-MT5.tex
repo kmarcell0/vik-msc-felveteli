@@ -1,0 +1,28 @@
+% META {"id":"2010-jun-MT5","section":"vezetekes","answer":"c","key":"ok"}
+\begin{feladat}{2010-jun}{Méréstechnika 5.}{2}
+Egy $R_x=\qty{100}{\ohm}$ névleges értékű ellenállást 4 vezetékes módszerrel mérünk, a mérővezetékek ellenállása egyenként $R_s=\qty{0,1}{\ohm}$. Az $R_x$ mindkét kivezetését egyenként $R_f=\qty{10}{\kilo\ohm}$ értékű parazita ellenállás köti le a földhöz. Adja meg $R_x$ mérése relatív rendszeres hibájának abszolút értékét, ha a műszer rendszeres hibája elhanyagolható!
+\begin{tasks}(4)
+\task 0\,\%\task 0,2\,\%\task 0,5\,\%\task 0,7\,\%
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$R_{\mathrm{m}}$ & a műszer által mért ellenállás & $[\unit{\ohm}]$\\
+$h$ & a mérés relatív rendszeres hibája & $[-]$
+\end{jelolesek}
+\lepes{1. A vezetékek ellenállása nem számít.} A 4 vezetékes mérésnél két vezeték viszi az áramot, és másik kettőn mérjük a feszültséget közvetlenül $R_x$ kapcsain. A feszültségmérő vezetékeken gyakorlatilag nem folyik áram, így nem esik rajtuk feszültség. Az áramvezetékek feszültségesését pedig a voltmérő nem látja. $R_s$ tehát nem okoz hibát.
+
+\lepes{2. A parazita ellenállások viszont igen.} A földet nem kötjük a műszerhez, ezért a két $R_f$ a földön át sorba kapcsolódik, és együtt párhuzamos $R_x$-szel. Az áram egy része erre folyik:
+\begin{center}
+\begin{circuitikz}[scale=.8,transform shape]
+\draw (-1.2,0) to[short,o-] (0,0) to[R,l=$R_x$] (5,0) to[short,-o] (6.2,0);
+\draw (0,0) -- (0,-1.3) to[R,l_=$R_f$] (2.5,-1.3) to[R,l_=$R_f$] (5,-1.3) -- (5,0);
+\draw (2.5,-1.3) node[ground]{};
+\pont{0,0}\pont{5,0}\pont{2.5,-1.3}
+\end{circuitikz}
+\end{center}
+\[ R_{\mathrm{m}}=R_x\parallel2R_f=\frac{\qty{100}{\ohm}\cdot\qty{20}{\kilo\ohm}}{\qty{100}{\ohm}+\qty{20}{\kilo\ohm}}=\qty{99,50}{\ohm}. \]
+\lepes{3. A hiba.}
+\[ h=\frac{R_{\mathrm{m}}-R_x}{R_x}=-\frac{R_x}{R_x+2R_f}=-\frac{\qty{100}{\ohm}}{\qty{20100}{\ohm}}\approx-0{,}5\,\%,\qquad |h|\approx0{,}5\,\%. \]
+\csapda{A 0,2\,\% (b) a két vezeték hibája volna, $2R_s/R_x$, de ez 2 vagy 3 vezetékes mérésnél lép fel. A 0,7\,\% (d) a két hiba abszolút értékének összege. Hibamentes (a) csak az 5 vezetékes mérés lenne, amely a földet is bekötve a parazita ellenállásokat is kiküszöböli.}
+\end{megoldas}
+\end{feladat}

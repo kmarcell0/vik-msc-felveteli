@@ -1,0 +1,28 @@
+% META {"id":"2018-jan-MT7","section":"vezetekes","answer":"a","key":"ok"}
+\begin{feladat}{2018-jan}{Méréstechnika 7.}{1}
+Egy $R_x=\qty{100}{\ohm}$ névleges értékű ellenállást 4 vezetékes méréssel mérünk. A mérővezetékek ellenállása egyenként $R_s=\qty{0,1}{\ohm}$. Az $R_x$ ellenállás két kivezetését két azonos értékű $R_f$ ellenállás köti le a földhöz. Az ellenállásmérés mérőhálózatból adódó relatív hibája $|h(R_x)|=0{,}5\,\%$. Adja meg $R_f$ értékét!
+\begin{tasks}(4)
+\task $R_f=\qty{10}{\kilo\ohm}$\task $R_f=\qty{20}{\kilo\ohm}$\task $R_f=\qty{40}{\kilo\ohm}$\task $R_f=\infty$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$R_{\mathrm{m}}$ & a műszer által mért ellenállás & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{1. Mi okozza a hibát?} A 4 vezetékes mérésnél külön vezetékeken mérjük a feszültséget, közvetlenül $R_x$ kapcsain. Ezeken gyakorlatilag nem folyik áram, ezért a vezetékek $R_s$ ellenállása nem okoz hibát. A föld viszont nincs a műszerhez kötve, így a két $R_f$ a földön át sorba kapcsolódik, és együtt párhuzamos $R_x$-szel. A teljes hiba innen származik:
+\begin{center}
+\begin{circuitikz}[scale=.8,transform shape]
+\draw (-1.2,0) to[short,o-] (0,0) to[R,l=$R_x$] (5,0) to[short,-o] (6.2,0);
+\draw (0,0) -- (0,-1.3) to[R,l_=$R_f$] (2.5,-1.3) to[R,l_=$R_f$] (5,-1.3) -- (5,0);
+\draw (2.5,-1.3) node[ground]{};
+\pont{0,0}\pont{5,0}\pont{2.5,-1.3}
+\end{circuitikz}
+\end{center}
+\lepes{2. A hiba kifejezése.}
+\[ R_{\mathrm{m}}=\frac{R_x\cdot2R_f}{R_x+2R_f}\quad\Rightarrow\quad |h(R_x)|=\left|\frac{R_{\mathrm{m}}-R_x}{R_x}\right|=\frac{R_x}{R_x+2R_f}\approx\frac{R_x}{2R_f}. \]
+A közelítés azért jogos, mert kis hibához $R_f\gg R_x$ kell.
+
+\lepes{3. Az $R_f$ értéke.}
+\[ R_f\approx\frac{R_x}{2\,|h(R_x)|}=\frac{\qty{100}{\ohm}}{2\cdot0{,}005}=\qty{10}{\kilo\ohm}. \]
+\csapda{A \qty{20}{\kilo\ohm} (b) a két ellenállás soros eredője, $2R_f$, nem egyetlen $R_f$. Ekkor a hiba csak $0{,}25\,\%$ volna. \qty{40}{\kilo\ohm}-nál (c) még kisebb, $0{,}125\,\%$ lenne. $R_f=\infty$ (d) mellett nem volna hiba, mert $R_s$ a 4 vezetékes mérésben nem számít.}
+\end{megoldas}
+\end{feladat}

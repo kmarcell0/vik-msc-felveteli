@@ -1,0 +1,39 @@
+% META {"id":"2020-jan-MT7","section":"vezetekes","answer":"d","key":"ok"}
+\begin{feladat}{2020-jan}{Méréstechnika 7.}{1}
+Négy ellenállást összekapcsoltunk egy négyzetbe úgy, hogy a négyzet minden éle pontosan egy ellenállás. Feladatunk egy kiválasztott ellenállás értékének megmérése impedanciamérővel. Csak egyetlen mérést végezhetünk, a mérés eredménye az impedanciamérő által mutatott érték. Hogyan kell bekötni az impedanciamérőt?
+\begin{tasks}(1)
+\task Ezekkel a feltételekkel nem hajtható végre a mérés.
+\task Csak 3 vezetékes méréssel hajtható végre a mérés.
+\task Csak 4 vezetékes méréssel hajtható végre a mérés.
+\task 3 vagy 5 vezetékes méréssel hajtható végre a mérés.
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$R_x$ & a kiválasztott ellenállás & $[\unit{\ohm}]$\\
+$R_1,\ R_2,\ R_3$ & a többi ellenállás & $[\unit{\ohm}]$\\
+$U,\ I$ & a műszer generátorának feszültsége, illetve az árammérő árama & $[\unit{V}],\ [\unit{A}]$
+\end{jelolesek}
+\lepes{1. Mi zavarja a mérést?} Ha a műszert csak $R_x$ két végére (1 és 2 pont) kötjük, a másik három ellenállás sorba kapcsolódva párhuzamos vele. A műszer ekkor nem $R_x$-et, hanem $R_x\parallel(R_1+R_2+R_3)$-at méri.
+
+\lepes{2. Egy további csúcs bekötése.} A párhuzamos út egyik közbenső pontját, például a 3 pontot, a műszer föld- (védő-) vezetékére kötjük:
+\begin{center}
+\begin{circuitikz}[scale=.8,transform shape]
+\draw (-2.6,-2) node[ground]{} to[sV,l=$U$] (-2.6,0) -- (0,0) to[R,l=$R_x$] (4,0) -- (6.4,0);
+\node[circle,draw,inner sep=2.5pt](m) at (6.4,-1){A};\draw (6.4,0) -- (m) -- (6.4,-2) node[ground]{};
+\draw (0,0) to[R,l_=$R_1$] (0,-2) to[R,l_=$R_2$] (4,-2) to[R,l_=$R_3$] (4,0);
+\draw (4,-2) node[ground]{} (4,-2) node[right=4pt,felirat]{3} (0,-2) node[left=4pt,felirat]{4};
+\pont{0,-2}\pont{4,-2}
+\node[above=2pt,felirat] at (0,0){1};\node[above=2pt,felirat] at (4,0){2};
+\pont{0,0}\pont{4,0}
+\end{circuitikz}
+\end{center}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $R_1+R_2$ a generátorral párhuzamos: terheli, de a mért feszültséget nem változtatja meg.
+\item $R_3$ az árammérővel párhuzamos, amelynek a feszültsége nulla (virtuális föld), ezért $R_3$-on nem folyik áram.
+\end{itemize}
+Az A árammérőn csak $R_x$ árama folyik át, a kijelzett $U/I$ hányados tehát maga $R_x$. Ugyanígy jó, ha a 3 helyett a 4 pontot földeljük: ekkor $R_1$ terheli a generátort, és $R_2+R_3$ kerül az árammérővel párhuzamosan.
+
+\lepes{3. Hány vezeték kell?} Két vezeték $R_x$-hez és egy a földelt csúcshoz: ez a 3 vezetékes mérés. Az 5 vezetékes ugyanez, külön feszültségmérő vezetékekkel, amelyek a vezetékek ellenállásának hatását is kiküszöbölik. Mindkettő megfelel, a válasz d).
+\csapda{A 4 vezetékes mérés (c) csak a vezetékek ellenállása ellen véd, nem köt be harmadik csúcsot, így a párhuzamos út megmarad. A 3 vezetékes mérés jó, de nem az egyetlen megoldás (b).}
+\end{megoldas}
+\end{feladat}

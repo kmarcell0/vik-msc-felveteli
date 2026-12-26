@@ -1,0 +1,30 @@
+% META {"id":"2013-maj-MT5","section":"vezetekes","answer":"c","key":"ok"}
+\begin{feladat}{2013-maj}{Méréstechnika 5.}{1}
+Az alábbi állítások közül melyik igaz a 3 vezetékes impedanciamérésre?
+\begin{tasks}(1)
+\task A mérővezetékek ellenállása véletlen hibát okoz.
+\task A szórt impedanciák rendszeres hibát okoznak.
+\task A mérővezetékek ellenállása rendszeres hibát okoz.
+\task A szórt impedanciák véletlen hibát okoznak.
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$Z_x$ & a mérendő impedancia & $[\unit{\ohm}]$\\
+$Z_{\mathrm{f}}$ & egy-egy szórt impedancia a kivezetés és a föld között & $[\unit{\ohm}]$\\
+$R_{\mathrm{v}}$ & egy mérővezeték ellenállása & $[\unit{\ohm}]$\\
+$U$ & a műszer generátorának feszültsége & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Véletlen vagy rendszeres?} A vezetékek ellenállása és a szórt impedancia állandó érték. Ha hibát okoz, minden megismételt mérésnél ugyanakkorát és ugyanolyan irányút. Ez rendszeres hiba, tehát az a) és a d) kiesik.
+
+\lepes{2. A szórt impedanciák nem okoznak hibát.} A 3 vezetékes mérésnél a harmadik vezeték a szórt elemek közös pontját (a földet) is a műszerhez köti. Az ábrán a bal oldali szórt elem így a generátorral kerül párhuzamosan: terheli, de a mért feszültséget nem változtatja meg. A jobb oldali az árammérővel párhuzamos, amelynek a feszültsége nulla (virtuális föld), ezért rajta gyakorlatilag nem folyik áram.\begin{center}
+\begin{circuitikz}[scale=.8,transform shape]
+\draw (0,0) node[ground]{} to[sV,l=$U$] (0,2) to[R,l=$R_{\mathrm{v}}$] (2.6,2) to[generic,l=$Z_x$] (5.4,2) to[R,l=$R_{\mathrm{v}}$] (8,2);
+\draw (2.6,2) to[generic,l_=$Z_{\mathrm{f}}$] (2.6,0) node[ground]{} (5.4,2) to[generic,l=$Z_{\mathrm{f}}$] (5.4,0) node[ground]{};
+\node[circle,draw,inner sep=2.5pt](m) at (8,1){A};\draw (8,2) -- (m) -- (8,0) node[ground]{};
+\pont{2.6,2}\pont{5.4,2}
+\end{circuitikz}
+\end{center}
+\lepes{3. A vezetékek ellenállása viszont igen.} Az áram és a feszültség mérése ugyanazon a két vezetéken történik. A műszer az $U$ feszültségből és az A árammérő áramából számol, így a két vezeték ellenállását is hozzáméri: $Z_x+2R_{\mathrm{v}}$. Ez rendszeres hiba, a válasz c).
+\csapda{A b) a 2 és a 4 vezetékes mérésre igaz. A 4 vezetékesnél a külön feszültségmérő vezetékek a vezeték-ellenállás hatását megszüntetik, de a föld nincs bekötve, ezért a szórt impedanciák maradnak hibaforrásnak.}
+\end{megoldas}
+\end{feladat}

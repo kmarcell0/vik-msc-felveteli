@@ -1,0 +1,31 @@
+% META {"id":"2014-jan-MT5","section":"vezetekes","answer":"b","key":"ok"}
+\begin{feladat}{2014-jan}{Méréstechnika 5.}{1}
+Az alábbi állítások közül melyik igaz a 4 vezetékes impedanciamérésre?
+\begin{tasks}(1)
+\task A mérővezetékek ellenállása véletlen hibát okoz.
+\task A szórt impedanciák rendszeres hibát okoznak.
+\task A mérővezetékek ellenállása rendszeres hibát okoz.
+\task A szórt impedanciák véletlen hibát okoznak.
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$Z_x$ & a mérendő impedancia & $[\unit{\ohm}]$\\
+$Z_{\mathrm{f}}$ & egy-egy szórt impedancia a kivezetés és a föld között & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{1. Véletlen vagy rendszeres?} A vezetékek ellenállása és a szórt impedancia állandó érték. Ha hibát okoz, minden megismételt mérésnél ugyanakkorát és ugyanolyan irányút. Ez rendszeres hiba, tehát az a) és a d) kiesik.
+
+\lepes{2. A mérővezetékek ellenállása nem okoz hibát.} A 4 vezetékes mérésnél két vezeték viszi az áramot, másik kettőn mérjük a feszültséget közvetlenül a mérendő impedancia kapcsain. A feszültségmérő vezetékeken gyakorlatilag nem folyik áram, így nem esik rajtuk feszültség, az áramvezetékek feszültségesését pedig a voltmérő nem látja. A c) tehát nem igaz.
+
+\lepes{3. A szórt impedanciák viszont igen.} A föld nincs a műszerhez kötve, ezért a két szórt impedancia a földön át sorba kapcsolódik, és együtt párhuzamos a mérendővel:
+\begin{center}
+\begin{circuitikz}[scale=.8,transform shape]
+\draw (-1.2,0) to[short,o-] (0,0) to[generic,l=$Z_x$] (5,0) to[short,-o] (6.2,0);
+\draw (0,0) -- (0,-1.3) to[generic,l_=$Z_{\mathrm{f}}$] (2.5,-1.3) to[generic,l_=$Z_{\mathrm{f}}$] (5,-1.3) -- (5,0);
+\draw (2.5,-1.3) node[ground]{};
+\pont{0,0}\pont{5,0}\pont{2.5,-1.3}
+\end{circuitikz}
+\end{center}
+A műszer így $Z_x$ helyett $Z_x\parallel2Z_{\mathrm{f}}$ értéket mér. Ez rendszeres hiba, a válasz b).
+\csapda{A c) a 2 és a 3 vezetékes mérésre igaz: ott ugyanazon a vezetéken folyik a mérőáram, amelyiken a feszültséget mérjük. A 3 vezetékes a szórt impedanciák, a 4 vezetékes a vezetékek ellenállása ellen véd, mindkettő ellen az 5 vezetékes.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,35 @@
+% META {"id":"2008-szept-MT5","section":"vezetekes","answer":"b","key":"ok"}
+\begin{feladat}{2008-szept}{Méréstechnika 5.}{2}
+Egy fémdobozban található \qty{1}{nF} névleges értékű kondenzátor kapacitását szeretnénk pontosan megmérni. A dobozban a kondenzátor kivezetéseihez 100--\qty{100}{pF} nagyságú szórt kapacitások kapcsolódnak. Rendelkezésünkre áll egy impedanciamérő, amellyel 2, 3, 4 és 5 vezetékes mérést valósíthatunk meg. A műszer \qty{1}{kHz} frekvencián mér, hibáját elhanyagolhatjuk, de minden mérővezeték ellenállása \qty{50}{\milli\ohm}. Legalább hány vezetéket kell bekötnünk, ha csak egyetlen mérést végezhetünk, és a kondenzátor értékét legalább 1\,\% pontossággal szeretnénk megmérni?
+\begin{tasks}(4)
+\task 2\task 3\task 4\task 5
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$C$ & a mérendő kapacitás & $[\unit{F}]$\\
+$C_{\mathrm{sz}}$ & egy-egy szórt kapacitás a kivezetés és a doboz között & $[\unit{F}]$\\
+$R_{\mathrm{v}}$ & egy mérővezeték ellenállása & $[\unit{\ohm}]$\\
+$U$ & a műszer generátorának feszültsége & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Két hibaforrás van.} A szórt kapacitás és a vezetékek ellenállása. Nézzük meg, melyik mekkora hibát okoz, és melyik bekötés szünteti meg.
+
+\lepes{2. Szórt kapacitás.} Ha a dobozt nem kötjük be, a két szórt kapacitás a dobozon át sorba kapcsolódik, és így párhuzamos a mérendővel. Két egyforma soros kondenzátor eredője a felük:
+\[ \frac{\Delta C}{C}=\frac{C_{\mathrm{sz}}/2}{C}=\frac{\qty{50}{pF}}{\qty{1000}{pF}}=5\,\%. \]
+Ez több a megengedett 1\,\%-nál, tehát ezt a hibát ki kell küszöbölni.
+
+\lepes{3. Vezeték-ellenállás.} A kondenzátor reaktanciája \qty{1}{kHz}-en
+\[ \frac{1}{2\pi\cdot\qty{1}{kHz}\cdot\qty{1}{nF}}\approx\qty{159}{\kilo\ohm}. \]
+Ehhez képest a két vezeték összesen \qty{0,1}{\ohm}-ja elhanyagolható. Emiatt nem kell külön feszültségmérő vezeték.
+
+\lepes{4. A megfelelő bekötés.} A 3 vezetékes mérésnél a harmadik vezeték a szórt elemek közös pontját (a földet) is a műszerhez köti. Az ábrán a bal oldali szórt elem így a generátorral kerül párhuzamosan: terheli, de a mért feszültséget nem változtatja meg. A jobb oldali az árammérővel párhuzamos, amelynek a feszültsége nulla (virtuális föld), ezért rajta gyakorlatilag nem folyik áram.\begin{center}
+\begin{circuitikz}[scale=.8,transform shape]
+\draw (0,0) node[ground]{} to[sV,l=$U$] (0,2) to[R,l=$R_{\mathrm{v}}$] (2.6,2) to[C,l=$C$] (5.4,2) to[R,l=$R_{\mathrm{v}}$] (8,2);
+\draw (2.6,2) to[C,l_=$C_{\mathrm{sz}}$] (2.6,0) node[ground]{} (5.4,2) to[C,l=$C_{\mathrm{sz}}$] (5.4,0) node[ground]{};
+\node[circle,draw,inner sep=2.5pt](m) at (8,1){A};\draw (8,2) -- (m) -- (8,0) node[ground]{};
+\pont{2.6,2}\pont{5.4,2}
+\end{circuitikz}
+\end{center}
+A műszer a generátor $U$ feszültségéből és az A árammérő áramából számol, a szórt kapacitás hatása így kiesik. Legalább 3 vezeték kell, a válasz b).
+\csapda{A 4 vezetékes mérés (c) a vezetékek ellenállását küszöböli ki, a szórt kapacitást nem: ugyanúgy 5\,\% a hibája, mint a 2 vezetékesnek (a). Az 5 vezetékes (d) is pontos, de a kérdés a legkevesebb vezetékre vonatkozik.}
+\end{megoldas}
+\end{feladat}

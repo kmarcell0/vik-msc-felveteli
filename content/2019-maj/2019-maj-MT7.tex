@@ -1,0 +1,32 @@
+% META {"id":"2019-maj-MT7","section":"vezetekes","answer":"d","key":"ok"}
+\begin{feladat}{2019-maj}{Méréstechnika 7.}{1}
+\emph{In-circuit} impedanciamérést végzünk. Hogyan kell bekötni az impedanciamérőt?
+\begin{tasks}(1)
+\task Csak 2 vezetékes méréssel hajtható végre a mérés.
+\task Csak 4 vezetékes méréssel hajtható végre a mérés.
+\task Csak 5 vezetékes méréssel hajtható végre a mérés.
+\task 3 vagy 5 vezetékes méréssel hajtható végre a mérés.
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$Z_x$ & a mérendő, beépített alkatrész impedanciája & $[\unit{\ohm}]$\\
+$Z_1,\ Z_2$ & a vele párhuzamos út két szakaszának impedanciája & $[\unit{\ohm}]$\\
+$U$ & a műszer generátorának feszültsége & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Mit jelent az \emph{in-circuit} mérés?} Az alkatrészt a kész áramkörben, kiforrasztás nélkül mérjük. A kivezetéseihez ezért más alkatrészek is csatlakoznak, amelyek a mérendővel párhuzamos áramutat alkotnak ($Z_1+Z_2$). Ha csak az alkatrész két végére csatlakozunk, a műszer $Z_x\parallel(Z_1+Z_2)$-t méri.
+
+\lepes{2. A párhuzamos út hatásának megszüntetése.} A párhuzamos út egy közbenső pontját a műszer föld- (védő-) vezetékére kötjük:
+\begin{center}
+\begin{circuitikz}[scale=.8,transform shape]
+\draw (0,0) node[ground]{} to[sV,l=$U$] (0,2) -- (2.6,2) to[generic,l=$Z_x$] (5.4,2) -- (8,2);
+\draw (2.6,2) to[generic,l_=$Z_1$] (2.6,0) node[ground]{} (5.4,2) to[generic,l=$Z_2$] (5.4,0) node[ground]{};
+\node[circle,draw,inner sep=2.5pt](m) at (8,1){A};\draw (8,2) -- (m) -- (8,0) node[ground]{};
+\pont{2.6,2}\pont{5.4,2}
+\end{circuitikz}
+\end{center}
+$Z_1$ így a generátorral párhuzamos: terheli, de a mért feszültséget nem változtatja meg. $Z_2$ az árammérővel párhuzamos, amelynek a feszültsége nulla (virtuális föld), ezért $Z_2$-n nem folyik áram. Az A árammérőn csak $Z_x$ árama folyik át.
+
+\lepes{3. Hány vezeték kell?} Két vezeték az alkatrészhez és egy a közbenső ponthoz: ez a 3 vezetékes mérés. Az 5 vezetékes ugyanez, külön feszültségmérő vezetékekkel, amelyek a vezetékek ellenállásának hatását is kiküszöbölik. Mindkettő megfelel, a válasz d).
+\csapda{A 4 vezetékes mérés (b) pontosabbnak tűnik a 2 vezetékesnél (a), de csak a vezetékek ellenállása ellen véd. A párhuzamos áramút mindkettőnél meghamisítja az eredményt. Az 5 vezetékes mérés jó, de nem az egyetlen megoldás (c).}
+\end{megoldas}
+\end{feladat}

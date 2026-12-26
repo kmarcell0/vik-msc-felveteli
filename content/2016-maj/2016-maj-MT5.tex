@@ -1,0 +1,29 @@
+% META {"id":"2016-maj-MT5","section":"vezetekes","answer":"b","key":"ok"}
+\begin{feladat}{2016-maj}{Méréstechnika 5.}{1}
+Egy $C_x=\qty{10}{nF}$ névleges értékű kondenzátort 4 vezetékes módszerrel mérünk $f_m=\qty{100}{kHz}$ frekvencián. A mérővezetékek ellenállása egyenként $R_s=\qty{0,05}{\ohm}$. $C_x$ kivezetései és a föld között egyenként $C_p=\qty{100}{pF}$ értékű parazita kapacitás van. Adja meg $C_x$ mérésének relatív rendszeres hibáját, ha a műszer rendszeres hibája elhanyagolható!
+\begin{tasks}(4)
+\task 0,6\,\%\task 0,5\,\%\task 0,1\,\%\task 0\,\%
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$C_{\mathrm{m}}$ & a műszer által mért kapacitás & $[\unit{F}]$\\
+$|X_C|$ & a mérendő kondenzátor reaktanciájának nagysága & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{1. A vezetékek ellenállása nem számít.} A 4 vezetékes mérésnél két vezeték viszi az áramot, másik kettőn mérjük a feszültséget közvetlenül $C_x$ kapcsain. A feszültségmérő vezetékeken gyakorlatilag nem folyik áram, így nem esik rajtuk feszültség, az áramvezetékek feszültségesését pedig a voltmérő nem látja. $R_s$ tehát nem okoz hibát.
+
+\lepes{2. A parazita kapacitások viszont igen.} A föld nincs a műszerhez kötve, ezért a két $C_p$ a földön át sorba kapcsolódik, és együtt párhuzamos $C_x$-szel:
+\begin{center}
+\begin{circuitikz}[scale=.8,transform shape]
+\draw (-1.2,0) to[short,o-] (0,0) to[C,l=$C_x$] (5,0) to[short,-o] (6.2,0);
+\draw (0,0) -- (0,-1.3) to[C,l_=$C_p$] (2.5,-1.3) to[C,l_=$C_p$] (5,-1.3) -- (5,0);
+\draw (2.5,-1.3) node[ground]{};
+\pont{0,0}\pont{5,0}\pont{2.5,-1.3}
+\end{circuitikz}
+\end{center}
+Két egyforma soros kondenzátor eredője a felük, a párhuzamos kapacitások pedig összeadódnak:
+\[ C_{\mathrm{m}}=C_x+\frac{C_p}{2}=\qty{10}{nF}+\qty{0,05}{nF}=\qty{10,05}{nF}. \]
+\lepes{3. A hiba.}
+\[ \frac{C_{\mathrm{m}}-C_x}{C_x}=\frac{C_p/2}{C_x}=\frac{\qty{50}{pF}}{\qty{10000}{pF}}=+0{,}5\,\%. \]
+\csapda{A 0,1\,\% (c) a vezetékekből adódna: $|X_C|=1/(2\pi f_mC_x)=\qty{159}{\ohm}$, és $2R_s/|X_C|=\qty{0,1}{\ohm}/\qty{159}{\ohm}\approx0{,}06\,\%$, egy tizedesre kerekítve 0,1\,\%. Ennek és a 0,5\,\%-nak az összege kerekítve 0,6\,\% (a). A 4 vezetékes mérésnél azonban a vezetékek nem okoznak hibát. A 0\,\% (d) az 5 vezetékes mérésre volna igaz, amely a földet is beköti.}
+\end{megoldas}
+\end{feladat}

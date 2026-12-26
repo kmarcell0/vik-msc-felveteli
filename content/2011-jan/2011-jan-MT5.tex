@@ -1,0 +1,28 @@
+% META {"id":"2011-jan-MT5","section":"vezetekes","answer":"a","key":"ok"}
+\begin{feladat}{2011-jan}{Méréstechnika 5.}{2}
+Egy fémdobozba szerelt kapacitást mérünk 2 vezetékes módszerrel. A kapacitás kivezetései és a fémdoboz között $C_{s,1}=C_{s,2}=\qty{20}{pF}$ értékű szórt kapacitás van. Adja meg a kapacitásmérés rendszeres hibáját, ha a mérendő kapacitás névleges értéke $C=\qty{1}{nF}$.
+\begin{tasks}(4)
+\task 1\,\%\task 2\,\%\task 4\,\%\task 0\,\%
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$C_{\mathrm{e}}$ & a két szórt kapacitás soros eredője & $[\unit{F}]$\\
+$C_{\mathrm{m}}$ & a műszer által mért kapacitás & $[\unit{F}]$
+\end{jelolesek}
+\lepes{1. Mi folyik át a műszeren?} A 2 vezetékes mérésnél a műszer a két kapcsa között folyó teljes áramot méri. A fémdoboz nincs bekötve, ezért a két szórt kapacitás a dobozon át sorba kapcsolódik, és együtt párhuzamos $C$-vel:
+\begin{center}
+\begin{circuitikz}[scale=.8,transform shape]
+\draw (-1.2,0) to[short,o-] (0,0) to[C,l=$C$] (5,0) to[short,-o] (6.2,0);
+\draw (0,0) -- (0,-1.3) to[C,l_=$C_{s,1}$] (2.5,-1.3) to[C,l_=$C_{s,2}$] (5,-1.3) -- (5,0);
+\draw (2.5,-1.3) node[ground]{};
+\pont{0,0}\pont{5,0}\pont{2.5,-1.3}
+\end{circuitikz}
+\end{center}
+\lepes{2. A szórt kapacitások eredője.} Soros kondenzátoroknál a reciprokok adódnak össze, két egyformánál az eredő az egyik fele:
+\[ C_{\mathrm{e}}=\frac{C_{s,1}C_{s,2}}{C_{s,1}+C_{s,2}}=\frac{\qty{20}{pF}}{2}=\qty{10}{pF}. \]
+\lepes{3. A hiba.} Párhuzamos kondenzátorok kapacitása összeadódik, $C_{\mathrm{m}}=C+C_{\mathrm{e}}$, ezért
+\[ \frac{C_{\mathrm{m}}-C}{C}=\frac{C_{\mathrm{e}}}{C}=\frac{\qty{10}{pF}}{\qty{1000}{pF}}=+1\,\%. \]
+A műszer a valódinál nagyobb kapacitást mutat.
+\csapda{A 2\,\% (b) csak az egyik szórt kapacitást veszi figyelembe: $20/1000$. A 4\,\% (c) összeadja a kettőt ($40/1000$), mintha párhuzamosan kapcsolódnának, pedig sorba vannak kötve. A 0\,\% (d) a 3 vezetékes mérésre volna igaz, ahol a dobozt is a műszerhez kötjük, így a szórt kapacitások árama nem kerül a mért áramba.}
+\end{megoldas}
+\end{feladat}
