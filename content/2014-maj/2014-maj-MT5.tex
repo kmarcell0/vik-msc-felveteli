@@ -1,0 +1,25 @@
+% META {"id":"2014-maj-MT5","section":"impedancia","answer":"d","key":"ok"}
+\begin{feladat}{2014-maj}{Méréstechnika 5.}{1}
+Egy passzív kétpólus mérése során a következő mérési eredményeket kaptuk: $U_{\mathrm{eff}}=\qty{230}{V}$, $I_{\mathrm{eff}}=\qty{0,69}{A}$, $\cos\varphi=0{,}63$. A mérést $f=\qty{50}{Hz}$-en végeztük. A kétpólus jól jellemezhető párhuzamos RL vagy párhuzamos RC helyettesítőképpel. Az alábbi helyettesítőkép-értékek közül melyik lehet helyes az adott kétpólusra?
+\begin{tasks}(2)
+\task $\qty{0,8240}{H}\parallel\qty{529,1}{\ohm}$
+\task $\qty{1,3663}{H}\parallel\qty{-529,1}{\ohm}$
+\task $\qty{12,30}{\micro F}\parallel\qty{529,1}{\ohm}$
+\task $\qty{7,416}{\micro F}\parallel\qty{529,1}{\ohm}$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$|Z|$ & az impedancia abszolút értéke & $[\unit{\ohm}]$\\
+$R_{\mathrm{p}},\ |X_{\mathrm{p}}|$ & a párhuzamos kép ellenállása és reaktanciájának nagysága & $[\unit{\ohm}]$\\
+$\omega$ & körfrekvencia, $\omega=2\pi f\approx\qty{314,2}{rad/s}$ & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. Az impedancia nagysága és a fázis szinusza.}
+\[ |Z|=\frac{U_{\mathrm{eff}}}{I_{\mathrm{eff}}}=\frac{\qty{230}{V}}{\qty{0,69}{A}}=\qty{333,3}{\ohm},\qquad |\sin\varphi|=\sqrt{1-0{,}63^2}=0{,}7766. \]
+\lepes{2. A párhuzamos kép elemei.} Párhuzamos kapcsolásban a két elem feszültsége közös, az áram viszont kettéoszlik: az ellenálláson a feszültséggel fázisban lévő $I_{\mathrm{eff}}\cos\varphi$, a reaktáns elemen a rá merőleges $I_{\mathrm{eff}}|\sin\varphi|$ folyik. Ezért $|Z|$-t \emph{osztani} kell:
+\[ R_{\mathrm{p}}=\frac{|Z|}{\cos\varphi}=\frac{\qty{333,3}{\ohm}}{0{,}63}=\qty{529,1}{\ohm},\qquad |X_{\mathrm{p}}|=\frac{|Z|}{|\sin\varphi|}=\frac{\qty{333,3}{\ohm}}{0{,}7766}=\qty{429,2}{\ohm}. \]
+\lepes{3. Tekercs vagy kondenzátor?} A $\cos\varphi$ nem árulja el, hogy az áram siet vagy késik, ezért mindkét eset lehetséges:
+\[ L=\frac{|X_{\mathrm{p}}|}{\omega}=\qty{1,366}{H}\qquad\text{vagy}\qquad C=\frac{1}{\omega|X_{\mathrm{p}}|}=\qty{7,416}{\micro F}, \]
+és mindkettő mellett $R_{\mathrm{p}}=+\qty{529,1}{\ohm}$ áll. A felsoroltak közül csak a d) ilyen. A b) induktivitása jó, de az ellenállása negatív: az teljesítményt adna le, a kétpólus viszont passzív.
+\csapda{Az a) és a c) a \emph{soros} kép reaktanciájából számol: $|Z|\,|\sin\varphi|=\qty{258,9}{\ohm}$, ebből $L=\qty{0,824}{H}$, illetve $C=\qty{12,30}{\micro F}$. Ezek nem tartozhatnak a párhuzamos \qty{529,1}{\ohm} mellé.}
+\end{megoldas}
+\end{feladat}

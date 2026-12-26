@@ -1,0 +1,24 @@
+% META {"id":"2019-maj-MT6","section":"impedancia","answer":"a","key":"ok"}
+\begin{feladat}{2019-maj}{Méréstechnika 6.}{1}
+Egy tekercs impedanciája $|Z|=\qty{62,71}{\ohm}$ abszolút értékű, fázisa $\varphi=\qty{1,508}{rad}$. A mérést \qty{50}{Hz} frekvencián végeztük. Adja meg a tekercs \emph{párhuzamos RL}-helyettesítőképének elemeit!
+\begin{tasks}(2)
+\task $R=\qty{999,3}{\ohm}$,\quad $L=\qty{200,0}{mH}$
+\task $R=\qty{3,935}{\ohm}$,\quad $L=\qty{200,0}{mH}$
+\task $R=\qty{999,3}{\ohm}$,\quad $L=\qty{199,2}{mH}$
+\task $R=\qty{3,935}{\ohm}$,\quad $L=\qty{199,2}{mH}$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$Y$ & admittancia, az impedancia reciproka & $[\unit{S}]$\\
+$\omega$ & körfrekvencia, $\omega=2\pi f\approx\qty{314,16}{rad/s}$ & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. Miért admittanciával számolunk?} Párhuzamos kapcsolásban az admittanciák adódnak össze, ezért $Y$ valós része közvetlenül az ellenállást, képzetes része közvetlenül az induktivitást adja:
+\[ Y=\frac{1}{|Z|}\,\mathrm{e}^{-\mathrm{j}\varphi}=\frac{\cos\varphi}{|Z|}-\mathrm{j}\,\frac{\sin\varphi}{|Z|},\qquad\text{a modellben}\qquad Y=\frac1R-\mathrm{j}\,\frac{1}{\omega L}. \]
+\lepes{2. Az elemek.} $\varphi$ majdnem $\pi/2$, ezért a koszinusz kicsi, és érdemes több jegyre kiírni: $\cos\varphi=0{,}062755$, $\sin\varphi=0{,}99803$.
+\begin{align*}
+R&=\frac{|Z|}{\cos\varphi}=\frac{\qty{62,71}{\ohm}}{0{,}062755}=\qty{999,3}{\ohm},\\
+L&=\frac{|Z|}{\omega\sin\varphi}=\frac{\qty{62,71}{\ohm}}{\qty{314,16}{rad/s}\cdot0{,}99803}=\qty{0,2000}{H}=\qty{200,0}{mH}.
+\end{align*}
+\csapda{A d) a \emph{soros} kép: $|Z|\cos\varphi=\qty{3,935}{\ohm}$ és $|Z|\sin\varphi/\omega=\qty{199,2}{mH}$. A b) és a c) a két kép egy-egy elemét keveri. A két induktivitás kis veszteségnél alig különbözik, a két ellenállás viszont nagyon.}
+\end{megoldas}
+\end{feladat}

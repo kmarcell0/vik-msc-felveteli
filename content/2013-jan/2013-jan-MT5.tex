@@ -1,0 +1,23 @@
+% META {"id":"2013-jan-MT5","section":"impedancia","answer":"c","key":"ok"}
+\begin{feladat}{2013-jan}{Méréstechnika 5.}{1}
+Egy impedancia \emph{soros RC} helyettesítőképének elemei \qty{50}{Hz} frekvencián a következők: $R=\qty{5}{\ohm}$, $C=\qty{-20}{\micro F}$. Mire következtethetünk a mérési eredményből, az alábbiak közül?
+\begin{tasks}(2)
+\task az impedancia aktív\task az impedancia kapacitív\task az impedancia induktív\task a jósági tényező negatív
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$Z$ & az impedancia, $Z=R+\mathrm{j}X$ & $[\unit{\ohm}]$\\
+$X$ & reaktancia: az impedancia képzetes része & $[\unit{\ohm}]$\\
+$\omega$ & körfrekvencia, $\omega=2\pi f$ & $[\unit{rad/s}]$\\
+$Q$ & jósági tényező & $[-]$
+\end{jelolesek}
+\lepes{1. Mit jelent a negatív kapacitás?} A műszer egyetlen frekvencián mér, és csak a $Z$ valós és képzetes részét ismeri. Ha soros RC-modellt kérünk tőle, a képzetes részt akkor is kapacitásra számolja át, ha a mért alkatrész nem kondenzátor. A negatív $C$ ezért nem hibás mérés, hanem azt jelzi, hogy a reaktancia előjele a kondenzátoréval ellentétes.
+
+\lepes{2. A reaktancia előjele.} A soros RC-modellben
+\[ X=-\frac{1}{\omega C}=-\frac{1}{2\pi\cdot\qty{50}{Hz}\cdot(\qty{-20}{\micro F})}\approx+\qty{159}{\ohm}. \]
+A pozitív reaktancia induktív jelleg: \qty{50}{Hz}-en ugyanígy viselkedik egy $L=X/\omega\approx\qty{0,51}{H}$-s tekercs \qty{5}{\ohm}-mal sorban. A helyes válasz a c).
+
+\lepes{3. A többi válasz.} \emph{Aktív} (a) akkor lenne az impedancia, ha teljesítményt adna le, ehhez $R<0$ kellene. Itt $R=\qty{5}{\ohm}>0$, tehát passzív. \emph{Kapacitív} (b) akkor lenne, ha $X<0$, vagyis $C>0$ volna.
+\csapda{A d) válasz akkor jön ki, ha a $Q=1/(\omega RC)$ képletbe gondolkodás nélkül a negatív $C$-t írjuk. A jósági tényező a tárolt és a hővé alakuló energia arányát adja meg, ezért passzív impedanciára pozitív: $Q=|X|/R\approx\qty{159}{\ohm}/\qty{5}{\ohm}\approx32$.}
+\end{megoldas}
+\end{feladat}

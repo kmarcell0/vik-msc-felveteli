@@ -1,0 +1,26 @@
+% META {"id":"2018-jun-MT6","section":"impedancia","answer":"b","key":"ok"}
+\begin{feladat}{2018-jun}{Méréstechnika 6.}{1}
+Egy kétpólus admittanciájának mérési eredménye a következő: $|Y|=\qty{50,99}{\micro S}$, $\varphi=\qty{0,1974}{rad}$ (az áram siet a feszültséghez képest). A mérést $f=\qty{1591}{Hz}$-en végeztük. Adja meg a kétpólus \emph{soros RC} helyettesítőképének elemeit!
+\begin{tasks}(2)
+\task $R=\qty{3,846}{\kilo\ohm}$,\quad $C=\qty{5,200}{nF}$
+\task $R=\qty{19,23}{\kilo\ohm}$,\quad $C=\qty{25,99}{nF}$
+\task $R=\qty{25,99}{\kilo\ohm}$,\quad $C=\qty{19,23}{nF}$
+\task $R=\qty{5,200}{\kilo\ohm}$,\quad $C=\qty{3,846}{nF}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$Z$ & impedancia, az admittancia reciproka & $[\unit{\ohm}]$\\
+$\omega$ & körfrekvencia, $\omega=2\pi f\approx\qty{9997}{rad/s}$ & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. Áttérés impedanciára.} Soros kapcsolásban az impedanciák adódnak össze, ezért a mért admittancia reciprokát vesszük. Reciproknál a fázisszög előjelet vált: az áram siet, tehát $Y$ szöge $+\varphi$, $Z$ szöge $-\varphi$.
+\[ |Z|=\frac{1}{|Y|}=\frac{1}{\qty{50,99}{\micro S}}=\qty{19,61}{\kilo\ohm},\qquad Z=|Z|\cos\varphi-\mathrm{j}\,|Z|\sin\varphi,\qquad\text{a modellben}\quad Z=R-\mathrm{j}\,\frac{1}{\omega C}. \]
+\lepes{2. Az elemek.}
+\begin{align*}
+R&=|Z|\cos\varphi=\qty{19,61}{\kilo\ohm}\cdot0{,}9806=\qty{19,23}{\kilo\ohm},\\
+\frac{1}{\omega C}&=|Z|\sin\varphi=\qty{19,61}{\kilo\ohm}\cdot0{,}1961=\qty{3,846}{\kilo\ohm},\\
+C&=\frac{1}{\qty{9997}{rad/s}\cdot\qty{3,846}{\kilo\ohm}}\approx\qty{26,0}{nF}.
+\end{align*}
+Ez a b) válasz, az ott álló \qty{25,99}{nF} csak kerekítésben tér el.
+\csapda{Az a) felcseréli a szinuszt és a koszinuszt: $R=|Z|\sin\varphi=\qty{3,846}{\kilo\ohm}$, és $\qty{19,23}{\kilo\ohm}$-os reaktanciából $C=\qty{5,20}{nF}$. A c) és a d) a b), illetve az a) számértékeit cseréli meg $R$ és $C$ között.}
+\end{megoldas}
+\end{feladat}

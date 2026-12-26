@@ -1,0 +1,18 @@
+% META {"id":"2017-jan-MT5","section":"impedancia","answer":"d","key":"ok"}
+\begin{feladat}{2017-jan}{Méréstechnika 5.}{1}
+Egy légmagos tekercs jól jellemezhető \emph{soros RL} helyettesítőképpel, amelyben $L=\qty{10}{mH}$, $R=\qty{2}{\ohm}$. Adja meg a tekercs jósági tényezőjét $f=\qty{15,91}{kHz}$ frekvencián!
+\begin{tasks}(4)
+\task $Q=0{,}0125$\task $Q=0{,}02$\task $Q=80$\task $Q=500$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$\omega$ & körfrekvencia, $\omega=2\pi f$ & $[\unit{rad/s}]$\\
+$X_L$ & a tekercs reaktanciája, $X_L=\omega L$ & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{1. A jósági tényező.} $Q$ az energiatárolás és a veszteség aránya. Soros képben a két elem árama közös, ezért a meddő és a hatásos teljesítmény aránya egyszerűen a reaktancia és az ellenállás aránya: $Q=X_L/R$.
+
+\lepes{2. Számítás.}
+\[ X_L=2\pi\cdot\qty{15,91}{kHz}\cdot\qty{10}{mH}\approx\qty{1000}{\ohm},\qquad Q=\frac{X_L}{R}=\frac{\qty{1000}{\ohm}}{\qty{2}{\ohm}}=500. \]
+\csapda{A 80 (c) akkor jön ki, ha kimarad a $2\pi$: $fL/R=\qty{159,1}{\ohm}/\qty{2}{\ohm}\approx80$. A $0{,}0125$ (a) ennek a reciproka, tehát ott a tört is fordítva áll. Az a) és a b) nagyságrendre is kizárható: $Q<1$ azt jelentené, hogy az ellenállás nagyobb a reaktanciánál, itt viszont $\qty{2}{\ohm}\ll\qty{1000}{\ohm}$.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,27 @@
+% META {"id":"2023-proba-MT27","section":"impedancia","answer":"d","key":"ok"}
+\begin{feladat}{2023-proba}{Méréstechnika, 27. kérdés}{1}
+Egy kétpólus \emph{párhuzamos RC} helyettesítőképét mértük $f=\qty{1591}{Hz}$ frekvencián. A helyettesítőkép elemei: $R_p=\qty{100}{\kilo\ohm}$, $C=\qty{-50}{nF}$.
+
+Határozza meg a kétpólus \emph{soros RL} helyettesítőképének elemeit!
+\begin{tasks}(2)
+\task $R_s=\qty{40,00}{\ohm}$,\quad $L=\qty{-0,2000}{H}$
+\task $R_s=\qty{1555}{\ohm}$,\quad $L=\qty{7,778}{H}$
+\task $R_s=\qty{1555}{\ohm}$,\quad $L=\qty{-7,778}{H}$
+\task $R_s=\qty{40,00}{\ohm}$,\quad $L=\qty{0,2000}{H}$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$Y,\ Z$ & a kétpólus admittanciája és impedanciája, $Z=1/Y$ & $[\unit{S}],\ [\unit{\ohm}]$\\
+$\omega$ & körfrekvencia, $\omega=2\pi f\approx\qty{10000}{rad/s}$ & $[\unit{rad/s}]$\\
+$Q$ & jósági tényező, a párhuzamos képben $Q=\omega R_p|C|$ & $[-]$
+\end{jelolesek}
+\lepes{1. A párhuzamos kép admittanciája.} A negatív kapacitás azt jelenti, hogy a kétpólus ezen a frekvencián induktív, ezért írható le RL-taggal is.
+\[ Y=\frac{1}{R_p}+\mathrm{j}\omega C=\qty{10}{\micro S}-\mathrm{j}\,\qty{500}{\micro S},\qquad Q=\frac{\qty{500}{\micro S}}{\qty{10}{\micro S}}=50. \]
+\lepes{2. Átszámítás impedanciára.} A soros képhez $Z=1/Y$ valós és képzetes része kell. A nevező konjugáltjával bővítve:
+\[ Z=\frac{\qty{10}{\micro S}+\mathrm{j}\,\qty{500}{\micro S}}{(\qty{10}{\micro S})^2+(\qty{500}{\micro S})^2}\approx\qty{40}{\ohm}+\mathrm{j}\,\qty{2000}{\ohm}. \]
+\lepes{3. A soros kép elemei.} $Z=R_s+\mathrm{j}\omega L$, tehát
+\[ R_s\approx\qty{40}{\ohm},\qquad L\approx\frac{\qty{2000}{\ohm}}{\qty{10000}{rad/s}}=\qty{0,2}{H}. \]
+Ez a d) válasz. Ellenőrzés: nagy $Q$-nál $R_s\approx R_p/Q^2=\qty{100}{\kilo\ohm}/2500=\qty{40}{\ohm}$.
+\csapda{Az a) és a c) átviszi a kapacitás negatív előjelét az induktivitásra, pedig a negatív $C$ éppen a \emph{pozitív} $L$-nek felel meg. A b) és a c) számértéke akkor jön ki, ha $\omega$ helyett $f$-fel számolunk: ekkor $Q=7{,}955$, $R_s=R_p/(1+Q^2)=\qty{1555,6}{\ohm}$ és $L=QR_s/f\approx\qty{7,778}{H}$.}
+\end{megoldas}
+\end{feladat}

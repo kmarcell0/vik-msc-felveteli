@@ -1,0 +1,22 @@
+% META {"id":"2021-jan-MT24","section":"impedancia","answer":"9,26e-4","key":"ok"}
+\begin{feladat}{2021-jan}{Méréstechnika, 24. kérdés}{1}
+Egy kondenzátor \emph{párhuzamos RC} helyettesítőképét mértük $f=\qty{1592}{Hz}$ frekvencián. A helyettesítőkép elemei: $R_p=\qty{10,8}{\kilo\ohm}$, $C_p=\qty{10}{\micro F}$.
+
+Határozza meg a kétpólus veszteségi tényezőjét! (Számszerű választ kell megadni.)
+\begin{megoldas}{$\tan\delta\approx9{,}26\cdot10^{-4}$}
+\begin{jelolesek}
+$\tan\delta$ & veszteségi tényező (más jellel $D$) & $[-]$\\
+$\omega$ & körfrekvencia, $\omega=2\pi f\approx\qty{10003}{rad/s}$ & $[\unit{rad/s}]$\\
+$I_R,\ I_C$ & az ellenálláson, illetve a kondenzátoron folyó áram & $[\unit{A}]$\\
+$U$ & a két elem közös feszültsége & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Mit jelent a veszteségi tényező?} Az ideális kondenzátor árama pontosan $90^\circ$-kal siet a feszültségéhez képest. A valódié ennél $\delta$ szöggel kevesebbel, mert veszteségi áram is folyik. $\tan\delta$ a hatásos és a meddő áram aránya, vagyis a jósági tényező reciproka. Minél kisebb, annál jobb a kondenzátor.
+
+\lepes{2. Képlet a párhuzamos képre.} A két elem feszültsége közös:
+\[ \tan\delta=\frac{I_R}{I_C}=\frac{U/R_p}{U\,\omega C_p}=\frac{1}{\omega R_pC_p}. \]
+\lepes{3. Számítás.}
+\[ \tan\delta=\frac{1}{2\pi\cdot\qty{1592}{Hz}\cdot\qty{10,8}{\kilo\ohm}\cdot\qty{10}{\micro F}}\approx9{,}26\cdot10^{-4}. \]
+A hivatalos válasz $9{,}259\cdot10^{-4}$, ez az $\omega\approx\qty{10000}{rad/s}$ kerekítéssel adódik. A pontos $\omega$-val $9{,}257\cdot10^{-4}$ jön ki.
+\csapda{Az $\omega RC$ képlet a \emph{soros} RC-kép veszteségi tényezője. Itt 1080-at adna, ami a jósági tényező: egy ilyen nagy veszteségi tényezőjű alkatrész már nem volna kondenzátornak nevezhető.}
+\end{megoldas}
+\end{feladat}

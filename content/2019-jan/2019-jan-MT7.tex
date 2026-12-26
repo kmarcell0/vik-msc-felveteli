@@ -1,0 +1,28 @@
+% META {"id":"2019-jan-MT7","section":"impedancia","answer":"c","key":"ok"}
+\begin{feladat}{2019-jan}{Méréstechnika 7.}{1}
+Egy impedanciamérő a feszültség-összehasonlítás elvén mér. A műszer méri a mérendő, illetve a normál\-impedancián eső feszültség effektív értékét, valamint a fázistolást. A normálellenállás értéke $R=\qty{100}{\ohm}$. Egy adott mérésben a mérési frekvencia $f_x=\qty{10}{kHz}$, a mért impedancián és a normálellenálláson eső feszültség rendre $U_x=\qty{15,78}{V}$, $U_R=\qty{1,000}{V}$, $\varphi=\qty{1,4131}{rad}$. Az impedancia árama siet a feszültségéhez képest. Adja meg az impedancia \emph{párhuzamos RC} helyettesítőképét!
+\begin{tasks}(2)
+\task $C=\qty{62,83}{nF}$, $R=\qty{100}{\ohm}$\task $C=\qty{10,00}{nF}$, $R=\qty{100}{\ohm}$
+\task $C=\qty{10,00}{nF}$, $R=\qty{10}{\kilo\ohm}$\task $C=\qty{62,83}{nF}$, $R=\qty{10}{\kilo\ohm}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$I$ & a két sorba kötött impedancia közös árama & $[\unit{A}]$\\
+$|Z_x|$ & a mért impedancia abszolút értéke & $[\unit{\ohm}]$\\
+$Y_x$ & a mért impedancia admittanciája, $Y_x=1/Z_x$ & $[\unit{S}]$\\
+$R_p,\ C_p$ & a keresett párhuzamos kép elemei & $[\unit{\ohm}],\ [\unit{F}]$\\
+$\omega$ & körfrekvencia, $\omega=2\pi f_x\approx\qty{62830}{rad/s}$ & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. A mérés elve.} A mérendő impedancia sorba van kötve az ismert normálellenállással, tehát ugyanaz az áram folyik rajtuk. A normálellenállás feszültsége megadja ezt az áramot, és mivel $U_R$ fázisban van az árammal, $\varphi$ egyben a mért impedancia fázisszöge is:
+\[ I=\frac{U_R}{R}=\frac{\qty{1}{V}}{\qty{100}{\ohm}}=\qty{10}{mA},\qquad |Z_x|=\frac{U_x}{I}=\frac{\qty{15,78}{V}}{\qty{10}{mA}}=\qty{1578}{\ohm}. \]
+\lepes{2. Párhuzamos kép az admittanciából.} Párhuzamos elemeknél az admittanciák adódnak össze. Az áram siet, ezért $Y_x$ szöge $+\varphi$ (kapacitív jelleg):
+\[ Y_x=\frac{\cos\varphi}{|Z_x|}+\mathrm{j}\,\frac{\sin\varphi}{|Z_x|},\qquad\text{a modellben}\qquad Y_x=\frac{1}{R_p}+\mathrm{j}\omega C_p. \]
+A valós, illetve a képzetes részek egyenlőségéből:
+\begin{align*}
+R_p&=\frac{|Z_x|}{\cos\varphi}=\frac{\qty{1578}{\ohm}}{0{,}1571}\approx\qty{10,0}{\kilo\ohm},\\
+C_p&=\frac{\sin\varphi}{\omega|Z_x|}=\frac{0{,}9876}{\qty{62830}{rad/s}\cdot\qty{1578}{\ohm}}\approx\qty{9,96}{nF}\approx\qty{10}{nF}.
+\end{align*}
+Ez a c) válasz. A fél százalékon belüli eltérés a megadott adatokból ered: \qty{10}{nF} és \qty{10}{\kilo\ohm} esetén $|Z_x|=\qty{1572}{\ohm}$ lenne.
+\csapda{A \qty{62,83}{nF} (a, d) akkor jön ki, ha $\omega$ helyett $f_x$-szel osztunk, vagyis kimarad a $2\pi$: a helyes \qty{10}{nF} $2\pi$-szerese \qty{62,83}{nF}. A \qty{100}{\ohm} (a, b) a műszer normálellenállása, nem a mért impedancia része.}
+\end{megoldas}
+\end{feladat}

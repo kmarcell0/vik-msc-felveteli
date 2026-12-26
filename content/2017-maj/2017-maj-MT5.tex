@@ -1,0 +1,22 @@
+% META {"id":"2017-maj-MT5","section":"impedancia","answer":"b","key":"ok"}
+\begin{feladat}{2017-maj}{Méréstechnika 5.}{1}
+Nagy jósági tényezőjű tekercs impedanciáját mérjük, és meghatározzuk a soros ($L_s$, $R_s$), illetve a párhuzamos helyettesítőkép ($L_p$, $R_p$) elemeit. Az alábbiak közül várhatóan melyik igaz a mért tekercsre?
+\begin{tasks}(4)
+\task $L_s\approx L_p$, $R_s\gg R_p$\task $L_s\approx L_p$, $R_p\gg R_s$\task $L_s\gg L_p$, $R_s\approx R_p$\task $L_p\gg L_s$, $R_s\approx R_p$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$Q$ & jósági tényező, a soros képben $Q=\omega L_s/R_s$ & $[-]$\\
+$\omega$ & a mérés körfrekvenciája & $[\unit{rad/s}]$\\
+$Y$ & admittancia, az impedancia reciproka & $[\unit{S}]$
+\end{jelolesek}
+\lepes{1. A két kép ugyanazt az impedanciát írja le.} Ezért a soros kép admittanciája megegyezik a párhuzamos képével. A nevezőt a konjugálttal bővítve:
+\[ Y=\frac{1}{R_s+\mathrm{j}\omega L_s}=\frac{R_s-\mathrm{j}\omega L_s}{R_s^2+(\omega L_s)^2}\quad\text{legyen egyenlő ezzel:}\quad \frac{1}{R_p}-\mathrm{j}\frac{1}{\omega L_p}. \]
+\lepes{2. Az elemek összevetése.} A valós és a képzetes részekből, $\omega L_s=QR_s$ behelyettesítésével:
+\[ R_p=\frac{R_s^2+(\omega L_s)^2}{R_s}=R_s\,(1+Q^2),\qquad L_p=\frac{R_s^2+(\omega L_s)^2}{\omega^2L_s}=L_s\left(1+\frac{1}{Q^2}\right). \]
+\lepes{3. Nagy $Q$ esetén} az $1/Q^2$ elhanyagolható, a $Q^2$ viszont óriási, tehát $L_p\approx L_s$ és $R_p\gg R_s$. Például $Q=50$-nél $L_p=1{,}0004\,L_s$, de $R_p=2501\,R_s$. Ez a b) válasz.
+
+\lepes{4. Szemléletesen.} A jó tekercsnek kicsi a vesztesége. Soros képben a kis veszteséghez kis ellenállás kell (kevés feszültség essen rajta), párhuzamos képben viszont nagy ellenállás (kevés áram folyjon rajta).
+\csapda{Az a) fordítva veszi az ellenállásokat: $R_p=R_s(1+Q^2)$ miatt $R_p$ sosem lehet kisebb $R_s$-nél. A c) és a d) az induktivitásokat különbözteti meg az ellenállások helyett. $L_p\gg L_s$ csak $Q\ll1$ esetén állna fenn, éppen a rossz tekercsnél, $L_s\gg L_p$ pedig soha, mert $L_p\ge L_s$.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,25 @@
+% META {"id":"2022-jan-MT24","section":"impedancia","answer":"c","key":"ok"}
+\begin{feladat}{2022-jan}{Méréstechnika, 24. kérdés}{1}
+Egy soros RLC-hálózatban $R=\qty{100}{\ohm}$, $L=\qty{100}{mH}$, $C=\qty{10}{nF}$. Adja meg a soros rezgőkör sajátfrekvenciáját ($f_0$) és eredő impedanciájának abszolút értékét ($|Z_e|$) ezen a frekvencián!
+\begin{tasks}(2)
+\task $f_0=\qty{5,033}{kHz}$, $|Z_e|=\infty$
+\task $f_0=\qty{31,62}{kHz}$, $|Z_e|=\qty{100}{\ohm}$
+\task $f_0=\qty{5,033}{kHz}$, $|Z_e|=\qty{100}{\ohm}$
+\task $f_0=\qty{31,62}{kHz}$, $|Z_e|=\infty$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\omega$ & a gerjesztés körfrekvenciája & $[\unit{rad/s}]$\\
+$\omega_0$ & rezonancia-körfrekvencia, $\omega_0=2\pi f_0$ & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. Az impedancia.} Soros kapcsolásban az impedanciák összeadódnak:
+\[ Z_e=R+\mathrm{j}\left(\omega L-\frac{1}{\omega C}\right). \]
+\lepes{2. A sajátfrekvencia.} Ezen a frekvencián a tekercs és a kondenzátor reaktanciája egyenlő nagyságú, $\omega_0L=1/(\omega_0C)$, ezért
+\begin{align*}
+\omega_0&=\frac{1}{\sqrt{LC}}=\frac{1}{\sqrt{\qty{0,1}{H}\cdot\qty{10}{nF}}}\approx\qty{31623}{rad/s},\\
+f_0&=\frac{\omega_0}{2\pi}\approx\qty{5,033}{kHz}.
+\end{align*}
+\lepes{3. Az impedancia $f_0$-on.} A két reaktancia (egyenként \qty{3162}{\ohm}) ellentétes előjelű, így kiejtik egymást, és csak az ellenállás marad: $|Z_e|=R=\qty{100}{\ohm}$. Soros rezgőkörnél ez az impedancia legkisebb értéke.
+\csapda{A $31{,}62$ (b, d) az $\omega_0$ értéke krad/s-ban, nem a frekvencia kHz-ben: kimaradt a $2\pi$-vel való osztás. A végtelen impedancia (a, d) az ideális, veszteségmentes \emph{párhuzamos} rezgőkörre igaz.}
+\end{megoldas}
+\end{feladat}

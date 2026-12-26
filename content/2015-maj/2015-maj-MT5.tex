@@ -1,0 +1,20 @@
+% META {"id":"2015-maj-MT5","section":"impedancia","answer":"a","key":"ok"}
+\begin{feladat}{2015-maj}{Méréstechnika 5.}{1}
+Egy impedancia \emph{párhuzamos RC} helyettesítőképének elemei \qty{50}{kHz} frekvencián a következők: $R=\qty{5}{\mega\ohm}$, $C=\qty{-20}{pF}$. Adja meg az impedancia jósági tényezőjét!
+\begin{tasks}(4)
+\task $Q\cong 31{,}42$\task $Q\cong-31{,}42$\task $Q\cong0{,}0318$\task $Q\cong-0{,}0318$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\omega$ & körfrekvencia, $\omega=2\pi f$ & $[\unit{rad/s}]$\\
+$P,\ |Q_{\mathrm{m}}|$ & hatásos teljesítmény, illetve a meddő teljesítmény nagysága & $[\unit{W}],\ [\unit{\var}]$\\
+$U$ & a két elem közös feszültségének effektív értéke & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. A jósági tényező jelentése.} $Q$ azt mondja meg, hányszorosa a meddő teljesítmény nagysága a hatásosnak, vagyis mennyivel erősebb az energiatárolás, mint a veszteség. Párhuzamos képben mindkét elemre ugyanaz az $U$ feszültség jut:
+\[ Q=\frac{|Q_{\mathrm{m}}|}{P}=\frac{U^2\omega|C|}{U^2/R}=\omega R\,|C|. \]
+\lepes{2. Behelyettesítés.}
+\[ Q=2\pi\cdot\qty{50}{kHz}\cdot\qty{5}{\mega\ohm}\cdot\qty{20}{pF}=31{,}42. \]
+\lepes{3. Mit jelent a negatív kapacitás?} Csak azt, hogy az impedancia ezen a frekvencián induktív: a műszer a tekercs meddő áramát RC-modellben negatív kapacitással tudja leírni. Az energiatárolás és a veszteség aránya ettől nem lesz negatív. $R>0$, tehát az impedancia passzív, és $Q$ pozitív.
+\csapda{A b) a negatív $C$ előjelét is átviszi $Q$-ra. A c) az $1/(\omega R|C|)=0{,}0318$ reciprok: ez a párhuzamos kép \emph{veszteségi} tényezője, a soros RC-képnek viszont ez a képlet adná a jósági tényezőjét. A d) mindkét hibát tartalmazza.}
+\end{megoldas}
+\end{feladat}

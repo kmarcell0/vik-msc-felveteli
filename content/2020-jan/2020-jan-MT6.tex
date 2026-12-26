@@ -1,0 +1,24 @@
+% META {"id":"2020-jan-MT6","section":"impedancia","answer":"a","key":"ok"}
+\begin{feladat}{2020-jan}{Méréstechnika 6.}{1}
+Párhuzamosan kapcsoljuk az $R_0=\qty{100}{\ohm}$ értékű ellenállást, a $C_0=\qty{10}{\micro F}$ értékű kapacitást és az $L_0=\qty{250}{mH}$ értékű induktivitást. Adja meg az így létrejött impedancia \emph{párhuzamos GC}-helyettesítőképének elemeit, $\omega=\qty{1000}{rad/s}$ körfrekvencián!
+\begin{tasks}(2)
+\task $G=\qty{10}{mS}$,\quad $C=\qty{6}{\micro F}$
+\task $G=\qty{100}{\ohm}$,\quad $C=\qty{6}{\micro F}$
+\task $G=\qty{10}{mS}$,\quad $C=\qty{14}{\micro F}$
+\task $G=\qty{10}{mS}$,\quad $C=\qty{-6}{\micro F}$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$Y$ & a párhuzamos kapcsolás admittanciája & $[\unit{S}]$\\
+$G$ & vezetés: az admittancia valós része & $[\unit{S}]$\\
+$B$ & szuszceptancia: az admittancia képzetes része & $[\unit{S}]$
+\end{jelolesek}
+\lepes{1. Az admittancia.} Párhuzamos elemek admittanciái összeadódnak. A kondenzátoré pozitív, a tekercsé negatív képzetes szám:
+\[ Y=\frac{1}{R_0}+\mathrm{j}\left(\omega C_0-\frac{1}{\omega L_0}\right). \]
+\[ \frac{1}{R_0}=\qty{10}{mS},\qquad \omega C_0=\qty{1000}{rad/s}\cdot\qty{10}{\micro F}=\qty{10}{mS},\qquad \frac{1}{\omega L_0}=\frac{1}{\qty{1000}{rad/s}\cdot\qty{0,25}{H}}=\qty{4}{mS}. \]
+\lepes{2. A GC-kép elemei.} A GC-kép admittanciája $G+\mathrm{j}\omega C$, tehát
+\[ G=\qty{10}{mS},\qquad B=\qty{10}{mS}-\qty{4}{mS}=\qty{6}{mS},\qquad C=\frac{B}{\omega}=\frac{\qty{6}{mS}}{\qty{1000}{rad/s}}=\qty{6}{\micro F}. \]
+A tekercs ezen a frekvencián \qty{4}{\micro F}-nyi kapacitás hatását oltja ki. Más frekvencián $C$ értéke is más lenne.
+\csapda{A \qty{14}{\micro F} (c) összeadja a két szuszceptanciát, pedig a tekercs és a kondenzátor árama ellentétes fázisú. A \qty{-6}{\micro F} (d) előjele akkor lenne helyes, ha a tekercs árama volna a nagyobb. A b) a vezetés helyére az ellenállást írja: a \qty{100}{\ohm} értéke és mértékegysége is $R_0$-é, nem $G$-é.}
+\end{megoldas}
+\end{feladat}

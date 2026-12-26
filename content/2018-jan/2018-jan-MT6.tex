@@ -1,0 +1,24 @@
+% META {"id":"2018-jan-MT6","section":"impedancia","answer":"c","key":"ok"}
+\begin{feladat}{2018-jan}{Méréstechnika 6.}{1}
+Egy kétpólus impedanciájának mérési eredménye a következő: $|Z|=\qty{77,59}{\ohm}$, $\varphi=\qty{1,415}{rad}$ (az áram késik a feszültséghez képest). A mérést $f=\qty{50}{Hz}$-en végeztük. Adja meg a kétpólus \emph{párhuzamos RL} helyettesítőképének elemeit!
+\begin{tasks}(2)
+\task $R=\qty{12}{\ohm}$,\quad $L=\qty{244}{mH}$
+\task $R=\qty{12}{\ohm}$,\quad $L=\qty{250}{mH}$
+\task $R=\qty{500}{\ohm}$,\quad $L=\qty{250}{mH}$
+\task $R=\qty{500}{\ohm}$,\quad $L=\qty{244}{mH}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$Y$ & admittancia, az impedancia reciproka & $[\unit{S}]$\\
+$\omega$ & körfrekvencia, $\omega=2\pi f\approx\qty{314,2}{rad/s}$ & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. Miért admittanciával számolunk?} Párhuzamos kapcsolásban az admittanciák adódnak össze, ezért $Y$ valós része közvetlenül az ellenállást, képzetes része közvetlenül a tekercset adja. Az áram késik, tehát $Z=|Z|\mathrm{e}^{+\mathrm{j}\varphi}$, és
+\[ Y=\frac{1}{|Z|}\,\mathrm{e}^{-\mathrm{j}\varphi}=\frac{\cos\varphi}{|Z|}-\mathrm{j}\,\frac{\sin\varphi}{|Z|},\qquad\text{a modellben}\qquad Y=\frac1R-\mathrm{j}\,\frac{1}{\omega L}. \]
+\lepes{2. Az elemek.}
+\begin{align*}
+R&=\frac{|Z|}{\cos\varphi}=\frac{\qty{77,59}{\ohm}}{0{,}1552}\approx\qty{500}{\ohm},\\
+L&=\frac{|Z|}{\omega\sin\varphi}=\frac{\qty{77,59}{\ohm}}{\qty{314,2}{rad/s}\cdot0{,}9879}\approx\qty{0,250}{H}=\qty{250}{mH}.
+\end{align*}
+\csapda{Az a) a \emph{soros} kép: $|Z|\cos\varphi\approx\qty{12}{\ohm}$ és $|Z|\sin\varphi/\omega\approx\qty{244}{mH}$. A b) és a d) a soros és a párhuzamos kép egy-egy elemét keveri. A két induktivitás azért hasonló, mert a kétpólus vesztesége kicsi.}
+\end{megoldas}
+\end{feladat}
