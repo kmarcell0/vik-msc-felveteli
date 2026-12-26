@@ -37,3 +37,6 @@ missing macros. Nothing else.
 - "1/x-ed része" would mean multiplying by x: write "x-ed része" or "1/x-szerese".
 - No `\dfrac` in running text on neighbouring lines; use a slash.
 - Looking for the cause of a wrong option: try a factor of √2 or 2π, squaring, and a missing or wrong (10 or 20) dB conversion.
+- If you correct a misprint that changes a result, mark it briefly in the wording too, so the unsolved book shows it
+  (see 2012-jan-E1). Pure typos stay silent.
+- When a wrong option contains two mistakes, name both.
