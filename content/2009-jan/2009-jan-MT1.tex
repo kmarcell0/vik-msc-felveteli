@@ -1,0 +1,20 @@
+% META {"id":"2009-jan-MT1","section":"hibaszamitas","answer":"a","key":"ok"}
+\begin{feladat}{2009-jan}{Méréstechnika 1.}{2}
+Egy ohmos fogyasztó energiafelvételét mérjük az $E=U\,I\,t$ képlet alapján. A mért értékek: $U=\qty{230}{V}$, $I=\qty{0,5}{A}$, $t=\qty{24}{h}$. A feszültség- és árammérés relatív véletlen hibája $0{,}1\%$, az időmérés relatív véletlen hibája $0{,}05\%$. Mekkora az energia mérése relatív hibájának legvalószínűbb értéke?
+\begin{tasks}(4)
+\task $1{,}5\cdot10^{-3}$\task $1{,}41\cdot10^{-3}$\task $0{,}25\%$\task $0{,}05\%$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\delta_U,\delta_I,\delta_t$ & a feszültség, az áram és az idő mérésének relatív hibája & $[-]$\\
+$\delta_E$ & az energia relatív hibája & $[-]$
+\end{jelolesek}
+\lepes{1. Mit jelent a „legvalószínűbb”?} Független véletlen hibák ritkán állnak mind a legrosszabb irányba, ezért négyzetes (valószínűségi) összegzést használunk. A képlet csupa szorzat, minden tényező első hatványon szerepel, így a relatív hibák súlya 1.
+
+\lepes{2. Számítás.} Az „a feszültség- és árammérés hibája 0,1\%” mindkét műszerre külön vonatkozik:
+\[ \delta_E=\sqrt{\delta_U^2+\delta_I^2+\delta_t^2}=\sqrt{(0{,}1\%)^2+(0{,}1\%)^2+(0{,}05\%)^2}=\sqrt{0{,}0225}\,\%=0{,}15\%=1{,}5\cdot10^{-3}. \]
+Az $U$, $I$, $t$ értéke a hibaszámításhoz nem kell, mert a hiba relatív.
+
+\csapda{A $0{,}25\%$ (c) a három hiba egyszerű összege ($0{,}1+0{,}1+0{,}05$), ez a legrosszabb eset. Az $1{,}41\cdot10^{-3}$ (b) akkor jön ki, ha a $0{,}05\%$-ot kihagyjuk: $\sqrt{0{,}1^2+0{,}1^2}$.}
+\end{megoldas}
+\end{feladat}

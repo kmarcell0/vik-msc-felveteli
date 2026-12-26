@@ -1,0 +1,19 @@
+% META {"id":"2010-jun-MT1","section":"hibaszamitas","answer":"b","key":"ok"}
+\begin{feladat}{2010-jun}{Méréstechnika 1.}{2}
+Egy elektronikus erősítő feszültségerősítése a felhasznált ellenállásokkal a következő: $A=1+R_2/R_1$, $R_1=\qty{1}{\kilo\ohm}$, $R_2=\qty{10}{\kilo\ohm}$, az ellenállások tűrése $h=0{,}5\%$. Adja meg a feszültségerősítés relatív hibájának legvalószínűbb értékét!
+\begin{tasks}(4)
+\task $1\%$\task $0{,}64\%$\task $0{,}71\%$\task $0\%$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$A$ & a feszültségerősítés & $[-]$\\
+$h$ & az ellenállások relatív tűrése & $[\%]$\\
+$\delta_A$ & az erősítés relatív hibája & $[\%]$
+\end{jelolesek}
+\lepes{1. A hányados hibája.} A tűrést független véletlen hibának tekintjük, ezért „legvalószínűbb” = négyzetes összegzés. Hányadosnál a két relatív hiba négyzetesen adódik össze:
+\[ \delta_{R_2/R_1}=\sqrt{h^2+h^2}=0{,}5\%\cdot\sqrt2\approx0{,}707\%. \]
+\lepes{2. Az 1 hozzáadása.} Az $1$ konstans, hibamentes. Az $A=1+R_2/R_1=11$ összegben csak a $10$ értékű tag bizonytalan, ennek abszolút hibája $10\cdot0{,}00707=0{,}0707$. Az erősítés relatív hibája ehhez képest:
+\[ \delta_A=\frac{0{,}0707}{11}\approx0{,}64\%. \]
+\csapda{A $0{,}71\%$ (c) válasz az 1 elhanyagolásával adódik, vagyis ha $A\approx R_2/R_1$-nek vesszük. Az $1\%$ (a) a két tűrés egyszerű összege.}
+\end{megoldas}
+\end{feladat}

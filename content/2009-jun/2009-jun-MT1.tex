@@ -1,0 +1,19 @@
+% META {"id":"2009-jun-MT1","section":"hibaszamitas","answer":"d","key":"ok"}
+\begin{feladat}{2009-jun}{Méréstechnika 1.}{2}
+Egy henger térfogatát mérjük a $V=r^2\,\pi\,m$ képlet alapján, ahol $r$ a henger sugara, $m$ a magassága. A mért értékek: $r=\qty{1}{cm}$, $m=\qty{5}{cm}$. Ezeket a méreteket $0{,}1\%$ relatív véletlen hibával ismerjük. Mekkora a térfogat mérése abszolút hibájának legvalószínűbb értéke?
+\begin{tasks}(4)
+\task \qty{0,0471}{cm^3}\task \qty{0,0022}{cm^3}\task \qty{0,0314}{cm^3}\task \qty{0,0351}{cm^3}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$V$ & a henger térfogata & $[\unit{cm^3}]$\\
+$\delta_V$ & a térfogat relatív hibája & $[-]$\\
+$\Delta V$ & a térfogat abszolút hibája & $[\unit{cm^3}]$
+\end{jelolesek}
+\lepes{1. Relatív hiba.} A sugár négyzetesen szerepel, ezért relatív hibája kétszeresen számít, a magasság első hatványon. Véletlen hibáknál a „legvalószínűbb” érték a négyzetes összegzés:
+\[ \delta_V=\sqrt{(2\cdot0{,}1\%)^2+(0{,}1\%)^2}=\sqrt{0{,}05}\,\%\approx0{,}2236\%. \]
+\lepes{2. Térfogat és abszolút hiba.} Az abszolút hibához a névleges térfogat kell:
+\[ V=r^2\pi m=\qty{1}{cm}^2\cdot\pi\cdot\qty{5}{cm}\approx\qty{15,708}{cm^3},\qquad \Delta V=\delta_V\,V\approx0{,}002236\cdot\qty{15,708}{cm^3}\approx\qty{0,0351}{cm^3}. \]
+\csapda{A \qty{0,0471}{cm^3} (a) a $3\cdot0{,}1\%$ egyszerű összeadásból adódik (legrosszabb eset), a \qty{0,0314}{cm^3} (c) pedig abból, ha a $0{,}2\%$-ot használjuk, vagyis a magasság hibáját kihagyjuk.}
+\end{megoldas}
+\end{feladat}

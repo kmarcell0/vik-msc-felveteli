@@ -1,0 +1,18 @@
+% META {"id":"2010-jan-MT1","section":"hibaszamitas","answer":"c","key":"ok"}
+\begin{feladat}{2010-jan}{Méréstechnika 1.}{2}
+Egy inga lengésidejét határozzuk meg a $T=2\pi\sqrt{\dfrac{\ell}{g}}$ képlet alapján, ahol $\ell$ az inga hossza, $g$ a nehézségi gyorsulás. Az inga hosszát $0{,}5\%$ véletlen hibával mérjük, a nehézségi gyorsulást $0{,}2\%$ véletlen hibával ismerjük. Mekkora a lengésidő meghatározásának relatív hibája legrosszabb esetben?
+\begin{tasks}(4)
+\task $0{,}7\%$\task $0{,}3\%$\task $0{,}35\%$\task $1{,}4\%$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\delta_\ell,\ \delta_g$ & a hossz és a nehézségi gyorsulás relatív hibája & $[\%]$\\
+$\delta_T$ & a lengésidő relatív hibája & $[\%]$
+\end{jelolesek}
+\lepes{1. Kitevők.} $T=2\pi\,\ell^{1/2}\,g^{-1/2}$. Hatványfüggvénynél a relatív hibát a kitevő abszolút értékével kell szorozni, az előjel a legrosszabb esetben nem számít: mindkét hiba $\frac12$ súllyal szerepel.
+
+\lepes{2. Legrosszabb eset.} Az abszolút értékek összeadódnak:
+\[ \delta_T=\tfrac12\,\delta_\ell+\tfrac12\,\delta_g=0{,}5\cdot0{,}5\%+0{,}5\cdot0{,}2\%=0{,}25\%+0{,}10\%=0{,}35\%. \]
+\csapda{A $0{,}7\%$ (a) a kitevők figyelmen kívül hagyásával adódik ($0{,}5+0{,}2$), a $0{,}3\%$ (b) pedig a két hiba \emph{különbsége} ($0{,}5-0{,}2$): legrosszabb esetben azonban sosem vonunk ki.}
+\end{megoldas}
+\end{feladat}

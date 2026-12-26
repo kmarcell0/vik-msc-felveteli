@@ -1,0 +1,22 @@
+% META {"id":"2008-szept-MT1","section":"hibaszamitas","answer":"c","key":"ok"}
+\begin{feladat}{2008-szept}{Méréstechnika 1.}{2}
+Egy ellenálláson disszipálódó teljesítményt határozzuk meg egyenáramú áramkörben. Ehhez ismerjük az ellenállás értékét, valamint mérjük az ellenálláson eső feszültséget. Az ellenállás rendszeres hibája $+0{,}2\%$, véletlen hibája $1\%$. A feszültségmérés rendszeres hibája $+0{,}1\%$, véletlen hibája $0{,}5\%$. Legrosszabb esetben mekkora a teljesítmény meghatározásának relatív hibája?
+\begin{tasks}(4)
+\task $2{,}4\%$\task $0{,}4\%$\task $2\%$\task $0{,}3\%$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$P$ & az ellenálláson disszipálódó teljesítmény & $[\unit{W}]$\\
+$\delta_{\mathrm{r}}$, $\delta_{\mathrm{v}}$ & a teljesítmény relatív rendszeres, illetve véletlen hibája & $[\%]$
+\end{jelolesek}
+\lepes{1. Képlet.} A teljesítmény $P=\dfrac{U^2}{R}$. Kis hibáknál a relatív hibák a kitevővel súlyozva összegződnek: $U$ négyzetesen szerepel, ezért a hibáját kétszer számoljuk, $R$ a nevezőben van, ezért a hibája \emph{ellenkező előjellel} jelenik meg.
+
+\lepes{2. Rendszeres hiba.} Ez előjeles, tehát a két hatás részben kiejtheti egymást:
+\[ \delta_{\mathrm{r}}=2\cdot(+0{,}1\%)-(+0{,}2\%)=0\%. \]
+\lepes{3. Véletlen hiba, legrosszabb eset.} A véletlen hiba előjele ismeretlen, ezért a legrosszabb esetben minden hatás ugyanabba az irányba húz, és az abszolút értékek összeadódnak:
+\[ \delta_{\mathrm{v}}=2\cdot0{,}5\%+1\%=2\%. \]
+\lepes{4. Összegzés.} A rendszeres és a véletlen hiba abszolút értékben adódik össze: $0\%+2\%=2\%$.
+
+\csapda{A $2{,}4\%$ (a) válasz akkor jön ki, ha a rendszeres hibák előjelét figyelmen kívül hagyjuk, és mindent összeadunk: $2\cdot0{,}1+0{,}2+2\cdot0{,}5+1$. A rendszeres hibát azonban előjelesen kell kezelni, mert ismert irányú, így korrigálható is volna.}
+\end{megoldas}
+\end{feladat}
