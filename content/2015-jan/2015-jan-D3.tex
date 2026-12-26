@@ -40,9 +40,9 @@ A legnagyobb érték $3\cdot15=45$. Ez kisebb 64-nél, ezért hat bit elég.
 \draw[nyil,jo] (-1.35,2.5) node[left,felirat]{$a_0$} -- (1.75,2.5) node[right,felirat]{$z_0$};
 \end{tikzpicture}
 \end{center}
-Kiegészítő kapu nem kell.
+Kiegészítő kapu nem kell. A hivatalos rajz ugyanez. Ott a közbenső feliratok (3A2, \ldots, 3A6) indexe eggyel nagyobb a kelleténél, de a végleges Z1, \ldots, Z5 jelölés helyes.
 
 \lepes{4. Próba.} Legyen $A=13$ (1101). Az összeadó az $1101$ és a $0110$ számot kapja, $13+6=19$, ami öt biten $1\,0011$. Az összegbitek 0011, az átvitel 1. Az eredmény $z_5\ldots z_0=1\,0011\,1$, vagyis $32+4+2+1=39=3\cdot13$.
-\csapda{Ha valaki a $2A$ számot nem tolja el, hanem kétszer köti be $A$-t, $2A$-t kap, nem $3A$-t. A Cin bemenetet sem szabad kihagyni: ha 1 kerül rá, az eredmény 2-vel nagyobb lesz, mert az összeadó legalsó helyiértéke itt $z_1$, azaz 2.}
+\csapda{Ha valaki eltolás nélkül, mindkét oldalra az $a_3a_2a_1a_0$ biteket köti, az összeadó csak $A+A=2A$-t ad, nem $3A$-t. A Cin bemenetet sem szabad kihagyni: ha 1 kerül rá, az eredmény 2-vel nagyobb lesz, mert az összeadó legalsó helyiértéke itt $z_1$, azaz 2.}
 \end{megoldas}
 \end{feladat}

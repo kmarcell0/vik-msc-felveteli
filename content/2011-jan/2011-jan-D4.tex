@@ -52,6 +52,7 @@ Ez a hivatalos megoldás is.
 \item ha $b_3=0$, akkor A3 $=a_3$ és B3 $=0=b_3$, tehát semmi sem változott;
 \item ha $b_3=1$, akkor A3 $=1$ és B3 $=0$, a legfelső bit eldönti, hogy $A>B$.
 \end{itemize}
+Ez a kevesebb alkatrész: egy kapu a fenti három kapu és egy inverter helyett.
 \begin{center}
 \begin{tikzpicture}
 \blokk[cim={\textquotesingle85},szel=2.3,osztas=.38]{K}{0,0}{A3,A2,A1,A0,-,l=$A{<}B$,e=$A{=}B$,g=$A{>}B$,-,B3,B2,B1,B0}{-,-,-,-,-,L=$A{<}B$,E=$A{=}B$,G=$A{>}B$}
