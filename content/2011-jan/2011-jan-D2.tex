@@ -1,0 +1,64 @@
+% META {"id":"2011-jan-D2","section":"aszinkron","answer":"az x1x2=11 oszlopban a 00 sor 01,0-ra, a 01 sor 11,0-ra módosul, a többi cella változatlan","key":"ok"}
+\begin{feladat}{2011-jan}{Digitális technika 2.}{4}
+Szüntesse meg a kritikus versenyhelyzetet az alábbi állapottáblával megadott aszinkron hálózatban az instabil állapotok módosításának módszerével és írja az üres táblázatba a kritikus versenyhelyzet mentes kódolt állapottáblát!
+\begin{abra}
+\begin{allapottabla}{4}
+$y_1y_2\backslash x_1x_2$ & 00 & 01 & 11 & 10\\\hline
+00 & 00,0 & 01,0 & 11,0 & 00,0\\\hline
+01 & 00,1 & 01,1 & 11,1 & 01,1\\\hline
+11 & 11,0 & 10,0 & 11,0 & 01,0\\\hline
+10 & 11,1 & 10,1 & 10,1 & 00,1
+\end{allapottabla}
+\qquad
+\begin{allapottabla}{4}
+$y_1y_2\backslash x_1x_2$ & \hbox to 2.2em{\hfil 00\hfil} & \hbox to 2.2em{\hfil 01\hfil} & \hbox to 2.2em{\hfil 11\hfil} & \hbox to 2.2em{\hfil 10\hfil}\\\hline
+00&&&&\\\hline 01&&&&\\\hline 11&&&&\\\hline 10&&&&
+\end{allapottabla}
+\end{abra}
+\begin{megoldas}{az $x_1x_2=11$ oszlopban a 00 sor 01,0, a 01 sor 11,0 lesz}
+\begin{jelolesek}
+$x_1x_2$ & a két bemenet & \\
+$y_1y_2$ & a két állapotváltozó (szekunder változó), ezek kódolják az állapotot & \\
+01,0 & egy cella: a következő állapot kódja, a vessző után a kimenet &
+\end{jelolesek}
+\lepes{1. Stabil és instabil cella.} Egy cella \emph{stabil}, ha a benne lévő kód megegyezik a sor kódjával: a hálózat ott marad. A többi cella \emph{instabil}: a hálózat azonnal továbblép a beírt kódú sorba, ugyanabban az oszlopban, mert a bemenet közben nem változik. Ezt addig folytatja, amíg stabil cellába nem ér.
+
+\lepes{2. Mi a kritikus versenyhelyzet?} Ha egy lépésben \emph{mindkét} állapotváltozónak meg kell változnia, a két változás a valóságban sosem pontosan egyszerre történik. A hálózat ezért rövid időre egy közbenső állapotba kerül, és nem tudni, melyikbe. Ha a sorrendtől függően más-más stabil állapotba jut, a versenyhelyzet \emph{kritikus}.
+
+\lepes{3. Hol változik két bit egyszerre?} Minden instabil cellában összehasonlítjuk a sor kódját a beírt kóddal:
+\begin{center}
+\begin{igazsagtabla}{c|l|l}
+oszlop & instabil lépések & két bit változik?\\\hline
+00 & $01\to00$, \ $10\to11$ & nem\\
+01 & $00\to01$, \ $11\to10$ & nem\\
+11 & $00\to11$, \ $01\to11$ & igen: $00\to11$\\
+10 & $11\to01$, \ $10\to00$ & nem
+\end{igazsagtabla}
+\end{center}
+Egyetlen gyanús lépés van: az $x_1x_2=11$ oszlopban a $00\to11$. Nézzük meg a két lehetséges sorrendet:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item ha $y_2$ vált előbb: $00\to01$, onnan a tábla szerint $01\to11$. A hálózat a kívánt 11 állapotba ér.
+\item ha $y_1$ vált előbb: $00\to10$. A 10 sor ebben az oszlopban \emph{stabil}, tehát a hálózat ott ragad, rossz állapotban.
+\end{itemize}
+A versenyhelyzet tehát kritikus.
+
+\lepes{4. A megszüntetése.} Az instabil állapotok módosításának módszere: a cél ugyanaz marad, de az utat mi írjuk elő, úgy, hogy lépésenként csak egy bit változzon. A jó út a 01 állapoton át vezet, ezért a 00 sor 11 oszlopába 11 helyett 01-et írunk:
+\[ 00\;\to\;01\;\to\;11. \]
+A 01 sorban már eredetileg is 11 áll. A másik út a 10 állapoton át nem használható, mert az ott stabil.
+
+\lepes{5. A kimenet.} A lépéssor kezdetén és végén a kimenet 0 (a 00 sorban 00,0 és 11,0, a 11 sorban 11,0). Eredetileg a 01 sor 11 oszlopában 11,1 állt. A közbenső állapotban ezért a kimeneten egy rövid, hamis 1 jelenne meg ($0\to1\to0$). Ezt elkerüljük, ha ebben a cellában a kimenetet is 0-ra írjuk: 11,0. A 01 állapotból induló átmenetet ez nem rontja el, ott a kimenet egyszerűen már a lépés elején felveszi a végleges 0 értéket.
+
+A módosított tábla (zöld: a változás, félkövér: a stabil állapot):
+\begin{center}
+\begin{allapottabla}{4}
+$y_1y_2\backslash x_1x_2$ & 00 & 01 & 11 & 10\\\hline
+00 & \stabil{00},0 & 01,0 & \cella{p}{\textcolor{jo}{01},0} & \stabil{00},0\\\hline
+01 & 00,1 & \stabil{01},1 & \cella{q}{11,\textcolor{jo}{0}} & \stabil{01},1\\\hline
+11 & \stabil{11},0 & 10,0 & \cella{r}{\stabil{11},0} & 01,0\\\hline
+10 & 11,1 & \stabil{10},1 & \stabil{10},1 & 00,1
+\end{allapottabla}
+\end{center}
+A táblában most minden instabil lépésnél legfeljebb egy bit változik, tehát versenyhelyzet sehol sincs.
+\csapda{A versenyhelyzet megszüntetéséhez elég a 00 sor módosítása. Ha a 01 sor kimenete 1 marad, a végállapot akkor is jó, de a kimeneten rövid hamis impulzus (tüske) lehet. A hivatalos megoldás ezért ezt a kimenetet is módosítja.}
+\end{megoldas}
+\end{feladat}

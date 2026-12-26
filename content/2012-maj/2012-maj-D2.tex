@@ -1,0 +1,51 @@
+% META {"id":"2012-maj-D2","section":"aszinkron","answer":"8 soros előzetes állapottábla (oszlopok TC=00,01,11,10): a: a,0 | b,0 | -- | c,0; b: a,0 | b,0 | d,0 | --; c: a,0 | -- | e,- | c,0; d: -- | b,0 | d,0 | c,0; e: -- | g,1 | e,1 | f,1; f: h,1 | -- | d,- | f,1; g: h,1 | g,1 | e,1 | --; h: h,1 | g,1 | -- | f,1","key":"wrong"}
+\begin{feladat}{2012-maj}{Digitális technika 2.}{1}
+Adja meg egy olyan két bemenetű ($TC$) és egy kimenetű ($Z$) aszinkron sorrendi hálózatnak az előzetes állapottábláját, amely felfutóél-vezérelt T flip-flopot valósít meg!
+\begin{abra}
+\begin{allapottabla}{4}
+$y\backslash TC$ & \hbox to 2.6em{\hfil 00\hfil} & \hbox to 2.6em{\hfil 01\hfil} & \hbox to 2.6em{\hfil 11\hfil} & \hbox to 2.6em{\hfil 10\hfil}\\\hline
+~&&&&\\\hline ~&&&&\\\hline ~&&&&\\\hline ~&&&&\\\hline ~&&&&\\\hline ~&&&&\\\hline ~&&&&\\\hline ~&&&&
+\end{allapottabla}
+\end{abra}
+\begin{megoldas}{8 soros tábla, lásd a 3. lépésben}
+\lepes{1. Mit kell tudnia a hálózatnak?} A $C$ bemenet az órajel. A T flip-flop kimenete csak akkor változhat, amikor $C$ 0-ról 1-re vált (felfutó él). Ha ekkor $T=1$, a kimenet az ellenkezőjére vált (billen), ha $T=0$, marad. Minden más esetben tart, akkor is, ha $T$ változik. Feltesszük, hogy a két bemenet közül egyszerre csak az egyik változik.
+
+\lepes{2. Az állapotok.} Az \emph{előzetes} állapottáblában minden sorban pontosan egy \emph{stabil} állapot van, vagyis olyan cella, ahol a következő állapot maga a sor állapota. Ezért minden tartósan előforduló (bemenet, kimenet) párhoz külön sort veszünk fel. A két bemenet négyféle lehet, és mindegyik mellett állhat a kimenet 0-n is és 1-en is, ez $4\cdot2=8$ sor:
+\begin{center}
+\begin{igazsagtabla}{l|cccc|cccc}
+állapot & a & b & d & c & h & g & e & f\\\hline
+$TC$ & 00 & 01 & 11 & 10 & 00 & 01 & 11 & 10\\
+$Z$ & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 1
+\end{igazsagtabla}
+\end{center}
+(A betűzés tetszőleges, itt a hivatalos megoldáshoz igazodik. A c \emph{állapot} nem azonos a $C$ \emph{bemenettel}.)
+
+\lepes{3. A sorok kitöltése.} Félkövér a stabil állapot.
+\begin{center}
+\begin{allapottabla}{4}
+$y\backslash TC$ & 00 & 01 & 11 & 10\\\hline
+a & \stabil{a},0 & b,0 & -- & c,0\\\hline
+b & a,0 & \stabil{b},0 & d,0 & --\\\hline
+c & \textcolor{jo}{a,0} & -- & \textcolor{baj}{e,--} & \stabil{c},0\\\hline
+d & -- & b,0 & \stabil{d},0 & c,0\\\hline
+e & -- & g,1 & \stabil{e},1 & f,1\\\hline
+f & h,1 & -- & \textcolor{baj}{d,--} & \stabil{f},1\\\hline
+g & h,1 & \stabil{g},1 & e,1 & --\\\hline
+h & \stabil{h},1 & g,1 & -- & f,1
+\end{allapottabla}
+\end{center}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{Közömbös cellák (--).} Egyszerre csak egy bemenet változik, ezért a stabil celláról csak a szomszédos oszlopokba lehet lépni (a 10 és a 00 oszlop is szomszédos). A stabil állapottól két bitben eltérő oszlop nem fordulhat elő.
+\item \emph{Felfutó él, $T=1$.} Ez a $10\to11$ lépés, itt billen a flip-flop. A c állapotból ($Z=0$) e-be jutunk ($Z=1$), az f állapotból ($Z=1$) d-be ($Z=0$).
+\item \emph{Felfutó él, $T=0$.} Ez a $00\to01$ lépés, a kimenet marad: a-ból b, h-ból g.
+\item \emph{Minden más lépés.} A kimenet marad, csak az új bemenethez tartozó sorba megyünk át. Például a b állapotból (01, $Z=0$) $T$ változására a d állapotba (11, $Z=0$) jutunk: $C=1$ marad, nincs él.
+\item \emph{A két piros cella.} Itt vált a kimenet. Az átmenet rövid ideje alatt mindegy, hogy még a régi vagy már az új érték látszik, ezért a kimenet közömbös.
+\end{itemize}
+\lepes{4. Ellenőrzés.} Legyen $T=1$ végig, és induljunk c-ből ($C=0$, $Z=0$). Az órajel változásaira: c $\to$ e $\to$ f $\to$ d $\to$ c, a kimenet közben $0,1,1,0,0$. A kimenet tehát csak felfutó élnél vált, minden másodiknál lesz 1: a flip-flop kettővel osztja az órajelet, ahogy kell.
+
+\kulcshiba{A hivatalos táblában a c sor 00 oszlopában (zöld cella) b,0 áll. A b állapot a 01 bemenethez tartozó stabil állapot. A 00 oszlopban a b sorban a,0 van, tehát a hálózat onnan is a-ba lépne tovább, a végállapot és a kimenet ugyanaz. Előzetes állapottáblában azonban közvetlenül az oszlop stabil állapotát kell beírni, ez a,0. A vikwiki hibalistája is ezt jelzi.}
+
+\emph{Kiegészítés.} Az a, b, d sorok nem mondanak ellent egymásnak, ahogy az e, g, h sorok sem, ezért ezek összevonhatók. A végleges tábla így négysoros: $\{\mathrm{a,b,d}\}$, $\{\mathrm{c}\}$, $\{\mathrm{e,g,h}\}$, $\{\mathrm{f}\}$. A feladat azonban az előzetes, még össze nem vont táblát kéri.
+\csapda{A D flip-flopnál a felfutó él utáni kimenetet $D$ egyedül meghatározza, itt a régi kimenet is számít. Ezért kell $T=1$-nél két külön billentő átmenet, a c $\to$ e és az f $\to$ d.}
+\end{megoldas}
+\end{feladat}

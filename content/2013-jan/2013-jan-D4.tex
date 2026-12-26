@@ -1,0 +1,65 @@
+% META {"id":"2013-jan-D4","section":"aritmetika","answer":"4 bites összeadó: B=x3..x0, A=0,0,V·x3,V·x2, Cin=0; Z0=V·x0, Z1=V·x1, Z2..Z5=összeg, Z6=Cout, Z7=0","key":"ok"}
+\begin{feladat}{2013-jan}{Digitális technika 4.}{1}
+A mellékelt 4 bites bináris teljes összeadó és minimális kiegészítő hálózat felhasználásával tervezzen olyan aritmetikai egységet, amely egy $V$ vezérlőjeltől függően az alábbi műveletet végzi el az $X(x_3,\allowbreak x_2,\allowbreak x_1,\allowbreak x_0)$ bemenetre kapcsolt előjel nélküli bináris számon:
+\begin{center}
+$V=0$ esetén $Z=4X$,\\
+$V=1$ esetén $Z=5X$.
+\end{center}
+Az eredményt $Z(z_7,\ldots,z_0)$ 8 bites, kettes komplemens ábrázolás szabályai szerint képezze. ($x_0$ és $z_0$ jelenti a legkisebb helyiértéket.)
+
+A rajzon egyértelműen jelölje a be- és kimeneteket, ne feledkezzen el az összes bemenet megfelelő bekötéséről!
+\begin{abra}
+\begin{tikzpicture}
+\blokk[szel=2.1,osztas=.42,fent={ci=Cin}]{K}{0,0}{A0,A1,A2,A3,-,B0,B1,B2,B3}{-,-,S0=$\Sigma$0,S1=$\Sigma$1,S2=$\Sigma$2,S3=$\Sigma$3,-,-,co=Cout}
+\foreach \p in {A0,A1,A2,A3,B0,B1,B2,B3}{\draw[nyil] ($(K-\p)+(-.2,0)$) -- ($(K-\p)+(.3,0)$);}
+\draw[nyil] (K-ci) -- +(0,-.3);
+\foreach \p in {S0,S1,S2,S3,co}{\draw[nyil] (K-\p) -- +(.2,0);}
+\end{tikzpicture}
+\end{abra}
+\begin{megoldas}{$4X+V\cdot X$ egy összeadóval és négy ÉS kapuval (ábra)}
+\lepes{1. Közös alak a két műveletre.} A két művelet csak annyiban tér el, hogy $4X$-hez hozzáadunk-e még egy $X$-et:
+\[ Z=4X+V\cdot X. \]
+$V\cdot X$ értéke $V=1$ esetén $X$, $V=0$ esetén 0. Ezt bitenként egy-egy ÉS kapu állítja elő: ${V\cdot x_3}$, ${V\cdot x_2}$, ${V\cdot x_1}$, ${V\cdot x_0}$.
+
+\lepes{2. A négyszerezés.} Kettővel szorozni úgy lehet, hogy a biteket egy helyiértékkel balra toljuk, és jobbról 0-t írunk be. Ehhez nem kell áramkör, elég a vezetékeket eggyel arrébb kötni. A $4X$ kétszeres eltolás, tehát két helyiértékkel kerül balra.
+
+\lepes{3. Az összeadás helyiértékenként.}
+\begin{center}
+\begin{igazsagtabla}{r|cccccccc}
+helyiérték & $z_7$ & $z_6$ & $z_5$ & $z_4$ & $z_3$ & $z_2$ & $z_1$ & $z_0$\\\hline
+$4X$ & 0 & 0 & $x_3$ & $x_2$ & $x_1$ & $x_0$ & 0 & 0\\
+$V\cdot X$ & 0 & 0 & 0 & 0 & $Vx_3$ & $Vx_2$ & $Vx_1$ & $Vx_0$
+\end{igazsagtabla}
+\end{center}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $z_0$ és $z_1$: itt $4X$ bitjei nullák, nincs mit összeadni: $z_0=V\cdot x_0$, $z_1=V\cdot x_1$.
+\item $z_2\ldots z_5$: ezt a négy bitet adja az összeadó. Az egyik szám $x_3x_2x_1x_0$, a másik $0\,0\,(Vx_3)(Vx_2)$.
+\item $z_6$: ide az összeadó átvitele, Cout kerül.
+\item $z_7$: a legnagyobb érték $5\cdot15=75<128$, ezért ez a bit mindig 0. Kettes komplemensben ez az előjelbit, és $Z$ sosem negatív.
+\end{itemize}
+
+\lepes{4. A kapcsolás.} Minden bemenetet be kell kötni: az A2, az A3 és a Cin lábra 0 kerül.
+\begin{center}
+\begin{tikzpicture}
+\blokk[szel=2.1,osztas=.42,fent={ci=Cin}]{K}{0,0}{A0,A1,A2,A3,-,B0,B1,B2,B3}{-,-,S0=$\Sigma$0,S1=$\Sigma$1,S2=$\Sigma$2,S3=$\Sigma$3,-,-,co=Cout}
+\node[left,felirat,fo] at (K-A2){0}; \node[left,felirat,fo] at (K-A3){0}; \node[left,felirat,fo] at (K-B0){$x_0$}; \node[left,felirat,fo] at (K-B1){$x_1$}; \node[left,felirat,fo] at (K-B2){$x_2$}; \node[left,felirat,fo] at (K-B3){$x_3$}; \node[above,felirat,fo] at (K-ci){0};
+\draw[nyil,fo] (K-S0) -- +(.4,0) node[right,felirat]{$z_2$}; \draw[nyil,fo] (K-S1) -- +(.4,0) node[right,felirat]{$z_3$}; \draw[nyil,fo] (K-S2) -- +(.4,0) node[right,felirat]{$z_4$}; \draw[nyil,fo] (K-S3) -- +(.4,0) node[right,felirat]{$z_5$}; \draw[nyil,fo] (K-co) -- +(.4,0) node[right,felirat]{$z_6$}; 
+\kapu{and}{G0}{-3.4,4.0}{2}\kapu{and}{G1}{-3.4,3.1}{2}\kapu{and}{G2}{-3.4,2.2}{2}\kapu{and}{G3}{-3.4,1.3}{2}
+\foreach \i in {0,...,3}{\draw (G\i-1) -- (-4.9,0 |- G\i-1) node[left,felirat]{$x_\i$}; \draw[jo] (G\i-2) -- (-4.4,0 |- G\i-2);}
+\draw[jo] (-4.4,0 |- G0-2) -- (-4.4,.6) node[below,felirat]{$V$};
+\foreach \i in {1,2,3}{\pont{-4.4,0 |- G\i-2}}
+\draw[nyil] (G0-o) -- (1.75,0 |- G0-o) node[right,felirat,fo]{$z_0$};
+\draw[nyil] (G1-o) -- (1.75,0 |- G1-o) node[right,felirat,fo]{$z_1$};
+\draw (G2-o) -| (-2.2,1.6) |- (K-A0);
+\draw (G3-o) -| (-2.2,1.1) |- (K-A1);
+\draw[nyil,jo] (-1.35,-2.4) node[left,felirat]{0} -- (1.75,-2.4) node[right,felirat]{$z_7$};
+\end{tikzpicture}
+\end{center}
+\lepes{5. Próba.} Legyen $X=13$ (1101).
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $V=1$: $z_1z_0=01$, az összeadó $1101+0011=1\,0000$-t ad. $Z=0\,1\,0000\,01$, vagyis $65=5\cdot13$.
+\item $V=0$: $z_1z_0=00$, az összeadó $1101+0000=0\,1101$-et ad. $Z=0\,0\,1101\,00$, vagyis $52=4\cdot13$.
+\end{itemize}
+\csapda{Az ÉS kapuk a \emph{nem eltolt} $X$ bitjeire kellenek. Ha a $4X$ tagot kapuzzuk, akkor $V=0$ esetén $Z=X$ lesz, nem $4X$. A $z_0$ és a $z_1$ bitet is kapuzni kell, mert $4X$-nél ezek nullák.}
+\end{megoldas}
+\end{feladat}

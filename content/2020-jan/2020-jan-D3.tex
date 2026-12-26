@@ -1,0 +1,34 @@
+% META {"id":"2020-jan-D3","section":"aritmetika","answer":"b","key":"ok"}
+\begin{feladat}{2020-jan}{Digitális technika 3.}{1}
+Milyen műveletet hajt végre a mellékelt 4 bites teljesösszeadóval megvalósított hálózat, ha a $V$ bemenetére 1 értéket kapcsolunk? $X$ és $Y$ négybites, kettes komplemens számok; $x_0$, $y_0$, $z_0$ a legkisebb helyiértékeket jelöli.
+\begin{abra}
+\begin{tikzpicture}
+\blokk[szel=2.1,osztas=.42]{K}{0,0}{A0=$A_1$,A1=$A_2$,A2=$A_3$,A3=$A_4$,-,B0=$B_1$,B1=$B_2$,B2=$B_3$,B3=$B_4$,ci=$C_{\mathrm{in}}$}{-,-,S0=$\Sigma_1$,S1=$\Sigma_2$,S2=$\Sigma_3$,S3=$\Sigma_4$,-,-,co=$C_{\mathrm{out}}$}
+\node[above,align=center,font=\small] at (K.north){4 bites\\teljesösszeadó};
+\node[left,felirat] at (K-A0){$x_0$}; \node[left,felirat] at (K-A1){$x_1$}; \node[left,felirat] at (K-A2){$x_2$}; \node[left,felirat] at (K-A3){$x_3$}; \node[left,felirat] at (K-B0){$\overline{y}_0$}; \node[left,felirat] at (K-B1){$\overline{y}_1$}; \node[left,felirat] at (K-B2){$\overline{y}_2$}; \node[left,felirat] at (K-B3){$\overline{y}_3$}; \node[left,felirat] at (K-ci){$V$}; 
+\draw[nyil] (K-S0) -- +(.4,0) node[right,felirat]{$z_0$}; \draw[nyil] (K-S1) -- +(.4,0) node[right,felirat]{$z_1$}; \draw[nyil] (K-S2) -- +(.4,0) node[right,felirat]{$z_2$}; \draw[nyil] (K-S3) -- +(.4,0) node[right,felirat]{$z_3$}; 
+\foreach \p in {A0,A1,A2,A3,B0,B1,B2,B3,ci}{\draw[nyil] ($(K-\p)+(0,0)$) -- ($(K-\p)+(.3,0)$);}
+\draw[nyil] (K-co) -- +(.4,0);
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(4)
+\task $Z=X+Y$
+\task $Z=X-Y$
+\task $Z=X+Y+1$
+\task $Z=X-Y-1$
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Mit ad össze az áramkör?} A teljesösszeadó három dolgot ad össze: az $A$ oldali számot, a $B$ oldali számot és a $C_{\mathrm{in}}$ bemenet értékét. Az $A$ oldalon $X$ áll. A $B$ oldalon az $y$ bitek felülvonással, vagyis negálva szerepelnek, tehát ott $\overline{Y}$ áll. A $C_{\mathrm{in}}$ bemenetre $V$ jut:
+\[ Z=X+\overline{Y}+V. \]
+
+\lepes{2. Mit jelent $\overline{Y}$?} Kettes komplemensben egy szám ellentettje: minden bit negálva, plusz 1. Azaz $-Y=\overline{Y}+1$, tehát $\overline{Y}=-Y-1$. Ezt beírva:
+\[ Z=X-Y-1+V. \]
+
+\lepes{3. $V=1$ esetén} a $-1$ és a $V$ kiejti egymást:
+\[ Z=X-Y. \]
+Ez a \textbf{b)} válasz.
+
+\lepes{4. Próba.} $X=5$ (0101), $Y=3$ (0011), tehát $\overline{Y}=1100$. Az összeg $0101+1100+1=1\,0010$. Az átvitelt ($C_{\mathrm{out}}$) elhagyva $Z=0010$, ami $2=5-3$. Az eredmény addig helyes, amíg belefér a négybites $-8\ldots7$ tartományba.
+\csapda{A d) akkor lenne igaz, ha $V=0$: ekkor hiányzik a $+1$, és $Z=X-Y-1$. A c) az $y$ bitek negálását hagyja figyelmen kívül. Az a) a negálást és a $V$ bemenetet is.}
+\end{megoldas}
+\end{feladat}

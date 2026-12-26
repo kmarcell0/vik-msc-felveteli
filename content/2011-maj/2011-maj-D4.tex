@@ -1,0 +1,77 @@
+% META {"id":"2011-maj-D4","section":"aritmetika","answer":"három 4 bites összeadó: 5X = 4X + X, majd 5X + (2Y negáltja) + 1 nyolc biten","key":"ok"}
+\begin{feladat}{2011-maj}{Digitális technika 4.}{4}
+3 db négybites teljesösszeadó áramkör és minimális kiegészítő hálózat felhasználásával tervezzen aritmetikai egységet a $Z=5X-2Y$ művelet végrehajtására, ahol az $X$ és $Y$ 4 bites előjel nélküli operandusok ($X(x_3,\ldots,x_0)$ és $Y(y_3,\ldots,y_0)$, és $x_0$ valamint $y_0$ a legalacsonyabb helyiértékek)! Az eredményt ($Z$) 8 bites kettes komplemens számábrázolás szerint képezze!
+\begin{abra}
+\begin{tikzpicture}
+\blokk[szel=2.1,osztas=.42]{K}{0,0}{A0=$A_1$,A1=$A_2$,A2=$A_3$,A3=$A_4$,-,B0=$B_1$,B1=$B_2$,B2=$B_3$,B3=$B_4$,ci=$C_{\mathrm{in}}$}{-,-,S0=$\Sigma_1$,S1=$\Sigma_2$,S2=$\Sigma_3$,S3=$\Sigma_4$,-,-,co=$C_{\mathrm{out}}$}
+\foreach \p in {A0,A1,A2,A3,B0,B1,B2,B3,ci}{\draw[nyil] ($(K-\p)+(-.2,0)$) -- ($(K-\p)+(.3,0)$);}
+\foreach \p in {S0,S1,S2,S3,co}{\draw[nyil] (K-\p) -- +(.2,0);}
+\node[above,align=center,font=\small] at (K.north){4 bites\\teljesösszeadó};
+\end{tikzpicture}
+\end{abra}
+\begin{megoldas}{$5X+\overline{2Y}+1$ három összeadóval (ábra)}
+\begin{jelolesek}
+$w_6,\ldots,w_0$ & a $5X$ részeredmény bitjei & \\
+$z_7,\ldots,z_0$ & az eredmény ($Z$) bitjei, $z_0$ a legkisebb helyiérték, $z_7$ az előjelbit & \\
+$\overline{y}_i$ & az $y_i$ bit negáltja &
+\end{jelolesek}
+\lepes{1. A terv.} Három lépésre bontjuk a feladatot: előállítjuk $5X$-et egy összeadóval, felírjuk $-2Y$-t kettes komplemensben, majd a kettőt nyolc biten összeadjuk két egymás után kapcsolt négybites összeadóval.
+
+\lepes{2. $5X$ előállítása.} A szorzót kettőhatványok összegére bontjuk: $5X=4X+X$. Négygyel szorozni két helyiértéknyi balra tolás, ehhez elég a vezetékeket arrébb kötni. Az eredmény bitjeit jelölje $w$:
+\begin{center}
+\begin{igazsagtabla}{r|ccccccc}
+helyiérték & $w_6$ & $w_5$ & $w_4$ & $w_3$ & $w_2$ & $w_1$ & $w_0$\\\hline
+$4X$ & 0 & $x_3$ & $x_2$ & $x_1$ & $x_0$ & 0 & 0\\
+$X$ & 0 & 0 & 0 & $x_3$ & $x_2$ & $x_1$ & $x_0$
+\end{igazsagtabla}
+\end{center}
+$w_0$ és $w_1$ helyén nincs mit összeadni: $w_0=x_0$, $w_1=x_1$. A következő négy bitet az első összeadó adja, $w_6$ pedig az átvitele. Mivel $5X\le75<128$, hét bit elég.
+\begin{center}
+\begin{tikzpicture}
+\blokk[szel=2.1,osztas=.42]{K}{0,0}{A0=$A_1$,A1=$A_2$,A2=$A_3$,A3=$A_4$,-,B0=$B_1$,B1=$B_2$,B2=$B_3$,B3=$B_4$,ci=$C_{\mathrm{in}}$}{-,-,S0=$\Sigma_1$,S1=$\Sigma_2$,S2=$\Sigma_3$,S3=$\Sigma_4$,-,-,co=$C_{\mathrm{out}}$}
+\node[left,felirat,fo] at (K-A0){$x_0$}; \node[left,felirat,fo] at (K-A1){$x_1$}; \node[left,felirat,fo] at (K-A2){$x_2$}; \node[left,felirat,fo] at (K-A3){$x_3$}; \node[left,felirat,fo] at (K-B0){$x_2$}; \node[left,felirat,fo] at (K-B1){$x_3$}; \node[left,felirat,fo] at (K-B2){0}; \node[left,felirat,fo] at (K-B3){0}; \node[left,felirat,fo] at (K-ci){0}; 
+\draw[nyil,fo] (K-S0) -- +(.4,0) node[right,felirat]{$w_2$}; \draw[nyil,fo] (K-S1) -- +(.4,0) node[right,felirat]{$w_3$}; \draw[nyil,fo] (K-S2) -- +(.4,0) node[right,felirat]{$w_4$}; \draw[nyil,fo] (K-S3) -- +(.4,0) node[right,felirat]{$w_5$}; \draw[nyil,fo] (K-co) -- +(.4,0) node[right,felirat]{$w_6$}; 
+\draw[nyil,jo] (-1.35,2.82) node[left,felirat]{$x_0$} -- (1.75,2.82) node[right,felirat]{$w_0$};
+\draw[nyil,jo] (-1.35,2.44) node[left,felirat]{$x_1$} -- (1.75,2.44) node[right,felirat]{$w_1$};
+\end{tikzpicture}
+\end{center}
+\lepes{3. A kivonás mint összeadás.} Kettes komplemensben egy szám ellentettjét úgy kapjuk, hogy minden bitjét negáljuk, és hozzáadunk 1-et. Ezt az eredmény teljes hosszán, nyolc biten kell elvégezni, a vezető nullákat is negálva:
+\begin{center}
+\begin{igazsagtabla}{r|cccccccc}
+helyiérték & $z_7$ & $z_6$ & $z_5$ & $z_4$ & $z_3$ & $z_2$ & $z_1$ & $z_0$\\\hline
+$2Y$ & 0 & 0 & 0 & $y_3$ & $y_2$ & $y_1$ & $y_0$ & 0\\
+negálva & 1 & 1 & 1 & $\overline{y}_3$ & $\overline{y}_2$ & $\overline{y}_1$ & $\overline{y}_0$ & 1
+\end{igazsagtabla}
+\end{center}
+
+A hiányzó $+1$-et az alsó összeadó $C_{\mathrm{in}}$ bemenetére kötött 1 adja. Külön áramkör nem kell hozzá.
+
+\lepes{4. Az összeadás nyolc biten.} Az összeadandók tehát:
+\begin{center}
+\begin{igazsagtabla}{r|cccccccc}
+helyiérték & $z_7$ & $z_6$ & $z_5$ & $z_4$ & $z_3$ & $z_2$ & $z_1$ & $z_0$\\\hline
+$5X$ & 0 & $w_6$ & $w_5$ & $w_4$ & $w_3$ & $w_2$ & $w_1$ & $w_0$\\
+$2Y$ negálva & 1 & 1 & 1 & $\overline{y}_3$ & $\overline{y}_2$ & $\overline{y}_1$ & $\overline{y}_0$ & 1
+\end{igazsagtabla}
+\end{center}
+
+A bal oldali összeadó az alsó négy, a jobb oldali a felső négy bitet kezeli. Az alsó átvitele ($C_{\mathrm{out}}$) a felső $C_{\mathrm{in}}$ bemenetére megy.
+\begin{center}
+\begin{tikzpicture}
+\blokk[szel=2.1,osztas=.42]{L}{0,0}{A0=$A_1$,A1=$A_2$,A2=$A_3$,A3=$A_4$,-,B0=$B_1$,B1=$B_2$,B2=$B_3$,B3=$B_4$,ci=$C_{\mathrm{in}}$}{-,-,S0=$\Sigma_1$,S1=$\Sigma_2$,S2=$\Sigma_3$,S3=$\Sigma_4$,-,-,co=$C_{\mathrm{out}}$}
+\blokk[szel=2.1,osztas=.42]{H}{5.2,0}{A0=$A_1$,A1=$A_2$,A2=$A_3$,A3=$A_4$,-,B0=$B_1$,B1=$B_2$,B2=$B_3$,B3=$B_4$,ci=$C_{\mathrm{in}}$}{-,-,S0=$\Sigma_1$,S1=$\Sigma_2$,S2=$\Sigma_3$,S3=$\Sigma_4$,-,-,co=$C_{\mathrm{out}}$}
+\node[left,felirat,fo] at (L-A0){$w_0$}; \node[left,felirat,fo] at (L-A1){$w_1$}; \node[left,felirat,fo] at (L-A2){$w_2$}; \node[left,felirat,fo] at (L-A3){$w_3$}; \node[left,felirat,jo] at (L-B0){1}; \node[left,felirat,jo] at (L-B1){$\overline{y}_0$}; \node[left,felirat,jo] at (L-B2){$\overline{y}_1$}; \node[left,felirat,jo] at (L-B3){$\overline{y}_2$}; \node[left,felirat,jo] at (L-ci){1}; 
+\draw[nyil,fo] (L-S0) -- +(.4,0) node[right,felirat]{$z_0$}; \draw[nyil,fo] (L-S1) -- +(.4,0) node[right,felirat]{$z_1$}; \draw[nyil,fo] (L-S2) -- +(.4,0) node[right,felirat]{$z_2$}; \draw[nyil,fo] (L-S3) -- +(.4,0) node[right,felirat]{$z_3$}; 
+\node[left,felirat,fo] at (H-A0){$w_4$}; \node[left,felirat,fo] at (H-A1){$w_5$}; \node[left,felirat,fo] at (H-A2){$w_6$}; \node[left,felirat,fo] at (H-A3){0}; \node[left,felirat,jo] at (H-B0){$\overline{y}_3$}; \node[left,felirat,jo] at (H-B1){1}; \node[left,felirat,jo] at (H-B2){1}; \node[left,felirat,jo] at (H-B3){1}; 
+\draw[nyil,fo] (H-S0) -- +(.4,0) node[right,felirat]{$z_4$}; \draw[nyil,fo] (H-S1) -- +(.4,0) node[right,felirat]{$z_5$}; \draw[nyil,fo] (H-S2) -- +(.4,0) node[right,felirat]{$z_6$}; \draw[nyil,fo] (H-S3) -- +(.4,0) node[right,felirat]{$z_7$}; 
+\draw[jo] (L-co) -- ++(.3,0) |- (H-ci);
+\end{tikzpicture}
+\end{center}
+Az első összeadóval együtt ez három darab. Kiegészítésnek négy inverter kell az $y$ bitekhez. A felső összeadó átvitelét nem használjuk: kettes komplemensű összeadásnál a nyolc bitből kilépő átvitel elhagyható.
+
+\lepes{5. Elég-e a nyolc bit?} A legkisebb érték $0-2\cdot15=-30$, a legnagyobb $\num{75}-0=\num{75}$. Mindkettő belefér a $-128\ldots127$ tartományba.
+
+\lepes{6. Próba.} $X=3$, $Y=15$, a várt eredmény $15-30=-15$. Az összeadandók $0000\,1111$ és $1110\,0001$, az alsó $C_{\mathrm{in}}$ pedig 1. Az alsó négy bit: $1111+0001+1=10001$, tehát $0001$ és az átvitel 1. A felső négy bit: $0000+1110+1=1111$. Az eredmény $1111\,0001$, ami $-128+113=-15$.
+\csapda{Gyakori hiba, hogy a $2Y$ előtti és utáni nullák negálása elmarad. A legalsó B bemenetre és a felső három B bemenetre 1 kerül, nem 0.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,49 @@
+% META {"id":"2012-jan-D4","section":"aritmetika","answer":"4 bites összeadó: A=x3..x0, B=0,0,x3,x2, Cin=0; Z0=x0, Z1=x1, Z2..Z5=összeg, Z6=Cout, Z7=0","key":"ok"}
+\begin{feladat}{2012-jan}{Digitális technika 4.}{1}
+Egy négybites teljesösszeadó áramkör és minimális kiegészítőhálózat felhasználásával tervezzen aritmetikai egységet a $Z=5X$ művelet végrehajtására, ahol az $X$ 4 bites előjel nélküli operandus ($X(x_3,\ldots,x_0)$, ahol $x_0$ a legalacsonyabb helyiérték)! Az eredményt ($Z$) 8 bites kettes komplemens számábrázolás szerint képezze!
+\begin{abra}
+\begin{tikzpicture}
+\blokk[szel=2.1,osztas=.42]{K}{0,0}{A0=$A_1$,A1=$A_2$,A2=$A_3$,A3=$A_4$,-,B0=$B_1$,B1=$B_2$,B2=$B_3$,B3=$B_4$,ci=$C_{\mathrm{in}}$}{-,-,S0=$\Sigma_1$,S1=$\Sigma_2$,S2=$\Sigma_3$,S3=$\Sigma_4$,-,-,co=$C_{\mathrm{out}}$}
+\foreach \p in {A0,A1,A2,A3,B0,B1,B2,B3,ci}{\draw[nyil] ($(K-\p)+(-.2,0)$) -- ($(K-\p)+(.3,0)$);}
+\foreach \p in {S0,S1,S2,S3,co}{\draw[nyil] (K-\p) -- +(.2,0);}
+\node[above,align=center,font=\small] at (K.north){4 bites\\teljesösszeadó};
+\end{tikzpicture}
+\end{abra}
+\begin{megoldas}{$4X+X$ egyetlen összeadóval (ábra)}
+\lepes{1. Szorzás összeadással.} A szorzót kettőhatványok összegére bontjuk:
+\[ Z=5X=4X+X. \]
+Kettővel szorozni úgy lehet, hogy a biteket egy helyiértékkel balra toljuk, és jobbról 0-t írunk be. Ehhez nem kell áramkör, elég a vezetékeket eggyel arrébb kötni. A $4X$ kétszeres eltolás, tehát két helyiértékkel kerül balra.
+
+\lepes{2. Az összeadás helyiértékenként.}
+\begin{center}
+\begin{igazsagtabla}{r|cccccccc}
+helyiérték & $z_7$ & $z_6$ & $z_5$ & $z_4$ & $z_3$ & $z_2$ & $z_1$ & $z_0$\\\hline
+$4X$ & 0 & 0 & $x_3$ & $x_2$ & $x_1$ & $x_0$ & 0 & 0\\
+$X$ & 0 & 0 & 0 & 0 & $x_3$ & $x_2$ & $x_1$ & $x_0$
+\end{igazsagtabla}
+\end{center}
+
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $z_0$ és $z_1$: itt $4X$ bitjei nullák, nincs mit összeadni. $z_0=x_0$ és $z_1=x_1$, egyszerű vezeték.
+\item $z_2\ldots z_5$: itt van két összeadandó, ez pont négy bit. Ezt végzi az összeadó. Az egyik szám $x_3x_2x_1x_0$, a másik $0\,0\,x_3x_2$.
+\item $z_6$: ide az összeadó átvitele, $C_{\mathrm{out}}$ kerül.
+\end{itemize}
+A legnagyobb érték $5\cdot15=75$. Ez kisebb 128-nál, ezért $z_7$ mindig 0. Kettes komplemensben a $z_7$ az előjelbit, és $Z$ sosem negatív, tehát ez így helyes. A $z_7$ kimenetet a 0 szintre kell kötni.
+
+\lepes{3. A kapcsolás.} Az egyik szám az $A_1\ldots A_4$ lábakra kerül, a másik két alsó bitje a $B_1,B_2$ lábakra. A $B_3,B_4$ láb és a $C_{\mathrm{in}}$ is 0, mert ezeken a helyeken nincs mit hozzáadni.
+\begin{center}
+\begin{tikzpicture}
+\blokk[szel=2.1,osztas=.42]{K}{0,0}{A0=$A_1$,A1=$A_2$,A2=$A_3$,A3=$A_4$,-,B0=$B_1$,B1=$B_2$,B2=$B_3$,B3=$B_4$,ci=$C_{\mathrm{in}}$}{-,-,S0=$\Sigma_1$,S1=$\Sigma_2$,S2=$\Sigma_3$,S3=$\Sigma_4$,-,-,co=$C_{\mathrm{out}}$}
+\node[left,felirat,fo] at (K-A0){$x_0$}; \node[left,felirat,fo] at (K-A1){$x_1$}; \node[left,felirat,fo] at (K-A2){$x_2$}; \node[left,felirat,fo] at (K-A3){$x_3$}; \node[left,felirat,fo] at (K-B0){$x_2$}; \node[left,felirat,fo] at (K-B1){$x_3$}; \node[left,felirat,fo] at (K-B2){0}; \node[left,felirat,fo] at (K-B3){0}; \node[left,felirat,fo] at (K-ci){0}; 
+\draw[nyil,fo] (K-S0) -- +(.4,0) node[right,felirat]{$z_2$}; \draw[nyil,fo] (K-S1) -- +(.4,0) node[right,felirat]{$z_3$}; \draw[nyil,fo] (K-S2) -- +(.4,0) node[right,felirat]{$z_4$}; \draw[nyil,fo] (K-S3) -- +(.4,0) node[right,felirat]{$z_5$}; \draw[nyil,fo] (K-co) -- +(.4,0) node[right,felirat]{$z_6$}; 
+\draw[nyil,jo] (-1.35,2.82) node[left,felirat]{$x_0$} -- (1.75,2.82) node[right,felirat]{$z_0$};
+\draw[nyil,jo] (-1.35,2.44) node[left,felirat]{$x_1$} -- (1.75,2.44) node[right,felirat]{$z_1$};
+\draw[nyil,jo] (-1.35,-2.4) node[left,felirat]{0} -- (1.75,-2.4) node[right,felirat]{$z_7$};
+\end{tikzpicture}
+\end{center}
+Kiegészítő kapu nem kell.
+
+\lepes{4. Próba.} Legyen $X=13$ (1101). Az összeadó az $1101$ és a $0011$ számot kapja, $13+3=16$, tehát az összegbitek 0000, az átvitel 1. Az eredmény $z_6\ldots z_0=1\,0000\,01$, vagyis $64+1=65=5\cdot13$.
+\csapda{A $C_{\mathrm{in}}$ bemenetet nem szabad kihagyni a rajzból. Ha 1 kerül rá, az eredmény 4-gyel nagyobb lesz, mert az összeadó legalsó helyiértéke itt $z_2$, azaz 4.}
+\end{megoldas}
+\end{feladat}

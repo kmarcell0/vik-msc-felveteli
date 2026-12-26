@@ -1,0 +1,50 @@
+% META {"id":"2014-maj-D3","section":"aritmetika","answer":"4 bites összeadó: A=a3..a0, B=0,0,a3,a2, Cin=0; Z0=a0, Z1=a1, Z2..Z5=összeg, Z6=Cout","key":"ok"}
+\begin{feladat}{2014-maj}{Digitális technika 3.}{1}
+A mellékelt négybites teljesösszeadó áramkör és minimális kiegészítő hálózat felhasználásával alakítson ki aritmetikai egységet, amely az $A(a_3,a_2,a_1,a_0)$ négybites előjel nélküli számot (ahol $a_0$ a legkisebb helyiérték) felhasználva előállítja a $Z=5A$ értéket! A rajzon egyértelműen jelölje a kimeneteket is!
+\begin{abra}
+\begin{tikzpicture}
+\blokk[szel=2.1,osztas=.42]{K}{0,0}{A0,A1,A2,A3,-,B0,B1,B2,B3,ci=Cin}{-,-,-,-,S0=\textbf{S0},S1=\textbf{S1},S2=\textbf{S2},S3=\textbf{S3},co=\textbf{Cout}}
+\foreach \p in {A0,A1,A2,A3,B0,B1,B2,B3,ci}{\draw[nyil] ($(K-\p)+(-.2,0)$) -- ($(K-\p)+(.3,0)$);}
+\foreach \p in {S0,S1,S2,S3,co}{\draw[nyil] (K-\p) -- +(.2,0);}
+\end{tikzpicture}
+\end{abra}
+\begin{megoldas}{$4A+A$ egyetlen összeadóval (ábra)}
+\begin{jelolesek}
+$z_6,\ldots,z_0$ & az eredmény ($Z$) bitjei, $z_0$ a legkisebb helyiérték &
+\end{jelolesek}
+\lepes{1. Szorzás összeadással.} A szorzót kettőhatványok összegére bontjuk:
+\[ Z=5A=4A+A. \]
+Kettővel szorozni úgy lehet, hogy a biteket egy helyiértékkel balra toljuk, és jobbról 0-t írunk be. Ehhez nem kell áramkör, elég a vezetékeket eggyel arrébb kötni. A $4A$ kétszeres eltolás, tehát két helyiértékkel kerül balra.
+
+\lepes{2. Az összeadás helyiértékenként.}
+\begin{center}
+\begin{igazsagtabla}{r|ccccccc}
+helyiérték & $z_6$ & $z_5$ & $z_4$ & $z_3$ & $z_2$ & $z_1$ & $z_0$\\\hline
+$4A$ & 0 & $a_3$ & $a_2$ & $a_1$ & $a_0$ & 0 & 0\\
+$A$ & 0 & 0 & 0 & $a_3$ & $a_2$ & $a_1$ & $a_0$
+\end{igazsagtabla}
+\end{center}
+
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $z_0$ és $z_1$: itt $4A$ bitjei nullák, nincs mit összeadni. $z_0=a_0$ és $z_1=a_1$, egyszerű vezeték.
+\item $z_2\ldots z_5$: itt van két összeadandó, ez pont négy bit. Ezt végzi az összeadó. Az egyik szám $a_3a_2a_1a_0$, a másik $0\,0\,a_3a_2$.
+\item $z_6$: ide az összeadó átvitele, Cout kerül.
+\end{itemize}
+A legnagyobb érték $5\cdot15=75$. Ez kisebb 128-nál, ezért hét bit elég, $z_7$ már nem kell.
+
+\lepes{3. A kapcsolás.} Az egyik szám az A0\,\ldots\,A3 lábakra kerül, a másik két alsó bitje a B0, B1 lábakra. A B2, B3 láb és a Cin is 0, mert ezeken a helyeken nincs mit hozzáadni.
+\begin{center}
+\begin{tikzpicture}
+\blokk[szel=2.1,osztas=.42]{K}{0,0}{A0,A1,A2,A3,-,B0,B1,B2,B3,ci=Cin}{-,-,-,-,S0=\textbf{S0},S1=\textbf{S1},S2=\textbf{S2},S3=\textbf{S3},co=\textbf{Cout}}
+\node[left,felirat,fo] at (K-A0){$a_0$}; \node[left,felirat,fo] at (K-A1){$a_1$}; \node[left,felirat,fo] at (K-A2){$a_2$}; \node[left,felirat,fo] at (K-A3){$a_3$}; \node[left,felirat,fo] at (K-B0){$a_2$}; \node[left,felirat,fo] at (K-B1){$a_3$}; \node[left,felirat,fo] at (K-B2){0}; \node[left,felirat,fo] at (K-B3){0}; \node[left,felirat,fo] at (K-ci){0}; 
+\draw[nyil,fo] (K-S0) -- +(.4,0) node[right,felirat]{$z_2$}; \draw[nyil,fo] (K-S1) -- +(.4,0) node[right,felirat]{$z_3$}; \draw[nyil,fo] (K-S2) -- +(.4,0) node[right,felirat]{$z_4$}; \draw[nyil,fo] (K-S3) -- +(.4,0) node[right,felirat]{$z_5$}; \draw[nyil,fo] (K-co) -- +(.4,0) node[right,felirat]{$z_6$}; 
+\draw[nyil,jo] (-1.35,2.82) node[left,felirat]{$a_0$} -- (1.75,2.82) node[right,felirat]{$z_0$};
+\draw[nyil,jo] (-1.35,2.44) node[left,felirat]{$a_1$} -- (1.75,2.44) node[right,felirat]{$z_1$};
+\end{tikzpicture}
+\end{center}
+Kiegészítő kapu nem kell.
+
+\lepes{4. Próba.} Legyen $A=13$ (1101). Az összeadó az $1101$ és a $0011$ számot kapja, $13+3=16$, tehát az összegbitek 0000, az átvitel 1. Az eredmény $z_6\ldots z_0=1\,0000\,01$, vagyis $64+1=65=5\cdot13$.
+\csapda{A Cin bemenetet nem szabad kihagyni a rajzból. Ha 1 kerül rá, az eredmény 4-gyel nagyobb lesz, mert az összeadó legalsó helyiértéke itt $z_2$, azaz 4.}
+\end{megoldas}
+\end{feladat}
