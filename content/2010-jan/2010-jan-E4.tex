@@ -1,0 +1,38 @@
+% META {"id":"2010-jan-E4","section":"muverosito","answer":"c","key":"none"}
+\begin{feladat}{2010-jan}{Elektronika 4.}{2}
+{\sloppy Az alábbi kérdésnél a kapcsolásban látható műveleti erősítő nem definiált paraméterei ideálisak, \mbox{$R=\qty{1}{\kilo\ohm}$}.\par}
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){};
+\coordinate (m) at (-1.5,.5);\coordinate (p) at (-1.5,-.5);\coordinate (k) at (1,0);
+\draw (O.-) -- ++(-.15,0) |- (m) to[R,l_=$R$,*-o] ++(-2.2,0) coordinate(a) node[left]{$U_{\mathrm{be1}}$};
+\draw (O.+) -- ++(-.15,0) |- (p) to[R,l=$R$,*-o] ++(-2.2,0) coordinate(b) node[left]{$U_{\mathrm{be2}}$};
+\draw (m) -- ++(0,1) coordinate(f) to[R,l=$R$] (f -| k) -- (k);
+\draw (p) to[R,l=$R$] ++(0,-1.5) node[ground]{};
+\draw (O.out) -- (k) to[short,*-o] ++(.7,0) node[right]{$U_{\mathrm{ki}}$};
+\draw[densely dashed,szurke] ($(a)+(.3,1.4)$) -- ($(a)+(.3,-.25)$) ($(b)+(.3,.25)$) -- ($(b)+(.3,-1.4)$);
+\draw[double,double distance=2.5pt,-{Implies}] ($(a)+(-.35,1.05)$) node[left]{$R_{\mathrm{be1}}$} -- ++(.55,0);
+\draw[double,double distance=2.5pt,-{Implies}] ($(b)+(-.35,-1.05)$) node[left]{$R_{\mathrm{be2}}$} -- ++(.55,0);
+\end{circuitikz}
+\end{abra}
+Mekkora az (1) bemeneten mérhető $R_{\mathrm{be1}}$ bemenő ellenállás (a másik bemenetet földre kötjük)?
+\begin{tasks}(5)
+\task $-R$\task $0$\task $R$\task $2R$\task $\infty$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_+,U_-$ & a nem invertáló és az invertáló bemenet feszültsége & $[\unit{V}]$\\
+$I_{\mathrm{be1}}$ & az (1) bemeneten befolyó áram & $[\unit{A}]$
+\end{jelolesek}
+A bemenő ellenállás azt mondja meg, mekkora áramot vesz fel a bemenet a rákapcsolt feszültség hatására: $R_{\mathrm{be1}}=U_{\mathrm{be1}}/I_{\mathrm{be1}}$.
+
+\lepes{1. A nem invertáló bemenet.} $U_{\mathrm{be2}}=0$, ezért az alsó két ellenálláson nem folyik áram, és $U_+=0$.
+
+\lepes{2. Virtuális földpont.} Az ideális műveleti erősítő a visszacsatoláson keresztül úgy állítja be a kimenetét, hogy $U_-=U_+=0$ legyen. Az (1) bemenet $R$ ellenállásának túlsó vége tehát \qty{0}{V}-on van, mintha földelve lenne.
+
+\lepes{3. Az áram.}
+\[ I_{\mathrm{be1}}=\frac{U_{\mathrm{be1}}-U_-}{R}=\frac{U_{\mathrm{be1}}}{R}\quad\Rightarrow\quad R_{\mathrm{be1}}=R=\qty{1}{\kilo\ohm}. \]
+Az áram a visszacsatoló ellenálláson folyik tovább a kimenet felé, de a bemenet felől nézve ez már nem látszik.
+\csapda{A $2R$ (d) a visszacsatoló ellenállást is hozzáadja, de annak a túlsó vége nem a földön, hanem az $U_{\mathrm{ki}}=-U_{\mathrm{be1}}$ kimeneten van. A $\infty$ (e) magának a műveleti erősítőnek a bemenő ellenállása: oda valóban nem folyik áram, az ellenálláson át a kimenet felé viszont igen.}
+\end{megoldas}
+\end{feladat}

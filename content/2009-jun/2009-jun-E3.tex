@@ -1,0 +1,22 @@
+% META {"id":"2009-jun-E3","section":"muverosito","answer":"c","key":"ok"}
+\begin{feladat}{2009-jun}{Elektronika 3.}{2}
+10 bites, bináris súlyozású ellenállásokkal épített DA-átalakítóban mekkora a legnagyobb és a legkisebb ellenállás $R_{\mathrm{max}}/R_{\mathrm{min}}$ hányadosa?
+\begin{tasks}(5)
+\task $1$\task $10$\task $512$\task $1023$\task $1024$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{ref}}$ & referenciafeszültség, ezt kapcsoljuk az ellenállásokra & $[\unit{V}]$\\
+$R_k$ & a $k$-adik bit ellenállása ($k=0$ a legkisebb, $k=9$ a legnagyobb helyiérték) & $[\unit{\ohm}]$\\
+$I_k$ & a $k$-adik bit árama & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. Hogyan működik?} Minden bithez egy ellenállás tartozik. Ha a bit 1, az ellenállása $U_{\mathrm{ref}}$-re kapcsolódik, és az árama egy összegző műveleti erősítő virtuális földpontjába folyik. Az áramok összege adja a kimenőjelet, ezért minden bit áramának a helyiértékével, $2^k$-nal kell arányosnak lennie:
+\[ I_k=\frac{U_{\mathrm{ref}}}{R_k}\sim2^k\quad\Rightarrow\quad R_k\sim\frac{1}{2^k}. \]
+\lepes{2. Az ellenállások sora.} A legnagyobb helyiértékű bit árama a legnagyobb, tehát ennek az ellenállása a legkisebb. Minden következő bité kétszer akkora:
+\[ R_{\mathrm{min}},\;2R_{\mathrm{min}},\;4R_{\mathrm{min}},\;\ldots,\;2^9R_{\mathrm{min}}. \]
+Ez összesen 10 érték, de közöttük csak \textbf{9} kétszerezés van:
+\[ \frac{R_{\mathrm{max}}}{R_{\mathrm{min}}}=\frac{2^9}{2^0}=512. \]
+Ekkora tartományban nehéz egymáshoz pontosan illeszkedő ellenállásokat készíteni, ezért használnak helyette sokszor R--2R létrát, amelyhez csak két érték kell.
+\csapda{Az $1024=2^{10}$ (e) a lehetséges bemeneti kódok száma, az $1023$ (d) a legnagyobb kód, vagyis az összes helyiérték összege. A $10$ (b) a bitek száma. Az $1$ (a) azt jelentené, hogy minden bit egyforma súlyú.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,50 @@
+% META {"id":"2009-jan-E3","section":"muverosito","answer":"3n-1 (3n+1 is elfogadható)","key":"ok"}
+\begin{feladat}{2009-jan}{Elektronika 3.}{2}
+$n$ bites DA-átalakítót tervezünk, R-2R létrakapcsolással. A megvalósításhoz tetszőleges számú, azonos értékű ellenállást használhatunk. Minimum hány ellenállás kell az ábrán jelölt dobozba ($n$ függvényében)?
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){};
+\node[draw,line width=.8pt,minimum width=1.3cm,minimum height=1.2cm,align=center,font=\small](L) at (-2.6,0 |- O.-){R--2R\\létra};
+\draw (O.-) -- (L.east);
+\coordinate (m) at (-1.3,0 |- O.-);\pont{m}
+\draw (m) -- ++(0,1) coordinate(f) to[R] (f -| 1,0) -- (1,0) coordinate(k);
+\draw (O.out) -- (k) to[short,*-o] ++(.7,0) node[right]{$U_{\mathrm{ki}}$};
+\draw (O.+) -- ++(-.3,0) -- ++(0,-.4) node[ground]{};
+\draw (L.north) to[short,-o] ++(0,.45) node[left]{$U_{\mathrm{ref}}$};
+\draw (L.south) -- ++(0,-.2) node[ground]{};
+\draw[double,double distance=2.5pt,-{Implies}] ($(L.west)+(-.8,0)$) -- ($(L.west)+(-.08,0)$);
+\node[above left,felirat] at ($(L.west)+(-.05,.08)$){vezérlés};
+\end{circuitikz}
+\end{abra}
+\begin{megoldas}{$3n-1$ (a kulcs szerint $3n+1$ is elfogadható)}
+\begin{jelolesek}
+$r$ & a felhasznált egyforma ellenállások értéke & $[\unit{\ohm}]$\\
+$N$ & a dobozba kerülő ellenállások száma & $[-]$
+\end{jelolesek}
+\lepes{1. Mi van a dobozban?} Bitenként egy $2R$ értékű ág, a szomszédos csomópontok között $R$, a végén pedig egy $2R$ értékű lezárás a földre:
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (-.9,0) node[left]{$U_{\mathrm{ref}}$} to[short,o-*] (0,0) to[R,l=$R$,-*] (2.2,0);
+\draw[densely dashed] (2.2,0) -- (3.6,0);
+\draw (3.6,0) to[R,l=$R$,*-*] (5.8,0) -- (7.6,0) to[R,l=$2R$] (7.6,-1.8) node[ground]{};
+\foreach \x in {0,2.2,3.6,5.8}{\draw (\x,0) to[R,l=$2R$,-o] (\x,-1.8);}
+\node[below,felirat] at (0,-1.9){1. bit (MSB)};\node[below,felirat] at (2,-1.9){2. bit};\node[below,felirat] at (3.7,-1.9){$(n-1)$. bit};\node[below,felirat] at (5.75,-1.9){$n$. bit (LSB)};\node[below,felirat] at (7.6,-2.15){lezárás};
+\end{circuitikz}
+\end{center}
+A bitágak alsó végét egy-egy kapcsoló vagy a földre, vagy az invertáló bemenetre köti. Az invertáló bemenet virtuális földpont, ezért az ágak alja mindkét állásban \qty{0}{V}-on van, és az áramok nem függnek a kapcsolók állásától.
+
+\lepes{2. Miért kell a lezárás?} Az utolsó csomópontnál $2R\parallel2R=R$, ehhez jön sorba az $R$, ez együtt megint $2R$. Így minden csomópontból jobbra $2R$ látszik, az áram mindenütt két egyenlő részre oszlik, és a bitek áramai rendre $U_{\mathrm{ref}}/(2R)$, $U_{\mathrm{ref}}/(4R)$, $U_{\mathrm{ref}}/(8R)$ és így tovább. Lezárás nélkül az utolsó két bit áramának aránya $2{:}1$ helyett $3{:}2$ lenne, mert az utolsó előtti csomópontnál egy $2R$-es és egy $R+2R=3R$-es ág osztozna az áramon.
+
+\lepes{3. Darabszám értékek szerint.} $2R$ értékű elemből $n+1$ kell ($n$ bitág és a lezárás), $R$ értékűből $n-1$.
+
+\lepes{4. Egyforma ellenállásokból.} A két értéket ugyanabból az $r$ ellenállásból kell összerakni. Két természetes lehetőség van:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $r=R$: a $2R$ két ellenállás \emph{sorba} kötve. $N=2(n+1)+(n-1)=3n+1$.
+\item $r=2R$: az $R$ két ellenállás \emph{párhuzamosan}. $N=(n+1)+2(n-1)=3n-1$.
+\end{itemize}
+Mivel $2R$ értékűből van több, azt érdemes egyetlen ellenállásból megvalósítani. Kevesebb nem lehet: a két érték különböző, ezért legalább az egyikhez két ellenállás kell, és a második esetben éppen a ritkábbikhoz használunk kettőt. A minimum tehát
+\[ N_{\min}=\boldsymbol{3n-1}. \]
+Például $n=8$ bitnél 23 ellenállás elég a kézenfekvő 25 helyett.
+\csapda{A $3n+1$ a kézenfekvő $r=R$ választásból adódik. Ez is működő kapcsolás, a hivatalos kulcs el is fogadja, de nem a legkevesebb ellenállás. A visszacsatoló ellenállás a dobozon kívül van, azt nem kell beszámolni.}
+\end{megoldas}
+\end{feladat}

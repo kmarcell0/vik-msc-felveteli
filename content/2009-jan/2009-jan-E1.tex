@@ -1,0 +1,38 @@
+% META {"id":"2009-jan-E1","section":"muverosito","answer":"d","key":"ok"}
+\begin{feladat}{2009-jan}{Elektronika 1.}{2}
+A műveleti erősítő bemeneti ofszetfeszültsége \qty{1}{mV}, egyéb paraméterei ideálisak, $R=\qty{1}{\kilo\ohm}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp,noinv input up](O) at (0,0){};
+\coordinate (p) at (-1.7,.8);\coordinate (m) at (-1.7,-.8);
+\draw (O.+) -- ++(-.15,0) |- (p) (O.-) -- ++(-.15,0) |- (m);
+\draw (p) to[short,*-o] ++(-.9,0) node[left]{$U_{\mathrm{be}}$};
+\draw (p) to[R,l_=$R$,-*] (m);
+\draw (m) -- (-1.7,-1.6) to[R,l=$R$] (1.1,-1.6) -- (1.1,0) coordinate(k);
+\draw (O.out) -- (k) to[short,*-o] ++(.7,0) node[right]{$U_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{abra}
+Mekkora az ábrán látható kapcsolás kimenetén az ofszetfeszültség $|U_{\mathrm{kio}}|$ abszolút értéke?
+\begin{tasks}(5)
+\task $0$\task \qty{0,5}{mV}\task \qty{1}{mV}\task \qty{2}{mV}\task \qty{3}{mV}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$U_{\mathrm{o}}$ & a műveleti erősítő bemeneti ofszetfeszültsége, \qty{1}{mV} & $[\unit{V}]$\\
+$U_+,U_-$ & a nem invertáló és az invertáló bemenet feszültsége & $[\unit{V}]$\\
+$I$ & a két ellenálláson átfolyó áram & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. Mit kell kiszámolni?} A kimeneti ofszetfeszültség az a hiba, amely nulla bemenőjelnél a kimeneten marad. Ezért $U_{\mathrm{be}}=0$, vagyis a bemenetet földre kötjük, és $U_+=0$.
+
+\lepes{2. Mit csinál az ofszet?} Az ideális erősítő visszacsatolva nullára állítaná a két bemenete közti feszültséget. Az ofszetes erősítő ehelyett $U_{\mathrm{o}}$-ra állítja:
+\[ |U_--U_+|=U_{\mathrm{o}}=\qty{1}{mV}\quad\Rightarrow\quad |U_-|=\qty{1}{mV}. \]
+Az előjel nem ismert, számoljunk pozitív értékkel.
+
+\lepes{3. Áram az ellenállásokon.} A két bemenet közötti $R$-en éppen ez az \qty{1}{mV} van, ezért rajta
+\[ I=\frac{U_{\mathrm{o}}}{R}=\frac{\qty{1}{mV}}{\qty{1}{\kilo\ohm}}=\qty{1}{\micro A} \]
+folyik. Az erősítő bemenetébe nem folyik áram, így ugyanez az áram a kimenet felől, a visszacsatoló $R$-en át érkezik:
+\[ |U_{\mathrm{kio}}|=U_-+I\,R=\qty{1}{mV}+\qty{1}{\micro A}\cdot\qty{1}{\kilo\ohm}=\qty{2}{mV}. \]
+Másképpen: az ofszetet a kapcsolás a szokásos nem invertáló erősítéssel, $(1+R/R)=2$-szeresére erősíti.
+\csapda{Az \qty{1}{mV} (c) abból jön, hogy a \emph{jelre} az erősítés 1. Ideális esetben ugyanis a két bemenet egyforma feszültségű, az ellenállásokon nem folyik áram, és $U_{\mathrm{ki}}=U_{\mathrm{be}}$. Az ofszet viszont éppen a két bemenet közé kerül, áramot hajt át az ellenállásokon, ezért más erősítés vonatkozik rá.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,36 @@
+% META {"id":"2010-jun-E1","section":"muverosito","answer":"d","key":"ok"}
+\begin{feladat}{2010-jun}{Elektronika 1.}{2}
+{\sloppy Az alábbi kérdésnél a kapcsolásban látható műveleti erősítő nem definiált paraméterei ideálisak, \mbox{$R=\qty{1}{\kilo\ohm}$}. A kapcsoló az ábrán nyitott állásában látható.\par}
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){};
+\coordinate (m) at (-1.5,.5);\coordinate (p) at (-1.5,-.5);\coordinate (k) at (1,0);\coordinate (a) at (-3.6,.5);
+\draw (O.-) -- ++(-.15,0) |- (m) to[R,l_=$R$,*-*] (a) to[short,-o] ++(-.6,0) coordinate(b) node[above left]{$U_{\mathrm{be}}$};
+\draw (O.+) -- ++(-.15,0) |- (p) to[R,l=$R$,*-] (a |- p) -- (a);
+\draw (m) -- ++(0,1) coordinate(f) to[R,l=$R$] (f -| k) -- (k);
+\draw (O.out) -- (k) to[short,*-o] ++(.7,0) node[right]{$U_{\mathrm{ki}}$};
+\draw (p) to[R,l=$R$,-o] ++(0,-1.5) (-1.5,-2.5) to[short,o-] ++(0,-.1) node[ground]{};
+\draw[line width=1.1pt] (-1.44,-2.42) -- (-1.2,-2.08);
+\draw[densely dashed,szurke] ($(b)+(.3,.2)$) -- ($(b)+(.3,-1.5)$);
+\draw[double,double distance=2.5pt,-{Implies}] ($(b)+(-.35,-1)$) node[left]{$R_{\mathrm{be}}$} -- ++(.55,0);
+\end{circuitikz}
+\end{abra}
+A kapcsoló \emph{nyitott} állásában mekkora az $\dfrac{U_{\mathrm{ki}}}{U_{\mathrm{be}}}$ feszültségerősítés?
+\begin{tasks}(5)
+\task $-2$\task $-1$\task $0$\task $1$\task $2$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$U_+,U_-$ & a nem invertáló és az invertáló bemenet feszültsége & $[\unit{V}]$\\
+$I$ & a felső két ellenálláson átfolyó áram & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. A nem invertáló bemenet.} Nyitott kapcsolónál a függőleges $R$ alsó vége sehová sem csatlakozik, abban nem folyik áram. Az ideális műveleti erősítő bemenetébe sem folyik, így az alsó vízszintes $R$-en sem esik feszültség:
+\[ U_+=U_{\mathrm{be}}. \]
+\lepes{2. Az invertáló bemenet.} Az ideális erősítő a visszacsatolással a két bemenetét azonos feszültségre állítja, $U_-=U_+=U_{\mathrm{be}}$. A felső bemeneti $R$ mindkét végén tehát $U_{\mathrm{be}}$ van, azaz
+\[ I=\frac{U_{\mathrm{be}}-U_-}{R}=0. \]
+\lepes{3. A kimenet.} Ha a felső bemeneti $R$-en nem folyik áram, akkor a visszacsatoló $R$-en sem, és azon sem esik feszültség:
+\[ U_{\mathrm{ki}}=U_-=U_{\mathrm{be}}\quad\Rightarrow\quad\frac{U_{\mathrm{ki}}}{U_{\mathrm{be}}}=1. \]
+\lepes{Ellenőrzés szuperpozícióval.} Ugyanaz a jel az invertáló úton $-R/R=-1$-szeres, a nem invertáló úton $1+R/R=2$-szeres erősítést kap, az összeg $-1+2=1$.
+\csapda{A $-1$ (b) és a $2$ (e) csak az egyik jelutat veszi figyelembe. A $0$ (c) a \emph{zárt} kapcsolóra igaz: ott az alsó osztó megfelezi a jelet, és $-1+\tfrac12\cdot2=0$.}
+\end{megoldas}
+\end{feladat}

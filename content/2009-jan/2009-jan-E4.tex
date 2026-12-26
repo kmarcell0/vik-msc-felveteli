@@ -1,0 +1,37 @@
+% META {"id":"2009-jan-E4","section":"vegfok","answer":"b","key":"ok"}
+\begin{feladat}{2009-jan}{Elektronika 4.}{2}
+„A” osztályú ellenütemű végfokozat optimális munkaponti áram mellett szinuszos jelfeszültséget állít elő, a fogyasztó egy ellenállás. A tranzisztorokon disszipálódó teljesítmény a fogyasztón előállított jelfeszültségnek
+\begin{tasks}(1)
+\task monoton növekvő függvénye
+\task monoton csökkenő függvénye
+\task állandó (azaz nem függ a disszipációs teljesítmény a fogyasztón előállított jel nagyságától)
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_{\mathrm{t}}$ & a két tápfeszültség ($\pm U_{\mathrm{t}}$) nagysága & $[\unit{V}]$\\
+$I_0$ & munkaponti áram, jel nélkül mindkét tranzisztoron ez folyik & $[\unit{A}]$\\
+$R_{\mathrm{f}}$ & a fogyasztó ellenállása & $[\unit{\ohm}]$\\
+$U_{\mathrm{m}}$ & a fogyasztó szinuszos feszültségének csúcsértéke & $[\unit{V}]$\\
+$P_{\mathrm{t}},P_{\mathrm{f}},P_{\mathrm{d}}$ & a telepből felvett, a fogyasztónak leadott és a tranzisztorokon hővé alakuló teljesítmény & $[\unit{W}]$
+\end{jelolesek}
+Ami a telepből kijön és nem jut a fogyasztóra, az a tranzisztorokat melegíti: $P_{\mathrm{d}}=P_{\mathrm{t}}-P_{\mathrm{f}}$. Nézzük meg a két tagot külön.
+
+\lepes{1. A telepteljesítmény állandó.} „A” osztályban mindkét tranzisztor végig vezet, áramuk $I_0\pm i_{\mathrm{f}}/2$, ahol $i_{\mathrm{f}}$ a fogyasztó árama. A szinuszos rész átlaga nulla, ezért mindkét telep átlagárama $I_0$, akármekkora a jel:
+\[ P_{\mathrm{t}}=2U_{\mathrm{t}}I_0. \]
+\lepes{2. A hasznos teljesítmény a jellel nő.}
+\[ P_{\mathrm{f}}=\frac{U_{\mathrm{m}}^2}{2R_{\mathrm{f}}}. \]
+\lepes{3. A különbség.}
+\[ P_{\mathrm{d}}=2U_{\mathrm{t}}I_0-\frac{U_{\mathrm{m}}^2}{2R_{\mathrm{f}}}. \]
+Állandóból vonunk le egyre nagyobb számot, tehát $P_{\mathrm{d}}$ \textbf{monoton csökken}. Az ábra az elhanyagolható maradékfeszültségű esetet mutatja, ilyenkor az optimális áram $I_0=U_{\mathrm{t}}/(2R_{\mathrm{f}})$:
+\begin{center}
+\begin{tengely}[xmin=-0.1,xmax=1.2,ymin=-0.12,ymax=1.3,egyseg=50mm,yegyseg=24mm,xt={0.5,1},yt={0.5,1},xcim={$U_{\mathrm{m}}/U_{\mathrm{t}}$},ycim={$P\big/(U_{\mathrm{t}}^2/R_{\mathrm{f}})$}]
+\draw[densely dashed,szurke,line width=1pt] (0,1) -- (1,1);
+\draw[baj,line width=1.2pt] plot[domain=0:1,samples=40] (\x,{1-\x*\x/2});
+\draw[jo,line width=1.2pt] plot[domain=0:1,samples=40] (\x,{\x*\x/2});
+\node[above,felirat] at (.75,1){$P_{\mathrm{t}}$};\node[baj,below,felirat] at (.4,.88){$P_{\mathrm{d}}$};\node[jo,below right,felirat] at (.7,.25){$P_{\mathrm{f}}$};
+\end{tengely}
+\end{center}
+A tranzisztorok tehát jel nélkül melegszenek a legjobban.
+\csapda{A c) válasz a \emph{telepteljesítményre} igaz, nem a disszipációra. Az a) a „B” osztály emlékéből jöhet: ott jel nélkül nincs disszipáció, és kis jeleknél $P_{\mathrm{d}}$ valóban nő a jellel (de ott is csak az $U_{\mathrm{m}}=2U_{\mathrm{t}}/\pi$ értékig).}
+\end{megoldas}
+\end{feladat}

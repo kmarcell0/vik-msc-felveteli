@@ -1,0 +1,35 @@
+% META {"id":"2011-jan-E2","section":"vegfok","answer":"b","key":"ok"}
+\begin{feladat}{2011-jan}{Elektronika 2.}{2}
+„B” osztályú ellenütemű végfokozat ohmos terhelő ellenállásán fellépő szinuszos áram $I_{\mathrm{m}}$ amplitúdójától hogyan függ a telepből felvett teljesítmény?
+\begin{tasks}(1)
+\task $I_{\mathrm{m}}$-től nem függ a telepteljesítmény.
+\task $I_{\mathrm{m}}$-mel arányosan nő a telepteljesítmény.
+\task $I_{\mathrm{m}}$-mel arányosan csökken a telepteljesítmény.
+\task $I_{\mathrm{m}}$ négyzetével arányosan nő a telepteljesítmény.
+\task $I_{\mathrm{m}}$ négyzetével arányosan csökken a telepteljesítmény.
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_{\mathrm{t}}$ & a két tápfeszültség ($\pm U_{\mathrm{t}}$) nagysága & $[\unit{V}]$\\
+$i_1,i_2$ & a $+U_{\mathrm{t}}$, illetve a $-U_{\mathrm{t}}$ telep árama & $[\unit{A}]$\\
+$I_{\mathrm{átl}}$ & egy telep áramának átlagértéke & $[\unit{A}]$\\
+$P_{\mathrm{t}}$ & telepteljesítmény & $[\unit{W}]$
+\end{jelolesek}
+\lepes{1. Mit jelent a „B” osztály?} A munkaponti áram nulla, és mindig csak az egyik tranzisztor vezet. A pozitív félperiódusban a felső tranzisztor a $+U_{\mathrm{t}}$ telepből, a negatívban az alsó a $-U_{\mathrm{t}}$ telepből adja a teljes terhelőáramot. Egy telep árama tehát félhullámú szinusz:
+\begin{center}
+\begin{tengely}[xmin=-0.3,xmax=7.4,ymin=-0.3,ymax=1.6,egyseg=7mm,yegyseg=12mm,xcim=$\omega t$,ycim={$i$},yt={}]
+\draw[densely dotted,szurke] (0,1) -- (4.712,1);\draw[densely dashed,szurke] (0,.318) -- (6.6,.318);
+\draw[fo,line width=1.1pt] plot[domain=0:3.1416,samples=40] (\x,{sin(\x r)}) -- (6.283,0);
+\draw[jo,line width=1.1pt] (0,0) -- (3.1416,0) plot[domain=3.1416:6.283,samples=40] (\x,{-sin(\x r)});
+\node[left,felirat] at (0,1){$I_{\mathrm{m}}$};\node[left,felirat] at (0,.318){$I_{\mathrm{m}}/\pi$};
+\node[fo,felirat] at (1.571,.62){$i_1$};\node[jo,felirat] at (4.712,.62){$i_2$};
+\end{tengely}
+\end{center}
+\lepes{2. A telepáram átlaga.} A telep feszültsége állandó, ezért a teljesítményéhez az áram \emph{átlagértéke} kell, nem az effektív értéke:
+\[ I_{\mathrm{átl}}=\frac{1}{2\pi}\int_0^{\pi}I_{\mathrm{m}}\sin(\omega t)\,\mathrm{d}(\omega t)=\frac{I_{\mathrm{m}}}{\pi}. \]
+\lepes{3. Telepteljesítmény.} Két egyforma telep van:
+\[ P_{\mathrm{t}}=2U_{\mathrm{t}}\cdot\frac{I_{\mathrm{m}}}{\pi}. \]
+$U_{\mathrm{t}}$ adott, tehát $P_{\mathrm{t}}$ az amplitúdó \textbf{első} hatványával arányosan nő.
+\csapda{A d) a \emph{fogyasztó} teljesítményére igaz: $P_{\mathrm{f}}=I_{\mathrm{m}}^2R_{\mathrm{t}}/2$, ahol $R_{\mathrm{t}}$ a terhelő ellenállás. Az a) az „A” osztályú fokozatra igaz, ahol a telepből a jeltől függetlenül a munkaponti áram folyik. Csökkenni (c, e) azért nem tud, mert jel nélkül a telepteljesítmény nulla.}
+\end{megoldas}
+\end{feladat}

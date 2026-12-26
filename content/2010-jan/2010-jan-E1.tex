@@ -1,0 +1,39 @@
+% META {"id":"2010-jan-E1","section":"muverosito","answer":"c","key":"none"}
+\begin{feladat}{2010-jan}{Elektronika 1.}{2}
+{\sloppy Az alábbi kérdésnél a kapcsolásban látható műveleti erősítő nem definiált paraméterei ideálisak, \mbox{$R=\qty{1}{\kilo\ohm}$}.\par}
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){};
+\coordinate (m) at (-1.5,.5);\coordinate (p) at (-1.5,-.5);\coordinate (k) at (1,0);
+\draw (O.-) -- ++(-.15,0) |- (m) to[R,l_=$R$,*-o] ++(-2.2,0) coordinate(a) node[left]{$U_{\mathrm{be1}}$};
+\draw (O.+) -- ++(-.15,0) |- (p) to[R,l=$R$,*-o] ++(-2.2,0) coordinate(b) node[left]{$U_{\mathrm{be2}}$};
+\draw (m) -- ++(0,1) coordinate(f) to[R,l=$R$] (f -| k) -- (k);
+\draw (p) to[R,l=$R$] ++(0,-1.5) node[ground]{};
+\draw (O.out) -- (k) to[short,*-o] ++(.7,0) node[right]{$U_{\mathrm{ki}}$};
+\draw[densely dashed,szurke] ($(a)+(.3,1.4)$) -- ($(a)+(.3,-.25)$) ($(b)+(.3,.25)$) -- ($(b)+(.3,-1.4)$);
+\draw[double,double distance=2.5pt,-{Implies}] ($(a)+(-.35,1.05)$) node[left]{$R_{\mathrm{be1}}$} -- ++(.55,0);
+\draw[double,double distance=2.5pt,-{Implies}] ($(b)+(-.35,-1.05)$) node[left]{$R_{\mathrm{be2}}$} -- ++(.55,0);
+\end{circuitikz}
+\end{abra}
+Mekkora az ábrán látható kapcsolás $A_{\mathrm{d}}$ \emph{differenciális} módusú feszültségerősítése?
+\begin{tasks}(5)
+\task $0$\task $1/2$\task $1$\task $2$\task $\infty$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{d}}$ & differenciális (különbségi) bemenőjel, $U_{\mathrm{d}}=U_{\mathrm{be2}}-U_{\mathrm{be1}}$ & $[\unit{V}]$\\
+$U_{\mathrm{k}}$ & közös módusú bemenőjel, a két bemenet átlaga & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. A kimenet a két bemenettel kifejezve.} A kapcsolás lineáris, ezért használható a szuperpozíció:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Csak $U_{\mathrm{be1}}$ hat ($U_{\mathrm{be2}}=0$): a nem invertáló bemenet 0, invertáló erősítőt kapunk, az erősítés $-R/R=-1$.
+\item Csak $U_{\mathrm{be2}}$ hat ($U_{\mathrm{be1}}=0$): a két alsó $R$ megfelezi a jelet, a nem invertáló bemenetre $U_{\mathrm{be2}}/2$ jut. Ezt a kapcsolás $1+R/R=2$-szeresére erősíti, így az eredő erősítés $\tfrac12\cdot2=1$.
+\end{itemize}
+\[ U_{\mathrm{ki}}=U_{\mathrm{be2}}-U_{\mathrm{be1}}. \]
+
+\lepes{2. Különbség és átlag.} Tiszta differenciális jelnél a két bemenet ellentétesen mozog, $U_{\mathrm{be2}}=U_{\mathrm{k}}+U_{\mathrm{d}}/2$ és $U_{\mathrm{be1}}=U_{\mathrm{k}}-U_{\mathrm{d}}/2$. Ezt beírva az átlag kiesik:
+\[ U_{\mathrm{ki}}=\left(U_{\mathrm{k}}+\frac{U_{\mathrm{d}}}{2}\right)-\left(U_{\mathrm{k}}-\frac{U_{\mathrm{d}}}{2}\right)=U_{\mathrm{d}}\quad\Rightarrow\quad A_{\mathrm{d}}=\frac{U_{\mathrm{ki}}}{U_{\mathrm{d}}}=1. \]
+Ez a kivonóerősítő: a kimenete a két bemenet különbsége. (Az előjel azon múlik, melyik bemenetet vesszük pozitívnak, de $-1$ nincs is a válaszok között.)
+\csapda{A $2$ (d) a nem invertáló bemenettől számított erősítés, az $1/2$ (b) az alsó osztó osztásaránya: a kettő szorzata kell. A $0$ (a) a közös módusú erősítés, a $\infty$ (e) magának az ideális műveleti erősítőnek az erősítése, visszacsatolás nélkül.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,37 @@
+% META {"id":"2010-jan-E2","section":"muverosito","answer":"b","key":"none"}
+\begin{feladat}{2010-jan}{Elektronika 2.}{2}
+{\sloppy Az alábbi kérdésnél a kapcsolásban látható műveleti erősítő nem definiált paraméterei ideálisak, \mbox{$R=\qty{1}{\kilo\ohm}$}.\par}
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){};
+\coordinate (m) at (-1.5,.5);\coordinate (p) at (-1.5,-.5);\coordinate (k) at (1,0);
+\draw (O.-) -- ++(-.15,0) |- (m) to[R,l_=$R$,*-o] ++(-2.2,0) coordinate(a) node[left]{$U_{\mathrm{be1}}$};
+\draw (O.+) -- ++(-.15,0) |- (p) to[R,l=$R$,*-o] ++(-2.2,0) coordinate(b) node[left]{$U_{\mathrm{be2}}$};
+\draw (m) -- ++(0,1) coordinate(f) to[R,l=$R$] (f -| k) -- (k);
+\draw (p) to[R,l=$R$] ++(0,-1.5) node[ground]{};
+\draw (O.out) -- (k) to[short,*-o] ++(.7,0) node[right]{$U_{\mathrm{ki}}$};
+\draw[densely dashed,szurke] ($(a)+(.3,1.4)$) -- ($(a)+(.3,-.25)$) ($(b)+(.3,.25)$) -- ($(b)+(.3,-1.4)$);
+\draw[double,double distance=2.5pt,-{Implies}] ($(a)+(-.35,1.05)$) node[left]{$R_{\mathrm{be1}}$} -- ++(.55,0);
+\draw[double,double distance=2.5pt,-{Implies}] ($(b)+(-.35,-1.05)$) node[left]{$R_{\mathrm{be2}}$} -- ++(.55,0);
+\end{circuitikz}
+\end{abra}
+Mekkora a kapcsolás $A_{\mathrm{km}}$ \emph{közös} módusú feszültségerősítése?
+\begin{tasks}(5)
+\task $-1$\task $0$\task $1$\task $2$\task $\infty$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_{\mathrm{k}}$ & közös módusú bemenőjel: mindkét bemenetre ugyanezt kapcsoljuk & $[\unit{V}]$\\
+$U_+,U_-$ & a nem invertáló és az invertáló bemenet feszültsége & $[\unit{V}]$\\
+$I$ & a felső két ellenálláson átfolyó áram & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. A két bemenet együtt mozog.} A közös módusú erősítéshez legyen $U_{\mathrm{be1}}=U_{\mathrm{be2}}=U_{\mathrm{k}}$.
+
+\lepes{2. A műveleti erősítő bemenetei.} Alul két egyforma ellenállás osztja a jelet, és az ideális erősítő a másik bemenetét is ugyanerre a feszültségre állítja:
+\[ U_+=\frac{R}{R+R}U_{\mathrm{k}}=\frac{U_{\mathrm{k}}}{2},\qquad U_-=U_+=\frac{U_{\mathrm{k}}}{2}. \]
+\lepes{3. A kimenet.} A felső bemeneti ellenálláson $U_{\mathrm{k}}-U_{\mathrm{k}}/2=U_{\mathrm{k}}/2$ esik. Ugyanez az áram folyik tovább a visszacsatoló $R$-en, ezért azon is ennyi a feszültségesés:
+\[ I=\frac{U_{\mathrm{k}}}{2R},\qquad U_{\mathrm{ki}}=U_--I\,R=\frac{U_{\mathrm{k}}}{2}-\frac{U_{\mathrm{k}}}{2}=0\quad\Rightarrow\quad A_{\mathrm{km}}=0. \]
+Ez a kivonóerősítő lényege: $U_{\mathrm{ki}}=U_{\mathrm{be2}}-U_{\mathrm{be1}}$, egyforma bemenőjeleknél a különbség nulla. A pontos nullához az kell, hogy a négy ellenállás egyforma legyen.
+\csapda{Az $1$ (c) akkor lenne igaz, ha a nem invertáló bemenetről hiányozna a földre kötött $R$: ekkor $U_{\mathrm{ki}}=2U_{\mathrm{k}}-U_{\mathrm{k}}=U_{\mathrm{k}}$. A $-1$ (a) csak az invertáló bemenet, a $2$ (d) csak az osztó nélküli nem invertáló bemenet hatását veszi figyelembe.}
+\end{megoldas}
+\end{feladat}

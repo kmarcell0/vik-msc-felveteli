@@ -1,0 +1,42 @@
+% META {"id":"2009-jan-E2","section":"muverosito","answer":"(i) d, (ii) c","key":"ok"}
+\begin{feladat}{2009-jan}{Elektronika 2. (i)--(ii)}{4}
+A műveleti erősítő ideális, $R=\qty{1}{\kilo\ohm}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){};
+\coordinate (m) at (-1.2,.45);
+\draw (O.-) -- ++(-.15,0) |- (m) to[R,l_=$R$,-o] ++(-2,0) node[left]{$U_{\mathrm{be1}}$};
+\draw (m) -- ++(0,.8) coordinate(f) to[R,l=$R$] (f -| 1,0) -- (1,0) coordinate(k);\pont{m}
+\draw (O.out) -- (k) to[short,*-o] ++(.7,0) node[right]{$U_{\mathrm{ki}}$};
+\draw (O.+) -- ++(-.15,0) |- (-1.2,-.45) to[R,l=$R$,-o] ++(-2,0) node[left]{$U_{\mathrm{be2}}$};
+\end{circuitikz}
+\end{abra}
+\resz{i} Mekkora a kapcsolás differenciális módusú feszültségerősítésének $|A_{\mathrm{d}}|$ abszolút értéke?
+\begin{tasks}(5)
+\task $0$\task $0{,}5$\task $1$\task $1{,}5$\task $3$
+\end{tasks}
+\resz{ii} Mekkora a kapcsolás közös módusú feszültségerősítésének $|A_{\mathrm{km}}|$ abszolút értéke?
+\begin{tasks}(5)
+\task $0$\task $0{,}5$\task $1$\task $2$\task $3$
+\end{tasks}
+\begin{megoldas}{(i) d), (ii) c)}
+\begin{jelolesek}
+$U_{\mathrm{d}}$ & differenciális (különbségi) bemenőjel, $U_{\mathrm{d}}=U_{\mathrm{be2}}-U_{\mathrm{be1}}$ & $[\unit{V}]$\\
+$U_{\mathrm{k}}$ & közös módusú bemenőjel, a két bemenet átlaga & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. A kimenet a két bemenettel kifejezve.} Szuperpozícióval, mindig az egyik bemenetet nullára állítva:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Csak $U_{\mathrm{be1}}$ hat: a nem invertáló bemenet 0 (nem folyik áram az ellenállásán), invertáló erősítőt kapunk, az erősítés $-R/R=-1$.
+\item Csak $U_{\mathrm{be2}}$ hat: az alsó $R$-en nem folyik áram, tehát a teljes $U_{\mathrm{be2}}$ a nem invertáló bemenetre jut. Az erősítés $1+R/R=2$.
+\end{itemize}
+\[ U_{\mathrm{ki}}=2U_{\mathrm{be2}}-U_{\mathrm{be1}}. \]
+\lepes{2. A bemenőjelek felbontása.} Bármely két feszültség felírható az átlagával és a különbségével:
+\[ U_{\mathrm{be1}}=U_{\mathrm{k}}-\frac{U_{\mathrm{d}}}{2},\qquad U_{\mathrm{be2}}=U_{\mathrm{k}}+\frac{U_{\mathrm{d}}}{2}. \]
+Ezt beírva:
+\[ U_{\mathrm{ki}}=2\left(U_{\mathrm{k}}+\frac{U_{\mathrm{d}}}{2}\right)-\left(U_{\mathrm{k}}-\frac{U_{\mathrm{d}}}{2}\right)=1{,}5\,U_{\mathrm{d}}+1\cdot U_{\mathrm{k}}. \]
+\resz{i} A differenciális erősítés az $U_{\mathrm{d}}$ együtthatója: $|A_{\mathrm{d}}|=1{,}5$.
+
+\resz{ii} A közös módusú erősítés az $U_{\mathrm{k}}$ együtthatója: $|A_{\mathrm{km}}|=1$. Közvetlenül is látszik: ha a két bemenetet összekötjük ($U_{\mathrm{be1}}=U_{\mathrm{be2}}=U_{\mathrm{k}}$), akkor $U_{\mathrm{ki}}=2U_{\mathrm{k}}-U_{\mathrm{k}}=U_{\mathrm{k}}$.
+\csapda{Az (i) $1$ (c) és a (ii) $0$ (a) a szokásos kivonóerősítőre igaz. Ahhoz a nem invertáló bemenetről egy további $R$ kellene a földre, itt ez hiányzik. Az (i) $3$ (e) úgy jön ki, hogy a bemenetekre $\pm U_{\mathrm{d}}/2$ helyett $\pm U_{\mathrm{d}}$-t kapcsolunk. A (ii) $3$ (e) az invertáló erősítés előjelének elvesztéséből adódik ($2+1$).}
+\end{megoldas}
+\end{feladat}
