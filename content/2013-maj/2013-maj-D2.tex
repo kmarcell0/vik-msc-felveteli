@@ -1,0 +1,66 @@
+% META {"id":"2013-maj-D2","section":"sorrendi","answer":"(i) X=0: minden sorból 00; X=1: 00→10, 01→10, 11→11, 10→11; kimenet = y1y2; (ii) a: igen, b: nem, c: nem, d: nem","key":"ok"}
+\begin{feladat}{2013-maj}{Digitális technika 2. (i)--(ii)}{2}
+\resz{i} Adja meg az alábbi szinkron sorrendi hálózat kódolt állapottábláját!
+\begin{abra}
+\begin{tikzpicture}[scale=.92,transform shape,baseline=(current bounding box.center)]
+\blokk[szel=1.6]{F1}{0,0}{D=$D_1$,C=$C_1$,-}{Q=$Q_1$,-,-}
+\blokk[szel=1.6]{F2}{4.4,0}{D=$D_2$,C=$C_2$,-}{Q=$Q_2$,-,-}
+\kapu{and}{G}{2.3,.65}{2}
+\draw (F1-D) -- (-1.9,.45) node[left]{$X$} (-1.5,.45) |- (G-1);\pont{-1.5,.45}
+\draw (F1-Q) -- (G-2) (G-o) -| (3.2,.45) -- (F2-D);
+\draw (-1.9,-1) node[left]{Órajel} -| (-1.3,0) -- (F1-C) (-1.3,-1) -| (3,0) -- (F2-C);\pont{-1.3,-1}
+\draw (1.3,.45) -- (1.3,1.4) node[above]{$Z_1$} (F2-Q) -- (5.8,.45) -- (5.8,1.4) node[above]{$Z_2$};\pont{1.3,.45}
+\node[below,felirat] at (1.3,.4){$y_1$};\node[below,felirat] at (5.7,.4){$y_2$};
+\end{tikzpicture}\quad\begin{allapottabla}{2}
+$y_1y_2\backslash X$ & \makebox[9mm]{0} & \makebox[9mm]{1}\\\hline
+ & & \\\hline
+ & & \\\hline
+ & & \\\hline
+ & & 
+\end{allapottabla}
+\end{abra}
+\resz{ii} Jelölje meg, hogy az alábbi hazárdjelenségek közül melyik fordulhat elő és melyik nem ebben a sorrendi hálózatban, ha mindkét flip-flop egyszerű élvezérelt működésű!
+\begin{center}
+\begin{igennem}
+\sor{\textbf{a)} Rendszer hazárd}
+\sor{\textbf{b)} Dinamikus hazárd}
+\sor{\textbf{c)} Lényeges hazárd}
+\sor{\textbf{d)} Statikus hazárd}
+\end{igennem}
+\end{center}
+\begin{megoldas}{(i) állapottábla a 4. lépésben, (ii) a) igen, b) nem, c) nem, d) nem}
+\lepes{(i) 1. Mi kerül a táblába?} A sorok a jelenlegi állapotok ($y_1y_2$), az oszlopok a bemenet ($X$) értékei. Egy cellában két adat áll: a \emph{következő} állapot és a \emph{jelenlegi} kimenet ($Z_1Z_2$). „Kódolt” a tábla, mert az állapotokat nem betűk, hanem a flip-flopok bitjei jelölik.
+
+\lepes{(i) 2. A következő állapot egyenletei.} A D flip-flop az aktív órajelélnél egyszerűen átveszi a $D$ bemenet értékét. A rajzról:
+\[ y_1^{n+1}=D_1=X,\qquad y_2^{n+1}=D_2=X\cdot y_1^{n}. \]
+Mivel a két flip-flop közös órajelet kap, a második még az él \emph{előtti} $y_1$-et látja.
+
+\lepes{(i) 3. A kimenetek.} $Z_1=y_1$ és $Z_2=y_2$, tehát a kimenet csak az állapottól függ (Moore-modell). Egy sor mindkét cellájában ugyanaz a kimenet áll, és az megegyezik a sor állapotkódjával.
+
+\lepes{(i) 4. Kitöltés.} $X=0$ esetén mindkét egyenlet 0-t ad, a következő állapot minden sorban $00$. $X=1$ esetén $y_1^{n+1}=1$ és $y_2^{n+1}=y_1^{n}$, tehát az $y_1=0$ sorokból ($00$, $01$) $10$, az $y_1=1$ sorokból ($11$, $10$) $11$ lesz:
+\begin{center}
+\begin{allapottabla}{2}
+$y_1y_2\backslash X$ & 0 & 1\\\hline
+00 & 00, 00 & 10, 00\\\hline
+01 & 00, 01 & 10, 01\\\hline
+11 & 00, 11 & 11, 11\\\hline
+10 & 00, 10 & 11, 10
+\end{allapottabla}
+\end{center}
+\lepes{(ii) Hazárdok.}
+\begin{center}
+\begin{igennem}
+\sor[i]{\textbf{a)} Rendszer hazárd}
+\sor[n]{\textbf{b)} Dinamikus hazárd}
+\sor[n]{\textbf{c)} Lényeges hazárd}
+\sor[n]{\textbf{d)} Statikus hazárd}
+\end{igennem}
+\end{center}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{Rendszerhazárd}: szinkron hálózatban lép fel, ha az órajel nem egyszerre ér a flip-flopokhoz. Ha itt $C_2$ késik $C_1$-hez képest, a második flip-flop már $y_1$ \emph{új} értékét látja. Példa: a $00$ állapotból $X=1$-re $10$-nak kellene következnie, de késő $C_2$-nél $11$ lesz. Az egyszerű élvezérelt flip-flop kimenete rögtön az aktív él után vált, ezért ez ellen nem véd. \textbf{Igen.}
+\item \textbf{Statikus és dinamikus hazárd}: ezekhez egy jelnek legalább két, illetve három különböző úton kell ugyanarra a pontra érnie. A hálózat kombinációs része egyetlen ÉS kapu, amelyre $X$ és $y_1$ is csak egy úton jut. \textbf{Nem} és \textbf{nem.}
+\item \textbf{Lényeges hazárd}: aszinkron sorrendi hálózat hibája, ott a bemenet változása versenyez az általa okozott állapotváltozással. Ez a hálózat szinkron, az állapot csak órajelélnél változik. \textbf{Nem.}
+\end{itemize}
+\csapda{A vessző után a sor \emph{jelenlegi} állapotához tartozó kimenet áll, nem a következő állapoté. A $00$ sor $X=1$ cellája ezért „10, 00”, és nem „10, 10”. A sorrendre is figyelni kell: itt $y_1$ az első bit, és a sorok $00,\,01,\,11,\,10$ sorrendben szokásosak.}
+\end{megoldas}
+\end{feladat}
