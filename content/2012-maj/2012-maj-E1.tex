@@ -1,0 +1,51 @@
+% META {"id":"2012-maj-E1","section":"tranzisztor","answer":"(i) d, (ii) d, (iii) a","key":"ok"}
+\begin{feladat}{2012-maj}{Elektronika 1. (i)--(iii)}{3}
+Adott az alábbi kapcsolás. A tranzisztor adatai: $\beta=199$, $U_{\mathrm{BE0}}=\qty{600}{mV}$, $U_{\mathrm{T}}=\qty{26}{mV}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\draw (T.C) -- (0,.8) coordinate(c) to[R,l={$R_{\mathrm{C}}=\qty{2,2}{\kilo\ohm}$},*-o] (0,2.6) node[right=2pt]{$+U_{\mathrm{t}}=\qty{15}{V}$};
+\draw (c) to[C,l=$\infty$] (2.6,.8) to[R,l_={$R_{\mathrm{t}}=\qty{2,2}{\kilo\ohm}$}] (2.6,-.9) node[ground]{};
+\draw[nyil] (3.1,.5) -- (3.1,-.6) node[midway,right]{$U_{\mathrm{ki}}$};
+\draw (T.B) -- (-1.6,0) coordinate(n) to[R,l_={$R_{\mathrm{B}}=\qty{200}{\kilo\ohm}$},*-] (-3.8,0) node[ground]{};
+\draw (n) to[C,l_=$\infty$] (-1.6,-1.4) node[ground]{};
+\draw (T.E) to[R,l={$R_{\mathrm{E1}}=\qty{200}{\ohm}$}] (0,-2) -- (0,-2.5) coordinate(e) to[R,l_={$R_{\mathrm{E2}}=\qty{3,6}{\kilo\ohm}$},*-o] (0,-4.4) node[right=2pt]{$-U_{\mathrm{t}}=\qty{-15}{V}$};
+\draw (e) to[C,l=$\infty$] (2.6,-2.5) to[sV] (2.6,-4.3) node[ground]{};
+\draw[nyil] (3.25,-2.85) -- (3.25,-3.95) node[midway,right]{$U_{\mathrm{g}}$};
+\draw[nyil,rounded corners=2pt] (1.8,-3.35) node[below]{$Z_{\mathrm{be}}$} -- (1.8,-2.85) -- (1.1,-2.85);
+\end{circuitikz}
+\end{abra}
+\resz{i} Mekkora a munkaponti $I_{\mathrm{E0}}$ emitteráram értéke?
+\begin{tasks}(5)
+\task \qty{0,5}{mA}\task \qty{1}{mA}\task \qty{2}{mA}\task \qty{3}{mA}\task \qty{4}{mA}
+\end{tasks}
+\resz{ii} Mekkora a középfrekvenciás $A_U=U_{\mathrm{ki}}/U_{\mathrm{g}}$ feszültségerősítés értéke?
+\begin{tasks}(7)
+\task $-2{,}8$\task $2{,}8$\task $-5{,}25$\task $5{,}25$\task $-0{,}29$\task $0{,}29$\task $128$
+\end{tasks}
+\resz{iii} Mekkora a középfrekvenciás $Z_{\mathrm{be}}$ bemenőellenállás értéke?
+\begin{tasks}(5)
+\task \qty{197}{\ohm}\task \qty{3,6}{\ohm}\task \qty{200}{\ohm}\task \qty{8}{\ohm}\task \qty{208}{\ohm}
+\end{tasks}
+\begin{megoldas}{(i) d), (ii) d), (iii) a)}
+\begin{jelolesek}
+$I_{\mathrm{B0}}$ & munkaponti bázisáram, $I_{\mathrm{B0}}=I_{\mathrm{E0}}/(\beta+1)$ & $[\unit{A}]$\\
+$r_{\mathrm{e}}=U_{\mathrm{T}}/I_{\mathrm{E0}}$ & a tranzisztor kisjelű ellenállása az emitter felől nézve & $[\unit{\ohm}]$\\
+$\alpha=\beta/(\beta+1)$ & a kollektor- és az emitteráram aránya & $[-]$
+\end{jelolesek}
+\lepes{(i) Munkapont: egy hurokegyenlet.} Egyenáramon a kondenzátorok szakadások. Induljunk el a földről $R_{\mathrm{B}}$-n, a bázis--emitter átmeneten és a két emitter-ellenálláson át a $\qty{-15}{V}$-os tápig. A bázisáram itt nem hanyagolható el, mert a nagy, \qty{200}{\kilo\ohm}-os ellenálláson folyik:
+\[ U_{\mathrm{t}}=\frac{I_{\mathrm{E0}}}{\beta+1}\,R_{\mathrm{B}}+U_{\mathrm{BE0}}+I_{\mathrm{E0}}\,(R_{\mathrm{E1}}+R_{\mathrm{E2}}). \]
+\[ I_{\mathrm{E0}}=\frac{U_{\mathrm{t}}-U_{\mathrm{BE0}}}{\dfrac{R_{\mathrm{B}}}{\beta+1}+R_{\mathrm{E1}}+R_{\mathrm{E2}}}=\frac{\qty{15}{V}-\qty{0,6}{V}}{\qty{1}{\kilo\ohm}+\qty{0,2}{\kilo\ohm}+\qty{3,6}{\kilo\ohm}}=\frac{\qty{14,4}{V}}{\qty{4,8}{\kilo\ohm}}=\qty{3}{mA}. \]
+\lepes{(ii) Erősítés.} Középfrekvencián minden kondenzátor rövidzár. A bázis így a földre kerül, a jel az emitter felől érkezik, a kimenet a kollektoron van: ez földelt bázisú fokozat. A tranzisztor ellenállása az emitter felől
+\[ r_{\mathrm{e}}=\frac{\qty{26}{mV}}{\qty{3}{mA}}\approx\qty{8,7}{\ohm}. \]
+A generátor $R_{\mathrm{E1}}$-en és $r_{\mathrm{e}}$-n át hajt áramot az emitterbe. Ennek $\alpha$-szorosa folyik ki a kollektoron az $R_{\mathrm{C}}\parallel R_{\mathrm{t}}$ terhelésre. ($R_{\mathrm{E2}}$ közvetlenül a generátorral van párhuzamosan, ezért az erősítést nem befolyásolja.)
+\[ A_U=\alpha\,\frac{R_{\mathrm{C}}\parallel R_{\mathrm{t}}}{R_{\mathrm{E1}}+r_{\mathrm{e}}}=0{,}995\cdot\frac{\qty{1100}{\ohm}}{\qty{200}{\ohm}+\qty{8,7}{\ohm}}\approx 5{,}25. \]
+Az előjel pozitív: ha az emitter felé a jel nő, a tranzisztor árama csökken, ezért $R_{\mathrm{C}}$-n kisebb feszültség esik, és a kollektor is feljebb kerül.
+
+\csapda{A $-5{,}25$ (c) a földelt emitteres fokozat megszokott előjele. A 128 (g) akkor jön ki, ha $R_{\mathrm{E1}}$ kimarad: $\qty{1100}{\ohm}/\qty{8,7}{\ohm}\approx127$.}
+
+\lepes{(iii) Bemenő ellenállás.} A generátor két párhuzamos ágat lát: az egyik $R_{\mathrm{E2}}$ (a táp váltakozó áramon föld), a másik $R_{\mathrm{E1}}$ és $r_{\mathrm{e}}$ sorosan a földelt bázisig:
+\[ Z_{\mathrm{be}}=R_{\mathrm{E2}}\parallel(R_{\mathrm{E1}}+r_{\mathrm{e}})=\qty{3600}{\ohm}\parallel\qty{208,7}{\ohm}\approx\qty{197}{\ohm}. \]
+\csapda{A \qty{208}{\ohm} (e) csak a tranzisztor felé menő ág, $R_{\mathrm{E2}}$ nélkül.}
+\end{megoldas}
+\end{feladat}

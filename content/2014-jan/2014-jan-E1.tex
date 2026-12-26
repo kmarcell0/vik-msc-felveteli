@@ -1,0 +1,59 @@
+% META {"id":"2014-jan-E1","section":"tranzisztor","answer":"(i) c, (ii) b, (iii) d","key":"ok"}
+\begin{feladat}{2014-jan}{Elektronika 1. (i)--(iii)}{3}
+Adott az alábbi kapcsolás: $-U_{\mathrm{t}}=\qty{-10}{V}$, $R_{\mathrm{t}}=\qty{2}{\kilo\ohm}$, $R_{\mathrm{E}}=\qty{0,2}{\kilo\ohm}$, $R_1=\qty{9}{\kilo\ohm}$.
+
+A tranzisztor adatai: bázis--emitter nyitófeszültség $U_{\mathrm{BE0}}=\qty{0,6}{V}$, kollektor--emitter maradékfeszültség $U_{\mathrm{m}}=\qty{1}{V}$, áramerősítés $B=\beta=\infty$, termikus feszültség $U_{\mathrm{T}}=\qty{26}{mV}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\coordinate (n) at (-1.5,0);
+\draw (T.B) -- (n) to[C,l_={$C=\infty$},*-o] (-3.1,0) node[left]{$u_{\mathrm{be}}$};
+\draw (n) to[R,l=$R_1$] (-1.5,2.3) node[ground,yscale=-1]{};
+\draw (T.C) -- (0,.8) coordinate(c) to[L,l_={$L=\infty$},*-] (0,2.3) node[ground,yscale=-1]{};
+\draw (c) -- (1.3,.8) coordinate(k) to[short,*-o] (2.1,.8) node[right]{$u_{\mathrm{ki}}$};
+\draw (k) to[R,l=$R_{\mathrm{t}}$] (1.3,-.8) node[ground]{};
+\draw (T.E) to[R,l=$R_{\mathrm{E}}$] (0,-2.2) coordinate(b);
+\draw (n) to[R,l_=$R_2$] (n |- b) -- (b) to[short,*-o] (1.3,-2.2) node[right]{$-U_{\mathrm{t}}$};
+\end{circuitikz}
+\end{abra}
+\resz{i} Mekkora legyen $R_2$ értéke ahhoz, hogy a tranzisztor munkaponti árama $I_{\mathrm{E0}}=\qty{2}{mA}$ legyen?
+\begin{tasks}(5)
+\task \qty{2}{\kilo\ohm}\task \qty{0,8}{\kilo\ohm}\task \qty{1}{\kilo\ohm}\task \qty{1,6}{\kilo\ohm}\task \qty{4,5}{\kilo\ohm}
+\end{tasks}
+\resz{ii} Mekkora maximális amplitúdójú szinuszos feszültség állítható elő a kapcsolás kimenetén, ha $I_{\mathrm{E0}}=\qty{1}{mA}$ és $R_2=\qty{783}{\ohm}$?
+\begin{tasks}(5)
+\task \qty{2,2}{V}\task \qty{2}{V}\task \qty{8}{V}\task \qty{1}{V}\task \qty{0,2}{V}
+\end{tasks}
+\resz{iii} Mekkora az áramkör kisjelű, középfrekvenciás $u_{\mathrm{ki}}/u_{\mathrm{be}}$ erősítése, ha $I_{\mathrm{E0}}=\qty{1}{mA}$ és $R_2=\qty{783}{\ohm}$?
+\begin{tasks}(5)
+\task $-5$\task $10$\task $-10$\task $-8{,}85$\task $8{,}85$
+\end{tasks}
+\begin{megoldas}{(i) c), (ii) b), (iii) d)}
+\begin{jelolesek}
+$U_{\mathrm{E0}},U_{\mathrm{B0}}$ & az emitter és a bázis egyenszintje a földhöz képest & $[\unit{V}]$\\
+$\hat U_{\mathrm{ki}}$ & a kimeneti szinusz amplitúdója & $[\unit{V}]$\\
+$r_{\mathrm{e}}=U_{\mathrm{T}}/I_{\mathrm{E0}}$ & a tranzisztor kisjelű ellenállása az emitter felől nézve & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{(i) Bázisosztó.} Az emitteráramból visszafelé haladunk:
+\begin{align*}
+U_{\mathrm{E0}}&=-U_{\mathrm{t}}+I_{\mathrm{E0}}R_{\mathrm{E}}=\qty{-10}{V}+\qty{2}{mA}\cdot\qty{0,2}{\kilo\ohm}=\qty{-9,6}{V},\\
+U_{\mathrm{B0}}&=U_{\mathrm{E0}}+U_{\mathrm{BE0}}=\qty{-9,6}{V}+\qty{0,6}{V}=\qty{-9}{V}.
+\end{align*}
+$R_1$ a föld és a bázis között van, így árama $\qty{9}{V}/\qty{9}{\kilo\ohm}=\qty{1}{mA}$. $B=\infty$ miatt a bázisba nem megy el belőle semmi, ugyanez az áram folyik $R_2$-n is, amelyen a maradék \qty{1}{V} esik:
+\[ R_2=\frac{\qty{-9}{V}-(\qty{-10}{V})}{\qty{1}{mA}}=\qty{1}{\kilo\ohm}. \]
+\lepes{(ii) Kivezérelhetőség $I_{\mathrm{E0}}=\qty{1}{mA}$-nél.} A tekercs egyenáramon rövidzár, tehát a kollektor egyenszintje \qty{0}{V}. Jel szempontjából viszont szakadás: áramát állandó \qty{1}{mA}-en tartja, ezért a kollektoráram változása csak $R_{\mathrm{t}}$-n folyhat. Két korlátot kell megnézni.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{Lezárás.} A kollektoráram legfeljebb nulláig csökkenhet, ekkor a tekercs \qty{1}{mA}-es árama teljes egészében $R_{\mathrm{t}}$-n folyik:
+\[ \hat U_{\mathrm{ki}}\le I_{\mathrm{E0}}R_{\mathrm{t}}=\qty{1}{mA}\cdot\qty{2}{\kilo\ohm}=\qty{2}{V}. \]
+\item \emph{Telítés.} Nyugalomban a tranzisztoron $\qty{0}{V}-(\qty{-9,8}{V})=\qty{9,8}{V}$ van, ebből \qty{1}{V}-nak meg kell maradnia. Amikor a kollektor $\hat U_{\mathrm{ki}}$-val lejjebb megy, az emitter $\hat U_{\mathrm{ki}}R_{\mathrm{E}}/R_{\mathrm{t}}=0{,}1\,\hat U_{\mathrm{ki}}$-val feljebb, mert $R_{\mathrm{E}}$ nincs hidegítve:
+\[ 1{,}1\,\hat U_{\mathrm{ki}}\le\qty{9,8}{V}-\qty{1}{V}\quad\Rightarrow\quad\hat U_{\mathrm{ki}}\le\qty{8}{V}. \]
+\end{itemize}
+A kisebb korlát dönt: $\hat U_{\mathrm{ki}}=\qty{2}{V}$.
+
+\csapda{A \qty{8}{V} (c) csak a telítési korlát. Ilyen nagy jelhez a \qty{1}{mA}-es munkaponti áram kevés.}
+
+\lepes{(iii) Kisjelű erősítés.} Középfrekvencián $C$ rövidzár, a bemenőjel közvetlenül a bázisra jut. Az emitterkörben a jel $r_{\mathrm{e}}$-n és $R_{\mathrm{E}}$-n hajt áramot, a kollektorkörben ugyanez az áram $R_{\mathrm{t}}$-n folyik. $R_1$ és $R_2$ csak a jelforrást terheli, az erősítést nem változtatja meg.
+\[ r_{\mathrm{e}}=\frac{\qty{26}{mV}}{\qty{1}{mA}}=\qty{26}{\ohm},\qquad \frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}=-\frac{R_{\mathrm{t}}}{R_{\mathrm{E}}+r_{\mathrm{e}}}=-\frac{\qty{2000}{\ohm}}{\qty{200}{\ohm}+\qty{26}{\ohm}}=-8{,}85. \]
+\csapda{Ha $r_{\mathrm{e}}$ kimarad, $-10$ jön ki (c). Itt az \qty{26}{\ohm} már nem elhanyagolható a \qty{200}{\ohm} mellett.}
+\end{megoldas}
+\end{feladat}

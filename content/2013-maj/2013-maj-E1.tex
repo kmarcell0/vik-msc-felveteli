@@ -1,0 +1,81 @@
+% META {"id":"2013-maj-E1","section":"tranzisztor","answer":"(i) c, (ii) b, (iii) a, (iv) e, (v) b","key":"ok"}
+\begin{feladat}{2013-maj}{Elektronika 1. (i)--(v)}{5}
+Adott az alábbi kapcsolás: $U_{\mathrm{t}}=\qty{15}{V}$, $R_1=R_2=\qty{10}{\kilo\ohm}$, $R_{\mathrm{g}}=\qty{10}{\kilo\ohm}$, $R_{\mathrm{C}}=\qty{6,5}{\kilo\ohm}$, $C=\qty{47}{pF}$, $C_{\mathrm{E}}\to\infty$. A műveleti erősítő ideális.
+
+A tranzisztor figyelembe veendő adatai: bázis--emitter nyitófeszültség $U_{\mathrm{BE0}}=\qty{0,6}{V}$, kollektor--emitter maradékfeszültség $U_{\mathrm{m}}=\qty{1}{V}$, földelt emitteres áramerősítés $\beta=B=\infty$, munkaponti emitteráram $I_{\mathrm{E0}}=\qty{2}{mA}$. Üzemi hőmérsékleten a termikus feszültség $U_{\mathrm{T}}=\qty{26}{mV}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\node[op amp,noinv input up,anchor=+](O) at (1.5,.95){$\infty$};
+\draw (T.C) -- (0,.95) coordinate(c) -- (O.+);\pont{0,.95}
+\draw (c) to[R,l_=$R_{\mathrm{C}}$] (0,2.7) -- (0,3) to[short,-o] (0,3.4) node[right=2pt]{$+U_{\mathrm{t}}$};
+\coordinate (n) at (-1.2,0);\coordinate (o) at ($(O.out)+(.5,0)$);
+\draw (T.B) -- (n) to[R,l_=$R_{\mathrm{g}}$,*-] (-3.2,0) to[sV] (-3.2,-1.9) node[ground]{};
+\draw[nyil] (-3.85,-.4) -- (-3.85,-1.5) node[midway,left]{$u_{\mathrm{be}}$};
+\draw (n) -- (-1.2,2.85) -- (-.12,2.85) arc(180:0:.12) -- (1.2,2.85) to[C,l_=$C$] (o |- 0,2.85) -- (o);
+\draw (O.out) to[short,-*] (o) to[short,-o] ++(.7,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (O.-) -- (1.5,-.9) coordinate(m) to[R,l=$R_2$,*-] (o |- m) -- (o);
+\draw (m) to[R,l=$R_1$] ++(0,-1.7) node[ground]{};
+\draw (T.E) -- (0,-.9) coordinate(e) to[R,l=$R_{\mathrm{E}}$,*-o] (0,-2.7) node[right=2pt]{$-U_{\mathrm{t}}$};
+\draw (e) to[C,l=$C_{\mathrm{E}}$] (-1.6,-.9) node[ground]{};
+\end{circuitikz}
+\end{abra}
+\resz{i} Mekkora legyen az $R_{\mathrm{E}}$ ellenállás értéke ahhoz, hogy a tranzisztor munkaponti árama $I_{\mathrm{E0}}=\qty{2}{mA}$ legyen?
+\begin{tasks}(5)
+\task \qty{15}{\kilo\ohm}\task \qty{7,5}{\kilo\ohm}\task \qty{7,2}{\kilo\ohm}\task \qty{2,5}{\kilo\ohm}\task \qty{5}{\kilo\ohm}
+\end{tasks}
+\resz{ii} Mekkora a kimeneti feszültség $U_{\mathrm{ki0}}$ munkaponti értéke?
+\begin{tasks}(5)
+\task \qty{2}{V}\task \qty{4}{V}\task \qty{0}{V}\task \qty{-2}{V}\task \qty{-4}{V}
+\end{tasks}
+\resz{iii} Mekkora a maximális amplitúdója a munkapontra szuperponálódó kimeneti szinuszos jelnek?
+\begin{tasks}(5)
+\task \qty{3,2}{V}\task \qty{1,6}{V}\task \qty{15}{V}\task \qty{7,5}{V}\task \qty{4}{V}
+\end{tasks}
+\resz{iv} $u_{\mathrm{be}}=0$ esetében mekkora a tranzisztor disszipációs teljesítménye?
+\begin{tasks}(5)
+\task \qty{4}{W}\task \qty{4}{mW}\task \qty{15}{mW}\task \qty{5,2}{W}\task \qty{5,2}{mW}
+\end{tasks}
+\resz{v} Mekkora az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ váltóáramú feszültségerősítésnek a $C$ kapacitás okozta felső, \qty{3}{dB}-es határfrekvenciája?
+\begin{tasks}(6)
+\task \qty{2,13}{kHz}\task \qty{2,13}{krad/s}\task \qty{4,26}{kHz}\task \qty{4,26}{krad/s}\task \qty{5}{MHz}\task \qty{5}{Mrad/s}
+\end{tasks}
+\begin{megoldas}{(i) c), (ii) b), (iii) a), (iv) e), (v) b)}
+\begin{jelolesek}
+$U_{\mathrm{E0}},U_{\mathrm{C0}}$ & az emitter és a kollektor egyenszintje a földhöz képest & $[\unit{V}]$\\
+$A_{\mathrm{M}}$ & a műveleti erősítős fokozat erősítése a tranzisztor kollektorától a kimenetig & $[-]$\\
+$A$ & a teljes erősítés a tranzisztor bázisától a kimenetig & $[-]$\\
+$C_{\mathrm{M}}$ & a bázison látszó, Miller-hatással megnövelt kapacitás & $[\unit{F}]$\\
+$P_{\mathrm{D}}$ & a tranzisztoron hővé alakuló teljesítmény & $[\unit{W}]$
+\end{jelolesek}
+A kapcsolás két fokozat egymás után: földelt emitteres tranzisztor, majd nem invertáló műveleti erősítő. A $C$ kondenzátor a kimenetről a bázisra csatol vissza.
+
+\lepes{(i) $R_{\mathrm{E}}$.} $B=\infty$ miatt a bázison nem folyik áram, $R_{\mathrm{g}}$-n nem esik feszültség, tehát a bázis egyenszintje \qty{0}{V}, az emitteré $U_{\mathrm{E0}}=\qty{-0,6}{V}$:
+\[ R_{\mathrm{E}}=\frac{U_{\mathrm{E0}}-(-U_{\mathrm{t}})}{I_{\mathrm{E0}}}=\frac{\qty{-0,6}{V}+\qty{15}{V}}{\qty{2}{mA}}=\qty{7,2}{\kilo\ohm}. \]
+\lepes{(ii) A kimenet egyenszintje.} Az ideális műveleti erősítő bemenete nem terheli a kollektort, így $R_{\mathrm{C}}$-n csak a kollektoráram (\qty{2}{mA}) folyik. A nem invertáló fokozat erősítése $1+R_2/R_1$, és egyenfeszültségre is ennyi:
+\begin{align*}
+U_{\mathrm{C0}}&=U_{\mathrm{t}}-I_{\mathrm{E0}}R_{\mathrm{C}}=\qty{15}{V}-\qty{2}{mA}\cdot\qty{6,5}{\kilo\ohm}=\qty{2}{V},\\
+A_{\mathrm{M}}&=1+\frac{R_2}{R_1}=2,\qquad U_{\mathrm{ki0}}=A_{\mathrm{M}}U_{\mathrm{C0}}=\qty{4}{V}.
+\end{align*}
+\lepes{(iii) Kivezérelhetőség.} Megnézzük, mennyit mozdulhat a kollektor a munkaponttól két irányban. Az emitter feszültségét $C_{\mathrm{E}}$ állandó $\qty{-0,6}{V}$-on tartja.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Felfelé a lezárásig: az áram nullára csökken, a kollektor \qty{15}{V}-ig emelkedik, ez $I_{\mathrm{E0}}R_{\mathrm{C}}=\qty{13}{V}$ mozgástér.
+\item Lefelé a telítésig: legalább $U_{\mathrm{m}}$ marad a tranzisztoron, a kollektor tehát $\qty{-0,6}{V}+\qty{1}{V}=\qty{0,4}{V}$-ig mehet. A mozgástér $\qty{2}{V}-\qty{0,4}{V}=\qty{1,6}{V}$.
+\end{itemize}
+A kisebbik dönt, és a kimeneten ennek kétszerese jelenik meg: $\hat U_{\mathrm{ki}}=2\cdot\qty{1,6}{V}=\qty{3,2}{V}$.
+
+\csapda{Az \qty{1,6}{V} (b) a \emph{kollektoron} mérhető legnagyobb amplitúdó, még a műveleti erősítő előtt.}
+
+\lepes{(iv) Disszipáció.} A tranzisztoron eső feszültség szorozva az áramával:
+\[ P_{\mathrm{D}}=(U_{\mathrm{C0}}-U_{\mathrm{E0}})\,I_{\mathrm{E0}}=\bigl(\qty{2}{V}+\qty{0,6}{V}\bigr)\cdot\qty{2}{mA}=\qty{5,2}{mW}. \]
+\csapda{A \qty{4}{mW} (b) akkor jön ki, ha a kollektor földhöz mért \qty{2}{V}-jával számolunk a kollektor--emitter feszültség helyett.}
+
+\lepes{(v) Felső határfrekvencia a Miller-hatással.} A bázistól a kimenetig az erősítés nagy és negatív ($C_{\mathrm{E}}$ rövidzár):
+\[ A=-\frac{I_{\mathrm{E0}}}{U_{\mathrm{T}}}R_{\mathrm{C}}\cdot A_{\mathrm{M}}=-\frac{\qty{2}{mA}}{\qty{26}{mV}}\cdot\qty{6,5}{\kilo\ohm}\cdot 2=-500\cdot 2=-1000. \]
+Ha a bázis feszültsége \qty{1}{mV}-ot nő, a $C$ másik vége \qty{1000}{mV}-ot csökken, tehát a kondenzátoron 1001-szer akkora a feszültségváltozás, és ennyiszer több töltés kell hozzá. A bázis felől nézve $C$ úgy viselkedik, mint egy $1+|A|$-szor nagyobb, földre kötött kondenzátor:
+\[ C_{\mathrm{M}}=C\,(1+|A|)=\qty{47}{pF}\cdot 1001\approx\qty{47}{nF}. \]
+Ezt $R_{\mathrm{g}}$-n át tölti a generátor ($\beta=\infty$ miatt a tranzisztor bemenete nem terhel), így
+\[ \omega_{\mathrm{f}}=\frac{1}{R_{\mathrm{g}}C_{\mathrm{M}}}=\frac{1}{\qty{10}{\kilo\ohm}\cdot\qty{47}{nF}}\approx\qty{2,13}{krad/s}\qquad\left(f_{\mathrm{f}}=\frac{\omega_{\mathrm{f}}}{2\pi}\approx\qty{338}{Hz}\right). \]
+\csapda{Az a) ugyanez a szám \unit{kHz}-ben: $1/(RC)$ körfrekvenciát ad. A \qty{4,26}{krad/s} (d) akkor jön ki, ha kimarad a műveleti erősítő kétszerese, és csak 500-zal számolunk.}
+\end{megoldas}
+\end{feladat}
