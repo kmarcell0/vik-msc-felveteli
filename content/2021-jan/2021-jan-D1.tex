@@ -1,0 +1,41 @@
+% META {"id":"2021-jan-D1","section":"sorrendi","answer":"1. T, 2. data-lock-out (mintavetel felfuto, kimenet lefuto elre)","key":"none"}
+\begin{feladat}{2021-jan}{Digitális technika, 1. kérdés}{2}
+Az alábbi rajz alapján válassza ki, hogy milyen flip-flopot valósít meg az alábbi kapcsolás az $X$ bemenetre nézve. Az építőelemként felhasznált flip-flopok felfutó él-vezérelt működésűek.
+\begin{abra}
+\begin{tikzpicture}
+\blokk{F1}{0,0}{D,>C=~,-}{Q,-,-}
+\blokk{F2}{4.8,0}{T,>C=~,-}{Q,-,Qn=$\overline{Q}$}
+\kapu{not}{I}{2.8,0}{1}
+\draw (-2.2,.45) node[left]{$X$} -- (F1-D) (F1-Q) -- (F2-T);
+\draw (-2.2,0) node[left]{CLK} -- (F1-C) (-1.6,0) -- (-1.6,-1.2) -| (1.9,0) -- (I-1) (I-o) -- (F2-C);\pont{-1.6,0}
+\draw (F2-Q) -- +(.3,0) node[right]{$Z$} (F2-Qn) -- +(.3,0);
+\end{tikzpicture}
+\end{abra}
+\resz{1} A megvalósított flip-flop típusa:
+
+\resz{2} A megvalósított flip-flop órajel szerinti viselkedése:
+
+(A válaszokat legördülő listából kellett kiválasztani, a listák elemei a forrásban nem látszanak.)
+\begin{megoldas}{1. T, 2. data-lock-out: mintavétel a felfutó, kimenetváltás a lefutó élnél}
+\lepes{1. Az első flip-flop.} A D flip-flop CLK \emph{felfutó} élénél átveszi $X$ értékét, és a következő felfutó élig tartja. Két él között $X$ hiába változik, ez a flip-flop nem reagál rá. A kimenete legyen $Q_{\mathrm D}$.
+
+\lepes{2. A második flip-flop.} A T flip-flop $T=1$ esetén billen, $T=0$ esetén tart. Az órajele egy inverteren át érkezik, és CLK lefutó élénél ennek az inverternek a kimenetén van felfutó él. A T flip-flop tehát CLK \emph{lefutó} élénél lép, és $T=Q_{\mathrm D}$, vagyis a fél periódussal korábban eltárolt $X$ dönt.
+
+\resz{1} A kettő együtt: ha $X=1$ volt a felfutó élnél, $Z$ az ellenkezőjére vált, ha $X=0$ volt, $Z$ marad. $X$-re nézve ez egy \textbf{T flip-flop}. A D flip-flop csak késlelteti a bemenetet, a működés jellegét a második flip-flop adja.
+
+\resz{2} A bemenetet a \emph{felfutó} él olvassa be, a kimenet viszont csak a \emph{lefutó} élnél vált. Az ilyen flip-flop neve \textbf{data-lock-out} (adatkizárásos), mert a felfutó él után a bemenet már „ki van zárva”:
+\begin{center}
+\begin{idodiagram}[egyseg=3.2mm,racs={3,6,...,24}]
+\jelalak{CLK}{000111000111000111000111000}
+\jelalak{$X$}{011110000010001110000000000}
+\jelalak{$Q_{\mathrm D}$}{000111111000000111111000000}
+\jelalak[jo]{$Z$}{000000111111111111000000000}
+\end{idodiagram}
+\end{center}
+Az 1. és a 3. felfutó élnél $X=1$, ezért $Z$ az ezeket követő lefutó éleknél billen. A 2. felfutó él \emph{után} megjelenő rövid $X$ impulzusnak nincs hatása, mert az élnél $X=0$ volt.
+
+\csapda{A kimenet lefutó élre vált, mégsem egyszerű „lefutó él-vezérelt” flip-flop: az a \emph{lefutó} élnél olvasná be $X$-et is. Az ábrán $X$ mindegyik lefutó élnél 0, egy ilyen flip-flop tehát sosem billenne. A master--slave felépítés hasonló, de ott az első tároló CLK${}=1$ alatt végig nyitva van, ezért a rövid $X$ impulzus is hatna.}
+
+\emph{Megjegyzés.} A forrás csak az első kérdés helyes válaszát (T) közli. A másodiké a fenti gondolatmenetből adódik.
+\end{megoldas}
+\end{feladat}

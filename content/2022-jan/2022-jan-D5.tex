@@ -1,0 +1,46 @@
+% META {"id":"2022-jan-D5","section":"sorrendi","answer":"1. ketbites szinkron lefele szamlalo, 2. orzi az allapotat","key":"none"}
+\begin{feladat}{2022-jan}{Digitális technika, 5. kérdés}{2}
+Adott az alábbi hálózat.
+\begin{abra}
+\begin{tikzpicture}
+\kapu{xor}{E}{-2,.45}{2}
+\blokk{F1}{0,0}{D,-,>C=~}{Q,-,Qn=$\overline{Q}$}
+\kapu{and}{G}{2.7,.65}{2}
+\blokk{F2}{5,0}{T,-,>C=~}{Q,-,Qn=$\overline{Q}$}
+\draw (-3.6,.25) node[left]{$X$} -- (E-2) (E-o) -- (F1-D);
+\draw (-3.2,.25) -- (-3.2,1.7) -| (2,.85) -- (G-1);\pont{-3.2,.25}
+\draw (F1-Q) -- (G-2) (1.6,.45) -- (1.6,1.3) -| (-2.8,.65) -- (E-1);\pont{1.6,.45}
+\draw (G-o) -- (3.5,.65) |- (F2-T);
+\draw (-3.6,-.45) node[left]{Clk} -- (F1-C) (-1.5,-.45) -- (-1.5,-1.1) -| (3.5,-.45) -- (F2-C);\pont{-1.5,-.45}
+\draw (F1-Qn) -- +(.2,0) node[right]{$Z_0$} (F2-Qn) -- +(.2,0) node[right]{$Z_1$} (F2-Q) -- +(.2,0);
+\end{tikzpicture}
+\end{abra}
+\resz{1} Válassza ki, hogy mit valósít meg az alábbi rajzon látható hálózat $X=1$ esetén.
+
+\resz{2} Mi történik $X=0$ bemenet esetén?
+
+(A válaszokat legördülő listából kellett kiválasztani, a listák elemei a forrásban nem látszanak.)
+\begin{megoldas}{1. kétbites szinkron lefelé számláló, 2. a hálózat őrzi aktuális állapotát}
+\begin{jelolesek}
+$Q_0,\ Q_1$ & a D, illetve a T flip-flop $Q$ kimenete; $Z_0=\overline{Q}_0$, $Z_1=\overline{Q}_1$ & \\
+\end{jelolesek}
+\lepes{A bemenetek a rajzról.} A D flip-flop az élnél átveszi a $D$ értékét, a T flip-flop $T=1$-nél billen, $T=0$-nál tart. Az „$=1$” jelű kapu a kizáró VAGY (XOR), a „\&” jelű az ÉS kapu:
+\[ D=X\oplus Q_0,\qquad T=X\cdot Q_0. \]
+
+\resz{1} $X=1$ esetén $D=1\oplus Q_0=\overline{Q}_0$, tehát az első flip-flop minden élnél billen. $T=Q_0$, tehát a második akkor billen, ha az él előtt $Q_0=1$ volt. $Q_1Q_0=00$-ból indulva:
+\begin{center}
+\begin{igazsagtabla}{l|ccccc}
+él után & 0. & 1. & 2. & 3. & 4.\\\hline
+$Q_1Q_0$ & 00 & 01 & 10 & 11 & 00\\
+$Z_1Z_0=\overline{Q}_1\overline{Q}_0$ & 11 & 10 & 01 & 00 & 11\\
+$Z_1Z_0$ tízes számrendszerben & 3 & 2 & 1 & 0 & 3
+\end{igazsagtabla}
+\end{center}
+A flip-flopok $Q$ kimenete felfelé számol, a hálózat kimenete azonban a két \emph{negált} kimenet. Ha egy szám nő, a bitenkénti negáltja csökken: $Z=3-Q$. A Clk közvetlenül jut mindkét flip-flopra, ezért a hálózat \textbf{kétbites szinkron lefelé számláló}.
+
+\resz{2} $X=0$ esetén $D=0\oplus Q_0=Q_0$, az első flip-flop a saját értékét írja vissza. $T=0$, így a második is tart. \textbf{A hálózat őrzi aktuális állapotát.} $X$ tehát a számlálás engedélyező bemenete.
+\csapda{Aki a $Q$ kimeneteket nézi, felfelé számlálót lát. Mindig azt kell követni, hogy a kimenet ($Z_0$, $Z_1$) a $Q$-ra vagy a $\overline{Q}$-ra van kötve.}
+
+\emph{Megjegyzés.} A forrás csak a második kérdés helyes válaszát közli. Az elsőé a fenti táblázatból adódik.
+\end{megoldas}
+\end{feladat}

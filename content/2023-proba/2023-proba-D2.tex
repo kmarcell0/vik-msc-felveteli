@@ -1,0 +1,47 @@
+% META {"id":"2023-proba-D2","section":"sorrendi","answer":"d","key":"ok"}
+\begin{feladat}{2023-proba}{Digitális technika, 2. kérdés}{1}
+\begin{abra}
+\begin{tikzpicture}
+\blokk{F1}{0,0}{T=$T_1$,C=$C_1$,-}{Q=$Q_1$,-,Qn=$\overline{Q}_1$}
+\blokk{F2}{4.2,0}{S=$S_2$,C=$C_2$,R=$R_2$}{Q=$Q_2$,-,-}
+\draw (-2.3,.45) node[left]{$X$} -- (F1-T) (F1-Q) -- (F2-S) (F1-Qn) -- (F2-R);
+\draw (1.7,.45) -- (1.7,1.2) node[above]{$Z_1$};\pont{1.7,.45}
+\node[below,felirat] at (1.45,.4){$y_1$};
+\draw (-2.3,-1.2) node[left]{Órajel} -| (-1.4,0) -- (F1-C) (-1.4,-1.2) -| (2.6,0) -- (F2-C);\pont{-1.4,-1.2}
+\draw (F2-Q) -- (5.8,.45) -- (5.8,1.2) node[above]{$Z_2$};\node[below,felirat] at (5.7,.4){$y_2$};
+\end{tikzpicture}
+\end{abra}
+Flip-flopokból a fenti ábrán látható sorrendi hálózatot építettük. Mit valósít meg a hálózat?
+\begin{tasks}(1)
+\task kétbites szinkron számlálót, engedélyező bemenettel
+\task kétbites aszinkron számlálót
+\task kétbites léptető regisztert
+\task a fentiek közül egyiket sem
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Mit csinálnak a flip-flopok?} A T flip-flop $T_1=X=1$ esetén minden órajelélnél az ellenkező értékre billen, $X=0$ esetén tart. A másodiknál $S_2=Q_1$ és $R_2=\overline{Q}_1$. Az SR flip-flopot $S=1$ állítja 1-be, $R=1$ törli 0-ba, ezért itt egyszerűen \emph{átveszi} $Q_1$ él előtti értékét:
+\[ y_1^{n+1}=y_1^{n}\oplus X,\qquad y_2^{n+1}=y_1^{n}. \]
+\lepes{2. Az állapotok sorozata.} A hálózat $y_2y_1$ állapotai, felül $X=1$, alul $X=0$ esetén:
+\begin{center}
+\begin{tikzpicture}
+\foreach \s/\x in {00/0,01/2,10/4,11/6}{\node[allapot](a\s) at (\x,0){\s};}
+\draw[atmenet] (a00)--(a01);\draw[atmenet] (a01) to[bend left=30] (a10);\draw[atmenet] (a10) to[bend left=30] (a01);\draw[atmenet] (a11)--(a10);
+\node[left=6pt] at (a00.west){$X=1$:};
+\end{tikzpicture}\\[2mm]
+\begin{tikzpicture}
+\foreach \s/\x in {10/1.8,00/3.6,01/6,11/7.8}{\node[allapot](b\s) at (\x,0){\s};}
+\draw[atmenet] (b10)--(b00);\draw[atmenet] (b01)--(b11);
+\draw[atmenet] (b00) to[hurokjobb] (b00);\draw[atmenet] (b11) to[hurokjobb] (b11);
+\node[left=6pt] at (b10.west){$X=0$:};
+\end{tikzpicture}
+\end{center}
+\lepes{3. A válaszok sorra.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) \textbf{Nem.} Egy kétbites számláló mind a négy állapoton körbemegy. Itt $X=1$ mellett a hálózat csak a 01 és a 10 között ugrál. $X=0$-nál sem tart feltétlenül: a 01 állapotból 11 lesz.
+\item b) \textbf{Nem.} Aszinkron számlálónál a második flip-flop órajele az első kimenete lenne. Itt mindkettő ugyanazt az órajelet kapja, és számlálás sincs.
+\item c) \textbf{Nem.} Léptető regiszternél az első flip-flop magát $X$-et tárolná el. Itt csak a második fokozat léptet, az első $X=1$-re billen.
+\end{itemize}
+Marad a \textbf{d)}: egyik sem.
+\csapda{Az $S_2=Q_1$, $R_2=\overline{Q}_1$ bekötés miatt léptető regiszternek látszik. Azt azonban csak akkor kapnánk, ha az első flip-flop D típusú lenne.}
+\end{megoldas}
+\end{feladat}

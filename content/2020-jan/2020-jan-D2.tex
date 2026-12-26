@@ -1,0 +1,44 @@
+% META {"id":"2020-jan-D2","section":"sorrendi","answer":"1. a, 2. c","key":"ok"}
+\begin{feladat}{2020-jan}{Digitális technika 2.}{2}
+\providecommand{\ffgraf}[4]{\begin{tikzpicture}[baseline=(current bounding box.center),x=.85cm]\node[allapot](a) at (0,0){0};\node[allapot](b) at (2,0){1};
+\draw[atmenet] (a) to[bend left=30] node[above]{#1} (b);\draw[atmenet] (b) to[bend left=30] node[below]{#2} (a);
+\draw[atmenet] (a) to[hurokbal] node[left]{#3} (a);\draw[atmenet] (b) to[hurokjobb] node[right]{#4} (b);\end{tikzpicture}}
+Adott az alábbi négy flip-flop állapotgráf:
+\begin{tasks}(2)
+\task \ffgraf{1--}{--1}{0--}{--0}
+\task \ffgraf{1}{0}{0}{1}
+\task \ffgraf{10}{01}{0--}{--0}
+\task \ffgraf{--1}{--0}{0--}{1--}
+\end{tasks}
+\resz{1} Melyik felel meg a JK flip-flop működésének?
+
+\resz{2} Melyik felel meg az SR flip-flop működésének?
+\begin{megoldas}{1. a), 2. c)}
+\lepes{Hogyan olvassuk a gráfot?} A körök az állapotok ($Q=0$ és $Q=1$). A nyílra az a bemeneti kombináció van írva, amelynél az átmenet bekövetkezik. A „--” azt jelenti, hogy annak a bemenetnek az értéke mindegy.
+
+\lepes{A két flip-flop.} A bemenetek sorrendje $JK$, illetve $SR$:
+\begin{center}
+\begin{igazsagtabla}{c|c|c}
+bemenet & JK flip-flop & SR flip-flop\\\hline
+00 & tartás & tartás\\
+01 & törlés (0) & törlés (0)\\
+10 & beírás (1) & beírás (1)\\
+11 & billentés & tiltott
+\end{igazsagtabla}
+\end{center}
+Ebből minden átmenethez kiolvasható, milyen bemenetek okozhatják:
+\begin{center}
+\begin{igazsagtabla}{c|l|c|l|c}
+átmenet & JK: melyik művelet? & $JK$ & SR: melyik művelet? & $SR$\\\hline
+$0\to0$ & tartás (00), törlés (01) & 0-- & tartás (00), törlés (01) & 0--\\
+$0\to1$ & beírás (10), billentés (11) & 1-- & csak beírás (10) & 10\\
+$1\to0$ & törlés (01), billentés (11) & --1 & csak törlés (01) & 01\\
+$1\to1$ & tartás (00), beírás (10) & --0 & tartás (00), beírás (10) & --0
+\end{igazsagtabla}
+\end{center}
+\resz{1} A JK oszlop az \textbf{a)} gráf. \resz{2} Az SR oszlop a \textbf{c)} gráf.
+
+\lepes{A másik kettő.} A b) gráfnak egyetlen bemenete van, és a következő állapot mindig a bemenettel egyezik: ez a D flip-flop. A d) gráf ellentmondásos, egyik flip-flopot sem írja le. A 0 állapotból például a 01 bemenetnél két nyíl is indulna (a 0-- hurok és a --1 átmenet), a 10-nál viszont egy sem.
+\csapda{Az a) és a c) hurkai egyformák, csak a két állapot közti nyilak különböznek. JK-nál az 11 billent, ezért ott a másik bemenet közömbös. SR-nél az 11 tiltott, ezért ott mindkét bemenet értékét ki kell írni.}
+\end{megoldas}
+\end{feladat}

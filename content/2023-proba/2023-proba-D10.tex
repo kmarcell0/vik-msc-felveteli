@@ -1,0 +1,33 @@
+% META {"id":"2023-proba-D10","section":"sorrendi","answer":"b, d","key":"ok"}
+\begin{feladat}{2023-proba}{Digitális technika, 10. kérdés}{1}
+Az alábbi állítások közül melyek igazak az ábrán látható sorrendi hálózatra? (Több válasz is helyes lehet.)
+\begin{abra}
+\begin{tikzpicture}
+\blokk{F1}{0,0}{T=$T_1$,C=$C_1$,-}{Q=$Q_1$,-,Qn=$\overline{Q}_1$}
+\blokk{F2}{4.2,0}{S=$S_2$,C=$C_2$,R=$R_2$}{Q=$Q_2$,-,-}
+\draw (-2.3,.45) node[left]{$X$} -- (F1-T) (F1-Q) -- (F2-S) (F1-Qn) -- (F2-R);
+\draw (1.7,.45) -- (1.7,1.2) node[above]{$Z_1$};\pont{1.7,.45}
+\node[below,felirat] at (1.45,.4){$y_1$};
+\draw (-2.3,-1.2) node[left]{Órajel} -| (-1.4,0) -- (F1-C) (-1.4,-1.2) -| (2.6,0) -- (F2-C);\pont{-1.4,-1.2}
+\draw (F2-Q) -- (5.8,.45) -- (5.8,1.2) node[above]{$Z_2$};\node[below,felirat] at (5.7,.4){$y_2$};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(1)
+\task Kezdőállapottól függetlenül az $y_2$ kimenet csak 0 értéket vehet fel, ha $X=0$.
+\task A hálózat Moore-modell szerint működik.
+\task A hálózat nem tartalmaz rendszerhazárdot, ha mindkét flip-flop lefutóél-vezérelt működésű.
+\task A hálózat szinkron módon működik.
+\end{tasks}
+\begin{megoldas}{b) és d)}
+\lepes{A hálózat működése.} Az első flip-flop T típusú: $X=1$ esetén az élnél billen, $X=0$ esetén tart. A másodiknál $S_2=Q_1$, $R_2=\overline{Q}_1$, ezért az élnél átveszi $y_1$ régi értékét:
+\[ y_1^{n+1}=y_1^{n}\oplus X,\qquad y_2^{n+1}=y_1^{n}. \]
+\lepes{Az állítások egyenként.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) \textbf{Hamis.} $X=0$ esetén $y_1$ megtartja az értékét, és egy él után $y_2$ is ugyanaz lesz. Ha a kezdőállapotban $y_1=1$, akkor $y_2$ az első éltől végig 1. A kezdőállapot tehát igenis számít.
+\item b) \textbf{Igaz.} A Moore-modellben a kimenet csak az állapottól függ, a bemenettől közvetlenül nem. Itt $Z_1=y_1$ és $Z_2=y_2$, vagyis a kimenetek maguk az állapotváltozók. $X$ csak a következő órajelélnél, az állapoton keresztül hat rájuk.
+\item c) \textbf{Hamis.} A rendszerhazárd az órajel elcsúszásából származik. Ha a második flip-flop később kapja az élt, mint az első, akkor $S_2$, $R_2$ bemenetén már $Q_1$ \emph{új} értéke van, és azt tárolja el a régi helyett. Ez azonos élre működő, egyszerű élvezérelt flip-flopoknál fennáll, akár felfutó, akár lefutó élre működnek. Master--slave vagy data-lock-out flip-flop védene ellene.
+\item d) \textbf{Igaz.} Mindkét flip-flop ugyanazt az órajelet kapja, közvetlenül, ezért egyszerre váltanak.
+\end{itemize}
+\csapda{Az a) állítás csak akkor teljesülne, ha a hálózat $y_1=y_2=0$ állapotból indulna. A T flip-flop $X=0$-ra nem törlődik, hanem tart.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,53 @@
+% META {"id":"2019-maj-D2","section":"sorrendi","answer":"1. a, 2. d","key":"ok"}
+\begin{feladat}{2019-maj}{Digitális technika 2.}{2}
+Adott az alábbi négy flip-flop állapottábla:
+\begin{tasks}(2)
+\task \begin{allapottabla}{4}
+$y\backslash x_1,x_2$ & 00 & 01 & 11 & 10\\\hline
+0 & 0 & 0 & 1 & 1\\\hline
+1 & 1 & 0 & 0 & 1
+\end{allapottabla}
+\task \begin{allapottabla}{4}
+$y\backslash x_1,x_2$ & 00 & 01 & 11 & 10\\\hline
+0 & 0 & 0 & -- & 0\\\hline
+1 & 1 & 0 & -- & 1
+\end{allapottabla}
+\task \begin{allapottabla}{4}
+$y\backslash x_1,x_2$ & 00 & 01 & 11 & 10\\\hline
+0 & 0 & 0 & -- & 1\\\hline
+1 & 1 & 0 & -- & 1
+\end{allapottabla}
+\task \begin{allapottabla}{4}
+$y\backslash x_1,x_2$ & 00 & 01 & 11 & 10\\\hline
+0 & 0 & 0 & 1 & 0\\\hline
+1 & 1 & 0 & 1 & 1
+\end{allapottabla}
+\end{tasks}
+\resz{1} Melyik írja le a JK flip-flop működését?
+
+\resz{2} Melyik írja le a DG flip-flop működését?
+\begin{megoldas}{1. a), 2. d)}
+\lepes{Hogyan olvassuk a táblát?} A sor a flip-flop jelenlegi állapota ($y$), az oszlop a két bemenet értéke, a cellában a \emph{következő} állapot áll. Egy oszlop így egy műveletet ír le. Felülről lefelé olvasva:
+\begin{center}
+\begin{igazsagtabla}{c|l}
+az oszlop két cellája & művelet\\\hline
+0, 1 & tartás: az állapot marad\\
+0, 0 & törlés: a következő állapot 0\\
+1, 1 & beírás: a következő állapot 1\\
+1, 0 & billentés: az állapot az ellenkezőjére vált\\
+--, -- & tiltott bemeneti kombináció
+\end{igazsagtabla}
+\end{center}
+
+\resz{1} A JK flip-flop $J$ bemenete ír 1-et, a $K$ bemenete töröl, és ha mindkettő 1, akkor billen. Az oszlopok sorrendjében ($JK=00,\,01,\,11,\,10$) ez: tartás, törlés, billentés, beírás. Egyedül az \textbf{a)} táblában van billentő oszlop (11), és a többi oszlop is egyezik.
+
+\resz{2} A DG flip-flopnak $D$ az adat-, $G$ (gate) a kapuzó bemenete. Ha $G=1$, a flip-flop átveszi $D$ értékét, ha $G=0$, akkor tart. Legyen $x_1=D$ és $x_2=G$:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item 00 és 10: $G=0$, tehát mindkettő tartás;
+\item 01: $G=1$, $D=0$, tehát 0 íródik be;
+\item 11: $G=1$, $D=1$, tehát 1 íródik be.
+\end{itemize}
+Ez a \textbf{d)} tábla.
+\csapda{A c) az SR flip-flop: 10-nál beírás, 01-nél törlés, és az $S=R=1$ kombináció tiltott. A JK ettől csak a 11 oszlopban különbözik: ott a tiltás helyett billent. A b) tábla egyik szokásos flip-flopot sem írja le, mert nincs olyan oszlopa, amely 1-et írna be.}
+\end{megoldas}
+\end{feladat}

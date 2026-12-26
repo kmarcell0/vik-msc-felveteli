@@ -1,0 +1,72 @@
+% META {"id":"2019-jan-D2","section":"sorrendi","answer":"1. c, 2. b, 3. d","key":"ok"}
+\begin{feladat}{2019-jan}{Digitális technika 2.}{3}
+Flip-flopokból az alábbi sorrendi hálózatot építettük:
+\begin{abra}
+\begin{tikzpicture}
+\blokk{F1}{0,0}{D=$D_1$,C=$C_1$,-}{Q=$Q_1$,-,Qn=$\overline{Q}_1$}
+\blokk{F2}{4.6,0}{S=$S_2$,C=$C_2$,R=$R_2$}{Q=$Q_2$,-,Qn=$\overline{Q}_2$}
+\kapu{not}{I}{-2,.45}{1}
+\draw (-2.9,.45) node[left]{$X$} -- (I-1) (I-o) -- (F1-D);
+\draw (F1-Q) -- (F2-S) (F1-Qn) -- (F2-R);
+\draw (1.9,-.45) -- (1.9,1.3) node[above]{$Z_1$};\pont{1.9,-.45}
+\draw (-2.9,-1.2) node[left]{Órajel} -| (-1.4,0) -- (F1-C) (-1.4,-1.2) -| (3,0) -- (F2-C);\pont{-1.4,-1.2}
+\draw (F2-Qn) -- (6.3,-.45) -- (6.3,1.3) node[above]{$Z_2$};
+\end{tikzpicture}
+\end{abra}
+\resz{1} Jelölje meg, hogy mit valósít meg a hálózat!
+\begin{tasks}(1)
+\task kétbites szinkron számláló engedélyező bemenettel
+\task kétbites aszinkron számláló
+\task kétbites léptető regiszter
+\task egyik sem
+\end{tasks}
+\resz{2} Jelölje meg az(oka)t az állítás(oka)t, amely(ek) igaz(ak) erre a hálózatra!
+\begin{tasks}(1)
+\task A hálózat a Mealy-modell szerint működik.
+\task A hálózat szinkron módon működik.
+\task A hálózat nem tartalmaz rendszerhazárdot, ha mindkét flip-flop felfutóél-vezérelt működésű.
+\task A $Z_2$ kimenet kizárólag 1 értéket vehet fel, ha $X=1$.
+\end{tasks}
+\resz{3} Adja meg, hogy az alábbi jelalakok közül melyik lehet ennek a hálózatnak a helyes kimenete, ha a flip-flopok felfutóél-vezérelt működésűek!
+\begin{tasks}(4)
+\task \begin{idodiagram}[egyseg=2.5mm,sormag=4mm,betu=\scriptsize,racs={1,2,...,8}]\jelalak{órajel}{101010101}\jelalak{$x$}{000111111}\jelalak{$Z_1$}{000110011}\jelalak{$Z_2$}{000001111}\end{idodiagram}
+\task \begin{idodiagram}[egyseg=2.5mm,sormag=4mm,betu=\scriptsize,racs={1,2,...,8}]\jelalak{órajel}{101010101}\jelalak{$x$}{000111111}\jelalak{$Z_1$}{000011001}\jelalak{$Z_2$}{000000110}\end{idodiagram}
+\task \begin{idodiagram}[egyseg=2.5mm,sormag=4mm,betu=\scriptsize,racs={1,2,...,8}]\jelalak{órajel}{101010101}\jelalak{$x$}{000111111}\jelalak{$Z_1$}{000000111}\jelalak{$Z_2$}{000011001}\end{idodiagram}
+\task \begin{idodiagram}[egyseg=2.5mm,sormag=4mm,betu=\scriptsize,racs={1,2,...,8}]\jelalak{órajel}{101010101}\jelalak{$x$}{000111111}\jelalak{$Z_1$}{000011111}\jelalak{$Z_2$}{000000111}\end{idodiagram}
+\end{tasks}
+\begin{megoldas}{1. c), 2. b), 3. d)}
+\lepes{Mit csinálnak a flip-flopok?} A D flip-flop az órajel aktív élénél egyszerűen átveszi a $D$ bemenet értékét. Az SR flip-flop $S=1,\,R=0$ esetén 1-be, $S=0,\,R=1$ esetén 0-ba áll, $S=R=0$ esetén tart. Olvassuk le a bemeneteket a rajzról:
+\[ D_1=\overline{X},\qquad S_2=Q_1,\quad R_2=\overline{Q}_1. \]
+$S_2$ és $R_2$ mindig egymás ellentettje, ezért a második flip-flop is úgy viselkedik, mint egy D flip-flop: átveszi $Q_1$ értékét. A kimenetek a negált kimenetekről jönnek, így az él utáni értékek:
+\[ Z_1^{n+1}=\overline{D_1}=X^{n},\qquad Z_2^{n+1}=\overline{Q_1^{\,n}}=Z_1^{n}. \]
+A bemeneten lévő negálást a negált kimenet kiegyenlíti.
+
+\resz{1} Minden élnél $X$ belép $Z_1$-be, $Z_1$ régi értéke pedig továbblép $Z_2$-be. Ez egy \textbf{kétbites léptető regiszter}, a \textbf{c)} válasz. Számlálónál a következő állapot a jelenlegi számból adódna (eggyel több vagy kevesebb), itt viszont két él után már csak az utolsó két bemeneti érték számít.
+
+\resz{2} Az állítások egyenként:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) \textbf{Hamis.} Mealy-modellnél a kimenet közvetlenül a bemenettől is függ. Itt $Z_1$ és $Z_2$ flip-flopok kimenete, vagyis csak az állapottól függ: ez Moore-modell.
+\item b) \textbf{Igaz.} Mindkét flip-flop ugyanazt az órajelet kapja, közvetlenül.
+\item c) \textbf{Hamis.} Rendszerhazárd az órajel elcsúszásából származó hiba. Ha a második flip-flop kicsit később kapja az élt, mint az első, akkor $S_2$, $R_2$ bemenetén már $Q_1$ \emph{új} értékét látja a régi helyett. Azonos élre működő, egyszerű élvezérelt flip-flopoknál ez megtörténhet, mert az első kimenete rögtön az él után vált. Master--slave vagy data-lock-out flip-flop védene ellene.
+\item d) \textbf{Hamis.} $X=1$ csak két él után jut el $Z_2$-ig. Addig $Z_2$ a korábbi értékektől függ, tehát 0 is lehet.
+\end{itemize}
+
+\resz{3} A kezdeti érték $Z_1=Z_2=0$, és $x$ az első és a második felfutó él között vált 1-re.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item 1. felfutó él: $x=0$, ezért $Z_1=0$, $Z_2=0$ marad.
+\item 2. él: $x=1$, ezért $Z_1=1$. $Z_2$ a $Z_1$ él előtti értékét, a 0-t veszi át.
+\item 3. él: $Z_1$ marad 1, $Z_2$ pedig átveszi az 1-et.
+\item 4. él: mindkettő marad 1.
+\end{itemize}
+\begin{center}
+\begin{idodiagram}[egyseg=5mm,racs={2,4,6,8}]
+\jelalak{órajel}{101010101}
+\jelalak{$x$}{000111111}
+\jelalak[jo]{$Z_1$}{000011111}
+\jelalak[jo]{$Z_2$}{000000111}
+\end{idodiagram}
+\end{center}
+(A függőleges vonalak itt csak a felfutó éleket jelölik.) $Z_2$ a $Z_1$ egy órajelperiódussal késleltetett másolata: ez a \textbf{d)} jelalak.
+\csapda{Az a), b) és c) ábrán az egyik kimenet állandó $x=1$ mellett is ide-oda billeg. Ilyet T vagy $J=K=1$ bemenetű JK flip-flop csinálna, a D flip-flop viszont állandó bemenetnél nem vált többet.}
+\end{megoldas}
+\end{feladat}
