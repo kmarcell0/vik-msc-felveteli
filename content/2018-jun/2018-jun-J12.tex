@@ -1,0 +1,27 @@
+% META {"id":"2018-jun-J12","section":"haromfazis","answer":"b","key":"ok"}
+\begin{feladat}{2018-jun}{Jelek és rendszerek 12.}{1}
+Egy háromfázisú fogyasztó fázisonként $\qty{20}{A}_{\text{eff}}$ áramot vesz fel egy szimmetrikus, $\qty{400}{V}_{\text{eff}}$ vonali feszültségű hálózatról táplálva. A fogyasztó teljesítménytényezője $\cos\varphi=0{,}9$ (induktív). A fogyasztót 5 erű (3 fázis + nulla + PEN), erenként \qty{0,7}{\ohm} ellenállású kábelen keresztül tápláljuk. Számítsa ki a fogyasztó háromfázisú hatásos és meddő teljesítményfelvételét, valamint a kábelben fellépő háromfázisú wattos veszteséget!
+\begin{tasks}(1)
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{7,2}{kW}$}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{3,5}{kvar}$}$P_{\mathrm{v3f}}=\qty{280}{W}$
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{12,5}{kW}$}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{6}{kvar}$}$P_{\mathrm{v3f}}=\qty{840}{W}$
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{13,9}{kW}$}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{6}{kvar}$}$P_{\mathrm{v3f}}=\qty{840}{W}$
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{24}{kW}$}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{12}{kvar}$}$P_{\mathrm{v3f}}=\qty{280}{W}$
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{21,6}{kW}$}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{10,5}{kvar}$}$P_{\mathrm{v3f}}=\qty{485}{W}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_{\mathrm{v}},\ I_{\mathrm{v}}$ & vonali feszültség és vonali (a fázisvezetőben folyó) áram effektív értéke & $[\unit{V}],\ [\unit{A}]$\\
+$P_{\mathrm{3f}},\ Q_{\mathrm{3f}}$ & háromfázisú hatásos és meddő teljesítmény & $[\unit{W}],\ [\unit{\var}]$\\
+$R_{\mathrm{er}}$ & a kábel egy erének ellenállása & $[\unit{\ohm}]$\\
+$P_{\mathrm{v3f}}$ & a kábelben hővé alakuló teljesítmény & $[\unit{W}]$
+\end{jelolesek}
+\lepes{1. Hatásos és meddő teljesítmény.} Szimmetrikus fogyasztó látszólagos teljesítménye a vonali mennyiségekkel $\sqrt3\,U_{\mathrm{v}}I_{\mathrm{v}}$, akár csillag-, akár deltakapcsolású. Ennek $\cos\varphi$-szerese a hatásos, $\sin\varphi$-szerese a meddő rész, ahol $\sin\varphi=\sqrt{1-\cos^2\varphi}=\sqrt{1-0{,}9^2}=0{,}436$:
+\begin{align*}
+P_{\mathrm{3f}}&=\sqrt3\,U_{\mathrm{v}}I_{\mathrm{v}}\cos\varphi=\sqrt3\cdot\qty{400}{V}\cdot\qty{20}{A}\cdot 0{,}9=\qty{12,5}{kW},\\
+Q_{\mathrm{3f}}&=\sqrt3\,U_{\mathrm{v}}I_{\mathrm{v}}\sin\varphi=\sqrt3\cdot\qty{400}{V}\cdot\qty{20}{A}\cdot 0{,}436=\qty{6,0}{kvar}.
+\end{align*}
+\lepes{2. Veszteség a kábelben.} Szimmetrikus terhelésnél a három fázisáram összege nulla, a nullavezetőben nem folyik áram. A védővezetőben üzemszerűen szintén nem. Veszteség tehát csak a három fázisvezetőn keletkezik:
+\[ P_{\mathrm{v3f}}=3\,I_{\mathrm{v}}^2R_{\mathrm{er}}=3\cdot(\qty{20}{A})^2\cdot\qty{0,7}{\ohm}=\qty{840}{W}. \]
+\csapda{A \qty{13,9}{kW} (c) válasz) valójában a látszólagos teljesítmény (\qty{13,9}{kVA}): kimaradt a $\cos\varphi$. A \qty{280}{W} (a) és d) válasz) csak egy ér vesztesége.}
+\end{megoldas}
+\end{feladat}

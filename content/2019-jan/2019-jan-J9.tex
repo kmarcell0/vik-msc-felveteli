@@ -1,0 +1,27 @@
+% META {"id":"2019-jan-J9","section":"haromfazis","answer":"c","key":"ok"}
+\begin{feladat}{2019-jan}{Jelek és rendszerek 9.}{1}
+Egy háromfázisú, szimmetrikus, $\Delta$ kapcsolású fogyasztó fázisonként $\qty{10}{A}_{\text{eff}}$ áramot vesz fel egy szimmetrikus, $\qty{400}{V}_{\text{eff}}$ vonali feszültségű hálózatról táplálva. A fogyasztó teljesítménytényezője $\cos\varphi=0{,}9$ (induktív). A fogyasztót 4 erű (3 fázis + PEN), erenként \qty{0,5}{\ohm} ellenállású kábelen keresztül tápláljuk. Számítsa ki a fogyasztó háromfázisú hatásos és meddő teljesítményfelvételét, valamint a kábelben fellépő háromfázisú wattos veszteséget!
+\begin{tasks}(1)
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{3,6}{kW}$;}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{1,7}{kvar}$;}$P_{\mathrm{v3f}}=\qty{50}{W}$
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{4}{kW}$;}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{1,9}{kvar}$;}$P_{\mathrm{v3f}}=\qty{200}{W}$
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{6,2}{kW}$;}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{3}{kvar}$;}$P_{\mathrm{v3f}}=\qty{150}{W}$
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{10,8}{kW}$;}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{5,2}{kvar}$;}$P_{\mathrm{v3f}}=\qty{150}{W}$
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{12}{kW}$;}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{10,8}{kvar}$;}$P_{\mathrm{v3f}}=\qty{300}{W}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{v}},\ I_{\mathrm{v}}$ & vonali feszültség és vonali (a fázisvezetőben folyó) áram effektív értéke & $[\unit{V}],\ [\unit{A}]$\\
+$P_{\mathrm{3f}},\ Q_{\mathrm{3f}}$ & háromfázisú hatásos és meddő teljesítmény & $[\unit{W}],\ [\unit{\var}]$\\
+$R_{\mathrm{er}}$ & a kábel egy erének ellenállása & $[\unit{\ohm}]$\\
+$P_{\mathrm{v3f}}$ & a kábelben hővé alakuló teljesítmény & $[\unit{W}]$
+\end{jelolesek}
+\lepes{1. Hatásos és meddő teljesítmény.} A „fázisonként felvett” áram a hálózat egy fázisvezetőjében folyó, vagyis vonali áram. Deltakapcsolásnál egy impedanciára a teljes $U_{\mathrm{v}}$ jut, de csak $I_{\mathrm{v}}/\sqrt3$ áram folyik rajta. A három fázis együtt $3\,U_{\mathrm{v}}\frac{I_{\mathrm{v}}}{\sqrt3}=\sqrt3\,U_{\mathrm{v}}I_{\mathrm{v}}$ látszólagos teljesítményt vesz fel, ugyanúgy, mint csillagkapcsolásnál. Ennek $\cos\varphi$-szerese a hatásos, $\sin\varphi$-szerese a meddő rész, ahol $\sin\varphi=\sqrt{1-\cos^2\varphi}=\sqrt{1-0{,}9^2}=0{,}436$:
+\begin{align*}
+P_{\mathrm{3f}}&=\sqrt3\,U_{\mathrm{v}}I_{\mathrm{v}}\cos\varphi=\sqrt3\cdot\qty{400}{V}\cdot\qty{10}{A}\cdot 0{,}9=\qty{6,2}{kW},\\
+Q_{\mathrm{3f}}&=\sqrt3\,U_{\mathrm{v}}I_{\mathrm{v}}\sin\varphi=\sqrt3\cdot\qty{400}{V}\cdot\qty{10}{A}\cdot 0{,}436=\qty{3,0}{kvar}.
+\end{align*}
+\lepes{2. Veszteség a kábelben.} Szimmetrikus terhelésnél a három fázisáram összege nulla, a PEN vezetőben nem folyik áram (a deltakapcsolású fogyasztónak csillagpontja sincs). Veszteség csak a három fázisvezetőn keletkezik:
+\[ P_{\mathrm{v3f}}=3\,I_{\mathrm{v}}^2R_{\mathrm{er}}=3\cdot(\qty{10}{A})^2\cdot\qty{0,5}{\ohm}=\qty{150}{W}. \]
+\csapda{A \qty{10,8}{kW} (d) válasz) a $3\,U_{\mathrm{v}}\cdot\qty{10}{A}\cdot\cos\varphi$ képletből jön ki, amely a \qty{10}{A}-t a delta egy ágának áramaként értelmezi. Ekkor viszont a kábelben $\sqrt3\cdot\qty{10}{A}=\qty{17,3}{A}$ folyna, és a veszteség \qty{450}{W} lenne. A d) válasz \qty{150}{W}-ja ennek ellentmond.}
+\end{megoldas}
+\end{feladat}

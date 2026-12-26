@@ -1,0 +1,28 @@
+% META {"id":"2016-jan-J10","section":"haromfazis","answer":"b","key":"ok"}
+\begin{feladat}{2016-jan}{Jelek és rendszerek 10.}{1}
+Egy szimmetrikus, 3 fázisú, Y kapcsolású fogyasztót $\qty{400}{V}_{\text{eff}}$ vonali feszültségű, $f=\qty{50}{Hz}$ frekvenciájú hálózat táplál. A fogyasztó fázisfeszültségének és a hálózatból felvett áramának időfüggvénye minden fázisban az ábra szerinti. Határozza meg a készülék működtetésének egy napra eső villamosenergia-költségét, ha a készülék folyamatosan üzemel és az energia ára: \qty{38}{\Ft/kWh}.
+\begin{abra}\includegraphics[width=.74\linewidth]{2016-jan-J10.png}\end{abra}
+\begin{tasks}(5)
+\task \qty{1155}{\Ft}\task \qty{3465}{\Ft}\task \qty{4000}{\Ft}\task \qty{6930}{\Ft}\task \qty{8000}{\Ft}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_{\mathrm{f}},\ I_{\mathrm{f}}$ & fázisfeszültség és fázisáram effektív értéke & $[\unit{V}],\ [\unit{A}]$\\
+$\Delta t$ & az áram és a feszültség nullátmenete közötti idő & $[\unit{s}]$\\
+$T$ & periódusidő, \qty{50}{Hz}-en \qty{20}{ms} & $[\unit{s}]$\\
+$P_{\mathrm{3f}}$ & háromfázisú hatásos teljesítmény & $[\unit{W}]$\\
+$W$ & napi energiafogyasztás & $[\unit{kWh}]$
+\end{jelolesek}
+\lepes{1. Leolvasás az ábráról.} A p index csúcsértéket jelöl. A teljesítményhez effektív érték kell, ezért $\sqrt2$-vel osztunk:
+\[ U_{\mathrm{f}}=\frac{\qty{325}{V}}{\sqrt2}=\qty{230}{V},\qquad I_{\mathrm{f}}=\frac{\qty{9}{A}}{\sqrt2}=\qty{6,36}{A}. \]
+A két görbe nullátmenete között $\Delta t=\qty{1,67}{ms}$ telik el, itt az áram (folytonos vonal) siet a feszültséghez (szaggatott) képest. Egy teljes periódus $360^\circ$, így a fázisszög nagysága:
+\[ \varphi=\frac{\Delta t}{T}\cdot360^\circ=\frac{\qty{1,67}{ms}}{\qty{20}{ms}}\cdot360^\circ\approx30^\circ. \]
+\lepes{2. Teljesítmény.} Szimmetrikus fogyasztónál mindhárom fázis ugyanannyit vesz fel:
+\[ P_{\mathrm{3f}}=3\,U_{\mathrm{f}}I_{\mathrm{f}}\cos\varphi=3\cdot\qty{230}{V}\cdot\qty{6,36}{A}\cdot\cos30^\circ\approx\qty{3,8}{kW}. \]
+A $\cos\varphi$ szempontjából mindegy, hogy az áram siet vagy késik.
+
+\lepes{3. Energia és költség.}
+\[ W=\qty{3,8}{kW}\cdot\qty{24}{h}=\qty{91,2}{kWh},\qquad \text{költség}=\qty{91,2}{kWh}\cdot\qty{38}{\Ft/kWh}\approx\qty{3465}{\Ft}. \]
+\csapda{Egyetlen fázissal számolva \qty{1155}{\Ft} (a) válasz), a $\cos\varphi$ nélkül \qty{4000}{\Ft} (c) válasz), effektív érték helyett csúcsértékekkel \qty{6930}{\Ft} (d) válasz) jön ki.}
+\end{megoldas}
+\end{feladat}

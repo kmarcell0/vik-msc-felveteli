@@ -1,0 +1,29 @@
+% META {"id":"2017-maj-J2","section":"haromfazis","answer":"b","key":"ok"}
+\begin{feladat}{2017-maj}{Jelek és rendszerek 2.}{1}
+Egy háromfázisú, $\Delta$ kapcsolású aszinkron motor fázisonként $\qty{15}{A}_{\text{eff}}$ áramot vesz fel egy szimmetrikus, $\qty{400}{V}_{\text{eff}}$ vonali feszültségű hálózatról táplálva. A motor teljesítménytényezője $\cos\varphi=0{,}89$ (induktív). A motort háromerű, erenként \qty{7}{\milli\ohm/m} fajlagos ellenállású, \qty{30}{m} hosszú kábelen keresztül tápláljuk. Számítsa ki a motor háromfázisú hatásos és meddő teljesítményfelvételét, valamint a kábelben fellépő háromfázisú wattos veszteséget!
+\begin{tasks}(1)
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{5,34}{kW}$}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{2,74}{kvar}$}$P_{\mathrm{v3f}}=\qty{47,25}{W}$
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{9,25}{kW}$}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{4,74}{kvar}$}$P_{\mathrm{v3f}}=\qty{141,75}{W}$
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{10,4}{kW}$}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{5,33}{kvar}$}$P_{\mathrm{v3f}}=\qty{81,84}{W}$
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{6}{kW}$}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{3}{kvar}$}$P_{\mathrm{v3f}}=\qty{78}{W}$
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{10}{kW}$}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{6}{kvar}$}$P_{\mathrm{v3f}}=\qty{145}{W}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_{\mathrm{v}},\ I_{\mathrm{v}}$ & vonali feszültség és vonali (a fázisvezetőben folyó) áram effektív értéke & $[\unit{V}],\ [\unit{A}]$\\
+$P_{\mathrm{3f}},\ Q_{\mathrm{3f}}$ & háromfázisú hatásos és meddő teljesítmény & $[\unit{W}],\ [\unit{\var}]$\\
+$R_{\mathrm{er}}$ & a kábel egy erének ellenállása & $[\unit{\ohm}]$\\
+$P_{\mathrm{v3f}}$ & a kábelben hővé alakuló teljesítmény & $[\unit{W}]$
+\end{jelolesek}
+\lepes{1. Hatásos és meddő teljesítmény.} A „fázisonként felvett” áram a hálózat egy fázisvezetőjében folyó, vagyis vonali áram. Deltakapcsolásnál egy tekercsre a teljes $U_{\mathrm{v}}$ jut, de csak $I_{\mathrm{v}}/\sqrt3$ áram folyik rajta. A három fázis együtt $3\,U_{\mathrm{v}}\frac{I_{\mathrm{v}}}{\sqrt3}=\sqrt3\,U_{\mathrm{v}}I_{\mathrm{v}}$ látszólagos teljesítményt vesz fel, ugyanúgy, mint csillagkapcsolásnál. Ennek $\cos\varphi$-szerese a hatásos, $\sin\varphi$-szerese a meddő rész, ahol $\sin\varphi=\sqrt{1-\cos^2\varphi}=\sqrt{1-0{,}89^2}=0{,}456$:
+\begin{align*}
+P_{\mathrm{3f}}&=\sqrt3\,U_{\mathrm{v}}I_{\mathrm{v}}\cos\varphi=\sqrt3\cdot\qty{400}{V}\cdot\qty{15}{A}\cdot 0{,}89=\qty{9,25}{kW},\\
+Q_{\mathrm{3f}}&=\sqrt3\,U_{\mathrm{v}}I_{\mathrm{v}}\sin\varphi=\sqrt3\cdot\qty{400}{V}\cdot\qty{15}{A}\cdot 0{,}456=\qty{4,74}{kvar}.
+\end{align*}
+\lepes{2. Egy ér ellenállása.} A méterenkénti ellenállást a hosszal szorozzuk:
+\[ R_{\mathrm{er}}=\qty{7}{\milli\ohm/m}\cdot\qty{30}{m}=\qty{0,21}{\ohm}. \]
+\lepes{3. Veszteség a kábelben.} A kábel mindhárom erében a \qty{15}{A}-es vonali áram folyik:
+\[ P_{\mathrm{v3f}}=3\,I_{\mathrm{v}}^2R_{\mathrm{er}}=3\cdot(\qty{15}{A})^2\cdot\qty{0,21}{\ohm}=\qty{141,75}{W}. \]
+\csapda{Az a) válasz egyetlen fázisra számol: $\qty{400}{V}\cdot\qty{15}{A}\cdot 0{,}89=\qty{5,34}{kW}$, és egyetlen ér vesztesége \qty{47,25}{W}.}
+\end{megoldas}
+\end{feladat}

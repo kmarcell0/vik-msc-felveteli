@@ -1,0 +1,26 @@
+% META {"id":"2019-jan-J11","section":"haromfazis","answer":"c","key":"ok"}
+\begin{feladat}{2019-jan}{Jelek és rendszerek 11.}{1}
+Egy $\qty{231}{V}_{\text{eff}}$, \qty{50}{Hz}-es hálózatról táplált, szimmetrikus háromfázisú fogyasztó L1--N fázisfeszültségét és L1 fázisáramát az oszcilloszkóp az alábbi ábra szerint jeleníti meg. Határozza meg a fogyasztó 1 órai folyamatos működésének energiaköltségét, ha az energia ára: \qty{35}{\Ft/kWh}.
+\begin{abra}\includegraphics[width=.74\linewidth]{2019-jan-J11.png}\end{abra}
+\begin{tasks}(5)
+\task \qty{51}{\Ft}\task \qty{102}{\Ft}\task \qty{133}{\Ft}\task \qty{154}{\Ft}\task \qty{307}{\Ft}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{f}},\ I_{\mathrm{f}}$ & fázisfeszültség és fázisáram effektív értéke & $[\unit{V}],\ [\unit{A}]$\\
+$\Delta t$ & az áram és a feszültség nullátmenete közötti idő & $[\unit{s}]$\\
+$T$ & periódusidő, \qty{50}{Hz}-en \qty{20}{ms} & $[\unit{s}]$\\
+$P_{\mathrm{3f}}$ & háromfázisú hatásos teljesítmény & $[\unit{W}]$\\
+$W$ & egyórai energiafogyasztás & $[\unit{kWh}]$
+\end{jelolesek}
+\lepes{1. Leolvasás az ábráról.} A p index csúcsértéket jelöl. A teljesítményhez effektív érték kell, ezért $\sqrt2$-vel osztunk:
+\[ U_{\mathrm{f}}=\frac{\qty{325}{V}}{\sqrt2}=\qty{230}{V},\qquad I_{\mathrm{f}}=\frac{\qty{9}{A}}{\sqrt2}=\qty{6,36}{A}. \]
+Az áram (zöld) $\Delta t=\qty{1,67}{ms}$-mal később megy át nullán, mint a feszültség (piros). Egy teljes periódus $360^\circ$, így a fázisszög:
+\[ \varphi=\frac{\Delta t}{T}\cdot360^\circ=\frac{\qty{1,67}{ms}}{\qty{20}{ms}}\cdot360^\circ\approx30^\circ. \]
+\lepes{2. Teljesítmény.} Szimmetrikus fogyasztónál mindhárom fázis ugyanannyit vesz fel:
+\[ P_{\mathrm{3f}}=3\,U_{\mathrm{f}}I_{\mathrm{f}}\cos\varphi=3\cdot\qty{230}{V}\cdot\qty{6,36}{A}\cdot\cos30^\circ\approx\qty{3,8}{kW}. \]
+\lepes{3. Energia és költség.}
+\[ W=\qty{3,8}{kW}\cdot\qty{1}{h}=\qty{3,8}{kWh},\qquad \text{költség}=\qty{3,8}{kWh}\cdot\qty{35}{\Ft/kWh}=\qty{133}{\Ft}. \]
+\csapda{A $\cos\varphi$ nélkül \qty{154}{\Ft} (d) válasz) adódik. Ha ráadásul csúcsértékekkel számolunk, \qty{307}{\Ft} (e) válasz).}
+\end{megoldas}
+\end{feladat}

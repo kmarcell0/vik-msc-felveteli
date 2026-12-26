@@ -1,0 +1,27 @@
+% META {"id":"2017-jan-J2","section":"haromfazis","answer":"b","key":"ok"}
+\begin{feladat}{2017-jan}{Jelek és rendszerek 2.}{1}
+\emergencystretch=2em Egy háromfázisú, Y kapcsolású aszinkron motor fázisonként $\qty{10}{A}_{\text{eff}}$ áramot vesz fel szimmetrikus, $\qty{400}{V}_{\text{eff}}$ vonali feszültséggel történő táplálásakor. A motor teljesítménytényezője $\cos\varphi=0{,}865$ (induktív). A motort öterű (3 fázis + nulla + PE), erenként \qty{0,15}{\ohm} ellenállású kábelen keresztül tápláljuk. Számítsa ki a motor háromfázisú hatásos és meddő teljesítményfelvételét, valamint a kábelben fellépő wattos veszteséget!
+\begin{tasks}(1)
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{6}{kW}$}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{3,5}{kvar}$}$P_{\mathrm{v3f}}=\qty{75}{W}$
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{6}{kW}$}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{3,5}{kvar}$}$P_{\mathrm{v3f}}=\qty{45}{W}$
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{3,5}{kW}$}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{2}{kvar}$}$P_{\mathrm{v3f}}=\qty{45}{W}$
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{6}{kW}$}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{3}{kvar}$}$P_{\mathrm{v3f}}=\qty{78}{W}$
+\task \makebox[3.2cm][l]{$P_{\mathrm{3f}}=\qty{10}{kW}$}\makebox[3.6cm][l]{$Q_{\mathrm{3f}}=\qty{6}{kvar}$}$P_{\mathrm{v3f}}=\qty{45}{W}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_{\mathrm{v}},\ I_{\mathrm{v}}$ & vonali feszültség és vonali (a fázisvezetőben folyó) áram effektív értéke & $[\unit{V}],\ [\unit{A}]$\\
+$P_{\mathrm{3f}},\ Q_{\mathrm{3f}}$ & háromfázisú hatásos és meddő teljesítmény & $[\unit{W}],\ [\unit{\var}]$\\
+$R_{\mathrm{er}}$ & a kábel egy erének ellenállása & $[\unit{\ohm}]$\\
+$P_{\mathrm{v3f}}$ & a kábelben hővé alakuló teljesítmény & $[\unit{W}]$
+\end{jelolesek}
+\lepes{1. Hatásos és meddő teljesítmény.} Csillagkapcsolásnál egy fázisra $U_{\mathrm{v}}/\sqrt3$ feszültség jut, és a vonali áram folyik rajta. A három fázis együtt $3\cdot\frac{U_{\mathrm{v}}}{\sqrt3}I_{\mathrm{v}}=\sqrt3\,U_{\mathrm{v}}I_{\mathrm{v}}$ látszólagos teljesítményt vesz fel. Ennek $\cos\varphi$-szerese a hatásos, $\sin\varphi$-szerese a meddő rész, ahol $\sin\varphi=\sqrt{1-\cos^2\varphi}=\sqrt{1-0{,}865^2}=0{,}502$:
+\begin{align*}
+P_{\mathrm{3f}}&=\sqrt3\,U_{\mathrm{v}}I_{\mathrm{v}}\cos\varphi=\sqrt3\cdot\qty{400}{V}\cdot\qty{10}{A}\cdot 0{,}865=\qty{5993}{W}\approx\qty{6}{kW},\\
+Q_{\mathrm{3f}}&=\sqrt3\,U_{\mathrm{v}}I_{\mathrm{v}}\sin\varphi=\sqrt3\cdot\qty{400}{V}\cdot\qty{10}{A}\cdot 0{,}502=\qty{3476}{\var}\approx\qty{3,5}{kvar}.
+\end{align*}
+\lepes{2. Veszteség a kábelben.} Szimmetrikus terhelésnél a három fázisáram összege nulla, a nullavezetőben nem folyik áram. A védővezetőben üzemszerűen szintén nem. Veszteség tehát csak a három fázisvezetőn keletkezik:
+\[ P_{\mathrm{v3f}}=3\,I_{\mathrm{v}}^2R_{\mathrm{er}}=3\cdot(\qty{10}{A})^2\cdot\qty{0,15}{\ohm}=\qty{45}{W}. \]
+\csapda{A \qty{75}{W} (a) válasz) mind az öt eret számolja, pedig kettőben nem folyik áram. Az e) válasz teljesítményei a $3\,U_{\mathrm{v}}I_{\mathrm{v}}$ képletből jönnek: ott a vonali feszültség szerepel a fázisfeszültség helyett.}
+\end{megoldas}
+\end{feladat}
