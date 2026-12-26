@@ -1,0 +1,38 @@
+% META {"id":"2013-maj-J2","section":"trafo","answer":"b","key":"ok"}
+\begin{feladat}{2013-maj}{Jelek és rendszerek 2.}{1}
+Egy 230/\qty{115}{V}-os, \qty{4,8}{kVA} névleges teljesítményű, egyfázisú transzformátor szekunder tekercsét rövidre zárjuk, a primer oldalára $U_1=\qty{10}{V}_{\text{eff}}$ váltakozó feszültséget kapcsolunk. Mekkora a rövidzárlati áram ($I_2$) effektív értéke?
+\begin{abra}
+\begin{tikzpicture}
+\draw (0,0) rectangle (3.4,3.4) (.52,.43) rectangle (2.88,2.97);
+\foreach \y in {.65,1.95}{\draw[pattern=crosshatch] (-.8,\y) rectangle (0,\y+.8) (.52,\y) rectangle (1.32,\y+.8);}
+\draw (-.8,2.75) -- (-1.35,2.75) (-.8,1.95) -- (-1.35,1.95) -- (-1.35,1.75);
+\draw[line width=1.2pt] (-1.6,1.75) -- (-1.1,1.75);
+\draw (-.8,1.45) -- (-1.9,1.45) -- (-1.9,.65) -- (-.8,.65);
+\pont{-1.35,2.75}\pont{-1.35,1.45}\pont{-1.35,.65}
+\draw[nyil] (-1.75,1.95) -- (-1.75,2.75) node[midway,left]{$U_1$};
+\draw[nyil] (-2.15,1.45) -- (-2.15,.65) node[midway,left]{$I_2$};
+\node[right,align=left] at (4.6,1.7){$U_1/U_2=230/\qty{115}{V}$\\$S_{\mathrm{n}}=\qty{4,8}{kVA}$\\$U_1=\qty{10}{V}_{\text{eff}}$\\$\varepsilon_r=\qty{4}{\percent},\quad\varepsilon_x=\qty{3}{\percent}$};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(5)
+\task \qty{20,2}{A}\task \qty{36,3}{A}\task \qty{44,8}{A}\task \qty{48,4}{A}\task \qty{63,6}{A}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$S_{\mathrm{n}}$ & névleges (látszólagos) teljesítmény & $[\unit{VA}]$\\
+$U_{\mathrm{1n}},\ U_{\mathrm{2n}}$ & a primer és a szekunder oldal névleges feszültsége & $[\unit{V}]$\\
+$I_{\mathrm{2n}}$ & a szekunder oldal névleges árama & $[\unit{A}]$\\
+$\varepsilon$ & a transzformátor dropja (százalékos rövidzárási feszültsége) & $[-]$ vagy $[\unit{\percent}]$\\
+$\varepsilon_r,\ \varepsilon_x$ & a drop ohmos és induktív összetevője & $[-]$ vagy $[\unit{\percent}]$
+\end{jelolesek}
+\lepes{1. Mit mond a drop?} A drop azt adja meg, hogy a primer névleges feszültség hányad részét kell a primer oldalra kapcsolni ahhoz, hogy a \emph{rövidre zárt} szekunder oldalon éppen a névleges áram folyjon. Rövidzárban a transzformátort csak a saját kis impedanciája korlátozza, ezért elég ehhez a névleges feszültség néhány százaléka.
+
+\lepes{2. Az eredő drop.} A megadott két összetevő közül $\varepsilon_r$ a tekercsek ellenállásán, $\varepsilon_x$ a szórási reaktancián eső feszültség. Az ellenálláson a feszültség fázisban van az árammal, a reaktancián $90^\circ$-kal siet hozzá képest. A kettő merőleges egymásra, ezért Pitagorasz-tétellel összegezzük őket:
+\[ \varepsilon=\sqrt{\varepsilon_r^2+\varepsilon_x^2}=\sqrt{4^2+3^2}\ \unit{\percent}=\qty{5}{\percent}. \]
+\lepes{3. A szekunder névleges áram.}
+\[ I_{\mathrm{2n}}=\frac{S_{\mathrm{n}}}{U_{\mathrm{2n}}}=\frac{\qty{4800}{VA}}{\qty{115}{V}}=\qty{41,74}{A}. \]
+\lepes{4. Arányosítás.} Rövidzárban a transzformátor egy állandó impedancia, ezért az áram arányos a rákapcsolt feszültséggel. A rákapcsolt feszültség a névleges $\qty{10}{V}/\qty{230}{V}=\qty{4,35}{\percent}$-a, névleges áramhoz pedig \qty{5}{\percent} kellene:
+\[ I_2=I_{\mathrm{2n}}\cdot\frac{U_1/U_{\mathrm{1n}}}{\varepsilon}=\qty{41,74}{A}\cdot\frac{\qty{4,35}{\percent}}{\qty{5}{\percent}}\approx\qty{36,3}{A}. \]
+\csapda{A két összetevőt nem szabad egyszerűen összeadni: \qty{7}{\percent}-kal \qty{25,9}{A} jönne ki, ami nincs is a válaszok között. A rövidzárlati áram itt kisebb a névlegesnél, mert a rákapcsolt \qty{4,35}{\percent} kisebb a dropnál. Ezért \qty{41,74}{A}-nél nagyobb érték (c), d), e) válasz) nem lehet jó.}
+\end{megoldas}
+\end{feladat}

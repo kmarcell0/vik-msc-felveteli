@@ -1,0 +1,36 @@
+% META {"id":"2011-maj-J1","section":"trafo","answer":"a","key":"ok"}
+\begin{feladat}{2011-maj}{Jelek és rendszerek 1.}{2}
+Egy \qty{2,3}{kVA}-es névleges teljesítményű 230/\qty{230}{V}-os egyfázisú szigetelő transzformátoron rövidzárási mérést végzünk. $U_1=\qty{10}{V}$ effektív értékű \qty{50}{Hz} szinuszos állandó feszültség mellett mérjük a szekunder oldali rövidzárban folyó áram effektív értékét. Melyik a helyes eredmény?
+\begin{abra}
+\begin{tikzpicture}
+\draw (0,0) rectangle (3.4,3.4) (.52,.43) rectangle (2.88,2.97);
+\foreach \y in {.65,1.95}{\draw[pattern=crosshatch] (-.8,\y) rectangle (0,\y+.8) (.52,\y) rectangle (1.32,\y+.8);}
+\draw (-.8,2.75) -- (-1.35,2.75) (-.8,1.95) -- (-1.35,1.95) -- (-1.35,1.75);
+\draw[line width=1.2pt] (-1.6,1.75) -- (-1.1,1.75);
+\draw (-.8,1.45) -- (-1.9,1.45) -- (-1.9,.65) -- (-.8,.65);
+\pont{-1.35,2.75}\pont{-1.35,1.45}\pont{-1.35,.65}
+\draw[nyil] (-1.75,1.95) -- (-1.75,2.75) node[midway,left]{$U_1$};
+\draw[nyil] (-2.15,1.45) -- (-2.15,.65) node[midway,left]{$I_2={?}$};
+\node[right,align=left] at (4.6,1.7){$U_1/U_2=230/\qty{230}{V}$\\$S_{\mathrm{n}}=\qty{2,3}{kVA}$\\$\varepsilon=\qty{4,35}{\percent}$};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(5)
+\task $I_2=\qty{10}{A}$\task $I_2=10\sqrt2\ \unit{A}$\task $I_2=\dfrac{10}{\sqrt2}\ \unit{A}$\task $I_2=10\sqrt3\ \unit{A}$\task $I_2=\dfrac{10}{\sqrt3}\ \unit{A}$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$S_{\mathrm{n}}$ & névleges (látszólagos) teljesítmény & $[\unit{VA}]$\\
+$U_{\mathrm{1n}},\ U_{\mathrm{2n}}$ & a primer és a szekunder oldal névleges feszültsége & $[\unit{V}]$\\
+$I_{\mathrm{2n}}$ & a szekunder oldal névleges árama & $[\unit{A}]$\\
+$\varepsilon$ & a transzformátor dropja (százalékos rövidzárási feszültsége) & $[-]$ vagy $[\unit{\percent}]$
+\end{jelolesek}
+\lepes{1. Mit mond a drop?} A drop azt adja meg, hogy a primer névleges feszültség hányad részét kell a primer oldalra kapcsolni ahhoz, hogy a \emph{rövidre zárt} szekunder oldalon éppen a névleges áram folyjon. Rövidzárban a transzformátort csak a saját kis impedanciája korlátozza, ezért elég ehhez a névleges feszültség néhány százaléka.
+
+\lepes{2. A szekunder névleges áram.}
+\[ I_{\mathrm{2n}}=\frac{S_{\mathrm{n}}}{U_{\mathrm{2n}}}=\frac{\qty{2300}{VA}}{\qty{230}{V}}=\qty{10}{A}. \]
+\lepes{3. A rákapcsolt feszültség a névlegeshez képest.}
+\[ \frac{U_1}{U_{\mathrm{1n}}}=\frac{\qty{10}{V}}{\qty{230}{V}}=0{,}0435=\qty{4,35}{\percent}. \]
+Ez éppen megegyezik a droppal, ezért a rövidzárban pontosan a névleges áram folyik: $I_2=I_{\mathrm{2n}}=\qty{10}{A}$.
+\csapda{A feladat az áram \emph{effektív} értékét kérdezi, és $U_1$ is effektív érték. Ezért nem kell $\sqrt2$-vel szorozni (b) válasz) vagy osztani (c) válasz). A $\sqrt3$ (d) és e) válasz) háromfázisú rendszerben fordul elő, ez a transzformátor egyfázisú.}
+\end{megoldas}
+\end{feladat}

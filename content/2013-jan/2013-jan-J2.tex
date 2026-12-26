@@ -1,0 +1,39 @@
+% META {"id":"2013-jan-J2","section":"trafo","answer":"b","key":"ok"}
+\begin{feladat}{2013-jan}{Jelek és rendszerek 2.}{1}
+Egy 231/\qty{12}{V} feszültség-áttételű, \qty{480}{VA} névleges teljesítményű, egyfázisú transzformátor szekunder tekercsét rövidre zárjuk, a primer oldalára $U_1=\qty{3,5}{V}$ (effektív) nagyságú, \qty{50}{Hz}-es váltakozó feszültséget kapcsolunk. A rövidzárban folyó áram ($I_2$) effektív értéke \qty{20}{A}. Mekkora a rövidzárási feszültségnek a névleges feszültséghez viszonyított százalékos értéke (drop, $\varepsilon$)?
+\begin{abra}
+\begin{tikzpicture}
+\draw (0,0) rectangle (3.4,3.4) (.52,.43) rectangle (2.88,2.97);
+\foreach \y in {.65,1.95}{\draw[pattern=crosshatch] (-.8,\y) rectangle (0,\y+.8) (.52,\y) rectangle (1.32,\y+.8);}
+\draw (-.8,2.75) -- (-1.35,2.75) (-.8,1.95) -- (-1.35,1.95) -- (-1.35,1.75);
+\draw[line width=1.2pt] (-1.6,1.75) -- (-1.1,1.75);
+\draw (-.8,1.45) -- (-1.9,1.45) -- (-1.9,.65) -- (-.8,.65);
+\pont{-1.35,2.75}\pont{-1.35,1.45}\pont{-1.35,.65}
+\draw[nyil] (-1.75,1.95) -- (-1.75,2.75) node[midway,left]{$U_1$};
+\draw[nyil] (-2.15,1.45) -- (-2.15,.65) node[midway,left]{$I_2$};
+\node[right,align=left] at (4.6,1.7){$U_1/U_2=231/\qty{12}{V}$\\$S_{\mathrm{n}}=\qty{480}{VA}$\\$U_1=\qty{3,5}{V}$\\$I_2=\qty{20}{A}$};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(5)
+\task $\varepsilon=\qty{2}{\percent}$\task $\varepsilon=\qty{3}{\percent}$\task $\varepsilon=\qty{4}{\percent}$\task $\varepsilon=\qty{5}{\percent}$\task $\varepsilon=\qty{6}{\percent}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$S_{\mathrm{n}}$ & névleges (látszólagos) teljesítmény & $[\unit{VA}]$\\
+$U_{\mathrm{1n}},\ U_{\mathrm{2n}}$ & a primer és a szekunder oldal névleges feszültsége & $[\unit{V}]$\\
+$I_{\mathrm{2n}}$ & a szekunder oldal névleges árama & $[\unit{A}]$\\
+$U_{\mathrm{1z}}$ & rövidzárási feszültség: ennél a primer feszültségnél folyik a rövidzárban a névleges áram & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Mit kell kiszámítani?} A rövidzárási feszültség az a primer feszültség, amelynél a \emph{rövidre zárt} szekunder oldalon éppen a névleges áram folyik. A drop ennek és a primer névleges feszültségnek a hányadosa. Meg kell tehát nézni, hogy a mért \qty{20}{A} a névleges áram-e.
+
+\lepes{2. A szekunder névleges áram.}
+\[ I_{\mathrm{2n}}=\frac{S_{\mathrm{n}}}{U_{\mathrm{2n}}}=\frac{\qty{480}{VA}}{\qty{12}{V}}=\qty{40}{A}. \]
+A mérésnél ennek csak a fele folyt.
+
+\lepes{3. A rövidzárási feszültség.} Rövidzárban a transzformátor egy állandó impedancia, ezért az áram arányos a rákapcsolt feszültséggel. Kétszer akkora áramhoz kétszer akkora feszültség kell:
+\[ U_{\mathrm{1z}}=U_1\cdot\frac{I_{\mathrm{2n}}}{I_2}=\qty{3,5}{V}\cdot\frac{\qty{40}{A}}{\qty{20}{A}}=\qty{7}{V}. \]
+\lepes{4. A drop.}
+\[ \varepsilon=\frac{U_{\mathrm{1z}}}{U_{\mathrm{1n}}}=\frac{\qty{7}{V}}{\qty{231}{V}}=0{,}0303\approx\qty{3}{\percent}. \]
+\csapda{Ha a mért \qty{3,5}{V}-ot közvetlenül a \qty{231}{V}-hoz viszonyítjuk, \qty{1,5}{\percent} jön ki, amit könnyű \qty{2}{\percent}-ra (a) válasz) kerekíteni. A drop azonban a névleges áramhoz tartozik, nem a mért \qty{20}{A}-hez.}
+\end{megoldas}
+\end{feladat}

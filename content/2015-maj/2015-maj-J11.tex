@@ -1,0 +1,25 @@
+% META {"id":"2015-maj-J11","section":"trafo","answer":"c","key":"ok"}
+\begin{feladat}{2015-maj}{Jelek és rendszerek 11.}{1}
+Egy csillag/delta kapcsolású, 126/\qty{11}{kV}-os névleges vonali feszültségű, \qty{12}{MVA} háromfázisú teljesítményű transzformátor üresjárási árama a névleges áram \qty{0,4}{\percent}-a. Az adattábláról a háromfázisú üresjárási wattos veszteség adatot nem tudjuk leolvasni, mert elmosódott. Melyik lehet a jó érték?
+\begin{tasks}(5)
+\task $P_{\mathrm{V}}^{\mathrm{3F}}=\qty{1,2}{W}$\task $P_{\mathrm{V}}^{\mathrm{3F}}=\qty{12}{W}$\task $P_{\mathrm{V}}^{\mathrm{3F}}=\qty{12}{kW}$\task $P_{\mathrm{V}}^{\mathrm{3F}}=\qty{48}{kW}$\task $P_{\mathrm{V}}^{\mathrm{3F}}=\qty{1,2}{MW}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$S_{\mathrm{n}}$ & a transzformátor névleges teljesítménye & $[\unit{VA}]$\\
+$S_0$ & üresjárásban felvett háromfázisú látszólagos teljesítmény & $[\unit{VA}]$\\
+$\cos\varphi_0$ & üresjárási teljesítménytényező & $[-]$
+\end{jelolesek}
+\lepes{Az ötlet.} A veszteséget pontosan nem lehet kiszámítani, mert nem ismerjük az üresjárási teljesítménytényezőt. Felső korlátot viszont tudunk adni rá, és azt is tudjuk, milyen jellegű az üresjárási áram.
+
+\lepes{1. Üresjárási látszólagos teljesítmény.} Üresjárásban a feszültség névleges, az áram pedig a névleges \qty{0,4}{\percent}-a. A látszólagos teljesítmény a kettő szorzatával arányos, ezért szintén a névleges \qty{0,4}{\percent}-a:
+\[ S_0=0{,}004\cdot S_{\mathrm{n}}=0{,}004\cdot\qty{12}{MVA}=\qty{48}{kVA}. \]
+\lepes{2. Felső korlát.} A hatásos teljesítmény $P=S_0\cos\varphi_0$, így \qty{48}{kW}-nál nem lehet nagyobb. Az \qty{1,2}{MW} (e) válasz) ezért kizárt.
+
+\lepes{3. Mire kell az üresjárási áram?} Terhelés nélkül az áram döntő része a vasmagot mágnesezi. Ez meddő (induktív) áram, amely majdnem $90^\circ$-ot késik a feszültséghez képest. Csak egy kis hányada fedezi a vasveszteséget, vagyis a hiszterézis- és az örvényáram-veszteséget. $\cos\varphi_0$ tehát jóval kisebb 1-nél, jellemzően néhány tized. A \qty{48}{kW} (d) válasz) $\cos\varphi_0=1$-et jelentene, azaz mágnesező áram egyáltalán nem folyna.
+
+\lepes{4. A maradék három válasz.} A \qty{12}{kW}-hoz tartozó teljesítménytényező reális:
+\[ \cos\varphi_0=\frac{\qty{12}{kW}}{\qty{48}{kVA}}=0{,}25. \]
+A \qty{12}{kW} a névleges teljesítmény ezredrésze, ez egy ekkora transzformátor vasveszteségére szokásos nagyságrend. Az \qty{1,2}{W} (a) és a \qty{12}{W} (b) viszont képtelenül kicsi: ennyit egy asztali készülék kis transzformátora is elveszít.
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,22 @@
+% META {"id":"2010-jun-J5","section":"trafo","answer":"a","key":"ok"}
+\begin{feladat}{2010-jun}{Jelek és rendszerek 5.}{2}
+Egy zárt vasmagon elhelyezett tekercsben \qty{2}{A} áram folyik. A tekercs menetszáma 250, a vasmag közepes hossza \qty{2,5}{m}, a vas relatív permeabilitása 1200. Számítsa ki a mágneses indukció közelítő értékét a vasmagban! ($\mu_0=4\pi\cdot10^{-7}\ \unit{H/m}$)
+\begin{tasks}(5)
+\task \qty{0,302}{T}\task \qty{200}{A/m}\task \qty{0,218}{Wb}\task \qty{2,55}{Wb}\task \qty{200}{T}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$N,\ I$ & a tekercs menetszáma és árama & $[-],\ [\unit{A}]$\\
+$\ell$ & a vasmag közepes hossza & $[\unit{m}]$\\
+$H$ & mágneses térerősség a vasban & $[\unit{A/m}]$\\
+$B$ & mágneses indukció & $[\unit{T}=\unit{Vs/m^2}]$\\
+$\mu_{\mathrm{r}}$ & a vas relatív permeabilitása & $[-]$
+\end{jelolesek}
+\lepes{1. Térerősség a gerjesztési törvényből.} A vasmag közepes vonala mentén körbejárva a térerősség és az úthossz szorzata a körülfogott árammal egyenlő. Az erővonalakat a tekercs mind a 250 menete körülfogja, a térerősséget pedig a zárt vasmagban végig állandónak vesszük:
+\[ H\ell=NI\;\Rightarrow\; H=\frac{NI}{\ell}=\frac{250\cdot\qty{2}{A}}{\qty{2,5}{m}}=\qty{200}{A/m}. \]
+\lepes{2. Indukció.} A térerősséget a vas permeabilitása kapcsolja össze az indukcióval:
+\[ B=\mu_0\mu_{\mathrm{r}}H=4\pi\cdot10^{-7}\ \unit{H/m}\cdot1200\cdot\qty{200}{A/m}\approx\qty{0,302}{T}. \]
+Azért csak közelítő az érték, mert a vas permeabilitása valójában függ a térerősségtől, és kevés erővonal a vasmagon kívül záródik.
+\csapda{A mértékegység már sokat elárul. A \qty{200}{A/m} (b) válasz) a térerősség, nem az indukció, a c) és a d) válasz weberben van, az pedig a fluxus mértékegysége. A \qty{200}{T} (e) válasz) elképzelhetetlenül nagy: a vas \qty{2}{T} körül telítődik.}
+\end{megoldas}
+\end{feladat}

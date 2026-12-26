@@ -1,0 +1,36 @@
+% META {"id":"2012-maj-J2","section":"trafo","answer":"c","key":"ok"}
+\begin{feladat}{2012-maj}{Jelek és rendszerek 2.}{1}
+Egy \qty{1,2}{kVA} névleges teljesítményű, 240/\qty{24}{V} feszültség-áttételű, egyfázisú transzformátor primer oldalát $U_1=\qty{24}{V}_{\text{eff}}$ (\qty{50}{Hz}, effektív) váltakozó feszültséggel tápláljuk. Mekkora a szekunder oldali rövidzárban folyó $I_2$ áram effektív értéke?
+\begin{abra}
+\begin{tikzpicture}
+\draw (0,0) rectangle (3.4,3.4) (.52,.43) rectangle (2.88,2.97);
+\foreach \y in {.65,1.95}{\draw[pattern=crosshatch] (-.8,\y) rectangle (0,\y+.8) (.52,\y) rectangle (1.32,\y+.8);}
+\draw (-.8,2.75) -- (-1.35,2.75) (-.8,1.95) -- (-1.35,1.95) -- (-1.35,1.75);
+\draw[line width=1.2pt] (-1.6,1.75) -- (-1.1,1.75);
+\draw (-.8,1.45) -- (-1.9,1.45) -- (-1.9,.65) -- (-.8,.65);
+\pont{-1.35,2.75}\pont{-1.35,1.45}\pont{-1.35,.65}
+\draw[nyil] (-1.75,1.95) -- (-1.75,2.75) node[midway,left]{$U_1$};
+\draw[nyil] (-2.15,1.45) -- (-2.15,.65) node[midway,left]{$I_2={?}$};
+\node[right,align=left] at (4.6,1.7){$U_1/U_2=240/\qty{24}{V}$\\$S_{\mathrm{n}}=\qty{1,2}{kVA}$\\$\varepsilon=\qty{10}{\percent}$};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(5)
+\task $I_2=50\sqrt3\ \unit{A}$\task $I_2=50\sqrt2\ \unit{A}$\task $I_2=\qty{50}{A}$\task $I_2=50/\sqrt2\ \unit{A}$\task $I_2=50/\sqrt3\ \unit{A}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$S_{\mathrm{n}}$ & névleges (látszólagos) teljesítmény & $[\unit{VA}]$\\
+$U_{\mathrm{1n}},\ U_{\mathrm{2n}}$ & a primer és a szekunder oldal névleges feszültsége & $[\unit{V}]$\\
+$I_{\mathrm{2n}}$ & a szekunder oldal névleges árama & $[\unit{A}]$\\
+$\varepsilon$ & a transzformátor dropja (százalékos rövidzárási feszültsége) & $[-]$ vagy $[\unit{\percent}]$
+\end{jelolesek}
+\lepes{1. Mit mond a drop?} A drop azt adja meg, hogy a primer névleges feszültség hányad részét kell a primer oldalra kapcsolni ahhoz, hogy a \emph{rövidre zárt} szekunder oldalon éppen a névleges áram folyjon. Rövidzárban a transzformátort csak a saját kis impedanciája korlátozza, ezért elég ehhez a névleges feszültség néhány százaléka.
+
+\lepes{2. A szekunder névleges áram.}
+\[ I_{\mathrm{2n}}=\frac{S_{\mathrm{n}}}{U_{\mathrm{2n}}}=\frac{\qty{1200}{VA}}{\qty{24}{V}}=\qty{50}{A}. \]
+\lepes{3. A rákapcsolt feszültség a névlegeshez képest.} A primer oldal névleges feszültsége \qty{240}{V}, ezért
+\[ \frac{U_1}{U_{\mathrm{1n}}}=\frac{\qty{24}{V}}{\qty{240}{V}}=\qty{10}{\percent}. \]
+Ez éppen megegyezik a droppal, ezért a rövidzárban pontosan a névleges áram folyik: $I_2=I_{\mathrm{2n}}=\qty{50}{A}$.
+\csapda{A \qty{24}{V} itt a primer oldalra kapcsolt feszültség, csak véletlenül egyezik a szekunder névleges feszültséggel. Mivel $U_1$ effektív érték, és a kérdés is az, nem kell $\sqrt2$-vel számolni (b) és d) válasz). A $\sqrt3$ (a) és e) válasz) háromfázisú rendszerben fordul elő.}
+\end{megoldas}
+\end{feladat}
