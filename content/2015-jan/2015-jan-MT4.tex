@@ -1,0 +1,22 @@
+% META {"id":"2015-jan-MT4","section":"idofrek","answer":"b","key":"ok"}
+\begin{feladat}{2015-jan}{Méréstechnika 4.}{1}
+Átlagperiódusidő-mérést tervezünk. A számlálós periódusidő-mérő órajele $f_0=\qty{20}{MHz}$, hibája $h_0=\qty{5}{\ppm}$, a műszer előre programozottan összesen $n$ periódust mér meg. A mérendő periódusidő $T_x=\qty{10}{\micro s}$. Adja meg $n$ értékét, ha célunk az, hogy a periódusidő-mérésben a kvantálás okozta relatív hiba egyenlő legyen az órajel hibája okozta relatív hibával!
+\begin{tasks}(4)
+\task $n=10^4$\task $n=1000$\task $n=100$\task $n=10$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$N$ & az $n$ periódus alatt megszámlált órajel-impulzusok száma & $[-]$\\
+$h_{\mathrm q}$ & a kvantálás okozta relatív hiba & $[-]$
+\end{jelolesek}
+\lepes{1. A kvantálási hiba.} A műszer kapuja $n$ periódusig, vagyis $nT_x$ ideig van nyitva, ezalatt az órajel impulzusait számolja. A számlálás legfeljebb $\pm1$ impulzust téved:
+\[ N=f_0\,n\,T_x,\qquad h_{\mathrm q}=\frac{1}{N}=\frac{1}{f_0\,n\,T_x}. \]
+\lepes{2. Az órajel hibája.} Ha az órajel $h_0$ relatív hibájú, akkor a vele mért idő is $h_0$ relatív hibájú, függetlenül $n$-től.
+
+\lepes{3. A két hiba legyen egyenlő.} A $h_{\mathrm q}=h_0$ feltételből
+\[ n=\frac{1}{h_0\,f_0\,T_x}=\frac{1}{5\cdot10^{-6}\cdot\qty{20}{MHz}\cdot\qty{10}{\micro s}}=\frac{1}{5\cdot10^{-6}\cdot200}=1000. \]
+Itt 200 az egy periódus alatt beérkező órajel-impulzusok száma. Ellenőrzés: 1000 periódus alatt $N=200\,000$ impulzus érkezik, és $1/200\,000=\qty{5}{\ppm}$.
+
+\lepes{4. Miért jó ez a választás?} Kevesebb periódusnál a kvantálás hibája volna a nagyobb, $n=100$-nál \qty{50}{\ppm}, $n=10$-nél \qty{500}{\ppm}. Több periódussal alig nyernénk: $n=10^4$-nél a kvantálás hibája már csak \qty{0,5}{\ppm}, de az órajel \qty{5}{\ppm}-es hibája megmarad, a mérés viszont tízszer hosszabb.
+\end{megoldas}
+\end{feladat}

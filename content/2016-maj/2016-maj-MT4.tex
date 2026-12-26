@@ -1,0 +1,21 @@
+% META {"id":"2016-maj-MT4","section":"idofrek","answer":"c","key":"ok"}
+\begin{feladat}{2016-maj}{Méréstechnika 4.}{1}
+Egy számlálós periódusidő-mérő órajele $f_0=\qty{10}{MHz}$, ennek hibája $h_0=\qty{10}{\ppm}$. A számláló kapacitása (a legnagyobb ábrázolható szám) $N_{\max}=2^{20}$. Adja meg a műszerrel mérhető legkisebb frekvencia értékét!
+\begin{tasks}(4)
+\task \qty{0,1}{Hz}\task \qty{0,105}{Hz}\task \qty{9,54}{Hz}\task \qty{10}{Hz}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$T_{\max}$ & a leghosszabb még mérhető periódusidő & $[\unit{s}]$\\
+$f_{\min}$ & a legkisebb mérhető frekvencia & $[\unit{Hz}]$
+\end{jelolesek}
+\lepes{1. Mi korlátozza a mérést?} A periódusidő-mérő a mérendő jel egy periódusa alatt az órajel impulzusait számolja. Minél kisebb a jel frekvenciája, annál hosszabb a periódusa, és annál nagyobb számig jut el a számláló. A legkisebb mérhető frekvenciánál a számláló éppen a végállásáig ér. Ennél lassabb jelnél túlcsordul.
+
+\lepes{2. A leghosszabb mérhető idő.} A $2^{20}=1\,048\,576$ impulzus beérkezési ideje
+\[ T_{\max}=\frac{N_{\max}}{f_0}=\frac{1\,048\,576}{\qty{10}{MHz}}\approx\qty{0,105}{s}. \]
+\lepes{3. A legkisebb frekvencia.} Egy ilyen hosszú periódushoz
+\[ f_{\min}=\frac{1}{T_{\max}}=\frac{f_0}{N_{\max}}=\frac{\qty{10}{MHz}}{1\,048\,576}\approx\qty{9,54}{Hz} \]
+tartozik. Az órajel \qty{10}{\ppm}-es hibája ezt csak kb. \qty{0,0001}{Hz}-cel változtatja, ennél a kérdésnél nincs jelentősége.
+\csapda{A 0,105 (b) a leghosszabb periódusidő másodpercben, nem frekvencia. A \qty{10}{Hz} (d) akkor jön ki, ha a $2^{20}$-t egymillióra kerekítjük. A \qty{0,1}{Hz} (a) mindkét hibát tartalmazza: az egymillió impulzus ideje \qty{0,1}{s}.}
+\end{megoldas}
+\end{feladat}

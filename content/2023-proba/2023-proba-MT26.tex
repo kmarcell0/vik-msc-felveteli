@@ -1,0 +1,21 @@
+% META {"id":"2023-proba-MT26","section":"idofrek","answer":"d","key":"ok"}
+\begin{feladat}{2023-proba}{Méréstechnika, 26. kérdés}{1}
+Egy $n=3000\ \unit{1/min}$ névleges fordulatszámú kerék tényleges fordulatszámát mérjük egy a keréken elhelyezett jeladó segítségével. A jeladó fordulatonként egy impulzust ad, egy számlálós időmérő pedig számolja, hogy $t_m=\qty{1}{sec}$ mérési idő alatt hány impulzus érkezett be, és ebből számítja a fordulatszámot. A műszer órajele $f_0=\qty{20}{kHz}$ frekvenciájú, ennek hibája elhanyagolható.
+
+Adja meg a fordulatszám mérésének relatív hibáját!
+\begin{tasks}(4)
+\task $0\,\%$\task \qty{333}{\ppm}\task \qty{50}{\ppm}\task $2\,\%$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$N$ & a $t_m$ alatt beérkezett impulzusok száma & $[-]$\\
+$h$ & a fordulatszámmérés relatív hibája & $[-]$
+\end{jelolesek}
+\lepes{1. A számolt impulzusok.} A műszer a jeladó impulzusait számolja \qty{1}{s} hosszú időablakban. A fordulatszámot percről másodpercre váltjuk:
+\[ n=\frac{3000}{\qty{60}{s}}=50\ \unit{1/s},\qquad N=n\,t_m=50\ \unit{1/s}\cdot\qty{1}{s}=50. \]
+\lepes{2. A számlálás hibája.} Az időablak kezdete és vége nem a jeladó impulzusaihoz igazodik, ezért a darabszám legfeljebb $\pm1$-gyel téved:
+\[ h=\frac{1}{N}=\frac{1}{50}=0{,}02=2\,\%. \]
+Az órajel frekvenciájának hibája elhanyagolható, így ez a mérés hibája. Percenkénti fordulatszámban ez $\pm60\ \unit{1/min}$.
+\csapda{Az a) azért nem jó, mert pontos órajellel is megmarad a számlálás $\pm1$-es hibája. A \qty{333}{\ppm} (b) az $1/3000$, vagyis kimaradt a perc és a másodperc közötti átváltás. Az \qty{50}{\ppm} (c) az időmérés felbontása: \qty{1}{s} alatt $20\,000$ órajel-periódus van, és $1/20\,000=\qty{50}{\ppm}$. Ez akkor volna a mérés hibája, ha nem a jeladó impulzusait, hanem \qty{1}{s}-nyi egész fordulat alatt az órajelet számolnánk.}
+\end{megoldas}
+\end{feladat}

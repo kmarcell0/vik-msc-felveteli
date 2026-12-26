@@ -1,0 +1,21 @@
+% META {"id":"2016-jan-MT4","section":"idofrek","answer":"d","key":"ok"}
+\begin{feladat}{2016-jan}{Méréstechnika 4.}{1}
+Egy kerékpárra szerelhető sebességmérő a digitális periódusidő-mérő elvén működik. Az egyik kerékre szerelt jeladó fordulatonként triggerimpulzust ad, és az impulzusok közötti idő méréséből, valamint a beprogramozott $d$ kerékátmérőből számítja a műszer a sebességet. A műszer órajele $f_0$, a sebességet a műszer az utolsó $K$ fordulat alapján számítja. Adja meg a sebesség kifejezését, ha a digitális periódusidő-mérő számlálójának értéke a mérés végén $N$!
+\begin{tasks}(4)
+\task $v=\pi\,d\cdot\dfrac{K\,N}{f_0}$\task $v=2\pi\,d\cdot\dfrac{K\,N}{f_0}$\task $v=\pi\,d\cdot\dfrac{f_0}{K\,N}$\task $v=\pi\,d\cdot\dfrac{K\,f_0}{N}$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$s$ & a $K$ fordulat alatt megtett út & $[\unit{m}]$\\
+$t$ & a $K$ fordulat ideje & $[\unit{s}]$
+\end{jelolesek}
+\lepes{1. A megtett út.} A kerék egy fordulat alatt a kerületével, $\pi d$-vel gördül előre ($d$ az átmérő). $K$ fordulat alatt
+\[ s=K\,\pi\,d. \]
+\lepes{2. Az eltelt idő.} A periódusidő-mérő a jeladó impulzusai között az órajelet számlálja. Egy órajel-periódus $1/f_0$ ideig tart, a számláló $N$ ilyet számolt meg, ezért
+\[ t=\frac{N}{f_0}. \]
+\lepes{3. A sebesség.}
+\[ v=\frac{s}{t}=\frac{K\,\pi\,d}{N/f_0}=\pi\,d\cdot\frac{K\,f_0}{N}. \]
+Józan ész próbája: ha gyorsabban megyünk, a $K$ fordulat rövidebb ideig tart, tehát $N$ kisebb lesz. A sebességnek ezért $N$-nel fordítottan kell arányosnak lennie.
+\csapda{Az a) és a b) képletben $N$ a számlálóban van, vagyis nagyobb $N$-hez nagyobb sebességet adnak (a mértékegységük is \unit{m.s}, nem \unit{m/s}). A b)-ben ráadásul $2\pi d$ áll, pedig a kerület $\pi d$, a $2\pi$ a sugárhoz tartozna. A c)-ben $K$ rossz helyen van: több fordulat ugyanannyi idő alatt nagyobb sebességet jelent, nem kisebbet.}
+\end{megoldas}
+\end{feladat}

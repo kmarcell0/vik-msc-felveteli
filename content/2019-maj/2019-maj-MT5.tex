@@ -1,0 +1,22 @@
+% META {"id":"2019-maj-MT5","section":"idofrek","answer":"b","key":"ok"}
+\begin{feladat}{2019-maj}{Méréstechnika 5.}{1}
+Egy $f_x=\qty{440}{Hz}$ névleges frekvenciájú, zajmentesnek tekinthető jel periódusidejét mérjük állandó kapuidejű átlagperiódusidő-mérővel. A műszer órajele $f_0=\qty{1}{MHz}$, ennek hibája $h_0=\qty{10}{\ppm}$. A mérési idő $t_m=\qty{100}{msec}$. Mekkora legrosszabb esetben a periódusidő-mérés relatív hibája?
+\begin{tasks}(4)
+\task $\dfrac{\Delta T_x}{T_x}=\qty{10}{\ppm}$\task $\dfrac{\Delta T_x}{T_x}=\qty{20}{\ppm}$\task $\dfrac{\Delta T_x}{T_x}=\qty{0,23}{\percent}$\task $\dfrac{\Delta T_x}{T_x}=\qty{2,3}{\percent}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$N$ & a mérési idő alatt megszámlált órajel-impulzusok száma & $[-]$
+\end{jelolesek}
+\lepes{1. Mit számol a műszer?} Az átlagperiódusidő-mérő kapuját a mérendő jel nyitja és zárja, itt a \qty{100}{ms} éppen $\qty{440}{Hz}\cdot\qty{0,1}{s}=44$ periódus. Eközben a műszer nem a jel periódusait, hanem a sokkal gyorsabb \emph{órajel} impulzusait számolja:
+\[ N=f_0\,t_m=\qty{1}{MHz}\cdot\qty{100}{ms}=10^5. \]
+\lepes{2. A két hibaforrás.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{Kvantálás.} A számlálás legfeljebb $\pm1$ impulzust téved: $1/N=10^{-5}=\qty{10}{\ppm}$.
+\item \emph{Az órajel hibája.} Az időt az órajellel mérjük, ezért a $h_0=\qty{10}{\ppm}$ változatlanul megjelenik az eredményben.
+\end{itemize}
+\lepes{3. Legrosszabb eset.} A két hiba ekkor azonos irányba hat, összeadódnak:
+\[ \frac{\Delta T_x}{T_x}=\frac{1}{N}+h_0=\qty{10}{\ppm}+\qty{10}{\ppm}=\qty{20}{\ppm}. \]
+\csapda{A \qty{10}{\ppm} (a) a két komponens közül csak az egyik. A \qty{2,3}{\percent} (d) arra a mérésre vonatkozna, amelyben a jel periódusait számoljuk: \qty{0,1}{s} alatt csak 44 van, és $1/44\approx\qty{2,3}{\percent}$. A \qty{0,23}{\percent} (c) ugyanez \qty{1}{s}-os mérési idővel, $1/440$. Kis frekvencián ezért érdemes a periódusidőt mérni.}
+\end{megoldas}
+\end{feladat}

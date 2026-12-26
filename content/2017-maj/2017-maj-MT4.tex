@@ -1,0 +1,32 @@
+% META {"id":"2017-maj-MT4","section":"idofrek","answer":"d","key":"ok"}
+\begin{feladat}{2017-maj}{Méréstechnika 4.}{1}
+Periodikus jelek frekvenciáját mikrokontrollerrel mérjük, úgy, hogy a jelet AD-átalakítóval digitalizáljuk, majd megszámoljuk, hogy $t_m=\qty{1}{sec}$ alatt hány pozitív nullátmenete volt a jelnek, majd a mérési eredmény alapján kiszámoljuk a kérdéses frekvenciát. A processzor órajele $f_0=\qty{5}{MHz}$, hibája $h_0=\qty{100}{\ppm}$, az adott időt ilyen felbontással képes mérni. Adja meg a mért $f_m$ frekvencia értékét, ha a jel frekvenciája $f_x=\qty{440,4}{Hz}$!
+\begin{tasks}(2)
+\task $f_m=439$ vagy \qty{440}{Hz}\task $f_m=\qty{440}{Hz}$\task $f_m=\qty{441}{Hz}$\task $f_m=440$ vagy \qty{441}{Hz}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$N$ & a $t_m$ alatt megszámolt pozitív nullátmenetek száma & $[-]$
+\end{jelolesek}
+\lepes{1. Milyen értékeket mutathat a műszer?} A mért frekvencia $f_m=N/t_m=N/\qty{1}{s}$, és $N$ darabszám, tehát egész. A kijelzett érték ezért csak egész számú hertz lehet, a \qty{440,4}{Hz} nem jelenhet meg.
+
+\lepes{2. Hány nullátmenet esik az időablakba?} Az \qty{1}{s} alatt 440,4 periódus zajlik le. A nullátmenetek periódusonként követik egymást, az ablak kezdete viszont a jelhez képest véletlenszerű:
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \y/\s/\c/\l/\t in {1.25/.15/fo/7/{az ablak elején és végén is van nullátmenet: $N=441$},0/.7/baj/6/{az ablak vége előtt már nem jön újabb: $N=440$}}{
+\begin{scope}[yshift=\y cm]
+\fill[\c!12] (0,0) rectangle (6.29,.5);\draw[\c] (0,-.1)--(0,.6) (6.29,-.1)--(6.29,.6);
+\foreach \i in {0,1,2}{\draw[\c,line width=1.2pt] ({(\s+\i)*.85},.05)--++(0,.4);}
+\node at ({(\s+3)*.85},.25){\ldots};
+\foreach \i in {4,...,\l}{\draw[\c,line width=1.2pt] ({(\s+\i)*.85},.05)--++(0,.4);}
+\node[right,align=left,text width=5.6cm] at (6.5,.25){\t};
+\end{scope}}
+\draw[nyil,<->] (0,-.35)--(6.29,-.35) node[midway,below]{$t_m=440{,}4$ periódus};
+\end{tikzpicture}
+\end{center}
+440 nullátmenet biztosan belefér, a maradék 0,4 periódusba pedig vagy esik még egy, vagy nem. Ezért $N=440$ vagy $N=441$. Véletlenszerű indításnál az esetek kb. \qty{40}{\percent}-ában 441, kb. \qty{60}{\percent}-ában 440 az eredmény.
+
+\lepes{3. Számít-e az órajel hibája?} A \qty{100}{\ppm} miatt az időablak hossza legfeljebb \qty{0,01}{\percent}-kal tér el, ez a nullátmenetek várható számában $440{,}4\cdot10^{-4}\approx0{,}04$. Így 440,36 és 440,44 periódus között lehet az ablak, vagyis továbbra is csak 440 vagy 441 adódhat.
+\csapda{A b) úgy kezeli a műszert, mintha a szokásos módon kerekítene, a c) pedig úgy, mintha mindig fölfelé kerekítene. Valójában az indítás pillanatától függ, melyik érték jelenik meg. A 439 (a) nem fordulhat elő, mert 440 teljes periódus mindenképpen belefér az ablakba.}
+\end{megoldas}
+\end{feladat}

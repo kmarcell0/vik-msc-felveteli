@@ -1,0 +1,23 @@
+% META {"id":"2020-jan-MT5","section":"idofrek","answer":"b","key":"ok"}
+\begin{feladat}{2020-jan}{Méréstechnika 5.}{1}
+Egy $f_x=\qty{440}{Hz}$ névleges frekvenciájú, zajmentesnek tekinthető jel periódusidejét mérjük átlagperiódus\-idő-\hspace{0pt}mérővel; a műszer összesen $n=100$ periódus idejét méri meg. A műszer órajele $f_0=\qty{1}{MHz}$, ennek hibája $h_0=\qty{10}{\ppm}$. Mekkora legrosszabb esetben a periódusidő-mérés relatív hibája?
+\begin{tasks}(4)
+\task $\dfrac{\Delta T_x}{T_x}=\qty{4,4}{\ppm}$\task $\dfrac{\Delta T_x}{T_x}=\qty{14,4}{\ppm}$\task $\dfrac{\Delta T_x}{T_x}=\qty{440}{\ppm}$\task $\dfrac{\Delta T_x}{T_x}=\qty{450}{\ppm}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$N$ & a 100 periódus alatt megszámlált órajel-impulzusok száma & $[-]$
+\end{jelolesek}
+\lepes{1. Meddig tart a mérés?} A jel 100 periódusának ideje
+\[ n\,T_x=\frac{n}{f_x}=\frac{100}{\qty{440}{Hz}}\approx\qty{0,2273}{s}. \]
+\lepes{2. A kvantálási hiba.} Eközben a műszer az órajel impulzusait számolja:
+\[ N=f_0\cdot nT_x=\qty{1}{MHz}\cdot\qty{0,2273}{s}\approx227\,300. \]
+A jel és az órajel nincs összehangolva, ezért a számlálás legfeljebb $\pm1$ impulzust téved:
+\[ \frac{1}{N}=\frac{1}{227\,300}\approx4{,}4\cdot10^{-6}=\qty{4,4}{\ppm}. \]
+\lepes{3. Az órajel hibája.} Az időt az órajel periódusaival mérjük. Ha ezek hossza \qty{10}{\ppm}-mel eltér a névlegestől, a mért idő is ennyivel téves lesz, akárhány periódust mérünk.
+
+\lepes{4. Legrosszabb eset.} A két hiba azonos irányba hat, összeadódnak:
+\[ \frac{\Delta T_x}{T_x}=\frac{1}{N}+h_0=\qty{4,4}{\ppm}+\qty{10}{\ppm}=\qty{14,4}{\ppm}. \]
+\csapda{A \qty{4,4}{\ppm} (a) kihagyja az órajel hibáját. A \qty{440}{\ppm} (c) egyetlen periódus mérésének kvantálási hibája (kb. 2273 impulzus), a \qty{450}{\ppm} (d) ugyanez az órajel hibájával együtt. A 100 periódus együttes mérése a kvantálási hibát századrészére csökkenti.}
+\end{megoldas}
+\end{feladat}

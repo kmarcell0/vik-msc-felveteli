@@ -1,0 +1,39 @@
+% META {"id":"2010-jan-MT5","section":"impedancia","answer":"a","key":"none"}
+\begin{feladat}{2010-jan}{Méréstechnika 5.}{2}
+Egy impedanciát mérünk $\omega=1000\ \unit{1/s}$ körfrekvencián. Az impedancia soros \emph{RL}-helyettesítőképe $R_x=\qty{1000}{\ohm}$, $L_x=\qty{-10}{H}$. Adja meg az impedancia párhuzamos \emph{RC}-helyettesítőképének elemeit!
+\begin{tasks}(4)
+\task $R\cong\qty{100}{\kilo\ohm}$,\newline $C\cong\qty{100}{nF}$
+\task $R\cong\qty{-100}{\kilo\ohm}$,\newline $C\cong\qty{100}{nF}$
+\task $R\cong\qty{100}{\kilo\ohm}$,\newline $C\cong\qty{-100}{nF}$
+\task $R\cong\qty{628}{\kilo\ohm}$,\newline $C\cong\qty{100}{nF}$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$Z$ & a mért impedancia & $[\unit{\ohm}]$\\
+$Y$ & a mért kétpólus admittanciája, $1/Z$ & $[\unit{S}]$
+\end{jelolesek}
+\lepes{1. Mit jelent a negatív induktivitás?} A műszer soros \emph{RL}-kapcsolásként értelmezte a mért impedanciát:
+\[ Z=R_x+\mathrm j\omega L_x=\qty{1000}{\ohm}+\mathrm j\cdot1000\ \unit{1/s}\cdot(\qty{-10}{H})=(1000-\mathrm j\,10\,000)\ \unit{\ohm}. \]
+A képzetes rész negatív, vagyis a kétpólus valójában kapacitív. Ezért érdemes \emph{RC}-helyettesítőképet keresni hozzá:
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) to[R,l=$R_x$,o-] (2,0) to[L,l=$L_x$,-o] (4,0);
+\node at (5.1,0){$\equiv$};
+\draw (6.2,0) to[short,o-] (6.8,0) -- (6.8,.55) to[R,l=$R$] (9,.55) -- (9,-.55) (6.8,0)--(6.8,-.55) to[C,l_=$C$] (9,-.55) (9,0) to[short,-o] (9.6,0);
+\pont{6.8,0}\pont{9,0}
+\end{circuitikz}
+\end{center}
+\lepes{2. Admittancia.} Párhuzamos kapcsolásnál az admittanciák adódnak össze, ezért az impedancia reciprokát vesszük. A nevező konjugáltjával bővítünk:
+\begin{align*}
+Y=\frac{1}{Z}&=\frac{1}{(1000-\mathrm j\,10\,000)\ \unit{\ohm}}=\frac{1000+\mathrm j\,10\,000}{1000^2+10\,000^2}\ \unit{S}\\
+&=\frac{1000+\mathrm j\,10\,000}{1{,}01\cdot10^{8}}\ \unit{S}\approx(9{,}9\cdot10^{-6}+\mathrm j\,9{,}9\cdot10^{-5})\ \unit{S}.
+\end{align*}
+\lepes{3. Az elemek.} A párhuzamos \emph{RC}-kapcsolás admittanciája $Y=1/R+\mathrm j\omega C$. A valós és a képzetes részt összehasonlítva:
+\begin{align*}
+R&=\frac{1}{9{,}9\cdot10^{-6}\ \unit{S}}\approx\qty{101}{\kilo\ohm}\cong\qty{100}{\kilo\ohm},\\
+C&=\frac{9{,}9\cdot10^{-5}\ \unit{S}}{1000\ \unit{1/s}}=\qty{99}{nF}\cong\qty{100}{nF}.
+\end{align*}
+Ez az a) válasz.
+\csapda{A negatív $L_x$ nem jelent sem negatív ellenállást (b), sem negatív kapacitást (c): éppen a pozitív $C$ látszik negatív induktivitásnak. A d) ellenállása a helyes érték $2\pi$-szerese: az 1000~\unit{1/s} már körfrekvencia, nem kell $2\pi$-vel szorozni.}
+\end{megoldas}
+\end{feladat}

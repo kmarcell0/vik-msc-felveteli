@@ -1,0 +1,22 @@
+% META {"id":"2021-jan-MT22","section":"idofrek","answer":"2,167 %","key":"ok"}
+\begin{feladat}{2021-jan}{Méréstechnika, 22. kérdés}{1}
+Egy $n=3000\ \unit{1/min}$ névleges fordulatszámú aszinkron motor tényleges fordulatszámát mérjük egy a motor tengelyére elhelyezett jeladó segítségével. A jeladó fordulatonként egy impulzust ad, egy számlálós időmérő pedig számolja, hogy $t_m=\qty{1}{sec}$ mérési idő alatt hány impulzus érkezett be, és ebből számítja a fordulatszámot. A műszer órajele $f_0=\qty{100}{kHz}$ frekvenciájú, ennek hibája elhanyagolható.
+
+Egy adott mérésben a terhelt motor mért fordulatszáma $n=2769\ \unit{1/min}$.
+
+Adja meg a fordulatszám mérésének relatív hibáját \% egységben!
+\begin{megoldas}{$2{,}167\,\%$}
+\begin{jelolesek}
+$N$ & a $t_m$ alatt beérkezett impulzusok száma & $[-]$\\
+$h$ & a fordulatszámmérés relatív hibája & $[\%]$
+\end{jelolesek}
+\lepes{1. Mit számol a műszer?} A jeladó impulzusait \qty{1}{s} hosszú időablakban. A mérési idő másodpercben van, ezért a fordulatszámot is átváltjuk:
+\[ n=\frac{2769}{\qty{60}{s}}=46{,}15\ \unit{1/s},\qquad N=n\,t_m=46{,}15\ \unit{1/s}\cdot\qty{1}{s}=46{,}15. \]
+\lepes{2. A számlálás hibája.} Az időablak kezdete és vége nem a jeladó impulzusaihoz igazodik, ezért a darabszám legfeljebb $\pm1$-gyel téved:
+\[ h=\frac{1}{N}=\frac{1}{46{,}15}=0{,}02167=2{,}167\,\%. \]
+\lepes{3. Van-e más hiba?} Az órajel frekvenciájának hibája elhanyagolható. Az időmérés felbontása egy órajel-periódus, \qty{10}{\micro s}, ami \qty{1}{s}-hoz képest $0{,}001\,\%$, ez sem számít.
+
+A feladat nem egészen életszerű: egy \qty{1}{s}-os mérésnél $N$ egész, így csak $46\cdot60=2760$ vagy $47\cdot60=2820$ fordulat/perc jelenhetne meg, 2769 nem. A várt válasz a mért értékkel, kerekítés nélkül számol. ($N=46$-tal $2{,}174\,\%$ adódna.)
+\csapda{A névleges \qty{3000}{1/min}-nel $1/50=2\,\%$ jönne ki, de a hibát a tényleges fordulatszámnál kérdezik. A névleges és a mért fordulatszám eltérése, $(3000-2769)/3000=7{,}7\,\%$, nem mérési hiba: a motor a terhelés miatt valóban lassabban forog.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,28 @@
+% META {"id":"2012-maj-MT5","section":"impedancia","answer":"b","key":"ok"}
+\begin{feladat}{2012-maj}{Méréstechnika 5.}{1}
+Egy \qty{100}{pF} értékű kondenzátor veszteségi tényezője \qty{1,591}{MHz} frekvencián 0,02. Adja meg a kondenzátor soros helyettesítőképében szereplő ellenállás értékét!
+\begin{tasks}(4)
+\task \qty{125,7}{\ohm}\task \qty{20,00}{\ohm}\task \qty{125,7}{\kilo\ohm}\task \qty{20,00}{\mega\ohm}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$D$ & veszteségi tényező ($\tan\delta$) & $[-]$\\
+$R_{\mathrm s}$ & a soros helyettesítőkép ellenállása & $[\unit{\ohm}]$\\
+$C$ & a kondenzátor kapacitása & $[\unit{F}]$\\
+$U_R,\ U_C$ & az ellenállás, illetve a kapacitás feszültsége & $[\unit{V}]$\\
+$I$ & a kondenzátor árama & $[\unit{A}]$\\
+$\omega$ & körfrekvencia, $2\pi f$ & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. A veszteségi tényező.} A valódi kondenzátort egy ideális $C$-vel és egy veszteséget jelképező ellenállással írjuk le. A veszteségi tényező a hatásos és a meddő teljesítmény aránya. A soros helyettesítőképben a két elem árama közös, ezért a teljesítmények aránya a feszültségek aránya:
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) to[R,l=$R_{\mathrm s}$,o-] (2.1,0) to[C,l=$C$,-o] (4.2,0);
+\end{circuitikz}
+\end{center}
+\[ D=\frac{U_R}{U_C}=\frac{I\,R_{\mathrm s}}{I/(\omega C)}=\omega R_{\mathrm s}C. \]
+\lepes{2. Átrendezés és behelyettesítés.} A körfrekvencia $\omega=2\pi\cdot\qty{1,591}{MHz}\approx\qty{e7}{rad/s}$, így a kondenzátor reaktanciája
+\[ \frac{1}{\omega C}=\frac{1}{10^7\cdot100\cdot10^{-12}}\ \unit{\ohm}=\qty{1000}{\ohm},\qquad R_{\mathrm s}=\frac{D}{\omega C}=0{,}02\cdot\qty{1000}{\ohm}=\qty{20,00}{\ohm}. \]
+\lepes{3. Ellenőrzés.} Kis veszteségű kondenzátornál a soros ellenállásnak sokkal kisebbnek kell lennie a reaktanciánál: $\qty{20}{\ohm}\ll\qty{1000}{\ohm}$, rendben.
+\csapda{A \qty{125,7}{\ohm} (a) a helyes érték $2\pi$-szerese: $\omega$ helyett $f$ került a képletbe. A \qty{125,7}{\kilo\ohm} (c) ezt még egy ezerszeres (mértékegység-előtag) hibával is megtoldja, a \qty{20,00}{\mega\ohm} (d) csak nagyságrendi hiba. A párhuzamos helyettesítőkép ellenállása sem ezek egyike: $1/(D\,\omega C)=\qty{50}{\kilo\ohm}$.}
+\end{megoldas}
+\end{feladat}

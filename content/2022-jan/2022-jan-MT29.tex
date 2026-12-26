@@ -1,0 +1,24 @@
+% META {"id":"2022-jan-MT29","section":"idofrek","answer":"a","key":"ok"}
+\begin{feladat}{2022-jan}{Méréstechnika, 29. kérdés}{1}
+Állandó kapuidejű átlagperiódusidő-mérést végzünk. A műszer órajele $f_0=\qty{50}{kHz}$, ennek hibája elhanyagolható. A beállított mérési idő $t_m=\qty{20}{msec}$ és egy $f_x=\qty{440}{Hz}$ névleges frekvenciájú szinuszos jel periódusidejét mérjük. Adja meg a periódusidő-mérés relatív hibáját!
+\begin{tasks}(4)
+\task $0{,}1\,\%$\task \qty{20}{\ppm}\task $0{,}11\,\%$\task $0{,}23\,\%$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$N$ & a mérési idő alatt megszámlált órajel-impulzusok száma & $[-]$\\
+$h$ & a mérés relatív hibája & $[-]$
+\end{jelolesek}
+\lepes{1. Mit számol a műszer?} Az átlagperiódusidő-mérő kapuját a mérendő jel nyitja és zárja, és közben az \emph{órajel} impulzusait számolja. Az állandó kapuidejű változatnál a mérés hosszát a beállított $t_m$ adja meg, ezért
+\[ N=f_0\,t_m=\qty{50}{kHz}\cdot\qty{20}{ms}=1000. \]
+\lepes{2. A kvantálási hiba.} A jel és az órajel nincs összehangolva, ezért a számlálás legfeljebb $\pm1$ impulzust téved. Az órajel hibája elhanyagolható, így
+\[ h=\frac{1}{N}=\frac{1}{1000}=0{,}1\,\%. \]
+\lepes{3. És az egész periódusok?} A \qty{20}{ms}-ba $\qty{440}{Hz}\cdot\qty{20}{ms}=8{,}8$ periódus fér, a kapu viszont egész számú periódusig van nyitva. Két eset képzelhető el:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item A műszer a beállított idő letelte után megvárja a folyamatban lévő periódus végét. Ekkor 9 periódust mér, ez $9/\qty{440}{Hz}\approx\qty{20,5}{ms}$, $N\approx1023$, $h\approx0{,}098\,\%\approx0{,}1\,\%$.
+\item A műszer csak a \qty{20}{ms}-ba beleférő 8 periódust méri. Ez $\qty{18,2}{ms}$, $N\approx909$, $h\approx0{,}11\,\%$, ami a c) válasz.
+\end{itemize}
+A feladat a beállított mérési időből kéri a hibát, vagyis az állandó kapuidejű mérés szokásos $h=1/(f_0t_m)$ képletével, ez az a). A Moodle is ezt fogadja el.
+\csapda{A \qty{20}{\ppm} (b) mögött az órajel periódusideje áll: $1/\qty{50}{kHz}=\qty{20}{\micro s}$. Ez abszolút hiba, még osztani kell a mérési idővel. A $0{,}23\,\%$ (d) az $1/440$: ez annak a mérésnek a hibája volna, amely \qty{1}{s}-ig a jel periódusait számolja.}
+\end{megoldas}
+\end{feladat}

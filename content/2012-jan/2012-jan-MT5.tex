@@ -1,0 +1,29 @@
+% META {"id":"2012-jan-MT5","section":"impedancia","answer":"d","key":"ok"}
+\begin{feladat}{2012-jan}{Méréstechnika 5.}{1}
+Egy \qty{10}{nF} értékű kondenzátor veszteségi tényezője \qty{159,1}{kHz} frekvencián 0,05. Adja meg a kondenzátor párhuzamos helyettesítőképében szereplő ellenállás értékét!
+\begin{tasks}(4)
+\task \qty{12,57}{\ohm}\task \qty{2,00}{\ohm}\task \qty{12,57}{\kilo\ohm}\task \qty{2,00}{\kilo\ohm}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$D$ & veszteségi tényező ($\tan\delta$) & $[-]$\\
+$R_{\mathrm p}$ & a párhuzamos helyettesítőkép ellenállása & $[\unit{\ohm}]$\\
+$C$ & a kondenzátor kapacitása & $[\unit{F}]$\\
+$I_R,\ I_C$ & az ellenállás, illetve a kapacitás árama & $[\unit{A}]$\\
+$U$ & a kondenzátor feszültsége & $[\unit{V}]$\\
+$\omega$ & körfrekvencia, $2\pi f$ & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. A veszteségi tényező.} A valódi kondenzátort egy ideális $C$-vel és egy veszteséget jelképező ellenállással írjuk le. A veszteségi tényező a hatásos és a meddő teljesítmény aránya. A párhuzamos helyettesítőképben a két elem feszültsége közös, ezért a teljesítmények aránya az áramok aránya:
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) to[short,o-] (.7,0) -- (.7,.6) to[R,l=$R_{\mathrm p}$] (3.1,.6) -- (3.1,-.6) (.7,0)--(.7,-.6) to[C,l_=$C$] (3.1,-.6) (3.1,0) to[short,-o] (3.8,0);
+\pont{.7,0}\pont{3.1,0}
+\end{circuitikz}
+\end{center}
+\[ D=\frac{I_R}{I_C}=\frac{U/R_{\mathrm p}}{U\,\omega C}=\frac{1}{\omega R_{\mathrm p}C}. \]
+\lepes{2. Átrendezés és behelyettesítés.} A körfrekvencia $\omega=2\pi\cdot\qty{159,1}{kHz}\approx\qty{e6}{rad/s}$, így $\omega C=10^6\cdot10\cdot10^{-9}\ \unit{S}=\qty{0,01}{S}$, és
+\[ R_{\mathrm p}=\frac{1}{D\,\omega C}=\frac{1}{0{,}05\cdot\qty{0,01}{S}}=\qty{2000}{\ohm}=\qty{2,00}{\kilo\ohm}. \]
+\lepes{3. Ellenőrzés.} A kondenzátor reaktanciája $1/(\omega C)=\qty{100}{\ohm}$. A párhuzamos veszteségi ellenállás ennek $1/D=20$-szorosa. Kis veszteségnél ennek így is kell lennie: az ellenálláson csak kevés áram folyhat, tehát $R_{\mathrm p}$ nagy.
+\csapda{A \qty{12,57}{\kilo\ohm} (c) a helyes érték $2\pi$-szerese: $\omega$ helyett $f$ került a képletbe. A \qty{2,00}{\ohm} (b) három nagyságrendnyi (mértékegység-előtag) hiba, a \qty{12,57}{\ohm} (a) pedig a kettő együtt. A soros helyettesítőkép ellenállása más volna: $D/(\omega C)=\qty{5}{\ohm}$.}
+\end{megoldas}
+\end{feladat}

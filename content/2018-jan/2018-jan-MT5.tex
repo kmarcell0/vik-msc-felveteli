@@ -1,0 +1,22 @@
+% META {"id":"2018-jan-MT5","section":"idofrek","answer":"b","key":"ok"}
+\begin{feladat}{2018-jan}{Méréstechnika 5.}{1}
+Egy $f_x=\qty{880}{Hz}$ névleges frekvenciájú szimmetrikus háromszögjel periódusidejét mérjük állandó kapuidejű átlagperiódusidő-mérővel. A kapuidő $t_m=\qty{0,2}{sec}$, a műszer órajele $f_0=\qty{400}{kHz}$, az órajel hibája $h_0=\qty{50}{\ppm}$. Adja meg a periódusidő-mérés relatív hibáját, a hibakomponensek „worst case” összegzésével!
+\begin{tasks}(4)
+\task $\dfrac{\Delta T_x}{T_x}=\qty{50}{\ppm}$\task $\dfrac{\Delta T_x}{T_x}=\qty{62,5}{\ppm}$\task $\dfrac{\Delta T_x}{T_x}=\qty{0,57}{\percent}$\task $\dfrac{\Delta T_x}{T_x}=\qty{2,2}{\percent}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$N$ & a kapuidő alatt megszámlált órajel-impulzusok száma & $[-]$
+\end{jelolesek}
+\lepes{1. Mit számol a műszer?} Az átlagperiódusidő-mérő kapuját a mérendő jel nyitja és zárja. Az állandó kapuidejű változat a beállított időnek megfelelő számú egész periódust mér, itt $\qty{880}{Hz}\cdot\qty{0,2}{s}=176$ periódust, és közben az \emph{órajel} impulzusait számolja:
+\[ N=f_0\,t_m=\qty{400}{kHz}\cdot\qty{0,2}{s}=80\,000. \]
+\lepes{2. A kvantálási hiba.} A számlálás legfeljebb $\pm1$ impulzust téved:
+\[ \frac{1}{N}=\frac{1}{80\,000}=12{,}5\cdot10^{-6}=\qty{12,5}{\ppm}. \]
+\lepes{3. Az órajel hibája.} Az időt az órajellel mérjük, ezért annak \qty{50}{\ppm}-es hibája változatlanul megjelenik az eredményben.
+
+\lepes{4. Worst case összegzés.} A két hibát abszolút értékben összeadjuk:
+\[ \frac{\Delta T_x}{T_x}=\frac{1}{N}+h_0=\qty{12,5}{\ppm}+\qty{50}{\ppm}=\qty{62,5}{\ppm}. \]
+A jel alakja (háromszög) és frekvenciája nem befolyásolja az eredményt, ha a jel zajmentes.
+\csapda{Az \qty{50}{\ppm} (a) csak az órajel hibája. A \qty{0,57}{\percent} (c) arra a mérésre vonatkozna, amelyben nem az órajelet, hanem a jel periódusait számoljuk a kapuidő alatt: $1/176\approx\qty{0,57}{\percent}$.}
+\end{megoldas}
+\end{feladat}

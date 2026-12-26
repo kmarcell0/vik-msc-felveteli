@@ -1,0 +1,21 @@
+% META {"id":"2019-jan-MT5","section":"idofrek","answer":"c","key":"ok"}
+\begin{feladat}{2019-jan}{Méréstechnika 5.}{1}
+Periodikus jelek frekvenciáját mikrokontrollerrel mérjük, úgy, hogy a jelet AD-átalakítóval digitalizáljuk, majd megszámoljuk, hogy $t_m=\qty{0,1}{sec}$ alatt hány periódus érkezett be, majd a mérési eredmény alapján kiszámoljuk a kérdéses frekvenciát. A processzor órajele $f_0=\qty{5}{MHz}$, az adott időt ilyen felbontással képes mérni. Az órajel hibáját elhanyagoljuk. Egy zajmentes szinuszjel mérésekor legrosszabb esetben $h=\qty{0,5}{\percent}$ hiba terheli a mérést. Adja meg a szinuszos jel frekvenciáját!
+\begin{tasks}(4)
+\task $f_x=\qty{50}{Hz}$\task $f_x=\qty{200}{Hz}$\task $f_x=\qty{2000}{Hz}$\task $f_x=\qty{5000}{Hz}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$N$ & a $t_m$ alatt megszámlált periódusok száma & $[-]$
+\end{jelolesek}
+\lepes{1. Miből ered a hiba?} A \emph{mérendő jel} periódusait számoljuk \qty{0,1}{s}-os időablakban. Az ablak kezdete és vége nem a jelhez igazodik, ezért a darabszám legfeljebb $\pm1$-gyel téved, a relatív hiba tehát $h=1/N$.
+
+Az időablak hosszának felbontása egy órajel-periódus, $1/\qty{5}{MHz}=\qty{0,2}{\micro s}$. Ez a \qty{0,1}{s}-hoz képest \qty{2}{\ppm}, a \qty{0,5}{\percent} mellett elhanyagolható.
+
+\lepes{2. Hány periódust számoltunk?} A hibából visszafelé:
+\[ N=\frac{1}{h}=\frac{1}{0{,}005}=200. \]
+\lepes{3. A frekvencia.} Ez a 200 periódus \qty{0,1}{s} alatt érkezett:
+\[ f_x=\frac{N}{t_m}=\frac{200}{\qty{0,1}{s}}=\qty{2000}{Hz}. \]
+\csapda{A \qty{200}{Hz} (b) a periódusok számát tekinti frekvenciának, pedig ez csak \qty{1}{s}-os mérési időnél volna igaz. Ellenőrzés a többi válaszra: \qty{50}{Hz}-nél 5 periódus érkezne (\qty{20}{\percent} hiba), \qty{200}{Hz}-nél 20 (\qty{5}{\percent}), \qty{5000}{Hz}-nél 500 (\qty{0,2}{\percent}).}
+\end{megoldas}
+\end{feladat}

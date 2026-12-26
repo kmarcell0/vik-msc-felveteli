@@ -1,0 +1,23 @@
+% META {"id":"2015-maj-MT4","section":"idofrek","answer":"b","key":"ok"}
+\begin{feladat}{2015-maj}{Méréstechnika 4.}{1}
+Állandó kapuidejű periódusidő-mérést végzünk. A műszer órajelének hibája $h_0=\qty{20}{\ppm}$, egy adott $t_m$ mérési idő mellett az összes hibakomponens \emph{worst case} összegzésével számított hiba $h=\qty{120}{\ppm}$. A $t_m$ mérési idő (kapuidő) kétszeresére választásával ($t_m'=2\,t_m$) -- zajmentes mérendő jelet feltételezve -- adja meg a periódusidő-mérés \emph{worst case} hibáját!
+\begin{tasks}(4)
+\task $h'=\qty{60}{\ppm}$\task $h'=\qty{70}{\ppm}$\task $h'=\qty{100}{\ppm}$\task $h'=\qty{120}{\ppm}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$f_0$ & az órajel frekvenciája & $[\unit{Hz}]$\\
+$h_{\mathrm q},\ h_{\mathrm q}'$ & a kvantálás okozta relatív hiba $t_m$, illetve $t_m'$ kapuidőnél & $[\unit{\ppm}]$
+\end{jelolesek}
+\lepes{1. A két hibakomponens.} A műszer a kapuidő alatt az órajel impulzusait számolja. Zajmentes jelnél két hibaforrás marad, és ezek másképp függnek a kapuidőtől:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{Kvantálás.} A $t_m$ alatt $f_0t_m$ impulzus érkezik, a számlálás ebből legfeljebb $\pm1$-et téved, ezért $h_{\mathrm q}=1/(f_0t_m)$. Fordítottan arányos a kapuidővel.
+\item \emph{Az órajel hibája.} A mért időben ugyanakkora relatív hibát okoz, mint amekkora az órajelé. Nem függ a kapuidőtől.
+\end{itemize}
+\lepes{2. Szétválasztás.} A worst case összegzés a két hiba összege, ezért az eredeti kapuidőnél
+\[ h_{\mathrm q}=h-h_0=\qty{120}{\ppm}-\qty{20}{\ppm}=\qty{100}{\ppm}. \]
+\lepes{3. Kétszeres kapuidő.} Kétszer annyi impulzust számolunk, így a kvantálási hiba feleződik, az órajelé marad:
+\[ h_{\mathrm q}'=\frac{\qty{100}{\ppm}}{2}=\qty{50}{\ppm},\qquad h'=h_0+h_{\mathrm q}'=\qty{20}{\ppm}+\qty{50}{\ppm}=\qty{70}{\ppm}. \]
+\csapda{A \qty{60}{\ppm} (a) az egész hibát felezi, pedig az órajel hibája nem csökken. A \qty{100}{\ppm} (c) az eredeti kapuidőhöz tartozó kvantálási hiba, a \qty{120}{\ppm} (d) pedig az eredeti összeg.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,25 @@
+% META {"id":"2018-jun-MT5","section":"idofrek","answer":"d","key":"ok"}
+\begin{feladat}{2018-jun}{Méréstechnika 5.}{1}
+Egy $f_x=\qty{800}{Hz}$ névleges frekvenciájú fűrészjel periódusidejét mérjük számlálós átlagperiódusidő-mérővel. A műszer órajele $f_0=\qty{400}{kHz}$, hibája $h_0=\qty{50}{\ppm}$, a jelből $n=100$ periódust mér meg. Adja meg a periódusidő-mérés relatív hibáját a hibakomponensek „worst case” összegzésével!
+\begin{tasks}(4)
+\task \qty{20}{\ppm}\task \qty{30}{\ppm}\task \qty{50}{\ppm}\task \qty{70}{\ppm}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$T_x$ & a jel periódusideje, $1/f_x$ & $[\unit{s}]$\\
+$N$ & a 100 periódus alatt megszámlált órajel-impulzusok száma & $[-]$
+\end{jelolesek}
+\lepes{1. Meddig tart a mérés?} A műszer a jel 100 periódusáig tartja nyitva a kaput:
+\[ n\,T_x=\frac{n}{f_x}=\frac{100}{\qty{800}{Hz}}=\qty{0,125}{s}. \]
+\lepes{2. A számlált impulzusok.} Ezalatt az órajel impulzusait számolja:
+\[ N=f_0\cdot nT_x=\qty{400}{kHz}\cdot\qty{0,125}{s}=50\,000. \]
+\lepes{3. A két hibakomponens.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{Kvantálás.} A jel és az órajel nincs összehangolva, ezért a számlálás legfeljebb $\pm1$ impulzust téved: $1/N=1/50\,000=\qty{20}{\ppm}$.
+\item \emph{Az órajel hibája.} Az időt az órajel periódusaival mérjük, ezért a $h_0=\qty{50}{\ppm}$ változatlanul megjelenik az eredményben.
+\end{itemize}
+\lepes{4. Worst case összegzés.} Feltesszük, hogy a két hiba azonos irányba hat:
+\[ \frac{\Delta T_x}{T_x}=\frac{1}{N}+h_0=\qty{20}{\ppm}+\qty{50}{\ppm}=\qty{70}{\ppm}. \]
+\csapda{A \qty{20}{\ppm} (a) csak a kvantálás, az \qty{50}{\ppm} (c) csak az órajel hibája. A \qty{30}{\ppm} (b) a kettő különbsége: ez az a szerencsés eset, amikor a két hiba egymás ellen hat, nem a legrosszabb.}
+\end{megoldas}
+\end{feladat}

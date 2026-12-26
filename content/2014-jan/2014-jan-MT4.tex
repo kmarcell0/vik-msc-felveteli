@@ -1,0 +1,20 @@
+% META {"id":"2014-jan-MT4","section":"idofrek","answer":"a","key":"ok"}
+\begin{feladat}{2014-jan}{Méréstechnika 4.}{1}
+Egy motor fordulatszámát mérjük, a mérés időtartama alatt a fordulatszám állandónak tekinthető. A motor tengelyére szerelt keréken $n$ db jeladót helyezünk el, a kerék kerületén egyenletesen elosztva. A kerékről tehát fordulatonként $n$ impulzus érkezik. A műszer a $t_m$ mérési idő alatt érkezett impulzusokat számlálja, a mérési időt $f_0$ frekvenciájú órajellel jelöljük ki. Adja meg a fordulatszám kifejezését, ha a mérés során összesen $N$ impulzus érkezett!
+\begin{tasks}(4)
+\task $f_x=\dfrac{N}{n\cdot t_m}$\task $f_x=\dfrac{n}{N\cdot t_m}$\task $f_x=\dfrac{N}{t_m\cdot f_0}$\task $f_x=\dfrac{n}{t_m\cdot f_0}$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$f_x$ & a keresett fordulatszám: a másodpercenkénti fordulatok száma & $[\unit{1/s}]$
+\end{jelolesek}
+\lepes{1. Hány fordulat történt?} Egy fordulat alatt $n$ impulzus érkezik. Ha összesen $N$ impulzust számoltunk, akkor a motor $N/n$ fordulatot tett meg.
+
+\lepes{2. Fordulat osztva idővel.} Ez $t_m$ idő alatt történt, ezért
+\[ f_x=\frac{N/n}{t_m}=\frac{N}{n\cdot t_m}. \]
+\lepes{3. Ellenőrzés számokkal.} Legyen $n=4$ jeladó, $t_m=\qty{2}{s}$ és $N=80$ impulzus. Ez $80/4=20$ fordulat \qty{2}{s} alatt, vagyis $f_x=\qty{10}{1/s}$, és a képlet is $80/(4\cdot\qty{2}{s})=\qty{10}{1/s}$-ot ad.
+
+\lepes{4. Miért nem szerepel $f_0$?} Az órajel csak arra kell, hogy a műszer a $t_m$ időt kimérje. Ha $t_m$ ismert, $f_0$-ra már nincs szükség: a hibaszámításban lehet szerepe, a fordulatszám képletében nincs.
+\csapda{A c) és a d) mértékegysége sem jó: $t_m\cdot f_0$ dimenzió nélküli szám (ennyi órajel-periódus fér a mérési időbe), így az eredmény nem \unit{1/s}-ban adódna. A b) mértékegysége helyes, de fordított arány: több beérkezett impulzushoz kisebb fordulatszámot rendelne.}
+\end{megoldas}
+\end{feladat}

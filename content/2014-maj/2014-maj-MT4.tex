@@ -1,0 +1,25 @@
+% META {"id":"2014-maj-MT4","section":"idofrek","answer":"b","key":"ok"}
+\begin{feladat}{2014-maj}{Méréstechnika 4.}{1}
+Állandó kapuidejű periódusidő-mérést végzünk. A műszer órajelének hibája $h_0=\qty{10}{\ppm}$, egy adott $t_m$ mérési idő (kapuidő) mellett az összes hibakomponens \emph{worst case} összegzésével számított hiba $h=\qty{110}{\ppm}$. A $t_m$ mérési idő minden határon túl történő növelésével (zajmentes mérendő jelet feltételezve) milyen $h_{\min}$ minimális hiba érhető el?
+\begin{tasks}(2)
+\task $h_{\min}=0$\task $h_{\min}=\qty{10}{\ppm}$\task $h_{\min}=\qty{100}{\ppm}$\task $h_{\min}=\qty{110}{\ppm}$ (nem csökken)
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$f_0$ & az órajel frekvenciája & $[\unit{Hz}]$\\
+$N$ & a kapuidő alatt megszámlált órajel-impulzusok száma & $[-]$\\
+$h_{\mathrm q}$ & a kvantálás okozta relatív hiba & $[-]$ vagy $[\unit{\ppm}]$
+\end{jelolesek}
+\lepes{1. A két hibakomponens.} A műszer a $t_m$ kapuidő alatt az órajel impulzusait számolja, összesen $N=f_0t_m$ darabot. Zajmentes jelnél két dolog okoz hibát:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{Kvantálás.} A számlálás legfeljebb $\pm1$ impulzust téved, ezért $h_{\mathrm q}=1/N=1/(f_0t_m)$. Minél tovább mérünk, annál kisebb.
+\item \emph{Az órajel hibája.} Ha az órajel frekvenciája \qty{10}{\ppm}-mel eltér a névlegestől, akkor a vele mért idő is \qty{10}{\ppm}-mel téves, akármilyen hosszú.
+\end{itemize}
+\lepes{2. Most mekkora a kvantálási hiba?} A worst case összegzés a két hiba összege:
+\[ h=h_0+h_{\mathrm q}\quad\Rightarrow\quad h_{\mathrm q}=h-h_0=\qty{110}{\ppm}-\qty{10}{\ppm}=\qty{100}{\ppm}. \]
+\lepes{3. A mérési idő növelése.} Ha $t_m\to\infty$, a kvantálási hiba nullához tart, az órajelé viszont megmarad:
+\[ h_{\min}=\lim_{t_m\to\infty}\left(h_0+\frac{1}{f_0t_m}\right)=h_0=\qty{10}{\ppm}. \]
+Pontosabb méréshez ezen a ponton már pontosabb órajel kell, nem hosszabb mérés.
+\csapda{A 0 (a) az órajel hibájáról feledkezik meg. A \qty{100}{\ppm} (c) a jelenlegi kvantálási hiba, vagyis éppen az a rész, amely eltűnik. A d) akkor volna igaz, ha a teljes \qty{110}{\ppm} az órajeltől származna.}
+\end{megoldas}
+\end{feladat}

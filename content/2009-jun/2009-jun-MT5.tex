@@ -1,0 +1,40 @@
+% META {"id":"2009-jun-MT5","section":"impedancia","answer":"a","key":"ok"}
+\begin{feladat}{2009-jun}{Méréstechnika 5.}{2}
+Egy induktív impedanciát mérünk $f=\qty{159,16}{Hz}$ frekvencián. Az impedancia abszolút értéke $|Z|=\qty{200}{\ohm}$, fázisa $\varphi=\qty{1,5648}{rad}$. Adja meg az impedancia soros \emph{RL}-helyettesítőképének elemeit!
+\begin{tasks}(2)
+\task $R\cong\qty{1,20}{\ohm},\ L\cong\qty{200}{mH}$\task $R\cong\qty{1,20}{\ohm},\ L\cong\qty{200}{H}$
+\task $R\cong\qty{-1,20}{\ohm},\ L\cong\qty{200}{mH}$\task $R\cong\qty{1,20}{\kilo\ohm},\ L\cong\qty{200}{mH}$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\omega$ & körfrekvencia, $2\pi f$ & $[\unit{rad/s}]$\\
+$R,\ L$ & a soros helyettesítőkép ellenállása és induktivitása & $[\unit{\ohm}],\ [\unit{H}]$\\
+$X$ & az impedancia képzetes része (reaktancia) & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{1. A soros helyettesítőkép.} Soros \emph{RL}-kapcsolásnál az impedanciák összeadódnak: $Z=R+\mathrm j\omega L$. Az ellenállás tehát $Z$ valós része, $\omega L$ pedig a képzetes része. Mindkettő a derékszögű háromszögből számolható:
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw (0,.0) to[R,l=$R$] (2.1,0) to[L,l=$L$] (4.2,0);
+\draw (0,0) -- (-.3,0) (4.2,0)--(4.5,0);
+\begin{scope}[xshift=6.6cm,yshift=-.7cm]
+\draw[nyil,szurke] (-.2,0)--(2.6,0) node[right]{Re};\draw[nyil,szurke] (0,-.2)--(0,2.3) node[above]{Im};
+\draw[nyil,line width=1pt] (0,0)--(1.1,1.8) node[midway,above left=-2pt]{$|Z|$};
+\draw[fo,line width=1pt] (0,0)--(1.1,0) node[midway,below]{$R$};
+\draw[jo,line width=1pt] (1.1,0)--(1.1,1.8) node[midway,right]{$X=\omega L$};
+\draw (.45,0) arc (0:58.6:.45);\node at (.62,.38){$\varphi$};
+\end{scope}
+\end{tikzpicture}
+
+(Az ábra nem méretarányos: a megadott $\varphi$ majdnem $90^\circ$.)
+\end{center}
+\lepes{2. Az ellenállás.} A számológépet radiánra kell állítani:
+\[ R=|Z|\cos\varphi=\qty{200}{\ohm}\cdot\cos(\qty{1,5648}{rad})=\qty{200}{\ohm}\cdot0{,}005996\approx\qty{1,20}{\ohm}. \]
+\lepes{3. Az induktivitás.} A körfrekvencia $\omega=2\pi\cdot\qty{159,16}{Hz}\approx\qty{1000}{rad/s}$, ezért
+\begin{align*}
+X&=|Z|\sin\varphi=\qty{200}{\ohm}\cdot0{,}99998\approx\qty{200}{\ohm},\\
+L&=\frac{X}{\omega}=\frac{\qty{200}{\ohm}}{\qty{1000}{rad/s}}=\qty{0,2}{H}=\qty{200}{mH}.
+\end{align*}
+A fázis nagyon közel van $\pi/2=\qty{1,5708}{rad}$-hoz, ez tehát egy kis veszteségű tekercs: az ellenállása sokkal kisebb a reaktanciájánál.
+\csapda{A c) azért nem jó, mert $\varphi<\pi/2$, így $\cos\varphi$ pozitív, és egy passzív tekercs veszteségi ellenállása nem is lehet negatív. A b) és a d) nagyságrendi hiba: \qty{200}{H} reaktanciája \qty{200}{\kilo\ohm} volna, az \qty{1,20}{\kilo\ohm} pedig önmagában nagyobb, mint $|Z|=\qty{200}{\ohm}$.}
+\end{megoldas}
+\end{feladat}

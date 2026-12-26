@@ -1,0 +1,23 @@
+% META {"id":"2017-jan-MT4","section":"idofrek","answer":"d","key":"ok"}
+\begin{feladat}{2017-jan}{Méréstechnika 4.}{1}
+Periodikus jelek frekvenciáját mikrokontrollerrel mérjük, úgy, hogy a jelet AD-átalakítóval digitalizáljuk, majd megszámoljuk, hogy $t_m=\qty{1}{sec}$ alatt hány periódus érkezett be, majd a mérési eredmény alapján kiszámoljuk a kérdéses frekvenciát. A processzor órajele $f_0=\qty{5}{MHz}$, hibája $h_0=\qty{100}{\ppm}$, az adott időt ilyen felbontással képes mérni. Legrosszabb esetben mekkora hibát követünk el egy $f_x\approx\qty{440}{Hz}$ frekvenciájú jel mérésekor?
+\begin{tasks}(4)
+\task $\dfrac{\Delta f_x}{f_x}=\qty{0,2}{\ppm}$\task $\dfrac{\Delta f_x}{f_x}=\qty{100}{\ppm}$\task $\dfrac{\Delta f_x}{f_x}=\qty{0,23}{\percent}$\task $\dfrac{\Delta f_x}{f_x}=\qty{0,24}{\percent}$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$N$ & a $t_m$ alatt megszámlált periódusok száma & $[-]$
+\end{jelolesek}
+\lepes{1. Mit számolunk?} A \emph{mérendő jel} periódusait egy ismert hosszúságú időablakban, így $f_x=N/t_m$. Az \qty{1}{s} alatt
+\[ N=f_x\,t_m=\qty{440}{Hz}\cdot\qty{1}{s}=440 \]
+periódus érkezik. A képletben $N$ és $t_m$ is hibás lehet.
+
+\lepes{2. A számlálás hibája.} Az időablak kezdete és vége nem a jelhez igazodik, ezért $N$ legfeljebb $\pm1$-gyel téved:
+\[ \frac{1}{N}=\frac{1}{440}\approx\qty{0,227}{\percent}. \]
+\lepes{3. Az időablak hibája.} Az \qty{1}{s}-ot az órajel méri ki, ezért az órajel relatív hibája egy az egyben megjelenik az időben: $h_0=\qty{100}{\ppm}=\qty{0,01}{\percent}$. Az időmérés felbontása egy órajel-periódus, \qty{0,2}{\micro s}, ami \qty{1}{s}-hoz képest csak \qty{0,2}{\ppm}, elhanyagolható.
+
+\lepes{4. Legrosszabb eset.} A hibák ilyenkor azonos irányba hatnak, összeadjuk őket:
+\[ \frac{\Delta f_x}{f_x}=\frac{1}{N}+h_0=\qty{0,227}{\percent}+\qty{0,01}{\percent}=\qty{0,237}{\percent}\approx\qty{0,24}{\percent}. \]
+\csapda{A \qty{0,23}{\percent} (c) csak a számlálás hibája, kimarad belőle az órajelé. A \qty{100}{\ppm} (b) fordítva, csak az órajel hibája, a \qty{0,2}{\ppm} (a) pedig csak az időmérés felbontása.}
+\end{megoldas}
+\end{feladat}
