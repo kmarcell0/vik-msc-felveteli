@@ -1,0 +1,25 @@
+% META {"id":"2011-jan-J4","section":"fazor","answer":"b","key":"ok"}
+\begin{feladat}{2011-jan}{Jelek és rendszerek 4.}{2}
+Sorosan kapcsolt ellenállás és tekercs alkotta kétpólus impedanciája \qty{5}{kHz} frekvencián $Z=3\cdot e^{j0{,}62}\,\unit{\kilo\ohm}$. Mekkora az ellenállás és az induktivitás értéke?
+\begin{tasks}(3)
+\task $R=\qty{1,86}{\kilo\ohm}$,\; $L=\qty{0,21}{H}$
+\task $R=\qty{2,44}{\kilo\ohm}$,\; $L=\qty{55,49}{mH}$
+\task $R=\qty{1,86}{\ohm}$,\; $L=\qty{0,21}{mH}$
+\task $R=\qty{2,44}{\ohm}$,\; $L=\qty{55,49}{\micro H}$
+\task $R=\qty{150}{\ohm}$,\; $L=\qty{0,12}{H}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$f,\ \omega$ & frekvencia és körfrekvencia, $\omega=2\pi f$ & $[\unit{Hz}],\ [\unit{rad/s}]$\\
+$X_L$ & a tekercs reaktanciája, $X_L=\omega L$ & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{1. Exponenciális alakból algebrai.} Soros $R$--$L$ tagnál $Z=R+j\omega L$, tehát a valós és a képzetes részre van szükség. A szög \emph{radiánban} van megadva ($0{,}62\ \unit{rad}\approx 35{,}5^\circ$), a számológépet így kell beállítani:
+\begin{align*}
+R&=\qty{3}{\kilo\ohm}\cdot\cos 0{,}62=\qty{2,44}{\kilo\ohm},\\
+X_L&=\qty{3}{\kilo\ohm}\cdot\sin 0{,}62=\qty{1,743}{\kilo\ohm}.
+\end{align*}
+\lepes{2. Az induktivitás.} A feladat frekvenciát ad meg, nem körfrekvenciát, ezért $2\pi$-vel szorzunk:
+\[ L=\frac{X_L}{2\pi f}=\frac{\qty{1743}{\ohm}}{2\pi\cdot\qty{5000}{Hz}}=\frac{\qty{1743}{\ohm}}{\qty{31416}{rad/s}}=\qty{55,49}{mH}. \]
+\csapda{Az a) válasz ellenállása a $3\cdot 0{,}62=1{,}86$ szorzat, a szögből itt nem számoltak koszinuszt. A d) válasz számjegyei jók, de a \unit{\kilo\ohm} előtagja elveszett.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,21 @@
+% META {"id":"2014-jan-J7","section":"fazor","answer":"c","key":"ok"}
+\begin{feladat}{2014-jan}{Jelek és rendszerek 7.}{1}
+Számítsa ki az $i(t)=[4\cos(\omega_0t)+3\cos(2\omega_0t+30^\circ)]\,\unit{A}$ áramú soros $R$--$L$ kétpólus ($R=\qty{10}{\ohm}$, $\omega_0L=\qty{4}{\ohm}$) hatásos teljesítményét!
+\begin{tasks}(5)
+\task \qty{250}{W}\task \qty{80}{W}\task \qty{125}{W}\task \qty{45}{W}\task \qty{490}{W}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$P$ & hatásos teljesítmény & $[\unit{W}]$\\
+$I_{\mathrm{eff}}$ & az áram effektív értéke & $[\unit{A}]$\\
+$I_1,\ I_2$ & az $\omega_0$ és a $2\omega_0$ körfrekvenciájú összetevő csúcsértéke & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. Melyik elem fogyaszt?} Hatásos teljesítményt csak az ellenállás vesz fel. Az ideális tekercs a periódus egyik részében felvett energiát a másikban visszaadja, az átlaga nulla. Ezért $\omega_0L$ értéke itt felesleges adat, és mivel soros a kapcsolás, az ellenállás árama maga az ismert $i(t)$:
+\[ P=I_{\mathrm{eff}}^2R. \]
+\lepes{2. Az áram effektív értéke.} Különböző frekvenciájú összetevőknél a négyzetes átlagok összeadódnak, egy koszinuszé a csúcsérték négyzetének fele. A $30^\circ$-os kezdőfázis nem számít:
+\[ I_{\mathrm{eff}}^2=\frac{I_1^2}{2}+\frac{I_2^2}{2}=\frac{(\qty{4}{A})^2+(\qty{3}{A})^2}{2}=\qty{12,5}{A^2}. \]
+\lepes{3. Teljesítmény.}
+\[ P=\qty{12,5}{A^2}\cdot\qty{10}{\ohm}=\qty{125}{W}. \]
+\csapda{a) kimaradt a 2-vel való osztás. b) és d) csak az első, illetve csak a második összetevő teljesítménye: $\qty{80}{W}+\qty{45}{W}=\qty{125}{W}$. e) a csúcsértékek összegével számol: $(4+3)^2\cdot 10=490$.}
+\end{megoldas}
+\end{feladat}

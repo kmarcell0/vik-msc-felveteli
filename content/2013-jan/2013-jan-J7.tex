@@ -1,0 +1,25 @@
+% META {"id":"2013-jan-J7","section":"fazor","answer":"b","key":"ok"}
+\begin{feladat}{2013-jan}{Jelek és rendszerek 7.}{1}
+Egy $R=\qty{200}{\ohm}$-os ellenállás áramának időfüggvénye: $i(t)=[30+40\cos(\omega t-30^\circ)+10\cos(3\omega t)]\,\unit{mA}$. Számítsa ki az ellenállás hatásos teljesítményét!
+\begin{tasks}(5)
+\task \qty{1,8}{W}\task \qty{0,35}{W}\task \qty{175}{mW}\task \qty{425}{W}\task \qty{900}{\micro W}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$P$ & hatásos teljesítmény & $[\unit{W}]$\\
+$I_{\mathrm{eff}}$ & az áram effektív értéke & $[\unit{A}]$\\
+$I_0$ & az áram egyenáramú összetevője & $[\unit{A}]$\\
+$I_1,\ I_3$ & az $\omega$ és a $3\omega$ körfrekvenciájú összetevő csúcsértéke & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. Az effektív érték négyzete.} Az ellenálláson $P=I_{\mathrm{eff}}^2R$. A különböző frekvenciájú összetevők szorzatának átlaga nulla, ezért a négyzetes átlagok egyszerűen összeadódnak. Egy koszinusz négyzetének átlaga a csúcsérték négyzetének fele, az egyenáramé maga a négyzet:
+\begin{align*}
+I_{\mathrm{eff}}^2&=I_0^2+\frac{I_1^2}{2}+\frac{I_3^2}{2}=(\qty{30}{mA})^2+\frac{(\qty{40}{mA})^2}{2}+\frac{(\qty{10}{mA})^2}{2}\\
+&=(900+800+50)\,\unit{mA^2}=\qty{1750}{mA^2}=\qty{1,75e-3}{A^2}.
+\end{align*}
+A $-30^\circ$ kezdőfázis nem számít.
+
+\lepes{2. Teljesítmény.}
+\[ P=I_{\mathrm{eff}}^2R=\qty{1,75e-3}{A^2}\cdot\qty{200}{\ohm}=\qty{0,35}{W}. \]
+\csapda{A c) válasz ennek a fele: így jár, aki a végén az egészet még egyszer elosztja 2-vel. Ha az egyenáramú tagnál osztanánk 2-vel, \qty{0,26}{W} jönne ki. Az egyenáram effektív értéke önmaga, a felezés csak a koszinuszos tagokra vonatkozik.}
+\end{megoldas}
+\end{feladat}

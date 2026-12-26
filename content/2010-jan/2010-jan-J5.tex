@@ -1,0 +1,19 @@
+% META {"id":"2010-jan-J5","section":"fazor","answer":"a","key":"none"}
+\begin{feladat}{2010-jan}{Jelek és rendszerek 5.}{2}
+Mennyi az $i(t)=20+10\cos(\omega t-20^\circ)-15\cos(3\omega t+45^\circ)\ \unit{mA}$ áram effektív értéke?
+\begin{tasks}(5)
+\task \qty{23,72}{mA}\task \qty{562,5}{mA}\task \qty{26,93}{mA}\task \qty{19,04}{mA}\task \qty{20}{mA}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$I_{\mathrm{eff}}$ & az áram effektív értéke & $[\unit{A}]$\\
+$I_0$ & az egyenáramú összetevő (középérték) & $[\unit{A}]$\\
+$I_k$ & a $k\omega$ körfrekvenciájú összetevő csúcsértéke & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. A definíció.} Az effektív érték a négyzetes középérték: annak az egyenáramnak a nagysága, amely ugyanakkora átlagteljesítményt ad egy ellenálláson. Négyzetre emelésnél a \emph{különböző} frekvenciájú tagok szorzatának átlaga egy periódusra nulla, ezért csak a tagok saját négyzetei maradnak meg. Egy $I_k$ csúcsértékű koszinusz négyzetének átlaga $I_k^2/2$, az egyenáramé $I_0^2$:
+\[ I_{\mathrm{eff}}=\sqrt{I_0^2+\frac{I_1^2}{2}+\frac{I_3^2}{2}}. \]
+\lepes{2. Behelyettesítés.} A kezdőfázisok és a harmadik tag negatív előjele (ami $180^\circ$-os fázistolás) nem számítanak:
+\[ I_{\mathrm{eff}}=\sqrt{(\qty{20}{mA})^2+\frac{(\qty{10}{mA})^2}{2}+\frac{(\qty{15}{mA})^2}{2}}=\sqrt{\qty{562,5}{mA^2}}=\qty{23,72}{mA}. \]
+\csapda{b) a gyökvonás elmaradt. c) a két koszinusznál kimaradt a 2-vel való osztás: $\sqrt{20^2+10^2+15^2}=26{,}93$. d) az egyenáramú tagot is elosztották 2-vel. e) csak az egyenáramú összetevő.}
+\end{megoldas}
+\end{feladat}

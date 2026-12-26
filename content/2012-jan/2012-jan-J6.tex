@@ -1,0 +1,26 @@
+% META {"id":"2012-jan-J6","section":"fazor","answer":"a","key":"ok"}
+\begin{feladat}{2012-jan}{Jelek és rendszerek 6.}{1}
+Egy $R=\qty{100}{\ohm}$-os ellenállás árama $T$ periódusidejű, $25\,\%$ kitöltési tényezőjű, \qty{20}{mA} csúcsértékű négyszögjel (azaz a jel tetszőleges $k$-adik periódusa $i_k(t)=\qty{20}{mA}\cdot[\varepsilon(t-kT)-\varepsilon(t-kT-T/4)]$ alakban írható fel). Adja meg az ellenálláson disszipált hatásos teljesítményt!
+\begin{tasks}(5)
+\task \qty{10}{mW}\task \qty{2,5}{mW}\task \qty{40}{mW}\task \qty{0,2}{W}\task \qty{5,3}{W}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$P$ & hatásos teljesítmény: a pillanatnyi teljesítmény egy periódusra vett átlaga & $[\unit{W}]$\\
+$I_{\mathrm{p}}$ & a négyszögjel csúcsértéke, \qty{20}{mA} & $[\unit{A}]$\\
+$d$ & kitöltési tényező: a periódus mekkora részében folyik áram, itt $\frac14$ & $[-]$
+\end{jelolesek}
+\begin{center}
+\begin{tengely}[xmin=-0.3,xmax=9,ymin=-0.3,ymax=1.5,xt={},yt={},yegyseg=9mm,egyseg=7mm,xcim=$t$,ycim={$i(t)$}]
+\draw[fo,line width=1.2pt] (0,0)--(0,1)--(1,1)--(1,0)--(4,0)--(4,1)--(5,1)--(5,0)--(8,0)--(8,1)--(8.6,1);
+\node[left,felirat] at (0,1){\qty{20}{mA}};
+\node[below,felirat] at (1,0){$T/4$};\node[below,felirat] at (4,0){$T$};\node[below,felirat] at (8,0){$2T$};
+\end{tengely}
+\end{center}
+\lepes{1. Teljesítmény, amíg folyik az áram.} A periódus első negyedében az áram állandó, ezért a pillanatnyi teljesítmény is:
+\[ I_{\mathrm{p}}^2R=(\qty{20}{mA})^2\cdot\qty{100}{\ohm}=\qty{400e-6}{A^2}\cdot\qty{100}{\ohm}=\qty{40}{mW}. \]
+\lepes{2. Átlag a teljes periódusra.} A maradék háromnegyed részben nincs áram, tehát teljesítmény sincs:
+\[ P=\frac1T\int_0^T i^2(t)\,R\,\mathrm{d}t=d\,I_{\mathrm{p}}^2R=\frac14\cdot\qty{40}{mW}=\qty{10}{mW}. \]
+\csapda{b) az áram \emph{átlagával}, $\qty{20}{mA}/4=\qty{5}{mA}$-rel számol: $(\qty{5}{mA})^2\cdot\qty{100}{\ohm}=\qty{2,5}{mW}$. A teljesítményhez a négyzetes átlag kell, nem az átlag négyzete. c) nem veszi figyelembe a kitöltési tényezőt.}
+\end{megoldas}
+\end{feladat}

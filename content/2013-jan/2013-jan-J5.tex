@@ -1,0 +1,28 @@
+% META {"id":"2013-jan-J5","section":"fazor","answer":"a","key":"ok"}
+\begin{feladat}{2013-jan}{Jelek és rendszerek 5.}{1}
+Egy szinuszosan változó feszültségjel időfüggvénye $u(t)=\qty{5}{V}\cdot\cos(\omega t-2{,}6)$, amely kifejezésben a körfrekvencia értéke $\omega=\qty{20}{krad/s}$, az idő pedig milliszekundumban helyettesítendő. Adja meg a feszültségjel \emph{komplex effektív} értékét! (Megjegyzés: a $\cos(\omega t)$ fazorjának szögét tekintjük 0-nak.)
+\begin{tasks}(3)
+\task $(-3{,}0296-j1{,}8226)\,\unit{V}$
+\task $5e^{j(-2{,}6-\pi/2)}\,\unit{V}$
+\task \qty{3,5355}{V}
+\task $(-4{,}2844-j2{,}5775)\,\unit{V}$
+\task $(-2{,}1365+j5{,}0023)\,\unit{V}$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\overline{U}$ & komplex csúcsérték (amplitúdó) & $[\unit{V}]$\\
+$\overline{U}_{\mathrm{eff}}$ & komplex effektív érték & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. A komplex csúcsérték.} Egy $U\cos(\omega t+\varrho)$ jelhez az $\overline{U}=Ue^{j\varrho}$ komplex szám tartozik: a hossza a csúcsérték, a szöge a kezdőfázis. Itt $\overline{U}=5e^{-j2{,}6}\,\unit{V}$. A frekvencia és az idő egysége nem szerepel benne.
+
+\lepes{2. A komplex effektív érték.} Szinuszos jelnél az effektív érték a csúcsérték $\sqrt2$-ed része, a szög ugyanaz marad:
+\[ \overline{U}_{\mathrm{eff}}=\frac{\overline{U}}{\sqrt2}=\frac{5}{\sqrt2}\,e^{-j2{,}6}\,\unit{V}=3{,}5355\,e^{-j2{,}6}\,\unit{V}. \]
+\lepes{3. Algebrai alak.} A szög radiánban van:
+\begin{align*}
+\overline{U}_{\mathrm{eff}}&=\qty{3,5355}{V}\cdot(\cos 2{,}6-j\sin 2{,}6)=\qty{3,5355}{V}\cdot(-0{,}8569-j0{,}5155)\\
+&=(-3{,}0296-j1{,}8226)\,\unit{V}.
+\end{align*}
+Ellenőrzés: a $-2{,}6\,\unit{rad}\approx-149^\circ$ a harmadik síknegyedbe mutat, tehát mindkét résznek negatívnak kell lennie.
+\csapda{A d) a komplex \emph{csúcsérték}, kimaradt a $\sqrt2$. A c) csak az effektív érték nagysága, a fázis hiányzik belőle. A b) a csúcsértéket használja, és a szöget a szinuszhoz méri, pedig a megjegyzés a koszinuszt jelöli ki.}
+\end{megoldas}
+\end{feladat}

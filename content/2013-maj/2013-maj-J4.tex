@@ -1,0 +1,24 @@
+% META {"id":"2013-maj-J4","section":"fazor","answer":"a","key":"ok"}
+\begin{feladat}{2013-maj}{Jelek és rendszerek 4.}{1}
+Egy soros RL-kétpólus feszültségének és áramának időfüggvénye (azonos referenciairányok mellett) $u(t)=100\cos(\omega_0t+30^\circ)\,\unit{V}$, illetve $i(t)=\sqrt2\sin(\omega_0t+75^\circ)\,\unit{mA}$, ahol $\omega_0=\qty{10}{krad/s}$. Mekkora $R$ és $L$ értéke?
+\begin{tasks}(3)
+\task $R=\qty{50}{\kilo\ohm}$,\; $L=\qty{5}{H}$
+\task $R=\qty{50}{\ohm}$,\; $L=\qty{5}{mH}$
+\task $R=\qty{70,7}{\kilo\ohm}$,\; $L=\qty{7,07}{H}$
+\task $R=\qty{500}{\ohm}$,\; $L=\qty{0,5}{H}$
+\task $R=\qty{70,7}{\kilo\ohm}$,\; $L=\qty{70,7}{mH}$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\overline{U},\ \overline{I}$ & a feszültség és az áram komplex amplitúdója & $[\unit{V}],\ [\unit{A}]$\\
+$\overline{Z}$ & a kétpólus impedanciája, $\overline{Z}=R+j\omega_0L$ & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{1. Közös alak.} A két fázis csak akkor hasonlítható össze, ha mindkét jel koszinusz (vagy mindkettő szinusz). Mivel $\sin\alpha=\cos(\alpha-90^\circ)$:
+\[ i(t)=\sqrt2\cos(\omega_0t+75^\circ-90^\circ)\,\unit{mA}=\sqrt2\cos(\omega_0t-15^\circ)\,\unit{mA}. \]
+\lepes{2. Impedancia.} A komplex amplitúdók $\overline{U}=100e^{j30^\circ}\,\unit{V}$ és $\overline{I}=\sqrt2e^{-j15^\circ}\,\unit{mA}$. Osztásnál a szögek kivonódnak, és $\unit{V}/\unit{mA}=\unit{\kilo\ohm}$:
+\[ \overline{Z}=\frac{\overline{U}}{\overline{I}}=\frac{100}{\sqrt2}\,e^{j(30^\circ+15^\circ)}\,\unit{\kilo\ohm}=70{,}7\,e^{j45^\circ}\,\unit{\kilo\ohm}=(50+j50)\,\unit{\kilo\ohm}. \]
+\lepes{3. Az elemek.} Soros kapcsolásnál a valós rész $R$, a képzetes rész $\omega_0L$:
+\[ R=\qty{50}{\kilo\ohm},\qquad L=\frac{\qty{50}{\kilo\ohm}}{\omega_0}=\frac{\qty{50e3}{\ohm}}{\qty{10e3}{rad/s}}=\qty{5}{H}. \]
+\csapda{A c) válasz a \qty{70,7}{\kilo\ohm} \emph{abszolút értéket} írja mindkét rész helyére. A b) válaszban az áram \unit{mA} egysége veszett el. Aki a szinuszt nem írja át, $30^\circ-75^\circ=-45^\circ$-ot kap, ami negatív induktivitást jelentene.}
+\end{megoldas}
+\end{feladat}

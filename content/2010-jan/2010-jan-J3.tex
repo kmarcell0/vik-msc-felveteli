@@ -1,0 +1,21 @@
+% META {"id":"2010-jan-J3","section":"fazor","answer":"c","key":"none"}
+\begin{feladat}{2010-jan}{Jelek és rendszerek 3.}{2}
+Egy \emph{soros} $R$--$L$ tag admittanciája $\omega=\qty{10}{krad/s}$ körfrekvencián $\overline{Y}=(0{,}25-j0{,}25)\,\unit{S}$. Adja meg az $R$ ellenállás és az $L$ induktivitás értékét!
+\begin{tasks}(3)
+\task $R=\qty{4}{\ohm}$,\; $L=\qty{0,4}{mH}$
+\task $R=\qty{0,25}{\ohm}$,\; $L=\qty{-0,025}{mH}$
+\task $R=\qty{2}{\ohm}$,\; $L=\qty{0,2}{mH}$
+\task $R=\qty{2}{\ohm}$,\; $L=\qty{2}{mH}$
+\task $R=\qty{4}{\ohm}$,\; $L=\qty{-0,4}{mH}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\overline{Z}$ & impedancia, az admittancia reciproka: $\overline{Z}=1/\overline{Y}$ & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{1. Admittanciából impedancia.} Soros kapcsolásban az impedanciák adódnak össze, ezért $R$ és $\omega L$ az \emph{impedancia} valós és képzetes része: $\overline{Z}=R+j\omega L$. Az osztást a nevező konjugáltjával való bővítéssel végezzük el:
+\[ \overline{Z}=\frac{1}{(0{,}25-j0{,}25)\,\unit{S}}=\frac{0{,}25+j0{,}25}{0{,}25^2+0{,}25^2}\,\unit{\ohm}=\frac{0{,}25+j0{,}25}{0{,}125}\,\unit{\ohm}=(2+j2)\,\unit{\ohm}. \]
+\lepes{2. Leolvasás.} A valós rész az ellenállás, a képzetes rész a tekercs reaktanciája:
+\[ R=\qty{2}{\ohm},\qquad \omega L=\qty{2}{\ohm}\;\Rightarrow\; L=\frac{\qty{2}{\ohm}}{\qty{10e3}{rad/s}}=\qty{0,2e-3}{H}=\qty{0,2}{mH}. \]
+\csapda{Aki az admittancia két részét külön-külön fordítja meg ($1/0{,}25=4$), az a) vagy az e) választ kapja. Ez a \emph{párhuzamos} $R$--$L$ tagra volna jó: ott az admittanciák adódnak össze, és $R=\qty{4}{\ohm}$, $L=\qty{0,4}{mH}$. A negatív induktivitás eleve kizárható. A d) válaszban csak a nagyságrend rossz.}
+\end{megoldas}
+\end{feladat}

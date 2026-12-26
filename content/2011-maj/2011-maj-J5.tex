@@ -1,0 +1,20 @@
+% META {"id":"2011-maj-J5","section":"fazor","answer":"b","key":"ok"}
+\begin{feladat}{2011-maj}{Jelek és rendszerek 5.}{2}
+Az $R=\qty{2}{\ohm}$ ellenállás árama periodikus: $i_R(t)=[3+2\cdot\cos(314t)]\ \unit{A}$, amelybe az idő szekundum egységben helyettesítendő. Mekkora az ellenállás hatásos teljesítménye?
+\begin{tasks}(5)
+\task \qty{11}{W}\task \qty{22}{W}\task \qty{44}{W}\task \qty{13}{W}\task \qty{26}{W}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$P$ & hatásos teljesítmény (az átlagos hőteljesítmény) & $[\unit{W}]$\\
+$I_{\mathrm{eff}}$ & az áram effektív értéke & $[\unit{A}]$\\
+$I_0,\ I_1$ & az egyenáramú összetevő és a koszinusz csúcsértéke & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. Az effektív érték négyzete.} Az ellenállás pillanatnyi teljesítménye $i_R^2(t)\,R$, ennek átlaga $P=I_{\mathrm{eff}}^2R$. Az egyenáramú tag és a koszinusz szorzatának átlaga nulla, ezért a két összetevő külön számolható. Egy koszinusz négyzetének átlaga a csúcsérték négyzetének a fele:
+\[ I_{\mathrm{eff}}^2=I_0^2+\frac{I_1^2}{2}=(\qty{3}{A})^2+\frac{(\qty{2}{A})^2}{2}=\qty{9}{A^2}+\qty{2}{A^2}=\qty{11}{A^2}. \]
+\lepes{2. Teljesítmény.}
+\[ P=I_{\mathrm{eff}}^2R=\qty{11}{A^2}\cdot\qty{2}{\ohm}=\qty{22}{W}. \]
+A \qty{314}{rad/s} körfrekvencia (\qty{50}{Hz}) nem számít, mert az ellenállás értéke nem függ a frekvenciától.
+\csapda{Az a) válaszból az $R$-rel való szorzás maradt ki. Az e) úgy jön ki, ha a koszinusz csúcsértékét nem osztjuk $\sqrt2$-vel: $(3^2+2^2)\cdot 2=26$.}
+\end{megoldas}
+\end{feladat}

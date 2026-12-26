@@ -1,0 +1,24 @@
+% META {"id":"2013-jan-J6","section":"fazor","answer":"c","key":"ok"}
+\begin{feladat}{2013-jan}{Jelek és rendszerek 6.}{1}
+Egy soros R-L-C kör áramának komplex amplitúdója (fazorja) $\overline{I}=\qty{15}{mA}\cdot e^{j30^\circ}$. Adja meg az $U_L$ tekercsfeszültség komplex amplitúdójának fázisszögét, ha a tekercsen a feszültség referenciairánya megegyezik az áraméval!
+\begin{tasks}(5)
+\task $30^\circ$\task $-60^\circ$\task $120^\circ$\task $0^\circ$\task $90^\circ$
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. A tekercs árama.} Soros körben minden elemen ugyanaz az áram folyik, ezért a tekercs árama is $\overline{I}$, $30^\circ$-os szöggel. $R$ és $C$ értékére nincs szükség.
+
+\lepes{2. A tekercs feszültsége.} A tekercs impedanciája $j\omega L$. A $j$-vel való szorzás $90^\circ$-kal forgat előre, mert $j=e^{j90^\circ}$:
+\[ \overline{U}_L=j\omega L\,\overline{I}=\omega L\cdot\qty{15}{mA}\cdot e^{j(90^\circ+30^\circ)}\;\Rightarrow\;\arg\overline{U}_L=120^\circ. \]
+Ez a jól ismert szabály: a tekercs feszültsége $90^\circ$-kal siet az áramához képest.
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[szurke,-{Stealth}] (-1.6,0)--(1.9,0) node[right]{Re};\draw[szurke,-{Stealth}] (0,-1.5)--(0,1.7) node[above]{Im};
+\draw[jo,line width=1.2pt,-{Stealth}] (0,0)--(30:1.4) node[right]{$\overline{I},\ \overline{U}_R$};
+\draw[fo,line width=1.2pt,-{Stealth}] (0,0)--(120:1.5) node[above left]{$\overline{U}_L$};
+\draw[baj,line width=1.2pt,-{Stealth}] (0,0)--(-60:1.3) node[below right]{$\overline{U}_C$};
+\draw[-{Stealth}] (30:.55) arc(30:120:.55);\node at (75:.8){\footnotesize$90^\circ$};
+\end{tikzpicture}
+\end{center}
+\csapda{A $30^\circ$ (a) az ellenállás feszültségének, a $-60^\circ$ (b) a kondenzátorénak a szöge. A $90^\circ$ (e) az \emph{áramhoz viszonyított} szög, vagyis csak akkor volna jó, ha az áram fázisa $0^\circ$ lenne.}
+\end{megoldas}
+\end{feladat}

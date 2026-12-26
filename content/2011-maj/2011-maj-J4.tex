@@ -1,0 +1,19 @@
+% META {"id":"2011-maj-J4","section":"fazor","answer":"c","key":"ok"}
+\begin{feladat}{2011-maj}{Jelek és rendszerek 4.}{2}
+Egy kétpólus impedanciája adott körfrekvencián $Z=(2+j0{,}5)\ \unit{\kilo\ohm}$. Adja meg a kétpólus szinuszos áramának és feszültségének fáziskülönbségét! (Megjegyzés: a feszültség és az áram referenciairánya azonos.)
+\begin{tasks}(5)
+\task $-166^\circ$\task $104^\circ$\task $14^\circ$\task $194^\circ$\task $90^\circ$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\overline{U},\ \overline{I}$ & a feszültség és az áram komplex amplitúdója & $[\unit{V}],\ [\unit{A}]$\\
+$\varphi$ & a feszültség és az áram fáziskülönbsége & $[{}^\circ]$
+\end{jelolesek}
+\lepes{1. Mit mond az impedancia szöge?} Azonos referenciairányoknál $\overline{U}=Z\,\overline{I}$. Komplex számok szorzásakor a szögek összeadódnak, ezért a feszültség fázisa éppen $Z$ szögével tér el az áramétól:
+\[ \varphi=\arg\overline{U}-\arg\overline{I}=\arg Z. \]
+\lepes{2. A szög kiszámítása.} A valós és a képzetes rész is pozitív, ezért $Z$ az első síknegyedben van:
+\[ \varphi=\arctan\frac{\mathrm{Im}\,Z}{\mathrm{Re}\,Z}=\arctan\frac{\qty{0,5}{\kilo\ohm}}{\qty{2}{\kilo\ohm}}=\arctan 0{,}25\approx 14^\circ. \]
+A képzetes rész pozitív, a kétpólus induktív jellegű: a feszültség $14^\circ$-kal \emph{siet} az áramhoz képest.
+\csapda{Az a) és a d) válasz ($14^\circ\mp180^\circ$) ugyanaz a szög, és ellentétes referenciairányoknál volna helyes, ahol $\overline{U}=-Z\,\overline{I}$. A feladat megjegyzése ezt zárja ki. Pontosan $90^\circ$ (e) csak ideális tekercsnél lenne, a $90^\circ$-nál nagyobb szöghez (b) pedig negatív valós rész kellene.}
+\end{megoldas}
+\end{feladat}
