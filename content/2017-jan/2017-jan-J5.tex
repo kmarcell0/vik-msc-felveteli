@@ -10,7 +10,7 @@ Egy diszkrét idejű rendszer rendszeregyenlete $y[k]+0{,}7y[k-1]+0{,}5y[k-2]=3u
 \task $\dfrac{3+4z^{-1}}{1+0{,}7z^{-1}+0{,}5z^{-2}}$
 \task $\dfrac{3z+4}{z^2+0{,}7z+0{,}5}$
 \end{tasks}
-\resz{2} Határozza meg a rendszer válaszának gerjesztett összetevőjét az $u[k]=4\varepsilon[k]0{,}6^k$ gerjesztésre! (\emph{Sajtóhiba: a felsorolt válaszok a rendszeregyenletben $+4u[k-2]$ helyett $-4u[k-2]$-vel számolnak.})
+\resz{2} Határozza meg a rendszer válaszának gerjesztett összetevőjét az $u[k]=4\varepsilon[k]0{,}6^k$ gerjesztésre! (\emph{Sajtóhiba: a válaszok között csak akkor van helyes, ha ennél a kérdésnél a rendszeregyenletben $+4u[k-2]$ helyett $-4u[k-2]$ áll.})
 \begin{tasks}(3)
 \task $y_g[k]=-6{,}875(0{,}6)^k$
 \task $y_g[k]=8{,}75$
@@ -33,11 +33,11 @@ A törtet $z^2$-tel bővítve eltűnnek a negatív kitevők:
 \lepes{(2) Gerjesztett összetevő.} A gerjesztés $k\ge0$-ra $4\cdot0{,}6^k$ alakú. Lineáris, invariáns rendszer az ilyen jel alakját megtartja, csak megszorozza $H(z)$ értékével a $z=0{,}6$ helyen. (Ez szabad, mert $0{,}6$ nem pólus.) A nevező mindkét változatban
 \[ 0{,}6^2+0{,}7\cdot0{,}6+0{,}5=0{,}36+0{,}42+0{,}5=1{,}28. \]
 A nyomtatott egyenlettel:
-\[ H(0{,}6)=\frac{3\cdot0{,}6+4}{1{,}28}=\frac{5{,}8}{1{,}28}\approx4{,}531,\qquad y_g[k]=4\,H(0{,}6)\,0{,}6^k=18{,}125\cdot(0{,}6)^k. \]
+\[ H(0{,}6)=\frac{3\cdot0{,}6+4}{1{,}28}=\frac{5{,}8}{1{,}28}=4{,}53125,\qquad y_g[k]=4\,H(0{,}6)\,0{,}6^k=18{,}125\cdot(0{,}6)^k. \]
 Ez nincs a válaszok között. A $-4u[k-2]$-vel javított egyenlettel:
-\[ H(0{,}6)=\frac{3\cdot0{,}6-4}{1{,}28}=\frac{-2{,}2}{1{,}28}\approx-1{,}719,\qquad y_g[k]=-6{,}875\cdot(0{,}6)^k. \]
+\[ H(0{,}6)=\frac{3\cdot0{,}6-4}{1{,}28}=\frac{-2{,}2}{1{,}28}=-1{,}71875,\qquad y_g[k]=-6{,}875\cdot(0{,}6)^k. \]
 Ez az a) válasz.
-\csapda{A b) és a d) azért nem jöhet szóba, mert állandó: a gerjesztett válasznak a gerjesztéssel együtt $0{,}6^k$ szerint kell csökkennie. Az e) egy ütemmel el van tolva, értéke $1/0{,}6$-szer nagyobb az a)-nál.}
+\csapda{A b) és a d) azért nem jöhet szóba, mert állandó: a gerjesztett válasznak a gerjesztéssel együtt $0{,}6^k$ szerint kell csökkennie. Az e) az a) egy ütemmel eltolva: minden értéke az a) megfelelő értékének $1/0{,}6$-szerese.}
 \kulcshiba{A megoldókulcs a 2. kérdésnél a)-t jelöl. A nyomtatott egyenlettel ez nem jön ki, csak $-4u[k-2]$-vel, a VIK Wiki hibalistája is ezt írja. A javítás viszont az 1. kérdéssel nem fér össze: ott a kulcs is a $+4$-gyel számolt e) válasz. A vizsgán e) és a) volt a várt megoldás.}
 \end{megoldas}
 \end{feladat}
