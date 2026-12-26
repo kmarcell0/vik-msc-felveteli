@@ -1,0 +1,44 @@
+% META {"id":"2017-jan-J10","section":"laplace","answer":"1. c, 2. b","key":"ok"}
+\begin{feladat}{2017-jan}{Jelek és rendszerek 10.}{2}
+Egy folytonos idejű, másodrendű, mindentáteresztő rendszer átviteli tényezője 0 frekvencián 5, az egyik pólusa $p_1=(-2+3j)\,\unit{ms^{-1}}$.
+
+\resz{1} Adja meg a rendszer átviteli függvényét!
+\begin{tasks}(5)
+\task $\dfrac{5s^2+20s+65}{s^2-4s+13}$
+\task Nem létezik
+\task $\dfrac{5s^2-20s+65}{s^2+4s+13}$
+\task $\dfrac{5s^2+20s+65}{s^2+4s+13}$
+\task $\dfrac{5s^2-20s-65}{s^2+4s+13}$
+\end{tasks}
+\resz{2} Amennyiben létezik, adja meg a fáziskarakterisztika értékét $\omega=\qty{6}{krad/s}$ körfrekvencián!
+\begin{tasks}(3)
+\task Nem lehet megadni
+\task $92{,}44^\circ$
+\task $-92{,}44^\circ$
+\task $5^\circ$
+\task $-52{,}19^\circ$
+\end{tasks}
+\begin{megoldas}{1. c), 2. b)}
+\begin{jelolesek}
+$H(s)$ & átviteli függvény, $H(j\omega)$ az átviteli karakterisztika & \\
+$p_2,\ z_{1,2}$ & a másik pólus, illetve a zérusok & $[\unit{1/ms}]$\\
+$K$ & konstans szorzótényező & \\
+$\varphi(\omega)$ & fáziskarakterisztika: $H(j\omega)$ szöge & $[{}^\circ]$
+\end{jelolesek}
+\lepes{(1) Pólusok.} A valós együtthatós rendszer komplex pólusai konjugált párban állnak, ezért $p_2=-2-3j$. A nevező:
+\[ (s-p_1)(s-p_2)=(s+2)^2+3^2=s^2+4s+13. \]
+\lepes{Zérusok.} A mindentáteresztő rendszer $|H(j\omega)|$ értéke állandó. Ehhez a zérusoknak a pólusok képzetes tengelyre vett tükörképeinek kell lenniük: $z_{1,2}=2\pm3j$. A számláló ezért $K\left[(s-2)^2+3^2\right]=K(s^2-4s+13)$.
+
+\lepes{Konstans.} A 0 frekvenciához $s=0$ tartozik: $H(0)=K\cdot\dfrac{13}{13}=5$, tehát $K=5$, és
+\[ H(s)=5\cdot\frac{s^2-4s+13}{s^2+4s+13}=\frac{5s^2-20s+65}{s^2+4s+13}. \]
+Ez a \textbf{c)} válasz.
+\csapda{A d) számlálója a nevező ötszöröse, ezért minden kiesne, és $H(s)=5$ maradna, nem másodrendű rendszer. Az a)-ban a pólusok és a zérusok fel vannak cserélve, pólusai $2\pm3j$. Az e)-ben $H(0)=-5$ lenne.}
+
+\resz{2} A pólus $\unit{ms^{-1}}$-ban adott, ezért $s$ és $\omega$ egysége is $\unit{1/ms}$, azaz \unit{krad/s}. Így $\omega=6$-ot kell behelyettesíteni, és $(j6)^2=-36$:
+\[ H(j6)=5\cdot\frac{13-36-j24}{13-36+j24}=5\cdot\frac{-23-j24}{-23+j24}. \]
+A hányados szöge a számláló és a nevező szögének különbsége. Mindkét valós rész negatív, ezért a szögek a 2. és a 3. síknegyedben vannak. A nevező szöge $180^\circ-\arctan\dfrac{24}{23}=180^\circ-46{,}22^\circ=133{,}78^\circ$, a számlálóé (a konjugáltjáé) $-133{,}78^\circ$:
+\[ \varphi=-133{,}78^\circ-133{,}78^\circ=-267{,}56^\circ. \]
+A szög $360^\circ$-kal eltolható, a szokásos $\pm180^\circ$ közötti tartományban $\varphi=-267{,}56^\circ+360^\circ=92{,}44^\circ$. Ez a \textbf{b)} válasz.
+\csapda{A $-92{,}44^\circ$ (c) akkor jön ki, ha a valós részek negatív előjelét figyelmen kívül hagyjuk: $-2\cdot46{,}22^\circ$. A $-52{,}19^\circ$ (e) a $(j6)^2=+36$ előjelhiba eredménye: $-2\arctan\dfrac{24}{13+36}=-52{,}19^\circ$.}
+\end{megoldas}
+\end{feladat}

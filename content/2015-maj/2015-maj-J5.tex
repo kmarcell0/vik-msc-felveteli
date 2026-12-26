@@ -1,0 +1,42 @@
+% META {"id":"2015-maj-J5","section":"laplace","answer":"(i) c, (ii) a","key":"ok"}
+\begin{feladat}{2015-maj}{Jelek és rendszerek 5. (i)--(ii)}{2}
+Egy folytonos idejű rendszer átviteli függvénye $H(s)=\dfrac{9\cdot s^2}{s^2+0{,}6s+0{,}05}$.
+
+\resz{i} Adja meg a rendszer ugrásválaszának kezdeti értékét!
+\begin{tasks}(5)
+\task 0\task $-3$\task 9\task 0,05\task 1
+\end{tasks}
+\resz{ii} Adja meg a rendszer impulzusválaszát!
+\begin{tasks}(2)
+\task $9\delta(t)+\varepsilon(t)\left[0{,}225e^{-0{,}1t}-5{,}625e^{-0{,}5t}\right]$
+\task $\varepsilon(t)\left[0{,}225e^{-0{,}1t}-5{,}625e^{-0{,}5t}\right]$
+\task $9\delta(t)+\varepsilon(t)\left[0{,}225e^{0{,}1t}-5{,}625e^{0{,}5t}\right]$
+\task $\frac13\delta(t)+\varepsilon(t)\left[0{,}008e^{0{,}1t}-0{,}002e^{0{,}5t}\right]$
+\end{tasks}
+\begin{megoldas}{(i) c), (ii) a)}
+\begin{jelolesek}
+$g(t),\ G(s)$ & ugrásválasz és a Laplace-transzformáltja & \\
+$h(t)$ & impulzusválasz, a $H(s)$ inverz Laplace-transzformáltja & \\
+$A,\ B$ & a részlettörtek együtthatói &
+\end{jelolesek}
+\lepes{(i) Kezdetiérték-tétel.} Az egységugrás transzformáltja $1/s$, ezért $G(s)=H(s)/s$. A kezdeti értéket a transzformált nagy $s$-ekre mutatott viselkedése adja meg:
+\[ g(+0)=\lim_{s\to\infty}s\,G(s)=\lim_{s\to\infty}H(s)=\lim_{s\to\infty}\frac{9s^2}{s^2+0{,}6s+0{,}05}=9. \]
+Nagy $s$-nél a számlálóban és a nevezőben is csak az $s^2$-es tag számít. Ez a \textbf{c)} válasz.
+\csapda{A 0 (a) az ugrásválasz \emph{végértéke}: $\lim_{s\to0}H(s)=0/0{,}05=0$. A kezdeti értékhez $s\to\infty$, a végértékhez $s\to0$ tartozik.}
+
+\lepes{(ii) 1. A konstans leválasztása.} A számláló fokszáma egyenlő a nevezőével, ezért a részlettörtekre bontás előtt osztani kell. A 9 leválasztása után:
+\[ H(s)=9+\frac{9s^2-9(s^2+0{,}6s+0{,}05)}{s^2+0{,}6s+0{,}05}=9-\frac{5{,}4s+0{,}45}{s^2+0{,}6s+0{,}05}. \]
+\lepes{2. Pólusok.} A nevező gyökei:
+\[ s_{1,2}=\frac{-0{,}6\pm\sqrt{0{,}36-0{,}2}}{2}=\frac{-0{,}6\pm0{,}4}{2}\;\Rightarrow\; s_1=-0{,}1,\quad s_2=-0{,}5. \]
+\lepes{3. Részlettörtek.} Letakarással: a kérdéses gyöktényezőt elhagyjuk, és a gyököt behelyettesítjük.
+\begin{align*}
+-\frac{5{,}4s+0{,}45}{(s+0{,}1)(s+0{,}5)}&=\frac{A}{s+0{,}1}+\frac{B}{s+0{,}5},\\
+A&=-\frac{5{,}4\cdot(-0{,}1)+0{,}45}{-0{,}1+0{,}5}=\frac{0{,}09}{0{,}4}=0{,}225,\\
+B&=-\frac{5{,}4\cdot(-0{,}5)+0{,}45}{-0{,}5+0{,}1}=\frac{2{,}25}{-0{,}4}=-5{,}625.
+\end{align*}
+\lepes{4. Vissza időtartományba.} Állandóból Dirac-impulzus lesz, $\dfrac{1}{s+a}$-ból $\varepsilon(t)e^{-at}$:
+\[ h(t)=9\delta(t)+\varepsilon(t)\left[0{,}225e^{-0{,}1t}-5{,}625e^{-0{,}5t}\right]. \]
+Ez az \textbf{a)} válasz. Összhangban van az (i) eredménnyel: az impulzusválasz $9\delta(t)$ tagja okozza az ugrásválasz 9 nagyságú kezdeti ugrását.
+\csapda{A b)-ből kimaradt a leválasztott 9-hez tartozó $9\delta(t)$. A c)-ben a kitevők előjele rossz: a $-0{,}1$ és a $-0{,}5$ pólushoz lecsengő tag tartozik, nem növekvő.}
+\end{megoldas}
+\end{feladat}

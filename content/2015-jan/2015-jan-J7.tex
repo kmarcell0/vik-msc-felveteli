@@ -1,0 +1,38 @@
+% META {"id":"2015-jan-J7","section":"laplace","answer":"(i) a, (ii) d","key":"ok"}
+\begin{feladat}{2015-jan}{Jelek és rendszerek 7. (i)--(ii)}{2}
+Egy lineáris, invariáns folytonos idejű rendszer válasza az $u(t)=\varepsilon(t-2)$ gerjesztésre $y(t)=\varepsilon({t-2})\left[5+3e^{-2(t-2)}\right]$.
+
+{\sloppy\resz{i} Adja meg a rendszer ugrásválaszának (az $u(t)=\varepsilon(t)$ gerjesztésre adott válasznak) a Laplace-transzformáltját!\par}
+\begin{tasks}(5)
+\task $\dfrac{8s+10}{s^2+2s}$
+\task $\dfrac{s+3}{s-5}$
+\task $\dfrac{3s-2}{s^2-5s}$
+\task $\dfrac{3s+2}{s^2-5s}$
+\task $\dfrac{3s+2}{s-5}$
+\end{tasks}
+\resz{ii} Adja meg a rendszer átviteli függvényét!
+\begin{tasks}(4)
+\task $\dfrac{3s-2}{s-5}$
+\task $\dfrac{s^2+3s}{s-5}$
+\task $\dfrac{3s^2+2s}{s-5}$
+\task $\dfrac{8s+10}{s+2}$
+\task! Nem létezik, mert nem kauzális a rendszer.
+\end{tasks}
+\begin{megoldas}{(i) a), (ii) d)}
+\begin{jelolesek}
+$g(t),\ G(s)$ & ugrásválasz és a Laplace-transzformáltja & \\
+$H(s)$ & átviteli függvény: a válasz és a gerjesztés Laplace-transzformáltjának hányadosa & \\
+$U(s)$ & a gerjesztés Laplace-transzformáltja &
+\end{jelolesek}
+\lepes{(i) Először az időfüggvény.} Az invariancia azt jelenti, hogy ha a gerjesztést eltoljuk az időben, a válasz ugyanannyival tolódik, de az alakja nem változik. Az $\varepsilon(t-2)$ az egységugrás 2-vel késleltetve, ezért a megadott $y(t)$ az ugrásválasz 2-vel késleltetve. Visszatoljuk, vagyis $t-2$ helyére mindenhol $t$-t írunk:
+\[ g(t)=\varepsilon(t)\left[5+3e^{-2t}\right]. \]
+Tagonként transzformálunk. A szabály $\varepsilon(t)e^{-at}\to\dfrac{1}{s+a}$, az állandónál $a=0$:
+\[ G(s)=\frac{5}{s}+\frac{3}{s+2}=\frac{5(s+2)+3s}{s(s+2)}=\frac{8s+10}{s^2+2s}. \]
+Ez az \textbf{a)} válasz.
+
+\lepes{(ii) Az átviteli függvény.} Az ugrásválasznál a gerjesztés $\varepsilon(t)$, ennek transzformáltja $U(s)=1/s$. Osztani $1/s$-sel annyi, mint szorozni $s$-sel:
+\[ H(s)=\frac{G(s)}{U(s)}=s\,G(s)=s\cdot\frac{8s+10}{s(s+2)}=\frac{8s+10}{s+2}. \]
+Ez a \textbf{d)} válasz. Ellenőrzés: $H(0)=10/2=5$, ez az ugrásválasz végértéke, $s\to\infty$-re pedig $H\to8=5+3$, ez az ugrásválasz kezdeti értéke.
+\csapda{A többi törtben $s=5$ pólus van. Ahhoz $e^{5t}$, vagyis növekvő tag tartozna, a válaszban viszont csak állandó és $e^{-2t}$ jellegű tag szerepel. Az állandó az $s=0$, az $e^{-2t}$ az $s=-2$ pólushoz tartozik. A nemkauzalitás (az (ii) kérdés e) válasza) sem igaz: a válasz a gerjesztéssel együtt, $t=2$-ben indul, nem előbb.}
+\end{megoldas}
+\end{feladat}

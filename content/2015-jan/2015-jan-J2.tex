@@ -1,0 +1,27 @@
+% META {"id":"2015-jan-J2","section":"laplace","answer":"b","key":"ok"}
+\begin{feladat}{2015-jan}{Jelek és rendszerek 2.}{1}
+Egy folytonos idejű, másodrendű, \emph{mindentáteresztő} rendszer átviteli függvényének két pólusa konjugált komplex párt alkot: $p_{1,2}=-4\pm j3$. Adja meg a zérusok értékét!
+\begin{tasks}(5)
+\task 3 és 4
+\task $4\mp j3$
+\task $-4\pm j3$
+\task 5 (kétszeres)
+\task $-3$ és $-4$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$H(s)$ & a rendszer átviteli függvénye & \\
+$z_{1,2}$ & az átviteli függvény zérusai (ahol $H(s)=0$) &
+\end{jelolesek}
+\lepes{1. Mit jelent a mindentáteresztő?} Az ilyen rendszer minden frekvenciát azonos mértékben erősít: $|H(j\omega)|$ állandó, csak a fázis függ a frekvenciától.
+
+\lepes{2. Hogyan lehet az erősítés állandó?} $|H(j\omega)|$ egy konstanstól eltekintve a $j\omega$ pont zérusoktól és pólusoktól mért távolságainak hányadosa. Ez akkor nem függ $\omega$-tól, ha minden pólushoz tartozik egy zérus, amely a képzetes tengely minden pontjától ugyanolyan messze van. Ezt adja a tükrözés a képzetes tengelyre: a valós rész előjelet vált, a képzetes rész marad.
+\begin{center}
+\polzer[egyseg=5mm,xmin=-5.5,xmax=5.8,ymin=-4,ymax=4.4,xt={-4,4},yt={-3,3},rajz={\draw[densely dashed,jo] (-3.7,3)--(3.7,3) (-3.7,-3)--(3.7,-3);\draw[nyil,fo] (-3.9,2.9)--(0,1.2);\draw[nyil,fo] (3.85,2.85)--(0,1.2);}]{-4/3,-4/-3}{4/3,4/-3}
+\end{center}
+\lepes{3. A zérusok.} A $-4+j3$ tükörképe $4+j3$, a $-4-j3$ tükörképe $4-j3$:
+\[ z_{1,2}=4\mp j3. \]
+Ellenőrzés: $H(s)=K\,\dfrac{s^2-8s+25}{s^2+8s+25}$, ahol $K$ állandó. $s=j\omega$-nál a számláló $(25-\omega^2)-j8\omega$, a nevező $(25-\omega^2)+j8\omega$. Ezek egymás konjugáltjai, tehát egyenlő nagyok.
+\csapda{A c) válasz zérusai egybeesnek a pólusokkal, így minden kiesne, és $H(s)$ egyetlen állandó lenne, nem másodrendű rendszer. Az 5 (d) a pólusok abszolút értéke: $\sqrt{4^2+3^2}=5$. Az a) és az e) a valós és a képzetes részt két külön valós zérusnak veszi.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,18 @@
+% META {"id":"2018-jan-J2","section":"laplace","answer":"d","key":"ok"}
+\begin{feladat}{2018-jan}{Jelek és rendszerek 2.}{1}
+Egy folytonos idejű rendszer átviteli függvénye $H(s)=\dfrac{3s^2+4s+5}{s^2+6s+8}$. Határozza meg a rendszer ugrásválaszának állandósult értékét!
+\begin{tasks}(5)
+\task 3\task 0,66\task 0,375\task 0,625\task 5
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$g(t),\ G(s)$ & ugrásválasz és a Laplace-transzformáltja &
+\end{jelolesek}
+\lepes{1. Létezik-e állandósult érték?} A nevező $s^2+6s+8=(s+2)(s+4)$, a pólusok $-2$ és $-4$. Mindkettő negatív valós részű, ezért a hozzájuk tartozó $e^{-2t}$ és $e^{-4t}$ tag lecseng, és az ugrásválasz egy állandó értékhez tart. Ezt a feltételt a végértéktétel előtt mindig ellenőrizni kell.
+
+\lepes{2. Végértéktétel.} Az egységugrás transzformáltja $1/s$, ezért $G(s)=H(s)/s$, és
+\[ \lim_{t\to\infty}g(t)=\lim_{s\to0}s\,G(s)=H(0)=\frac{5}{8}=0{,}625. \]
+Szemléletesen: az egységugrás elég idő után egy 1 értékű állandó jel, az állandó jel frekvenciája 0, az átvitele pedig $H(0)$.
+\csapda{A 3 (a) az ugrásválasz \emph{kezdeti} értéke, $\lim_{s\to\infty}H(s)=3/1$. A 0,375 (c) a $3/8$: az $s^2$ együtthatóját osztja a nevező konstans tagjával. Az 5 (e) csak a számláló értéke $s=0$-nál, hiányzik a 8-cal osztás.}
+\end{megoldas}
+\end{feladat}

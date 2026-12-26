@@ -1,0 +1,47 @@
+% META {"id":"2018-jan-J10","section":"laplace","answer":"1. a, 2. egyik sem (a c áll legközelebb, előjelhibás)","key":"wrong"}
+\begin{feladat}{2018-jan}{Jelek és rendszerek 10.}{2}
+\resz{1} Egy folytonos idejű rendszer $H(s)$ átviteli függvénye egy mindentáteresztő és egy minimálfázisú rendszer átviteli függvényének szorzata. Az alábbiak közül melyik lehet a minimálfázisú rendszer átviteli függvénye, ha $H(s)=\dfrac{3s^2-6s-45}{s^2+6s+8}$\,?
+\begin{tasks}(3)
+\task $H_{\mathrm{MF}}(s)=\dfrac{s^2+8s+15}{s^2+6s+8}$
+\task $H_{\mathrm{MF}}(s)=\dfrac{s-5}{s+5}$
+\task $H_{\mathrm{MF}}(s)=\dfrac{s+3}{s-3}$
+\task $H_{\mathrm{MF}}(s)=\dfrac{s+3}{s^2+6s+8}$
+\task Egyik sem
+\end{tasks}
+\resz{2} Adja meg az eredeti rendszer ugrásválaszának időfüggvényét!
+\begin{tasks}(2)
+\task $\varepsilon(t)\left(-5{,}625+5{,}25e^{-3t}-3{,}375e^{5t}\right)$
+\task $\varepsilon(t)\left(-5{,}25+3{,}375e^{-4t}-5{,}625e^{-2t}\right)$
+\task $\varepsilon(t)\left(-5{,}625+3{,}375e^{-4t}-5{,}25e^{-2t}\right)$
+\task $\varepsilon(t)\left(5{,}25-5{,}625e^{-4t}-3{,}375e^{-2t}\right)$
+\task $\varepsilon(t)\left(-5{,}25+5{,}625e^{-4t}-3{,}375e^{-2t}\right)$
+\end{tasks}
+\begin{megoldas}{1. a), 2. egyik sem pontos, a c) előjelhibás}
+\begin{jelolesek}
+$H_{\mathrm{MT}}(s),\ H_{\mathrm{MF}}(s)$ & a mindentáteresztő, ill. a minimálfázisú tényező & \\
+$g(t),\ G(s)$ & ugrásválasz és a Laplace-transzformáltja & \\
+$A,\ B,\ C$ & a részlettörtek együtthatói &
+\end{jelolesek}
+\lepes{(1) Zérusok és pólusok.} Szorzattá alakítva
+\[ H(s)=\frac{3(s^2-2s-15)}{s^2+6s+8}=\frac{3(s-5)(s+3)}{(s+2)(s+4)}. \]
+A minimálfázisú rendszernek nincs sem pólusa, sem zérusa a jobb félsíkon. Itt a pólusok ($-2$, $-4$) rendben vannak, a $-3$ zérus is, az $5$ zérus viszont nem.
+
+\lepes{A hibás zérus átcsoportosítása.} Bővítünk $(s+5)$-tel. Az $(s-5)/(s+5)$ mindentáteresztő, mert a zérusa a pólusának tükörképe a képzetes tengelyre, ezért $|j\omega-5|=|j\omega+5|$ minden $\omega$-ra:
+\[ H(s)=\underbrace{3\,\frac{s-5}{s+5}}_{H_{\mathrm{MT}}(s)}\cdot\underbrace{\frac{(s+3)(s+5)}{(s+2)(s+4)}}_{H_{\mathrm{MF}}(s)},\qquad H_{\mathrm{MF}}(s)=\frac{s^2+8s+15}{s^2+6s+8}. \]
+Ez az \textbf{a)} válasz. A 3-as szorzó bármelyik tényezőhöz tartozhat, ezért kérdezi a feladat azt, hogy melyik \emph{lehet}.
+\csapda{A b) zérusa ($5$) és a c) pólusa ($3$) a jobb félsíkon van, ezek nem minimálfázisúak. A d) minimálfázisú, de mellette a másik tényező $3(s-5)$ lenne, ez pedig nem mindentáteresztő: az abszolút értéke nő a frekvenciával.}
+
+\lepes{(2) Részlettörtek.} Az ugrásválasz transzformáltja $G(s)=H(s)/s$. Letakarással:
+\begin{align*}
+G(s)&=\frac{3s^2-6s-45}{s(s+2)(s+4)}=\frac{A}{s}+\frac{B}{s+4}+\frac{C}{s+2},\\
+A&=\frac{-45}{2\cdot4}=-5{,}625,\\
+B&=\frac{3\cdot16+6\cdot4-45}{(-4)(-4+2)}=\frac{27}{8}=3{,}375,\\
+C&=\frac{3\cdot4+6\cdot2-45}{(-2)(-2+4)}=\frac{-21}{-4}=+5{,}25.
+\end{align*}
+\lepes{Időfüggvény.} Tagonként visszatranszformálva:
+\[ g(t)=\varepsilon(t)\left(-5{,}625+3{,}375e^{-4t}+5{,}25e^{-2t}\right). \]
+Ellenőrzés a kezdeti értékkel: $g(+0)=\lim_{s\to\infty}H(s)=3$, és valóban $-5{,}625+3{,}375+5{,}25=3$.
+\csapda{Az együtthatók és a kitevők egyetlen válaszban, a c)-ben állnak a helyükön, de ott az utolsó tag előjele negatív. Az a) kitevői a zérusokból ($-3$, $5$) valók, pedig az exponenciális tagokat a pólusok adják. A b) és az e) végértéke $-5{,}25$, a d)-é $5{,}25$ lenne, pedig a helyes érték $H(0)=-45/8=-5{,}625$.}
+\kulcshiba{A megoldókulcs c)-t jelöl, de a nyomtatott c) válaszban $-5{,}25e^{-2t}$ áll a helyes $+5{,}25e^{-2t}$ helyett. Azzal $g(+0)=-7{,}5$ lenne a helyes 3 helyett. A feladat szándéka szerint a c) a jó válasz, a vizsgán ezt kellett megjelölni.}
+\end{megoldas}
+\end{feladat}
