@@ -1,0 +1,25 @@
+% META {"id":"2020-jan-J5","section":"ztranszf","answer":"b","key":"ok"}
+\begin{feladat}{2020-jan}{Jelek és rendszerek 5.}{1}
+Egy diszkrét idejű rendszer állapotváltozós leírása:\quad $x[k+1]=-1{,}5x[k]+u[k]$,\qquad $y[k]=0{,}4x[k]$.\\ Adja meg a rendszer átviteli függvényét!
+\begin{tasks}(3)
+\task $H(z)=\dfrac{0{,}4}{1+1{,}5z^{-1}}$
+\task $H(z)=\dfrac{0{,}4z^{-1}}{1+1{,}5z^{-1}}$
+\task $H(z)=\dfrac{1{,}5}{z+2}$
+\task $H(z)=\dfrac{2z-1{,}5}{z+0{,}4}$
+\task Nem létezik, mert a rendszer nem GV-stabilis
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$X(z),\ U(z),\ Y(z)$ & az állapotváltozó, a gerjesztés és a válasz z-transzformáltja &
+\end{jelolesek}
+\lepes{1. Áttérés a z-tartományba.} Az átviteli függvényt energiamentes kezdeti állapotból ($x[0]=0$) számoljuk. Ekkor az $x[k+1]$ siettetett jel transzformáltja $zX(z)$, így a két egyenlet
+\[ zX(z)=-1{,}5X(z)+U(z),\qquad Y(z)=0{,}4X(z). \]
+\lepes{2. Az állapotváltozó kifejezése.} Az első egyenletből $(z+1{,}5)X(z)=U(z)$, vagyis $X(z)=\dfrac{U(z)}{z+1{,}5}$. A másodikba írva:
+\[ H(z)=\frac{Y(z)}{U(z)}=\frac{0{,}4}{z+1{,}5}. \]
+\lepes{3. A válaszok alakja.} Az opciókban $z^{-1}$ hatványai állnak, ezért a számlálót és a nevezőt $z^{-1}$-gyel szorozzuk:
+\[ H(z)=\frac{0{,}4z^{-1}}{1+1{,}5z^{-1}}. \]
+Próba: a $\delta[k]$ gerjesztésre $x[1]=1$, ezért $h[0]=0$ és $h[1]=0{,}4$. A számlálóban valóban van egy ütem késleltetés.
+
+\csapda{Az a) számlálójából hiányzik a $z^{-1}$. Annak $h[0]=0{,}4$ lenne, holott a kimeneti egyenletben nincs közvetlen $u[k]$ tag. Az e) indoklásának első fele igaz: a pólus $-1{,}5$, tehát a rendszer nem GV-stabilis. Emiatt azonban csak az átviteli \emph{karakterisztika} nem létezik. Az átviteli \emph{függvény} nem stabilis rendszerre is megadható, elég nagy $|z|$-re ($|z|>1{,}5$) a transzformáció összege konvergens.}
+\end{megoldas}
+\end{feladat}

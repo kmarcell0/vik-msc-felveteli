@@ -1,0 +1,24 @@
+% META {"id":"2013-maj-J14","section":"ztranszf","answer":"d","key":"ok"}
+\begin{feladat}{2013-maj}{Jelek és rendszerek 14.}{1}
+Az $u[k]$, $v[k]$ és $w[k]$ diszkrét idejű, belépő jelek kapcsolatát a $w[k]=u[k]*v[k]$ összefüggés írja le, amelyben a $*$ a konvolúció műveletét jelöli. Milyen összefüggés érvényes a függvények z-transz\-for\-mált\-já\-ra?
+\begin{tasks}(3)
+\task $W(z)=V(z)*U(z)$
+\task $V(z)=\dfrac{U(z)}{W(z)}$
+\task $W(z)=U(z)*V(z)$
+\task $W(z)=U(z)\cdot V(z)$
+\task $W(z)=\dfrac{V(z)}{U(z)}$
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. A két definíció.} Belépő jelekre ($k<0$-ra mindegyik nulla) a z-transzformált és a konvolúció:
+\[ U(z)=\sum_{k=0}^{\infty}u[k]z^{-k},\qquad w[k]=\sum_{i=0}^{k}u[i]\,v[k-i]. \]
+\lepes{2. Miért lesz szorzat?} Szorozzuk össze az $U(z)$ és a $V(z)$ sort. Az $u[i]z^{-i}$ és a $v[n]z^{-n}$ tag szorzata $u[i]v[n]z^{-(i+n)}$. A $z^{-k}$ hatványhoz tehát azok a szorzatok tartoznak, amelyekre $i+n=k$, vagyis $n=k-i$. Az együtthatójuk összege
+\[ \sum_{i=0}^{k}u[i]\,v[k-i]=w[k], \]
+ez pedig éppen a konvolúció. Ezért $W(z)=U(z)\cdot V(z)$.
+
+\lepes{3. Próba egy példán.} Legyen $u=\{1;1\}$ és $v=\{1;2\}$ (a többi érték nulla). A konvolúció: $w[0]=1\cdot1=1$, $w[1]=1\cdot2+1\cdot1=3$, $w[2]=1\cdot2=2$. A transzformáltakkal ugyanez:
+\[ (1+z^{-1})(1+2z^{-1})=1+3z^{-1}+2z^{-2}. \]
+Ezért kényelmes a z-tartomány: a rendszer válaszához konvolúció helyett csak szorozni kell, $Y(z)=H(z)U(z)$.
+
+\csapda{Az a) és a c) a z-tartományban is konvolúciót ír, pedig a transzformáció a konvolúciót szorzássá alakítja. (A két alak egymással is megegyezik, mert a konvolúció felcserélhető, így egyik sem lehet az egyetlen jó válasz.) Osztás akkor jön elő, ha $W$-ből kell visszakeresni az egyik tényezőt: $V(z)=W(z)/U(z)$. A b) ennek éppen a reciproka.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,31 @@
+% META {"id":"2020-jan-J9","section":"ztranszf","answer":"e","key":"ok"}
+\begin{feladat}{2020-jan}{Jelek és rendszerek 9.}{1}
+Minimálfázisú-e az $y[k]+0{,}5y[k-1]=2u[k]+4u[k-1]$ rendszeregyenlettel adott DI rendszer?
+\begin{tasks}(1)
+\task Igen, mert pólusa és zérusa is negatív.
+\task Igen, mert pólusa negatív, és abszolút értéke kisebb 1-nél.
+\task Igen, mert a zérus a pólus reciprokának konjugáltja.
+\task Nem, mert a rendszer nem kauzális.
+\task Nem, mert a zérus abszolút értéke nagyobb 1-nél.
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$H(z)$ & átviteli függvény &\\
+$p,\ z_1$ & az átviteli függvény pólusa és zérusa &
+\end{jelolesek}
+\lepes{1. A fogalom.} Egy stabilis DI rendszer minimálfázisú, ha az átviteli függvényének az egységkörön kívül nincs zérusa. A pólusnak a stabilitás miatt kell az egységkörön belül lennie, a minimálfázisúságot ezen felül a zérus helye dönti el.
+
+\lepes{2. Pólus és zérus.} A rendszeregyenletből (egy ütem késleltetés $z^{-1}$ szorzót jelent):
+\[ H(z)=\frac{2+4z^{-1}}{1+0{,}5z^{-1}}=\frac{2z+4}{z+0{,}5}=2\,\frac{z+2}{z+0{,}5}\;\Rightarrow\;p=-0{,}5,\quad z_1=-2. \]
+\begin{center}
+\polzer[kor,egyseg=11mm,xmin=-2.6,xmax=1.6,ymin=-1.3,ymax=1.4,xt={-1,1},yt={}]{-0.5/0/{$p$}}{-2/0/{$z_1$}}
+\end{center}
+\lepes{3. Döntés.} $|p|=0{,}5<1$, a rendszer stabilis. $|z_1|=2>1$, a zérus az egységkörön kívül van, ezért a rendszer \textbf{nem minimálfázisú}.
+
+\lepes{4. Milyen rendszer ez?} A zérus a pólus reciproka ($-2=1/(-0{,}5)$), ez pedig a \emph{mindentáteresztő} rendszer ismertetőjele. Az amplitúdókarakterisztikája állandó, például
+\[ \vartheta=0:\ |H|=\left|\frac{2+4}{1+0{,}5}\right|=4,\qquad \vartheta=\pi:\ |H|=\left|\frac{2-4}{1-0{,}5}\right|=4. \]
+Ugyanezt az amplitúdót egy egyszerű 4-szeres erősítő is megvalósítja, fázistolás nélkül. A mi rendszerünk ehhez képest fölösleges fázistolást visz be, innen a „nem minimálfázisú” név.
+
+\csapda{A c) indoklása tényként igaz, de a mindentáteresztő tulajdonságot írja le, és abból éppen az következik, hogy a zérus az egységkörön kívül van. A b) a stabilitás feltételéhez hasonlít, a zérusról nem mond semmit. Az a) előjelfeltétele DI rendszernél lényegtelen, az abszolút érték számít. A d) azért hibás, mert $y[k]$ csak a jelenlegi és a korábbi ütemektől függ, vagyis a rendszer kauzális.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,39 @@
+% META {"id":"2015-jan-J6","section":"ztranszf","answer":"(i) e, (ii) b","key":"ok"}
+\begin{feladat}{2015-jan}{Jelek és rendszerek 6. (i)--(ii)}{2}
+Egy diszkrét idejű rendszer impulzusválasza $h[k]=3\delta[k]+2\varepsilon[k-1](0{,}4)^{k-1}$.
+
+\resz{i} Adja meg a rendszer átviteli függvényét!
+\begin{tasks}(3)
+\task $\dfrac{3+2z}{z-0{,}4}$
+\task $\dfrac{0{,}4z}{z-2}$
+\task Nem létezik, mert a rendszer nem kauzális.
+\task $\dfrac{5z-1{,}2}{z-0{,}4}$
+\task $\dfrac{3z+0{,}8}{z-0{,}4}$
+\end{tasks}
+\resz{ii} Adja meg a rendszeregyenletet!
+\begin{tasks}(2)
+\task $y[k]-0{,}4y[k-1]=5u[k]-1{,}2u[k-1]$
+\task $y[k]-0{,}4y[k-1]=3u[k]+0{,}8u[k-1]$
+\task $y[k]-0{,}8y[k+1]=u[k]+0{,}4u[k-1]$
+\task Nem létezik, mert a rendszer nem kauzális.
+\end{tasks}
+\begin{megoldas}{(i) e), (ii) b)}
+\begin{jelolesek}
+$H(z)$ & átviteli függvény, az impulzusválasz z-transzformáltja &\\
+$u[k],\ y[k]$ & a rendszer gerjesztése és válasza &
+\end{jelolesek}
+\lepes{(i) 1. Mit kell transzformálni?} Az átviteli függvény a $h[k]$ z-transzformáltja. Két alapszabály kell hozzá:
+\[ \delta[k]\to1,\qquad \varepsilon[k]q^k\to\frac{z}{z-q}. \]
+A második tag az $\varepsilon[k]\,0{,}4^k$ jel \emph{egy ütemmel késleltetett} változata, mert $k$ helyén mindenhol $k-1$ áll. A késleltetés $z^{-1}$-gyel való szorzást jelent:
+\[ \varepsilon[k-1]\,0{,}4^{k-1}\;\to\;z^{-1}\,\frac{z}{z-0{,}4}=\frac{1}{z-0{,}4}. \]
+\lepes{(i) 2. Összegzés, közös nevező.}
+\[ H(z)=3+\frac{2}{z-0{,}4}=\frac{3(z-0{,}4)+2}{z-0{,}4}=\frac{3z+0{,}8}{z-0{,}4}. \]
+\lepes{(ii) Rendszeregyenlet.} Osszuk el a számlálót és a nevezőt $z$-vel, majd szorozzunk keresztbe:
+\[ \frac{Y(z)}{U(z)}=\frac{3+0{,}8z^{-1}}{1-0{,}4z^{-1}}\;\Rightarrow\;\bigl(1-0{,}4z^{-1}\bigr)Y(z)=\bigl(3+0{,}8z^{-1}\bigr)U(z). \]
+A $z^{-1}$ egy ütem késleltetés, ezért az időtartományban
+\[ y[k]-0{,}4\,y[k-1]=3u[k]+0{,}8u[k-1]. \]
+Próba $u[k]=\delta[k]$-val: $y[0]=3$, $y[1]=0{,}4\cdot3+0{,}8=2$, $y[2]=0{,}4\cdot2=0{,}8$. A megadott $h[k]$ ugyanezt adja: $3$, $2\cdot0{,}4^0=2$, $2\cdot0{,}4^1=0{,}8$.
+
+\csapda{Ha a második tagnál elfelejtjük a késleltetést, akkor $3+2z/(z-0{,}4)=(5z-1{,}2)/(z-0{,}4)$ jön ki: ez az (i) d), és ebből adódik a (ii) a). A „nem kauzális” válaszok (i: c, ii: d) azért hibásak, mert $h[k]=0$ minden $k<0$-ra, vagyis a rendszer kauzális.}
+\end{megoldas}
+\end{feladat}

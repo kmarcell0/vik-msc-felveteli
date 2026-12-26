@@ -1,0 +1,33 @@
+% META {"id":"2014-jan-J13","section":"ztranszf","answer":"e","key":"ok"}
+\begin{feladat}{2014-jan}{Jelek és rendszerek 13.}{1}
+Egy diszkrét idejű késleltető $q[k]$ kimeneti jelének z-transzformáltja $Q(z)$. Fejezze ki evvel a késleltető $p[k]$ bemeneti jelének z-transzformáltját!
+\begin{tasks}(3)
+\task $z^{-1}Q(z)$
+\task $zQ(z)$
+\task Nem lehet: függ a csatlakozó komponensektől
+\task $Q(z)e^{j\vartheta}$
+\task $zQ(z)-z\cdot q[0]$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$P(z)$ & a $p[k]$ bemeneti jel z-transzformáltja &
+\end{jelolesek}
+\begin{center}
+\begin{tikzpicture}
+\node[kesleltet=0](T) at (0,0){};
+\draw[jelnyil] (-1.6,0) node[left]{$p[k]=q[k+1]$} -- (T);\draw[jelnyil] (T) -- (1.6,0) node[right]{$q[k]$};
+\end{tikzpicture}
+\end{center}
+\lepes{1. Időtartomány.} A késleltető kimenetén az előző ütem bemenete jelenik meg: $q[k]=p[k-1]$. Egy ütemmel előretekintve $p[k]=q[k+1]$, tehát a bemenet a kimenet egy ütemmel \emph{siettetett} változata.
+
+\lepes{2. A sietés z-transzformáltja.} A z-transzformáció csak a $k\ge0$ ütemeket veszi figyelembe:
+\[ P(z)=\sum_{k=0}^{\infty}q[k+1]z^{-k}=q[1]+q[2]z^{-1}+q[3]z^{-2}+\ldots \]
+Hasonlítsuk össze ezt a $Q(z)$ $z$-szeresével:
+\[ zQ(z)=z\,q[0]+q[1]+q[2]z^{-1}+q[3]z^{-2}+\ldots \]
+A kettő csak a $z\,q[0]$ tagban tér el: a siettetéssel a $q[0]$ érték a $k=-1$ ütembe kerül, ezért $P(z)$-ből kimarad. Így
+\[ P(z)=zQ(z)-z\cdot q[0]. \]
+\lepes{3. Mi a $q[0]$?} A késleltető kezdeti tartalma. Ha a rendszer a $k=0$ ütem előtt nem energiamentes, akkor $q[0]$ nem feltétlenül nulla, ezért a tagot nem szabad elhagyni.
+
+\csapda{A b) csak akkor igaz, ha $q[0]=0$ (például belépő $p[k]$ esetén). Az általános válasz az e), és az ezt az esetet is tartalmazza. Az a) a fordított irány: $z^{-1}$-gyel a bemenetből kapjuk a kimenetet. A d) az $e^{j\vartheta}$ szorzót a spektrum eltolási szabályából veszi, az pedig csak a $z=e^{j\vartheta}$ helyen egyenlő $z$-vel. A c) azért nem igaz, mert $q[k]=p[k-1]$ a késleltető saját egyenlete, bármihez csatlakozik is.}
+\end{megoldas}
+\end{feladat}

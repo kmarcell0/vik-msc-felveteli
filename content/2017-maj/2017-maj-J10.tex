@@ -1,0 +1,36 @@
+% META {"id":"2017-maj-J10","section":"ztranszf","answer":"(1) b, (2) a","key":"ok"}
+\begin{feladat}{2017-maj}{Jelek és rendszerek 10.}{2}
+Egy diszkrét idejű rendszer átviteli függvénye $H(z)=\dfrac{z+0{,}4}{z^2+0{,}8z+0{,}15}$. Adja meg a rendszeregyenletet!
+\begin{tasks}(1)
+\task $0{,}15y[k]+0{,}8y[k-1]+y[k-2]=0{,}4u[k]+u[k-1]$
+\task $y[k]+0{,}8y[k-1]+0{,}15y[k-2]=u[k-1]+0{,}4u[k-2]$
+\task $y[k]+0{,}4y[k-1]=u[k]+0{,}8u[k-1]+0{,}15u[k-2]$
+\task $y[k]+0{,}8y[k-1]+0{,}15y[k-2]=0{,}4u[k]+u[k-1]$
+\task $y[k-1]+0{,}4y[k-2]=u[k]+0{,}8u[k-1]+0{,}15u[k-2]$
+\end{tasks}
+Adja meg a rendszer válaszának \textit{gerjesztett} összetevőjét az $u[k]=8\varepsilon[k](0{,}5)^k$ gerjesztésre!
+\begin{tasks}(5)
+\task $9(0{,}5)^k$
+\task $0{,}11(0{,}5)^k$
+\task $9k(0{,}5)^k$
+\task $4(0{,}5)^k$
+\task $0{,}25(0{,}5)^k$
+\end{tasks}
+\begin{megoldas}{első kérdés: b), második kérdés: a)}
+\begin{jelolesek}
+$Y(z),\ U(z)$ & a válasz és a gerjesztés z-transzformáltja &\\
+$y_{\mathrm{g}}[k]$ & a válasz gerjesztett összetevője &
+\end{jelolesek}
+\lepes{1. Rendszeregyenlet.} A $z^{-1}$-gyel való szorzás egy ütem késleltetést jelent, ezért olyan alak kell, amelyben $z$-nek csak negatív hatványai szerepelnek. A számlálót és a nevezőt a legmagasabb hatvánnyal, $z^2$-tel osztjuk:
+\[ \frac{Y(z)}{U(z)}=\frac{z^{-1}+0{,}4z^{-2}}{1+0{,}8z^{-1}+0{,}15z^{-2}}. \]
+Keresztbe szorozva és visszatérve az időtartományba:
+\[ y[k]+0{,}8y[k-1]+0{,}15y[k-2]=u[k-1]+0{,}4u[k-2]. \]
+\lepes{2. A gerjesztett összetevő alakja.} A válasz a rendszer sajátértékei szerint lecsengő (szabad) és a gerjesztéshez hasonló (gerjesztett) összetevőből áll. A gerjesztés $z_0^k$ alakú, $z_0=0{,}5$. A lineáris rendszer az ilyen jelet csak egy számmal szorozza, és ez a szám az átviteli függvény értéke a $z=z_0$ helyen:
+\[ y_{\mathrm{g}}[k]=8\,H(0{,}5)\,(0{,}5)^k. \]
+Ez akkor igaz, ha $0{,}5$ nem pólusa $H(z)$-nek. A nevező $(z+0{,}3)(z+0{,}5)$, a pólusok $-0{,}3$ és $-0{,}5$, tehát a feltétel teljesül.
+
+\lepes{3. Behelyettesítés.}
+\[ H(0{,}5)=\frac{0{,}5+0{,}4}{0{,}5^2+0{,}8\cdot0{,}5+0{,}15}=\frac{0{,}9}{0{,}8}=1{,}125,\qquad y_{\mathrm{g}}[k]=8\cdot1{,}125\,(0{,}5)^k=9(0{,}5)^k\quad(k\ge0). \]
+\csapda{Első kérdés: az e) a számláló és a nevező felcseréléséből ered, a c) pedig ezen felül egy késleltetést is elveszít a bal oldalon. A d) a jobb oldalon a $z$ együtthatóját és a konstanst rossz ütemhez rendeli, az a) ugyanezt mindkét oldalon elköveti. Második kérdés: a $k(0{,}5)^k$ alak (c) akkor kellene, ha a gerjesztés alapja maga is pólus volna. Itt a pólus $-0{,}5$, a gerjesztés alapja viszont $+0{,}5$.}
+\end{megoldas}
+\end{feladat}

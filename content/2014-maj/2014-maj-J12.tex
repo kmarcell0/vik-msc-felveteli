@@ -1,0 +1,32 @@
+% META {"id":"2014-maj-J12","section":"ztranszf","answer":"e","key":"ok"}
+\begin{feladat}{2014-maj}{Jelek és rendszerek 12.}{1}
+Egy diszkrét idejű rendszer átviteli függvénye $H(z)=\dfrac{z}{z^2+z+0{,}25}$. Adja meg a rendszer impulzusválaszának (azaz a $\delta[k]$ egységimpulzus gerjesztésre adott válaszának) az értékét a $k=0$, $k=1$ és $k=2$ diszkrét ütemekben!
+\begin{tasks}(5)
+\task $\{0;-1;2\}$
+\task $\{0;1;-2\}$
+\task $\{0;2;-1\}$
+\task $\{1;2;-2\}$
+\task $\{0;1;-1\}$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$u[k],\ y[k]$ & a rendszer gerjesztése és válasza &\\
+$h[k]$ & impulzusválasz: a válasz $u[k]=\delta[k]$ esetén &
+\end{jelolesek}
+Csak három ütem kell, ezért a leggyorsabb a rendszeregyenletet lépésenként kiszámolni.
+
+\lepes{1. Rendszeregyenlet.} Osszuk el a számlálót és a nevezőt $z^2$-tel, hogy csak $z$ negatív hatványai (késleltetések) maradjanak:
+\[ \frac{Y(z)}{U(z)}=H(z)=\frac{z^{-1}}{1+z^{-1}+0{,}25z^{-2}}\;\Rightarrow\;y[k]=-y[k-1]-0{,}25\,y[k-2]+u[k-1]. \]
+\lepes{2. Számolás ütemenként.} A gerjesztés $\delta[k]$, vagyis $u[0]=1$, a többi ütemben nulla. A rendszer a bekapcsolás előtt energiamentes, ezért $h[-1]=h[-2]=0$.
+\begin{align*}
+h[0]&=-h[-1]-0{,}25\,h[-2]+\delta[-1]=0,\\
+h[1]&=-h[0]-0{,}25\,h[-1]+\delta[0]=0-0+1=1,\\
+h[2]&=-h[1]-0{,}25\,h[0]+\delta[1]=-1-0+0=-1.
+\end{align*}
+A keresett értékek: $\{0;1;-1\}$.
+
+\lepes{3. Ellenőrzés zárt alakkal.} A nevező teljes négyzet: $z^2+z+0{,}25=(z+0{,}5)^2$. Az $\varepsilon[k]\,k\,q^{k-1}$ jel transzformáltja $z/(z-q)^2$, itt $q=-0{,}5$, ezért
+\[ h[k]=\varepsilon[k]\,k\,(-0{,}5)^{k-1}:\qquad h[0]=0,\quad h[1]=1,\quad h[2]=2\cdot(-0{,}5)=-1. \]
+\csapda{A d) már az első értéknél kiesik: a számláló foka kisebb a nevezőénél, ezért a rendszer egy ütemet késik, és $h[0]=0$. A $h[1]$ a számláló és a nevező fő együtthatójának a hányadosa, vagyis 1, ezért az a) és a c) sem lehet jó.}
+\end{megoldas}
+\end{feladat}

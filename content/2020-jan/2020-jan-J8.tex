@@ -1,0 +1,37 @@
+% META {"id":"2020-jan-J8","section":"ztranszf","answer":"(1) e, (2) a","key":"ok"}
+\begin{feladat}{2020-jan}{Jelek és rendszerek 8.}{2}
+A DI rendszer $h[k]=-\delta[k+1]+2\delta[k]+\delta[k-1]$ impulzusválaszával adott.
+
+Adja meg a rendszer átviteli függvényét!
+\begin{tasks}(3)
+\task $H(z)=-z+2+z^{-1}$
+\task $H(z)=2+z^{-1}$
+\task $H(z)=\dfrac{z^{-1}}{1+2z^{-1}}$
+\task Nem létezik, mert a rendszer nem GV stabilis.
+\task Nem létezik, mert a rendszer nem kauzális.
+\end{tasks}
+Adja meg a rendszer átviteli karakterisztikáját!
+\begin{tasks}(3)
+\task $H(e^{j\vartheta})=-e^{j\vartheta}+2+e^{-j\vartheta}$
+\task $H(\vartheta)=2-2\sin\vartheta$
+\task $H(\vartheta)=2+\sin\vartheta+\cos\vartheta$
+\task Nem létezik, mert a rendszer nem GV stabilis.
+\task Nem létezik, mert a rendszer nem kauzális.
+\end{tasks}
+\begin{megoldas}{első kérdés: e), második kérdés: a)}
+\begin{center}
+\begin{tengely}[xmin=-2.6,xmax=3.2,ymin=-1.4,ymax=2.6,xt={-2,-1,1,2},yt={-1,1,2},egyseg=9mm,yegyseg=6.5mm,xcim=$k$,ycim={$h[k]$}]
+\utem{-2/0,-1/-1,0/2,1/1,2/0}
+\end{tengely}
+\end{center}
+\lepes{1. Kauzális-e a rendszer?} A kauzális rendszer nem reagál a gerjesztés előtt, vagyis $h[k]=0$ minden $k<0$-ra. Itt $h[-1]=-1\ne0$: a válasz már egy ütemmel a $\delta[k]$ gerjesztés előtt megjelenik. A rendszer tehát \textbf{nem kauzális}.
+
+\lepes{2. Átviteli függvény.} A tárgyban az átviteli függvényt az egyoldalas z-transzformációval értelmezzük, amely csak a $k\ge0$ ütemeket összegzi. Ez a $h[-1]$ értéket nem látja, ezért nem kauzális rendszert nem lehet vele leírni. Az átviteli függvény ebben az értelemben \textbf{nem létezik} (e).
+
+\lepes{3. Átviteli karakterisztika.} Ez az impulzusválasz spektruma, és az összegzés itt \emph{minden} ütemre kiterjed. A létezéséhez nem kauzalitás, hanem GV stabilitás kell, vagyis az impulzusválasz abszolút összegezhetősége:
+\[ \sum_{k=-\infty}^{\infty}\bigl|h[k]\bigr|=1+2+1=4<\infty. \]
+A rendszer tehát GV stabilis, a karakterisztika létezik:
+\[ H(e^{j\vartheta})=\sum_{k=-\infty}^{\infty}h[k]e^{-j\vartheta k}=-e^{j\vartheta}+2+e^{-j\vartheta}. \]
+\csapda{Az első kérdésnél az a) a \emph{kétoldalas} z-transzformált. Ha valaki azt használja, ez a helyes képlet, de itt az egyoldalas a megállapodás, és a kulcs is ezt követi. A b) az egyoldalas összeg: hiányzik belőle a $-\delta[k+1]$ tag, tehát egy másik rendszert ír le. A második kérdésnél a b) csak majdnem jó: $-e^{j\vartheta}+e^{-j\vartheta}=-2j\sin\vartheta$, a helyes alak tehát $2-2j\sin\vartheta$, a b)-ből pedig kimaradt a $j$. A d) mindkét kérdésnél hibás, mert a rendszer GV stabilis.}
+\end{megoldas}
+\end{feladat}

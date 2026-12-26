@@ -1,0 +1,25 @@
+% META {"id":"2014-maj-J10","section":"ztranszf","answer":"b","key":"ok"}
+\begin{feladat}{2014-maj}{Jelek és rendszerek 10.}{1}
+Adja meg az $\varepsilon[k]\left((-1)^k+0{,}2^k\right)$ diszkrét idejű jel z-transzformáltját!
+\begin{tasks}(3)
+\task $\dfrac{z^2-0{,}8z}{z^2+0{,}8z-0{,}2}$
+\task $\dfrac{2z^2+0{,}8z}{z^2+0{,}8z-0{,}2}$
+\task $\dfrac{z^2+1{,}6z}{z^2-0{,}8z+0{,}2}$
+\task $\dfrac{0{,}8z}{z^2+0{,}8z-0{,}2}$
+\task $\dfrac{2z+0{,}8}{z^2+0{,}8z-0{,}2}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$x[k],\ X(z)$ & a megadott jel és a z-transzformáltja &
+\end{jelolesek}
+\lepes{1. Tagonként transzformálunk.} A z-transzformáció lineáris, ezért a két tagot külön kezelhetjük. Mindkettő $\varepsilon[k]q^k$ alakú, amelynek a transzformáltja mértani sor összege:
+\[ \varepsilon[k]q^k\;\to\;\sum_{k=0}^{\infty}\left(\frac{q}{z}\right)^k=\frac{1}{1-q/z}=\frac{z}{z-q}. \]
+A $q=-1$ és a $q=0{,}2$ értékkel
+\[ X(z)=\frac{z}{z+1}+\frac{z}{z-0{,}2}. \]
+\lepes{2. Közös nevező.}
+\[ X(z)=\frac{z(z-0{,}2)+z(z+1)}{(z+1)(z-0{,}2)}=\frac{2z^2+0{,}8z}{z^2+0{,}8z-0{,}2}. \]
+\lepes{3. Ellenőrzés a kezdeti értékkel.} Nagy $z$-re a $z^{-1}$-es és a további tagok eltűnnek, ezért $X(z)\to x[0]=(-1)^0+0{,}2^0=2$. A b) számlálójának és nevezőjének a fő együtthatója 2 és 1, a hányados valóban 2. Az a) és a c) 1-hez, a d) és az e) nullához tart, tehát ezek kiesnek.
+
+\csapda{Az e) akkor jön ki, ha a két tag transzformáltját $z/(z-q)$ helyett $1/(z-q)$-nak vesszük. Ez az egy ütemmel későbbi, $\varepsilon[k-1]q^{k-1}$ jelhez tartozik.}
+\end{megoldas}
+\end{feladat}

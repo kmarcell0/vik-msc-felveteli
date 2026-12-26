@@ -1,0 +1,38 @@
+% META {"id":"2016-maj-J6","section":"ztranszf","answer":"(i) c, (ii) b","key":"ok"}
+\begin{feladat}{2016-maj}{Jelek és rendszerek 6. (i)--(ii)}{2}
+Egy diszkrét idejű rendszer impulzusválasza $h[k]=2\delta[k]+\varepsilon[k-1]0{,}8^{k-1}$.
+
+\resz{i} Határozza meg a rendszer átviteli függvényét!
+\begin{tasks}(5)
+\task $\dfrac{z-0{,}6}{z-0{,}8}$
+\task $\dfrac{z-0{,}8}{z+0{,}8}$
+\task $\dfrac{2z-0{,}6}{z-0{,}8}$
+\task $\dfrac{2}{z+0{,}8}$
+\task $\dfrac{2z}{z-0{,}8}$
+\end{tasks}
+\resz{ii} Határozza meg a rendszer rendszeregyenletét!
+\begin{tasks}(2)
+\task $y[k]-y[k-1]=u[k]-0{,}8u[k-1]$
+\task $y[k]-0{,}8y[k-1]=2u[k]-0{,}6u[k-1]$
+\task nem létezik
+\task $y[k]-2y[k-1]=1{,}6u[k]$
+\task $2y[k]-0{,}8y[k-1]=0{,}8u[k-1]$
+\end{tasks}
+\begin{megoldas}{(i) c), (ii) b)}
+\begin{jelolesek}
+$H(z)$ & átviteli függvény, az impulzusválasz z-transzformáltja &\\
+$u[k],\ y[k]$ & a rendszer gerjesztése és válasza &
+\end{jelolesek}
+\lepes{(i) 1. A két tag transzformáltja.} Az átviteli függvény a $h[k]$ z-transzformáltja. Két alapszabály kell hozzá: $\delta[k]\to1$ és $\varepsilon[k]q^k\to z/(z-q)$. A második tag az $\varepsilon[k]\,0{,}8^k$ jel egy ütemmel késleltetett változata, mert $k$ helyén mindenhol $k-1$ áll. A késleltetés $z^{-1}$-gyel való szorzást jelent:
+\[ \varepsilon[k-1]\,0{,}8^{k-1}\;\to\;z^{-1}\,\frac{z}{z-0{,}8}=\frac{1}{z-0{,}8}. \]
+\lepes{(i) 2. Összegzés, közös nevező.}
+\[ H(z)=2+\frac{1}{z-0{,}8}=\frac{2(z-0{,}8)+1}{z-0{,}8}=\frac{2z-0{,}6}{z-0{,}8}. \]
+\lepes{(ii) Rendszeregyenlet.} Osszuk el a számlálót és a nevezőt $z$-vel, majd szorozzunk keresztbe:
+\[ \frac{Y(z)}{U(z)}=\frac{2-0{,}6z^{-1}}{1-0{,}8z^{-1}}\;\Rightarrow\;\bigl(1-0{,}8z^{-1}\bigr)Y(z)=\bigl(2-0{,}6z^{-1}\bigr)U(z). \]
+A $z^{-1}$ egy ütem késleltetés, ezért az időtartományban
+\[ y[k]-0{,}8\,y[k-1]=2u[k]-0{,}6u[k-1]. \]
+Próba $u[k]=\delta[k]$-val: $y[0]=2$, $y[1]=0{,}8\cdot2-0{,}6=1$, $y[2]=0{,}8\cdot1=0{,}8$. A megadott $h[k]$ ugyanezt adja: $2$, $0{,}8^0=1$, $0{,}8^1=0{,}8$.
+
+\csapda{Két gyors kizárás. A $h[k]$-ban $0{,}8^{k-1}$ szerepel, ezért a pólus $+0{,}8$, a nevező $z-0{,}8$: a b) és a d) előjele rossz. Nagy $z$-re $H(z)\to h[0]=2$, az a) viszont 1-hez tart. Az e) $h[0]=2$-t ad ugyan, de az a $2\varepsilon[k]\,0{,}8^k$ impulzusválaszhoz tartozik, ahol $h[1]=1{,}6$. A (ii) c) sem igaz: ha $H(z)$ polinomok hányadosa, a rendszeregyenlet felírható.}
+\end{megoldas}
+\end{feladat}

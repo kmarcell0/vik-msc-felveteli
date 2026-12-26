@@ -1,0 +1,36 @@
+% META {"id":"2016-jan-J8","section":"ztranszf","answer":"(i) b, (ii) b","key":"ok"}
+\begin{feladat}{2016-jan}{Jelek és rendszerek 8. (i)--(ii)}{2}
+Számítsa ki az $x[k]=\varepsilon[k]\,q^k\,e^{j\vartheta_0k}$ jel (egyoldalas) $z$-transzformáltját, majd ennek segítségével az $f[k]=\varepsilon[k]\,(0{,}5)^k\sin(\frac{\pi}{6}k)$ csillapított szinuszos DI jel $z$-transzformáltját!
+
+\resz{i}
+\begin{tasks}(3)
+\task $X(z)$ nem létezik
+\task $X(z)=\dfrac{z}{z-qe^{j\vartheta_0}}$
+\task $X(z)=\dfrac{1}{z-qe^{j\vartheta_0}}$
+\task $X(z)=\dfrac{z}{z-qe^{-j\vartheta_0}}$
+\task $X(z)=\dfrac{1}{z-qe^{-j\vartheta_0}}$
+\end{tasks}
+\resz{ii}
+\begin{tasks}(3)
+\task $F(z)$ nem létezik
+\task $F(z)=\dfrac{0{,}25z}{z^2-z\frac{\sqrt3}{2}+0{,}25}$
+\task $F(z)=\dfrac{2jz}{z^2-z\frac{\sqrt3}{2}+0{,}25}$
+\task $F(z)=\dfrac{z\frac{\sqrt3}{2}}{z^2-0{,}5z+0{,}25}$
+\task $F(z)=\dfrac{z}{0{,}5z-\frac{\sqrt3}{2}}$
+\end{tasks}
+\begin{megoldas}{(i) b), (ii) b)}
+\lepes{(i) Mértani sor.} A két hatvány összevonható: $q^ke^{j\vartheta_0k}=\bigl(qe^{j\vartheta_0}\bigr)^k$. A definícióba írva mértani sort kapunk, amelynek a hányadosa $qe^{j\vartheta_0}z^{-1}$:
+\[ X(z)=\sum_{k=0}^{\infty}\bigl(qe^{j\vartheta_0}\bigr)^kz^{-k}=\frac{1}{1-qe^{j\vartheta_0}z^{-1}}=\frac{z}{z-qe^{j\vartheta_0}}. \]
+A sor akkor konvergens, ha $|z|>|q|$. Ilyen $z$ mindig van, tehát $X(z)$ létezik.
+
+\lepes{(ii) 1. A szinusz felbontása.} Az Euler-képlet szerint $\sin\alpha=\dfrac{e^{j\alpha}-e^{-j\alpha}}{2j}$. Ezért $f[k]$ két olyan jel különbsége, mint az előbbi $x[k]$, $q=0{,}5$ és $\vartheta_0=\pm\pi/6$ értékkel:
+\[ F(z)=\frac{1}{2j}\left(\frac{z}{z-0{,}5e^{j\pi/6}}-\frac{z}{z-0{,}5e^{-j\pi/6}}\right). \]
+\lepes{(ii) 2. Közös nevező, általánosan.} A számlálóban $z^2$ kiesik, és $z\,q\,(e^{j\vartheta_0}-e^{-j\vartheta_0})=z\,q\cdot2j\sin\vartheta_0$ marad. Ez elosztva $2j$-vel valós szám. A nevezőben $e^{j\vartheta_0}+e^{-j\vartheta_0}=2\cos\vartheta_0$:
+\[ F(z)=\frac{q\sin\vartheta_0\cdot z}{z^2-2q\cos\vartheta_0\cdot z+q^2}. \]
+\lepes{(ii) 3. Behelyettesítés.} $\sin\frac{\pi}{6}=0{,}5$ és $\cos\frac{\pi}{6}=\frac{\sqrt3}{2}$, így
+\[ F(z)=\frac{0{,}5\cdot0{,}5\,z}{z^2-2\cdot0{,}5\cdot\frac{\sqrt3}{2}\,z+0{,}5^2}=\frac{0{,}25z}{z^2-z\frac{\sqrt3}{2}+0{,}25}. \]
+Próba: $f[0]=0$ és $f[1]=0{,}5\sin\frac{\pi}{6}=0{,}25$. Nagy $z$-re $F(z)\approx0{,}25z^{-1}$, ez ugyanezt mondja.
+
+\csapda{(i) A c) és az e) számlálójából hiányzik a $z$: ezek egy ütemmel késleltetett jelhez tartoznak. A d) a $-\vartheta_0$ szögű jelé. (ii) A c) azért gyanús, mert valós jel transzformáltjában nem maradhat $j$. A d) nevezője $\frac{\pi}{6}$ helyett $\frac{\pi}{3}$ szöghöz tartozik, ott cserélődik fel a szinusz és a koszinusz értéke. Az e) egyetlen, $z=\sqrt3$ helyen lévő pólusa növekvő jelet jelentene, az $f[k]$ pedig csillapodik.}
+\end{megoldas}
+\end{feladat}

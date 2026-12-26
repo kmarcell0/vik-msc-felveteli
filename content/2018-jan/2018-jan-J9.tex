@@ -1,0 +1,25 @@
+% META {"id":"2018-jan-J9","section":"ztranszf","answer":"d","key":"ok"}
+\begin{feladat}{2018-jan}{Jelek és rendszerek 9.}{1}
+Határozza meg azt a folytonos, illetve diszkrét idejű, belépő jelet, amelyek frekvenciatartománybeli alakja: $F(s)=\dfrac{10}{(s+0{,}5)^2}$, illetve $F(z)=\dfrac{10}{(z+0{,}5)^2}$!
+\begin{tasks}(1)
+\task \makebox[52mm][l]{$f(t)=10t\varepsilon(t)e^{-0{,}5t}$}$f[k]=10\varepsilon[k](-0{,}5)^k$
+\task \makebox[52mm][l]{$f(t)=10\varepsilon(t-2)e^{-0{,}5(t-2)}$}$f[k]=-10(k-1)\varepsilon[k-1](-0{,}5)^{k-1}$
+\task \makebox[52mm][l]{$f(t)=10\varepsilon(t-2)e^{-0{,}5(t-2)}$}$f[k]=20k\varepsilon[k](-0{,}5)^k$
+\task \makebox[52mm][l]{$f(t)=10t\varepsilon(t)e^{-0{,}5t}$}$f[k]=-20(k-1)\varepsilon[k-1](-0{,}5)^{k-1}$
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Folytonos idejű jel.} Az $\varepsilon(t)\,t$ sebességugrás Laplace-transzformáltja $\dfrac{1}{s^2}$. Az $e^{-0{,}5t}$-vel való szorzás a csillapítási tétel szerint $s$ helyére $s+0{,}5$-öt ír, ezért
+\[ F(s)=\frac{10}{(s+0{,}5)^2}\;\Rightarrow\;f(t)=10\,t\,\varepsilon(t)\,e^{-0{,}5t}. \]
+Ezzel a b) és a c) kiesik.
+
+\lepes{2. Diszkrét idejű jel: a szükséges szabály.} Kétszeres pólushoz itt is $k$-val szorzott hatvány tartozik:
+\[ \varepsilon[k]\,k\,q^k\;\to\;\frac{q\,z}{(z-q)^2}. \]
+Nálunk $q=-0{,}5$, a számlálóból viszont hiányzik a $z$. Ezt $z\cdot z^{-1}=1$ beírásával pótoljuk, és $q$-val bővítünk:
+\[ F(z)=\frac{10}{(z+0{,}5)^2}=\frac{10}{-0{,}5}\cdot z^{-1}\cdot\frac{-0{,}5\,z}{(z+0{,}5)^2}. \]
+\lepes{3. Visszatranszformálás.} A tört a $k(-0{,}5)^k\varepsilon[k]$ jelhez tartozik. A $z^{-1}$ szorzó egy ütemmel késlelteti, ezért $k$ helyén mindenhol $k-1$ lesz, a szorzó pedig $10/(-0{,}5)=-20$:
+\[ f[k]=-20\,(k-1)\,\varepsilon[k-1]\,(-0{,}5)^{k-1}. \]
+\lepes{4. Próba.} A képletből $f[0]=f[1]=0$, $f[2]=-20\cdot1\cdot(-0{,}5)=10$ és $f[3]=-20\cdot2\cdot0{,}25=-10$. Polinomosztással ugyanez jön ki:
+\[ \frac{10}{z^2+z+0{,}25}=10z^{-2}-10z^{-3}+\ldots \]
+\csapda{Az a) diszkrét jelének egyszeres pólusa van, a transzformáltja $10z/(z+0{,}5)$. A b) diszkrét jele a helyes érték fele, a c)-é pedig nincs késleltetve: ott $f[1]=-10$ volna, holott $f[1]=0$.}
+\end{megoldas}
+\end{feladat}

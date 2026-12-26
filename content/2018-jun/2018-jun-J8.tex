@@ -1,0 +1,24 @@
+% META {"id":"2018-jun-J8","section":"ztranszf","answer":"e","key":"ok"}
+\begin{feladat}{2018-jun}{Jelek és rendszerek 8.}{1}
+Egy diszkrét idejű rendszer impulzusválasza $h[k]=5\varepsilon[k]0{,}6^k$. Adja meg a rendszer válaszát az $u[k]=8\varepsilon[k]0{,}6^k$ gerjesztésre!
+\begin{tasks}(3)
+\task $y[k]=40\delta[k]+80\varepsilon[k]0{,}6^k$
+\task $y[k]=80\varepsilon[k]0{,}6^k$
+\task $y[k]=40\varepsilon[k]\,k\,0{,}6^k$
+\task $y[k]=66{,}66\,\varepsilon[k+1]0{,}6^{k+1}$
+\task $y[k]=\varepsilon[k](40\cdot0{,}6^k+40k\,0{,}6^k)$
+\end{tasks}
+\begin{megoldas}{e)}
+\lepes{1. Konvolúció.} A választ az impulzusválasz és a gerjesztés konvolúciója adja. Mindkét jel belépő, ezért az összegzés $i=0$-tól $k$-ig tart:
+\[ y[k]=\sum_{i=0}^{k}h[i]\,u[k-i]=\sum_{i=0}^{k}5\cdot0{,}6^{i}\cdot8\cdot0{,}6^{k-i}. \]
+\lepes{2. Az összeg kiszámítása.} A két hatvány szorzata $0{,}6^{i}\cdot0{,}6^{k-i}=0{,}6^k$, vagyis nem függ $i$-től. Az összeg $k+1$ darab egyforma tagból áll:
+\[ y[k]=40\,(k+1)\,0{,}6^k=40\cdot0{,}6^k+40k\,0{,}6^k,\qquad k\ge0. \]
+\lepes{3. Ugyanez a z-tartományban.} Mindkét jel transzformáltjában $z-0{,}6$ a nevező, ezért a szorzatnak kétszeres pólusa van:
+\[ Y(z)=\frac{5z}{z-0{,}6}\cdot\frac{8z}{z-0{,}6}=\frac{40z^2}{(z-0{,}6)^2}. \]
+A kétszeres pólusból jön a $k\cdot0{,}6^k$ alakú tag. Ez a rezonancia: a gerjesztés alapja egyezik a rendszer sajátértékével.
+
+\lepes{4. Próba.} $y[0]=h[0]u[0]=5\cdot8=40$, és $y[1]=h[0]u[1]+h[1]u[0]=5\cdot4{,}8+3\cdot8=48$. Az e) ugyanezt adja: $40$, illetve $(40+40)\cdot0{,}6=48$.
+
+\csapda{A c)-ből hiányzik a $40\cdot0{,}6^k$ tag, vagyis $k+1$ helyett csak $k$ szerepel: itt $y[0]=0$ lenne. A b)-ben nincs $k$-val szorzott tag, és $y[0]=80$, az a)-ban pedig $y[0]=40+80=120$. A d) értéke $y[0]=66{,}66\cdot0{,}6\approx40$, de már a $k=-1$ ütemben sem nulla, pedig kauzális rendszer belépő gerjesztésre nem válaszolhat előre.}
+\end{megoldas}
+\end{feladat}
