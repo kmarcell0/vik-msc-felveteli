@@ -1,0 +1,34 @@
+% META {"id":"2019-maj-J12","section":"laplace","answer":"d","key":"ok"}
+\begin{feladat}{2019-maj}{Jelek és rendszerek 12.}{1}
+Adja meg az $5\varepsilon(t+2)e^{-0{,}4(t+2)}$ jel Laplace-transzformáltját, ha lehetséges!
+\begin{tasks}(4)
+\task $\dfrac{5}{s+0{,}4}e^{2s}$
+\task $\dfrac{5}{s+0{,}4}e^{-2s}$
+\task $\dfrac{5e^{-0{,}8}}{s+0{,}4}e^{2s}$
+\task $\dfrac{5e^{-0{,}8}}{s+0{,}4}$
+\task nem lehet megadni
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$f(t),\ F(s)$ & a megadott jel és a Laplace-transzformáltja &
+\end{jelolesek}
+\lepes{1. Mit lát a Laplace-transzformáció?} Az itt használt (egyoldali) transzformáció csak a $t\ge0$ időket veszi figyelembe:
+\[ F(s)=\int_{-0}^{\infty}f(t)e^{-st}\,\mathrm{d}t. \]
+A jel $t=-2$-ben indul, a $t<0$ részéről a transzformált nem tud.
+\begin{center}
+\begin{tengely}[xmin=-3,xmax=6.5,ymin=-0.5,ymax=6,xt={-2,2,4},yt={5},egyseg=8mm,yegyseg=4.5mm,xcim=$t$,ycim={$f(t)$}]
+\draw[szurke,densely dashed,line width=1.1pt] (-3,0)--(-2,0)--(-2,5) plot[domain=-2:0,samples=30] (\x,{5*exp(-0.4*(\x+2))});
+\draw[fo,line width=1.2pt] plot[domain=0:6,samples=50] (\x,{5*exp(-0.4*(\x+2))});
+\node[felirat,anchor=west] at (1.4,2.6){ezt transzformáljuk, a szaggatott részt nem};
+\draw[nyil] (1.35,2.55)--(.6,1.95);
+\end{tengely}
+\end{center}
+\lepes{2. A jel $t\ge0$-ra.} Itt $\varepsilon(t+2)=1$, a kitevőt pedig szétbontjuk:
+\[ f(t)=5e^{-0{,}4(t+2)}=5e^{-0{,}4\cdot2}\,e^{-0{,}4t}=5e^{-0{,}8}\,e^{-0{,}4t}. \]
+Ez egy közönséges lecsengő exponenciális, a $t=0$-beli értéke $5e^{-0{,}8}\approx2{,}25$.
+
+\lepes{3. Transzformálás.} Az $\varepsilon(t)e^{-at}\to\dfrac{1}{s+a}$ szabállyal
+\[ F(s)=\frac{5e^{-0{,}8}}{s+0{,}4}. \]
+\csapda{Az eltolási tétel ($e^{-sT}$-vel szorzás) \emph{késleltetett} belépő jelre szól. A b) ezért az $5\varepsilon({t-2})e^{-0{,}4(t-2)}$ jel transzformáltja. Itt a jel siet, ezért a szabály nem alkalmazható $e^{2s}$-sel (a): az a teljes, $t=-2$-től vett (kétoldali) integrál értéke lenne. A c) az $e^{-0{,}8}$ szorzót és az $e^{2s}$-t is beírja, így ugyanazt az eltolást kétszer veszi figyelembe.}
+\end{megoldas}
+\end{feladat}

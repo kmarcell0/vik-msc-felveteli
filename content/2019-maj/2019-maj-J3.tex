@@ -1,0 +1,32 @@
+% META {"id":"2019-maj-J3","section":"laplace","answer":"d","key":"ok"}
+\begin{feladat}{2019-maj}{Jelek és rendszerek 3.}{1}
+Adja meg annak a mindentáteresztő és minimálfázisú rendszernek az átviteli függvényét, amelyek egymás után kapcsolásából a teljes rendszerre az ábrán látható pólus-zérus elrendezés adódik!
+\begin{abra}
+\polzer[egyseg=7mm,xmin=-7.4,xmax=7.5,ymin=-0.3,ymax=0.9,xt={},yt={},rajz={\foreach \k in {-6,...,6}{\draw (\k,.12)--(\k,-.12);\node[below,felirat] at ({\k+(\k==0?-.3:0)},-.2){$\k$};}}]{-5/0,-4/0}{-2/0,3/0}
+\end{abra}
+\begin{center}
+\renewcommand{\arraystretch}{2.4}
+\begin{tabular}{r@{\quad}ccccc}
+& \textbf{a)} & \textbf{b)} & \textbf{c)} & \textbf{d)} & \textbf{e)}\\[-2mm]
+$H_{\mathrm{MÁ}}(s)$: & $\dfrac{(s+2)(s+3)}{(s+4)(s+5)}$ & $\dfrac{s+3}{s-3}$ & $\dfrac{(s-2)(s-3)}{(s+4)(s+5)}$ & $\dfrac{s-3}{s+3}$ & $\dfrac{(s-2)(s-3)}{(s-4)(s-5)}$\\
+$H_{\mathrm{MF}}(s)$: & $\dfrac{s-3}{s+3}$ & $\dfrac{(s-2)(s-3)}{(s-4)(s-5)}$ & $\dfrac{s+2}{s-2}$ & $\dfrac{(s+2)(s+3)}{(s+4)(s+5)}$ & $\dfrac{s+3}{s-3}$
+\end{tabular}
+\end{center}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$H(s)$ & a teljes rendszer átviteli függvénye & \\
+$H_{\mathrm{MÁ}}(s),\ H_{\mathrm{MF}}(s)$ & a mindentáteresztő, ill. a minimálfázisú rész átviteli függvénye &
+\end{jelolesek}
+\lepes{1. Az ábra leolvasása.} A $\times$ pólust, a $\circ$ zérust jelöl. A pólusok $-5$ és $-4$, a zérusok $-2$ és $3$. Az állandó szorzót az ábra nem adja meg, ezért 1-nek vesszük:
+\[ H(s)=\frac{(s+2)(s-3)}{(s+4)(s+5)}. \]
+\lepes{2. Mi a két résztől az elvárás?}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{Minimálfázisú:} a jobb félsíkon sem pólusa, sem zérusa nincs.
+\item \emph{Mindentáteresztő:} az erősítése minden frekvencián azonos. Ehhez a zérusainak a pólusok képzetes tengelyre vett tükörképeinek kell lenniük, stabil rendszernél pedig a pólusok a bal félsíkon vannak.
+\end{itemize}
+\lepes{3. Felbontás.} Csak a $3$ zérus van a jobb félsíkon, ez nem kerülhet a minimálfázisú részbe. A mindentáteresztő részbe tesszük, a tükörképével, a $-3$ pólussal együtt. Ez a pólus az eredeti rendszerben nincs meg, ezért a minimálfázisú részben egy $-3$ zérussal kiejtjük:
+\[ H(s)=\underbrace{\frac{s-3}{s+3}}_{H_{\mathrm{MÁ}}(s)}\cdot\underbrace{\frac{(s+2)(s+3)}{(s+4)(s+5)}}_{H_{\mathrm{MF}}(s)}. \]
+Ez a \textbf{d)} válasz.
+\csapda{Az a) és a c) szorzata is a helyes $H(s)$-t adja, a szorzat ellenőrzése tehát nem elég. Az a)-ban a két rész fel van cserélve. A c)-ben a „minimálfázisú” résznek pólusa van a $2$ helyen, a másik rész pedig nem mindentáteresztő. A b) és az e) szorzata nem is az ábra szerinti: ott a pólusok $4$ és $5$, a zérusok $2$ és $-3$, minden előjel fordított.}
+\end{megoldas}
+\end{feladat}

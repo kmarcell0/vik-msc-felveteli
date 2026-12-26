@@ -1,0 +1,32 @@
+% META {"id":"2018-jun-J3","section":"laplace","answer":"1. e, 2. a","key":"ok"}
+\begin{feladat}{2018-jun}{Jelek és rendszerek 3.}{2}
+Egy folytonos idejű rendszer impulzusválasza $h(t)=\varepsilon(t)8\mathrm{e}^{-2t}+4\delta(t)$.
+
+\resz{1} Határozza meg a rendszer átviteli függvényét, ha az létezik!
+\begin{tasks}(3)
+\task $H(s)=\dfrac{s+2}{4s+16}$
+\task $H(s)=\dfrac{4s+2}{s+16}$
+\task $H(s)=\dfrac{s+8}{s+4}$
+\task nem létezik
+\task $H(s)=\dfrac{4s+16}{s+2}$
+\end{tasks}
+\resz{2} Adja meg a fenti rendszer ugrásválaszának állandósult értékét!
+\begin{tasks}(5)
+\task 8\task 2\task 1\task 0,5\task 0,125
+\end{tasks}
+\begin{megoldas}{1. e), 2. a)}
+\begin{jelolesek}
+$H(s)$ & átviteli függvény: az impulzusválasz Laplace-transzformáltja & \\
+$g(t)$ & ugrásválasz: az $\varepsilon(t)$ gerjesztésre adott válasz &
+\end{jelolesek}
+\resz{1} Az átviteli függvény az impulzusválasz Laplace-transzformáltja. Két szabály kell: $\delta(t)\to1$ és $\varepsilon(t)\mathrm{e}^{-at}\to\dfrac{1}{s+a}$. Tagonként:
+\[ H(s)=4+\frac{8}{s+2}=\frac{4(s+2)+8}{s+2}=\frac{4s+16}{s+2}. \]
+A rendszer kauzális, és a $h(t)$ minden tagja transzformálható, ezért $H(s)$ létezik. Ez az \textbf{e)} válasz.
+
+\resz{2} Az egyetlen pólus $s=-2$. Ez negatív, a hozzá tartozó $\mathrm{e}^{-2t}$ tag lecseng, ezért az ugrásválasz állandó értékhez tart, és alkalmazható a végértéktétel. Az egységugrás transzformáltja $1/s$, így
+\[ g(\infty)=\lim_{s\to0}s\cdot H(s)\cdot\frac1s=H(0)=\frac{16}{2}=8. \]
+Ez az \textbf{a)} válasz. Ellenőrzés időtartományban: az ugrásválasz az impulzusválasz integrálja, a teljes integrál pedig
+\[ 4+\int_0^\infty8\mathrm{e}^{-2t}\,\mathrm{d}t=4+\frac82=8. \]
+\csapda{Az első kérdés a) válasza a helyes átviteli függvény reciproka. A második kérdésnél ebből a hibás alakból jön ki a 0,125 (e): $2/16=0{,}125$.}
+\end{megoldas}
+\end{feladat}

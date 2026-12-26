@@ -1,0 +1,21 @@
+% META {"id":"2020-jan-J2","section":"laplace","answer":"e","key":"ok"}
+\begin{feladat}{2020-jan}{Jelek és rendszerek 2.}{1}
+Egy folytonos idejű rendszer impulzusválasza: $h(t)=\delta(t)+\varepsilon(t)Ae^{-5t}$. Az $A$ együttható mekkora értékénél lesz a rendszer mindentáteresztő?
+\begin{tasks}(5)
+\task $A=10$\task $A=-5$\task $A=5$\task $A=25$\task $A=-10$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$H(s)$ & átviteli függvény: az impulzusválasz Laplace-transzformáltja & \\
+$p,\ z$ & az átviteli függvény pólusa és zérusa &
+\end{jelolesek}
+\lepes{1. Átviteli függvény.} Tagonként transzformálunk ($\delta(t)\to1$, $\varepsilon(t)e^{-5t}\to1/(s+5)$), majd közös nevezőre hozunk:
+\[ H(s)=1+\frac{A}{s+5}=\frac{s+5+A}{s+5}. \]
+A pólus $p=-5$, a zérus $z=-(5+A)$.
+
+\lepes{2. A mindentáteresztő feltétele.} Az ilyen rendszer minden frekvencián azonos mértékben erősít, $|H(j\omega)|$ állandó. Ehhez a zérusnak a pólus képzetes tengelyre vett tükörképének kell lennie, vagyis $z=+5$:
+\[ -(5+A)=5\;\Rightarrow\;A=-10. \]
+\lepes{3. Ellenőrzés.} Ekkor $H(s)=\dfrac{s-5}{s+5}$, és $|H(j\omega)|=\dfrac{\sqrt{\omega^2+5^2}}{\sqrt{\omega^2+5^2}}=1$ minden frekvencián.
+\csapda{Az $A=10$ (a) előjelhiba, ott a zérus $-15$. Az $A=-5$ (b) esetén a zérus 0, ez felüláteresztő rendszer: $H(s)=s/(s+5)$, amely az egyenszintet nem viszi át. Az $A=5$-nél (c) a zérus $-10$, az $A=25$-nél (d) $-30$. Ezek is a bal félsíkon vannak, nem a pólus tükörképei.}
+\end{megoldas}
+\end{feladat}

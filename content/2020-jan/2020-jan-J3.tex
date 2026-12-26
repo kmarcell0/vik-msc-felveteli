@@ -1,0 +1,36 @@
+% META {"id":"2020-jan-J3","section":"laplace","answer":"1. a, 2. c","key":"ok"}
+\begin{feladat}{2020-jan}{Jelek és rendszerek 3.}{2}
+Egy folytonos idejű, másodrendű rendszer egyik pólusa $s=-2+j2$, egyetlen zérusa pedig $s=0{,}5$.
+
+\resz{1} Az alábbiak közül melyik lehet a rendszer átviteli függvénye? (A $K$ szorzótényező paraméter.)
+\begin{tasks}(3)
+\task $H(s)=K\dfrac{s-0{,}5}{s^2+4s+8}$
+\task $H(s)=K\dfrac{0{,}5}{s^2+4s+4}$
+\task $H(s)=K\dfrac{s-0{,}5}{(s+2)(s-2)}$
+\task $H(s)=K\dfrac{s+0{,}5}{s^2+4s+8}$
+\task*(2) Nem létezik, mert pólus csak negatív valós szám lehet.
+\end{tasks}
+\resz{2} Állapítsa meg a $K$ szorzó értékét, ha tudjuk, hogy a rendszer ugrásválaszának állandósult értéke, $g(+\infty)=0{,}5$!
+\begin{tasks}(5)
+\task $K=0{,}5$\task $K=1$\task $K=-8$\task $K=5$\task $K=-2$
+\end{tasks}
+\begin{megoldas}{1. a), 2. c)}
+\begin{jelolesek}
+$p_1,\ p_2$ & az átviteli függvény pólusai (a nevező gyökei) & \\
+$g(t)$ & ugrásválasz: az $\varepsilon(t)$ gerjesztésre adott válasz &
+\end{jelolesek}
+\resz{1} A rendszer együtthatói valósak, ezért komplex pólus csak a konjugáltjával együtt fordulhat elő: $p_1=-2+j2$ mellett $p_2=-2-j2$. A nevező a két gyöktényező szorzata:
+\[ (s+2-j2)(s+2+j2)=(s+2)^2+2^2=s^2+4s+8. \]
+A $0{,}5$ zérushoz a számlálóban $(s-0{,}5)$ tartozik, mert ez lesz nulla $s=0{,}5$-nél. Ezért
+\[ H(s)=K\,\frac{s-0{,}5}{s^2+4s+8}. \]
+Ez az \textbf{a)} válasz.
+\csapda{A d) zérusa $-0{,}5$, előjelhiba. A b)-nek nincs zérusa, a pólusa pedig kétszeres $-2$. A c) pólusai $2$ és $-2$: a képzetes részt valósnak veszi. Az e) állítása hamis: a pólus lehet komplex, a stabilitáshoz is csak a \emph{valós részének} kell negatívnak lennie.}
+
+\resz{2} A pólusok valós része $-2$, a rendszer stabilis, ezért az ugrásválasz állandó értékhez tart. Ezt a végértéktétel adja meg, az egységugrás transzformáltja $1/s$:
+\[ g(+\infty)=\lim_{s\to0}s\cdot\frac{H(s)}{s}=H(0)=K\cdot\frac{-0{,}5}{8}. \]
+Ennek kell $0{,}5$-nek lennie:
+\[ K=0{,}5\cdot\frac{8}{-0{,}5}=-8. \]
+Ez a \textbf{c)} válasz. A negatív előjel oka a jobb félsíkon lévő zérus: $s=0$-nál a számláló negatív.
+\csapda{A $K=0{,}5$ (a) magát a végértéket írja $K$ helyére. $K$ azonban nem a végérték, mert $H(0)$-ban a $-0{,}5/8$ szorzó is szerepel.}
+\end{megoldas}
+\end{feladat}

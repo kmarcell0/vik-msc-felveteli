@@ -1,0 +1,37 @@
+% META {"id":"2019-jan-J1","section":"laplace","answer":"1. a, 2. b","key":"ok"}
+\begin{feladat}{2019-jan}{Jelek és rendszerek 1.}{2}
+Egy folytonos idejű rendszer átviteli függvénye $H(s)=\dfrac{3s^2+4s+8}{s^2+3s+2}$.
+
+\resz{1} Határozza meg a rendszer ugrásválaszának állandósult értékét!
+\begin{tasks}(5)
+\task 4\task 3\task 1,5\task 0,25\task 1/3
+\end{tasks}
+\resz{2} Határozza meg a rendszer impulzusválaszának időfüggvényét!
+\begin{tasks}(3)
+\task $\varepsilon(t)[7\mathrm{e}^{-t}+12\mathrm{e}^{-2t}]$
+\task $3\delta(t)+\varepsilon(t)[7\mathrm{e}^{-t}-12\mathrm{e}^{-2t}]$
+\task $3\delta(t)+\varepsilon(t)[-7\mathrm{e}^{-t}+12\mathrm{e}^{-2t}]$
+\task $\varepsilon(t)[7\mathrm{e}^{t}-12\mathrm{e}^{2t}]$
+\task $3\delta(t)+\varepsilon(t)[7\mathrm{e}^{t}-12\mathrm{e}^{2t}]$
+\end{tasks}
+\begin{megoldas}{1. a), 2. b)}
+\begin{jelolesek}
+$g(t)$ & ugrásválasz: az $\varepsilon(t)$ gerjesztésre adott válasz & \\
+$h(t)$ & impulzusválasz, a $H(s)$ inverz Laplace-transzformáltja & \\
+$A,\ B$ & a részlettörtek együtthatói &
+\end{jelolesek}
+\resz{1} A nevező $s^2+3s+2=(s+1)(s+2)$, a pólusok $-1$ és $-2$. Mindkettő negatív, ezért az ugrásválasz állandó értékhez tart, és használható a végértéktétel. Az egységugrás transzformáltja $1/s$:
+\[ g(\infty)=\lim_{s\to0}s\cdot\frac{H(s)}{s}=H(0)=\frac82=4. \]
+Ez az \textbf{a)} válasz.
+\csapda{A 3 (b) az ugrásválasz \emph{kezdeti} értéke: $\lim_{s\to\infty}H(s)=3$. Az 1,5 (c) a $3/2$: a számláló $s^2$-es együtthatóját osztja a nevező konstans tagjával. A 0,25 (d) a $H(0)$ reciproka.}
+
+\lepes{(2) A konstans leválasztása.} A számláló és a nevező fokszáma egyenlő, ezért először osztunk. A hányados 3, a maradék $3s^2+4s+8-3(s^2+3s+2)=-5s+2$:
+\[ H(s)=3+\frac{-5s+2}{(s+1)(s+2)}=3+\frac{A}{s+1}+\frac{B}{s+2}. \]
+\lepes{Részlettörtek.} Letakarással: a kérdéses gyöktényezőt elhagyjuk, és a gyökét behelyettesítjük.
+\[ A=\frac{-5\cdot(-1)+2}{-1+2}=7,\qquad B=\frac{-5\cdot(-2)+2}{-2+1}=\frac{12}{-1}=-12. \]
+\lepes{Vissza időtartományba.} A 3-ból $3\delta(t)$, az $\dfrac{1}{s+a}$ tagokból $\varepsilon(t)\mathrm{e}^{-at}$ lesz:
+\[ h(t)=3\delta(t)+\varepsilon(t)\left[7\mathrm{e}^{-t}-12\mathrm{e}^{-2t}\right]. \]
+Ez a \textbf{b)} válasz. Ellenőrzés: az impulzusválasz teljes integrálja az ugrásválasz végértéke, $3+7/1-12/2=4$.
+\csapda{Az a)-ból és a d)-ből hiányzik a $3\delta(t)$, amely az egyenlő fokszám miatt kell. A d) és az e) kitevői pozitívak, pedig a $-1$ és a $-2$ pólushoz lecsengő tag tartozik. A c)-ben az együtthatók előjele fordított.}
+\end{megoldas}
+\end{feladat}

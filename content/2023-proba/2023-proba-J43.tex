@@ -1,0 +1,24 @@
+% META {"id":"2023-proba-J43","section":"laplace","answer":"b","key":"ok"}
+\begin{feladat}{2023-proba}{Jelek és rendszerek, 43. kérdés}{1}
+A belépő $x(t)$ jel Laplace-transzformáltja $X(s)=\dfrac{1}{s(s+2)}$. Határozza meg $x(t)$ deriváltjának Laplace-transzformáltját.
+\begin{tasks}(2)
+\task $\dfrac{1}{s+2}-\dfrac12$
+\task $\dfrac{1}{s+2}$
+\task Nem meghatározható.
+\task $\dfrac{1}{s^2(s+2)}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$x(-0)$ & a jel értéke közvetlenül a $t=0$ előtt & \\
+$\mathcal{L}\{\cdot\}$ & Laplace-transzformáció &
+\end{jelolesek}
+\lepes{1. Deriválási szabály.} Időbeli deriválásnak $s$-sel való szorzás felel meg, amelyből a kezdeti értéket le kell vonni:
+\[ \mathcal{L}\{x'(t)\}=s\,X(s)-x(-0). \]
+\lepes{2. A kezdeti érték.} A belépő jel $t<0$-ra nulla, ezért $x(-0)=0$. Így
+\[ \mathcal{L}\{x'(t)\}=s\cdot\frac{1}{s(s+2)}=\frac{1}{s+2}. \]
+\lepes{3. Ellenőrzés időtartományban.} Részlettörtekre bontva
+\[ X(s)=\frac{0{,}5}{s}-\frac{0{,}5}{s+2}\;\Rightarrow\;x(t)=0{,}5\,\varepsilon(t)\left(1-e^{-2t}\right). \]
+Ez $t=0$-ban nulláról, ugrás nélkül indul, ezért a deriváltjában nincs Dirac-impulzus: $x'(t)=\varepsilon(t)e^{-2t}$. Ennek transzformáltja valóban $\dfrac{1}{s+2}$.
+\csapda{Az a) $\frac12$-et von le, de ez a jel \emph{végértéke}, nem a kezdeti értéke: $\lim_{s\to0}sX(s)=\frac12$. A d) $s$-sel oszt szorzás helyett: az a jel integráljának a transzformáltja.}
+\end{megoldas}
+\end{feladat}
