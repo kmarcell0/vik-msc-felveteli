@@ -29,7 +29,7 @@ Két NOR kapu előállítja a $g_1=\overline{A+B}$ és a $g_2=\overline{B+C}$ je
 \draw (G1-o) -| (3.3,1) -- (G3-1) (G2-o) -| (3.3,.2) -- (G3-3) (G3-o) -- +(.3,0) node[right]{$F$};
 \node[above,felirat] at (2.95,1.4){$g_1$};\node[below,felirat] at (2.95,-.2){$g_2$};
 \end{tikzpicture}\qquad\qquad
-\kmaph[\hurok{1-2}{3-4}\hurok[jo]{1}{1-2}\hurok[baj]{1-2}{4-1}]{F}{0,0,0,0,0,1,0,0}
+\kmaph[\hurok{1-2}{3-4}\hurok[jo]{1}{1-2}\hurok[baj]{1-2}{1}]{F}{0,0,0,0,0,1,0,0}
 \end{center}
 \lepes{2. Mi tartja 0-n a kimenetet?} A NOR kapu kimenete 0, ha \emph{legalább egy} bemenete 1. A három bemenet a Karnaugh-tábla egy-egy 0-s hurkának felel meg: $B=1$ (kék), $g_1=1$, ha $A=B=0$ (zöld), $g_2=1$, ha $B=C=0$ (piros). $F$ csak $ABC=101$-nél 1.
 
@@ -37,10 +37,10 @@ Két NOR kapu előállítja a $g_1=\overline{A+B}$ és a $g_2=\overline{B+C}$ je
 \begin{itemize}[nosep,leftmargin=1.4em]
 \item $000\to001$: csak $C$ változik. $A=B=0$ miatt $g_1=1$ végig. \textbf{Nem.}
 \item $000\to010$: csak $B$ változik. Előtte $g_1=g_2=1$, utána csak a közvetlen $B=1$ tartja a 0-t, közös hurok nincs. \textbf{Igen.}
-\item $000\to011$: két bemenet változik egyszerre, a statikus hazárd viszont \emph{egyetlen} bemenet változására értelmezett fogalom. \textbf{Nem.}
+\item $000\to011$: két bemenet ($B$ és $C$) változik egyszerre, a statikus hazárd viszont \emph{egyetlen} bemenet változására értelmezett fogalom. A hivatalos kulcs is nemet jelöl, ez ennek a definíciónak felel meg. \textbf{Nem.}
 \item $100\to110$: csak $B$ változik. $A=1$ miatt $g_1=0$. Előtte $g_2=1$, utána $B=1$ tartja a 0-t, közös hurok nincs. \textbf{Igen.}
 \end{itemize}
-\csapda{A $000\to011$ változásnál is $F=0$ a két végponton, ezért könnyű „igen”-t jelölni. Ha több bemenet változik, a funkcionális hazárdot kell vizsgálni. Az sem áll fenn, mert $A=0$ mellett $F$ mindenhol 0.}
+\csapda{A $000\to011$ változásnál is $F=0$ a két végponton, és közös hurok itt sincs, ezért könnyű „igen”-t jelölni. A valóságos hálózatban lehet is tüske: ha $B$ a közvetlen vezetéken késik, $g_1$ és $g_2$ viszont már 0, akkor a kimenet rövid időre 1. Ez ugyanaz a $B$ okozta hazárd, mint a $000\to010$ sorban, de két bemenet együttes változását a definíció szerint nem nevezzük statikus hazárdnak. (Funkcionális hazárd sincs, mert $A=0$ mellett $F$ mindenhol 0.)}
 
 \emph{Megjegyzés.} A hazárd csak lehetőség. $B$ $0\to1$ váltásakor a tüske csak akkor látszik, ha a közvetlen $B$ vezeték lassabb a kapun átvezető útnál. Az ellenkező irányban ($B$: $1\to0$) már egyforma kapuknál is megjelenik. A késleltetéseket nem ismerjük, ezért mindkét irányt hazárdosnak tekintjük.
 \end{megoldas}
