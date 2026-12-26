@@ -1,0 +1,24 @@
+% META {"id":"2014-maj-J13","section":"dido","answer":"c","key":"ok"}
+\begin{feladat}{2014-maj}{Jelek és rendszerek 13.}{1}
+Egy diszkrét idejű rendszer $u[k]$ gerjesztésének és $y[k]$ válaszának kapcsolata: $\displaystyle y[k]=\sum_{i=-\infty}^{k}u[i]$. Az alábbiak közül mely tulajdonság \emph{nem} jellemzi a rendszert?
+\begin{tasks}(3)
+\task kauzális
+\task invariáns
+\task gerjesztés-válasz stabilis
+\task impulzusválasza korlátos
+\task lineáris
+\end{tasks}
+\begin{megoldas}{c)}
+A rendszer minden ütemben hozzáadja az új bemenő értéket az eddigi összeghez, ezért összegzőnek (akkumulátornak) nevezik. Végignézzük a tulajdonságokat.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{Kauzális} (a): az összeg csak $i\le k$ indexű tagokat tartalmaz, a válasz nem függ a jövőbeli gerjesztéstől. \textbf{Igaz.}
+\item \emph{Invariáns} (b): ha a gerjesztést $L$ ütemmel eltoljuk, az összeg is $L$ ütemmel tolódik el, másképp nem változik. \textbf{Igaz.}
+\item \emph{Lineáris} (e): két gerjesztés összegének összege a két összeg összege, és egy állandó szorzó kiemelhető a szumma elé. \textbf{Igaz.}
+\item \emph{Impulzusválasza korlátos} (d): a $\delta[k]$ egyetlen 1-es értékét a rendszer $k=0$-tól végig megőrzi, tehát $h[k]=\varepsilon[k]$. Ez sosem nagyobb 1-nél. \textbf{Igaz.}
+\item \emph{Gerjesztés--válasz stabilis} (c): ehhez \emph{minden} korlátos gerjesztésre korlátos válasz kellene. Az $u[k]=\varepsilon[k]$ korlátos, a válasz mégis minden határon túl nő:
+\[ y[k]=\sum_{i=0}^{k}1=k+1\to\infty. \]
+\textbf{Nem igaz}, ez a keresett tulajdonság.
+\end{itemize}
+\csapda{A korlátos impulzusválasz (d) nem elég a stabilitáshoz. A feltétel az, hogy az impulzusválasz \emph{abszolút összegezhető} legyen: $\sum|h[k]|<\infty$. Itt végtelen sok 1-est adunk össze, ez végtelen. A $z$-tartományban ugyanez: $H(z)=z/(z-1)$, a pólus ($z=1$) az egységkörön van, nem azon belül.}
+\end{megoldas}
+\end{feladat}

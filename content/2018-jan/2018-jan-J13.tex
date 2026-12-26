@@ -1,0 +1,31 @@
+% META {"id":"2018-jan-J13","section":"dido","answer":"b","key":"ok"}
+\begin{feladat}{2018-jan}{Jelek és rendszerek 13.}{1}
+Egy diszkrét idejű rendszer állapotváltozós leírásának normálalakja:
+\begin{align*}
+x_1[k+1]&=-0{,}5x_1[k]+3x_2[k]+5u[k]\\
+x_2[k+1]&=-0{,}2x_2[k]+4u[k]\\
+y[k]&=5x_1[k]+4x_2[k]+5u[k]
+\end{align*}
+Adja meg a válaszjel gerjesztett összetevőjét az $u[k]=3\varepsilon[k]$ gerjesztésre!
+\begin{tasks}(5)
+\task $135$\task $205$\task $1605$\task $410$\task $820$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$X_1,\ X_2$ & az állapotváltozók gerjesztett összetevője, itt állandó & \\
+$y_{\mathrm g}$ & a válasz gerjesztett összetevője &
+\end{jelolesek}
+\lepes{1. Mi a gerjesztett összetevő?} A válasz két részből áll. A szabad összetevő a rendszer saját tranziense, a sajátértékek hatványaival változik. A gerjesztett összetevő alakja a gerjesztését követi. Itt a gerjesztés a bekapcsolás után állandó, tehát a gerjesztett összetevő is állandó.
+
+A sajátértékek a háromszög alakú rendszermátrix főátlójában állnak: $-0{,}5$ és $-0{,}2$. Mindkettő az egységkörön belül van, a tranziens lecseng. A gerjesztett összetevő így egyben a válasz állandósult értéke is.
+
+\lepes{2. Állapotváltozók.} Állandó jelnél $x[k+1]=x[k]$, és $u=3$. A második egyenlettel kezdünk, mert abban csak egy ismeretlen van:
+\begin{align*}
+X_2&=-0{,}2\,X_2+4\cdot3 &&\Rightarrow\quad X_2=\frac{12}{1+0{,}2}=10,\\
+X_1&=-0{,}5\,X_1+3\cdot10+5\cdot3 &&\Rightarrow\quad X_1=\frac{45}{1+0{,}5}=30.
+\end{align*}
+\lepes{3. A válasz.}
+\[ y_{\mathrm g}=5X_1+4X_2+5u=5\cdot30+4\cdot10+5\cdot3=150+40+15=205. \]
+Két dolgot könnyű elrontani: az $u=3$ értéket mindhárom egyenletbe be kell írni, és a kimeneti egyenlet $5u[k]$ tagja (itt 15) sem maradhat ki.
+\end{megoldas}
+\end{feladat}

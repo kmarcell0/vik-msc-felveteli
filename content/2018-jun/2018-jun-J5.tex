@@ -1,0 +1,22 @@
+% META {"id":"2018-jun-J5","section":"dido","answer":"b","key":"ok"}
+\begin{feladat}{2018-jun}{Jelek és rendszerek 5.}{1}
+Egy diszkrét idejű rendszer rendszeregyenlete $y[k]-0{,}8y[k-1]-0{,}3y[k-2]=0{,}4u[k]-au[k-1]$. Az $a$ paraméter mely értékei mellett lesz a rendszer gerjesztés-válasz stabilis?
+\begin{tasks}(5)
+\task bármilyen\task semmilyen\task $-1<a<1$\task $a<0$\task $a>0$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$H(z)$ & átviteli függvény & \\
+$p_{1,2}$ & az átviteli függvény pólusai (a nevező gyökei) & 
+\end{jelolesek}
+\lepes{1. Átviteli függvény.} Az ütemnyi késleltetés helyére $z^{-1}$-et írunk, majd $z^2$-tel bővítünk:
+\[ H(z)=\frac{0{,}4-az^{-1}}{1-0{,}8z^{-1}-0{,}3z^{-2}}=\frac{z\,(0{,}4z-a)}{z^2-0{,}8z-0{,}3}. \]
+Az $a$ paraméter csak a számlálóban szerepel, tehát a zérust mozgatja, a pólusokat nem.
+
+\lepes{2. Pólusok.} A gerjesztés--válasz stabilitáshoz minden pólusnak az egységkörön belül kell lennie.
+\[ p_{1,2}=\frac{0{,}8\pm\sqrt{0{,}8^2+4\cdot0{,}3}}{2}=0{,}4\pm0{,}678\;\Rightarrow\;p_1\approx1{,}078,\quad p_2\approx-0{,}278. \]
+$|p_1|>1$, ezért az impulzusválaszban $1{,}078^k$ szerint növekvő tag van. A rendszer nem stabilis, és ezen $a$ megválasztása nem segít.
+\csapda{A c), d) és e) úgy tesz, mintha $a$ a visszacsatolásban lenne. Az $a$ a jobb oldalon áll, a gerjesztést súlyozza, a stabilitásról a bal oldal együtthatói döntenek.}
+\lepes{Megjegyzés.} Szigorúan véve van egy kivétel. Ha a zérus ($z=a/0{,}4$) pontosan a $p_1$ pólusra esik, a kettő kiejti egymást, és $H(z)$-ben csak a stabilis pólus marad. Ez egyetlen értéknél, $a=0{,}4p_1\approx0{,}431$-nél teljesül. A feladat erre nem gondol, és a másik négy válasz így sem igaz: mindegyik végtelen sok olyan $a$-t is megenged, amelynél a rendszer nem stabilis.
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,37 @@
+% META {"id":"2018-jun-J9","section":"dido","answer":"a","key":"ok"}
+\begin{feladat}{2018-jun}{Jelek és rendszerek 9.}{1}
+Egy diszkrét idejű rendszer állapotváltozós leírásának normálalakja:
+\begin{align*}
+x_1[k+1]&=-0{,}5x_1[k]+0{,}3x_2[k]+2u[k]\\
+x_2[k+1]&=-0{,}2x_1[k]-0{,}6x_2[k]+u[k]\\
+y[k]&=2x_1[k]+3x_2[k]+4u[k]
+\end{align*}
+Határozza meg a válasz állandósult értékét (amennyiben létezik) az $u[k]=10\varepsilon[k]$ gerjesztésre!
+\begin{tasks}(5)
+\task $81{,}87$\task $14{,}23$\task $4{,}47$\task $2{,}77$\task $41{,}67$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\lambda_{1,2}$ & a rendszermátrix sajátértékei & \\
+$X_1,\ X_2,\ Y$ & az állapotváltozók és a válasz állandósult értéke &
+\end{jelolesek}
+\lepes{1. Létezik-e?} Állandósult érték akkor van, ha a rendszer stabilis, vagyis ha a rendszermátrix sajátértékei az egységkörön belül vannak:
+\begin{align*}
+\begin{vmatrix}-0{,}5-\lambda&0{,}3\\-0{,}2&-0{,}6-\lambda\end{vmatrix}
+&=(\lambda+0{,}5)(\lambda+0{,}6)+0{,}06=\lambda^2+1{,}1\lambda+0{,}36=0,\\
+\lambda_{1,2}&=\frac{-1{,}1\pm\sqrt{1{,}1^2-4\cdot0{,}36}}{2}\approx-0{,}55\pm j\,0{,}24.
+\end{align*}
+Konjugált komplex párnál $|\lambda|^2$ a két gyök szorzata, vagyis a konstans tag: $|\lambda_{1,2}|=\sqrt{0{,}36}=0{,}6<1$. Az állandósult érték létezik.
+
+\lepes{2. Állandósult állapot.} Beállás után $x[k+1]=x[k]$, és $u=10$. Az ismeretleneket a bal oldalra rendezve:
+\begin{align*}
+1{,}5X_1-0{,}3X_2&=20,\\
+0{,}2X_1+1{,}6X_2&=10.
+\end{align*}
+A determináns $1{,}5\cdot1{,}6+0{,}3\cdot0{,}2=2{,}46$, így a Cramer-szabállyal
+\[ X_1=\frac{20\cdot1{,}6+0{,}3\cdot10}{2{,}46}=\frac{35}{2{,}46}\approx14{,}228,\qquad X_2=\frac{1{,}5\cdot10-0{,}2\cdot20}{2{,}46}=\frac{11}{2{,}46}\approx4{,}472. \]
+\lepes{3. A válasz.}
+\[ Y=2X_1+3X_2+4u=2\cdot14{,}228+3\cdot4{,}472+4\cdot10\approx81{,}87. \]
+\csapda{A 14,23 (b) és a 4,47 (c) nem a válasz, hanem a két állapotváltozó állandósult értéke. Ha a kimeneti egyenletből kimarad a $4u[k]$ tag, 41,87 jön ki. Az e) ehhez van közel, a 41,67 valószínűleg ennek az elírása.}
+\end{megoldas}
+\end{feladat}

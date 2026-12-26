@@ -1,0 +1,39 @@
+% META {"id":"2015-maj-J6","section":"dido","answer":"(i) d, (ii) d","key":"ok"}
+\begin{feladat}{2015-maj}{Jelek és rendszerek 6. (i)--(ii)}{2}
+Egy diszkrét idejű rendszer válasza a gerjesztés aktuális és két megelőző ütembeli értékének az átlaga (ún. mozgó átlagoló rendszer).
+
+\resz{i} Adja meg a rendszeregyenletet!
+\begin{tasks}(2)
+\task $y[k]=u[k]+u[k-1]+u[k-2]$
+\task $\dfrac13y[k+1]+\dfrac13y[k]+\dfrac13y[k-1]=u[k]$
+\task $\dfrac13y[k]+\dfrac13y[k-1]+\dfrac13y[k-2]=u[k]$
+\task $y[k]=\dfrac13u[k]+\dfrac13u[k-1]+\dfrac13u[k-2]$
+\task $y[k]+y[k-1]+y[k-2]=u[k]$
+\end{tasks}
+\resz{ii} Adja meg azt a legkisebb pozitív körfrekvenciát, ahol a rendszer amplitúdókarakterisztikája zérus értékű!
+\begin{tasks}(5)
+\task $\vartheta=\dfrac{\pi}{6}$
+\task $\vartheta=\dfrac{\pi}{2}$
+\task $\vartheta=\dfrac{\pi}{3}$
+\task $\vartheta=\dfrac{2\pi}{3}$
+\task $\vartheta=\pi$
+\end{tasks}
+\begin{megoldas}{(i) d), (ii) d)}
+\begin{jelolesek}
+$\vartheta$ & diszkrét idejű körfrekvencia: ennyit fordul a szinuszos jel fázisa egy ütem alatt & $[\unit{rad}]$\\
+$H(e^{j\vartheta})$ & átviteli karakterisztika, abszolút értéke az amplitúdókarakterisztika & $[-]$
+\end{jelolesek}
+\lepes{(i) A szöveg képletben.} Az aktuális érték $u[k]$, a két megelőző $u[k-1]$ és $u[k-2]$. Három szám átlaga az összegük harmada:
+\[ y[k]=\frac{u[k]+u[k-1]+u[k-2]}{3}=\frac13u[k]+\frac13u[k-1]+\frac13u[k-2]. \]
+\csapda{Az a)-ból kimaradt a hárommal osztás, ez az összeg. A b), c) és e) a \emph{válasz} értékeit adja össze: ezek visszacsatolt rendszerek, nem mozgó átlagolók.}
+
+\lepes{(ii) Átviteli karakterisztika.} Szinuszos jelnél egy ütem késleltetés $e^{-j\vartheta}$-val való szorzást jelent, ezért
+\[ H(e^{j\vartheta})=\frac13\left(1+e^{-j\vartheta}+e^{-2j\vartheta}\right). \]
+Kiemelünk $e^{-j\vartheta}$-t, mert a megmaradó két tag összege valós ($e^{j\vartheta}+e^{-j\vartheta}=2\cos\vartheta$):
+\[ H(e^{j\vartheta})=\frac13e^{-j\vartheta}\left(e^{j\vartheta}+1+e^{-j\vartheta}\right)=\frac13e^{-j\vartheta}\left(1+2\cos\vartheta\right),\qquad |H(e^{j\vartheta})|=\frac{|1+2\cos\vartheta|}{3}. \]
+\lepes{A zérus helye.}
+\[ 1+2\cos\vartheta=0\;\Rightarrow\;\cos\vartheta=-\frac12\;\Rightarrow\;\vartheta=\frac{2\pi}{3}. \]
+Szemléletesen: $2\pi/3$ ütemenkénti fordulásnál a jel periódusa éppen 3 ütem. A három ütemes átlag ilyenkor mindig egy teljes periódust fog át, azon pedig a szinusz átlaga nulla.
+\csapda{A $\pi/3$ (c) előjelhiba: ott $\cos\vartheta=+\frac12$, és $|H|=2/3$. A $\pi$ (e) a \emph{két} ütemet átlagoló rendszer zérushelye, itt $|H|=1/3$. A $\pi/2$ (b) helyen csak a koszinusz nulla, $|H|=1/3$.}
+\end{megoldas}
+\end{feladat}

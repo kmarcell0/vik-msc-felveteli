@@ -1,0 +1,17 @@
+% META {"id":"2018-jan-J12","section":"dido","answer":"a","key":"ok"}
+\begin{feladat}{2018-jan}{Jelek és rendszerek 12.}{1}
+Határozza meg az $y[k]+0{,}5y[k-1]=3u[k]$ rendszeregyenletű diszkrét idejű rendszer válaszjelét, ha a gerjesztőjele $u[k]=10$.
+\begin{tasks}(5)
+\task $20$\task $10$\task $40$\task $5$\task $30$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$Y$ & a válasz állandó értéke &
+\end{jelolesek}
+\lepes{1. Milyen lesz a válasz?} A gerjesztés minden ütemben 10, nincs benne bekapcsolás (nem szerepel $\varepsilon[k]$). A rendszer pólusa $-0{,}5$, ennek abszolút értéke kisebb 1-nél, tehát a rendszer stabilis. Az állandó gerjesztés mellett ezért a válasz is állandó: $y[k]=y[k-1]=Y$.
+
+\lepes{2. Behelyettesítés.}
+\[ Y+0{,}5\,Y=3\cdot10\;\Rightarrow\;Y=\frac{30}{1{,}5}=20. \]
+\csapda{A 30 (e) akkor jön ki, ha a $0{,}5y[k-1]$ tag kimarad. Ennyi lenne a válasz első értéke, ha a gerjesztést $k=0$-ban kapcsolnánk be. Onnan 15; 22,5; 18,75; … értékeken át közelítene 20-hoz.}
+\end{megoldas}
+\end{feladat}

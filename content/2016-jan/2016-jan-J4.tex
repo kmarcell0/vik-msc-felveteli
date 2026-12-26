@@ -1,0 +1,25 @@
+% META {"id":"2016-jan-J4","section":"dido","answer":"c","key":"ok"}
+\begin{feladat}{2016-jan}{Jelek és rendszerek 4.}{1}
+Periodikus-e az $f[k]=3\sin\left(\dfrac{\sqrt3}{3}\pi k+\dfrac{\pi}{4}\right)$ diszkrét időfüggvény, és ha igen, mennyi az $L$ periódusa?
+\begin{tasks}(3)
+\task $L=\dfrac{6}{\pi\sqrt3}$
+\task $L=6\sqrt3$
+\task nem periodikus
+\task $L=6$
+\task $L=3$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\vartheta$ & diszkrét idejű körfrekvencia: ennyit nő a szinusz szöge egy ütem alatt, itt $\sqrt3\,\pi/3$ & $[\unit{rad}]$\\
+$M$ & ennyi teljes kört tesz meg a szög egy periódus alatt, pozitív egész & $[-]$
+\end{jelolesek}
+\lepes{1. Mikor periodikus?} A jel csak egész $k$-ra létezik, ezért a periódusa is csak egész számú ütem lehet. $L$ ütem alatt a szög $\vartheta L$-lel nő. A jel akkor ismétlődik, ha ez egész számú teljes kör:
+\[ \vartheta L=2\pi M \quad\Rightarrow\quad \frac{\vartheta}{2\pi}=\frac{M}{L}. \]
+A $\vartheta/2\pi$ aránynak tehát két egész szám hányadosának, vagyis racionálisnak kell lennie.
+
+\lepes{2. Behelyettesítés.}
+\[ \frac{\vartheta}{2\pi}=\frac{\sqrt3\,\pi/3}{2\pi}=\frac{\sqrt3}{6}. \]
+A $\sqrt3$ irracionális, a hatoda is az, ezért nincs megfelelő egész $L$ és $M$. A jel nem periodikus. A kezdőfázis és az amplitúdó ebből a szempontból mindegy.
+\csapda{A 6 (d) akkor jönne ki, ha a $\sqrt3$-at elhagynánk. A b) a gyököt a számlálóba teszi, az a)-ból a $2\pi/\vartheta=6/\sqrt3\approx3{,}46$ hányados számlálójából kimaradt a $\pi$. Már ránézésre látszik, hogy az a) és a b) nem lehet jó: a periódusnak egész számnak kell lennie.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,33 @@
+% META {"id":"2016-maj-J7","section":"dido","answer":"(i) a, (ii) e","key":"ok"}
+\begin{feladat}{2016-maj}{Jelek és rendszerek 7. (i)--(ii)}{2}
+Egy diszkrét idejű, másodrendű rendszer állapotváltozós leírása: \[ x_1[k+1]=0{,}5x_1[k]+1{,}5u[k];\qquad x_2[k+1]=0{,}9x_1[k]+0{,}4x_2[k]. \]
+\resz{i} Nyilatkozzon a rendszer stabilitásáról!
+\begin{tasks}(1)
+\task Aszimptotikusan stabil, és gerjesztés-válasz stabil
+\task Nem stabil
+\task Gerjesztés-válasz stabil, de nem aszimptotikusan stabil
+\task Gerjesztés-válasz stabil, az aszimptotikus stabilitás nem dönthető el
+\task Aszimptotikusan stabil, a gerjesztés-válasz stabilitás nem dönthető el
+\end{tasks}
+\resz{ii} Amennyiben lehetséges, határozza meg az $x_1$ állapotváltozó végértékét (határértékét $k\to\infty$ esetén), ha $u[k]=\varepsilon[k]$!
+\begin{tasks}(3)
+\task $5$\task $1{,}5$\task nem létezik, mert nem stabil a rendszer\task $0$\task $3$
+\end{tasks}
+\begin{megoldas}{(i) a), (ii) e)}
+\begin{jelolesek}
+$\mathbf A$ & rendszermátrix: megadja, hogyan függ a következő állapot a mostanitól & \\
+$\lambda_{1,2}$ & az $\mathbf A$ sajátértékei & \\
+$x_{1\infty}$ & az $x_1$ állapotváltozó végértéke &
+\end{jelolesek}
+\lepes{(i) Sajátértékek.} A két egyenlet együtthatói mátrixba rendezve:
+\[ \mathbf A=\begin{pmatrix}0{,}5&0\\0{,}9&0{,}4\end{pmatrix}. \]
+A jobb felső elem 0, a mátrix háromszög alakú. Ilyenkor a sajátértékek a főátló elemei: $\lambda_1=0{,}5$ és $\lambda_2=0{,}4$. Mindkettő abszolút értéke kisebb 1-nél, tehát gerjesztés nélkül minden állapotváltozó nullához tart: a rendszer aszimptotikusan stabil.
+
+Ha minden állapotváltozó lecseng, akkor az impulzusválasz is lecseng, bármilyen is a kimeneti egyenlet. Az aszimptotikus stabilitásból ezért következik a gerjesztés--válasz stabilitás is.
+\csapda{A d) akkor lenne helyes, ha csak a rendszeregyenletet ismernénk. Itt az állapotegyenletek adottak, ezekből az aszimptotikus stabilitás közvetlenül látszik. Az e) szerint hiányzik a kimeneti egyenlet, de az aszimptotikus stabilitás miatt nincs is rá szükség.}
+
+\lepes{(ii) Végérték.} A rendszer stabil, ezért állandó gerjesztésre az állapot beáll. Ekkor $x_1$ egyik ütemről a másikra nem változik, az egyenlet mindkét oldalán $x_{1\infty}$ áll, és $u=1$:
+\[ x_{1\infty}=0{,}5\,x_{1\infty}+1{,}5\cdot1\;\Rightarrow\;x_{1\infty}=\frac{1{,}5}{1-0{,}5}=3. \]
+\csapda{Az 1,5 (b) csak az első ütem értéke, $x_1[1]$. Innen a jel tovább nő: $x_1[2]=0{,}5\cdot1{,}5+1{,}5=2{,}25$, és így tovább 3-ig.}
+\end{megoldas}
+\end{feladat}

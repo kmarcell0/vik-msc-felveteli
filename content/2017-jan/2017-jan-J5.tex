@@ -1,0 +1,43 @@
+% META {"id":"2017-jan-J5","section":"dido","answer":"1. e, 2. egyik sem (18,125·0,6^k; a kulcs a, ez -4u[k-2]-vel jönne ki)","key":"wrong"}
+\begin{feladat}{2017-jan}{Jelek és rendszerek 5.}{2}
+Egy diszkrét idejű rendszer rendszeregyenlete $y[k]+0{,}7y[k-1]+0{,}5y[k-2]=3u[k-1]+4u[k-2]$.
+
+\resz{1} Határozza meg a rendszer átviteli függvényét!
+\begin{tasks}(3)
+\task $\dfrac{3z^2+4z}{z^2+0{,}7z+0{,}5}$
+\task Nem létezik
+\task $\dfrac{z^2+0{,}7z+0{,}5}{3z^2+4z}$
+\task $\dfrac{3+4z^{-1}}{1+0{,}7z^{-1}+0{,}5z^{-2}}$
+\task $\dfrac{3z+4}{z^2+0{,}7z+0{,}5}$
+\end{tasks}
+\resz{2} Határozza meg a rendszer válaszának gerjesztett összetevőjét az $u[k]=4\varepsilon[k]0{,}6^k$ gerjesztésre! (\emph{Sajtóhiba: a felsorolt válaszok a rendszeregyenletben $+4u[k-2]$ helyett $-4u[k-2]$-vel számolnak.})
+\begin{tasks}(3)
+\task $y_g[k]=-6{,}875(0{,}6)^k$
+\task $y_g[k]=8{,}75$
+\task $y_g[k]=0{,}1143(0{,}6)^k$
+\task $y_g[k]=0{,}1143$
+\task $y_g[k]=-6{,}875(0{,}6)^{k-1}$
+\end{tasks}
+\begin{megoldas}{1. e), 2. egyik sem: $18{,}125\,(0{,}6)^k$ (a javított egyenlettel a))}
+\begin{jelolesek}
+$H(z)$ & átviteli függvény: a válasz és a gerjesztés $z$-transzformáltjának hányadosa & \\
+$z^{-1}$ & a $z$-tartományban az együtemnyi késleltetés szorzója & \\
+$y_g[k]$ & gerjesztett összetevő: a válasz azon része, amelynek alakja a gerjesztését követi &
+\end{jelolesek}
+\lepes{(1) Átviteli függvény.} Minden ütemnyi késleltetés helyére $z^{-1}$-et írunk, majd rendezünk $Y(z)/U(z)$-re:
+\[ \left(1+0{,}7z^{-1}+0{,}5z^{-2}\right)Y(z)=\left(3z^{-1}+4z^{-2}\right)U(z). \]
+A törtet $z^2$-tel bővítve eltűnnek a negatív kitevők:
+\[ H(z)=\frac{Y(z)}{U(z)}=\frac{3z^{-1}+4z^{-2}}{1+0{,}7z^{-1}+0{,}5z^{-2}}=\frac{3z+4}{z^2+0{,}7z+0{,}5}. \]
+\csapda{Az a) és a d) ugyanaz a függvény két alakban, és mindkettő a jó eredmény $z$-szerese: a $3u[k]+4u[k-1]$ jobb oldalhoz tartozna. A c) az a) reciproka, ott a gerjesztés és a válasz is fel van cserélve.}
+
+\lepes{(2) Gerjesztett összetevő.} A gerjesztés $k\ge0$-ra $4\cdot0{,}6^k$ alakú. Lineáris, invariáns rendszer az ilyen jel alakját megtartja, csak megszorozza $H(z)$ értékével a $z=0{,}6$ helyen. (Ez szabad, mert $0{,}6$ nem pólus.) A nevező mindkét változatban
+\[ 0{,}6^2+0{,}7\cdot0{,}6+0{,}5=0{,}36+0{,}42+0{,}5=1{,}28. \]
+A nyomtatott egyenlettel:
+\[ H(0{,}6)=\frac{3\cdot0{,}6+4}{1{,}28}=\frac{5{,}8}{1{,}28}\approx4{,}531,\qquad y_g[k]=4\,H(0{,}6)\,0{,}6^k=18{,}125\cdot(0{,}6)^k. \]
+Ez nincs a válaszok között. A $-4u[k-2]$-vel javított egyenlettel:
+\[ H(0{,}6)=\frac{3\cdot0{,}6-4}{1{,}28}=\frac{-2{,}2}{1{,}28}\approx-1{,}719,\qquad y_g[k]=-6{,}875\cdot(0{,}6)^k. \]
+Ez az a) válasz.
+\csapda{A b) és a d) azért nem jöhet szóba, mert állandó: a gerjesztett válasznak a gerjesztéssel együtt $0{,}6^k$ szerint kell csökkennie. Az e) egy ütemmel el van tolva, értéke $1/0{,}6$-szer nagyobb az a)-nál.}
+\kulcshiba{A megoldókulcs a 2. kérdésnél a)-t jelöl. A nyomtatott egyenlettel ez nem jön ki, csak $-4u[k-2]$-vel, a VIK Wiki hibalistája is ezt írja. A javítás viszont az 1. kérdéssel nem fér össze: ott a kulcs is a $+4$-gyel számolt e) válasz. A vizsgán e) és a) volt a várt megoldás.}
+\end{megoldas}
+\end{feladat}

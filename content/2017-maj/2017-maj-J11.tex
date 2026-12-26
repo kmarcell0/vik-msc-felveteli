@@ -1,0 +1,30 @@
+% META {"id":"2017-maj-J11","section":"dido","answer":"e","key":"ok"}
+\begin{feladat}{2017-maj}{Jelek és rendszerek 11.}{1}
+Egy diszkrét idejű rendszer állapotváltozós leírásának normálalakja:
+\begin{align*}
+x_1[k+1]&=0{,}5x_1[k]+2x_2[k]+4u[k]\\
+x_2[k+1]&=0{,}2x_2[k]+8u[k]\\
+y[k]&=2x_1[k]-4x_2[k]
+\end{align*}
+Adja meg a rendszer ugrásválaszának állandósult értékét (azaz $\lim\limits_{k\to\infty}g[k]$ értékét)!
+\begin{tasks}(5)
+\task $-3{,}56$\task $-624$\task $624$\task $8$\task $56$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$g[k]$ & ugrásválasz: az $u[k]=\varepsilon[k]$ gerjesztésre adott válasz & \\
+$\lambda_{1,2}$ & a rendszermátrix sajátértékei & \\
+$x_{1\infty},\ x_{2\infty}$ & az állapotváltozók állandósult értéke &
+\end{jelolesek}
+\lepes{1. Beáll-e?} Az $x_2$ egyenletében nem szerepel $x_1$, a rendszermátrix tehát háromszög alakú, sajátértékei a főátló elemei: $\lambda_1=0{,}5$, $\lambda_2=0{,}2$. Mindkettő abszolút értéke kisebb 1-nél, a rendszer stabil, létezik állandósult érték.
+
+\lepes{2. Az állandósult állapot.} Beállás után az állapotváltozók nem változnak ütemről ütemre, ezért $x[k+1]$ és $x[k]$ helyére ugyanazt az értéket írjuk, és $u=1$. A második egyenlettel kezdünk, mert abban csak egy ismeretlen van:
+\begin{align*}
+x_{2\infty}&=0{,}2\,x_{2\infty}+8 &&\Rightarrow\quad x_{2\infty}=\frac{8}{1-0{,}2}=10,\\
+x_{1\infty}&=0{,}5\,x_{1\infty}+2\cdot10+4 &&\Rightarrow\quad x_{1\infty}=\frac{24}{1-0{,}5}=48.
+\end{align*}
+\lepes{3. A válasz.}
+\[ g[\infty]=2\,x_{1\infty}-4\,x_{2\infty}=2\cdot48-4\cdot10=56. \]
+\csapda{A $-3{,}56$ (a) előjelhibából származik: a nevezőkben $1-0{,}2$ és $1-0{,}5$ helyett $1+0{,}2$ és $1+0{,}5$ áll. Ekkor $x_{2\infty}=6{,}667$, $x_{1\infty}=11{,}556$, és $2\cdot11{,}556-4\cdot6{,}667=-3{,}56$.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,17 @@
+% META {"id":"2014-maj-J11","section":"dido","answer":"e","key":"ok"}
+\begin{feladat}{2014-maj}{Jelek és rendszerek 11.}{1}
+Egy diszkrét idejű, elsőrendű rendszer állapotegyenlete: $x[k+1]=-0{,}8x[k]+3u[k]$. Adja meg az $x[k]$ állapotváltozó állandósult értékét, ha a rendszer gerjesztése a $k=0$ ütemmel kezdve $u[k]=10$ (konstans) értékű!
+\begin{tasks}(5)
+\task $37{,}50$\task $76{,}22$\task $150{,}0$\task $12{,}50$\task $16{,}67$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$x_\infty$ & az állapotváltozó állandósult értéke, $x[k]$ határértéke $k\to\infty$ esetén & 
+\end{jelolesek}
+\lepes{1. Beáll-e egyáltalán?} Gerjesztés nélkül $x[k]$ ütemenként $-0{,}8$-cal szorzódik. Mivel $|-0{,}8|<1$, a kezdeti tranziens lecseng, létezik állandósult érték. (A negatív előjel miatt a jel váltakozva, felülről és alulról közelít hozzá.)
+
+\lepes{2. Az állandósult érték.} Beállás után $x$ már nem változik egyik ütemről a másikra, ezért az egyenlet mindkét oldalán ugyanaz az $x_\infty$ áll:
+\[ x_\infty=-0{,}8\,x_\infty+3\cdot10 \;\Rightarrow\; (1+0{,}8)\,x_\infty=30 \;\Rightarrow\; x_\infty=\frac{30}{1{,}8}\approx16{,}67. \]
+\csapda{A 150 (c) előjelhiba: $30/(1-0{,}8)$. A 37,5 (a) a $30/0{,}8$: itt az egyenlet bal oldalán álló $x_\infty$ maradt ki. A 12,5 (d) a $10/0{,}8$, ebből még a 3-as szorzó is hiányzik.}
+\end{megoldas}
+\end{feladat}

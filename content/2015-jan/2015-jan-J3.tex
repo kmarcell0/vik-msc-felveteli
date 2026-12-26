@@ -1,0 +1,21 @@
+% META {"id":"2015-jan-J3","section":"dido","answer":"d","key":"ok"}
+\begin{feladat}{2015-jan}{Jelek és rendszerek 3.}{1}
+Egy DI rendszer rendszeregyenlete $y[k]=0{,}5y[k-1]+3u[k-1]$. Adja meg a rendszer impulzusválaszának az értékét a $k=2$ ütemben!
+\begin{tasks}(3)
+\task $h[2]=4{,}5$\task $h[2]=3$\task $h[2]=0$\task $h[2]=1{,}5$\task! Nem adható meg a kiindulási értékek ismerete nélkül.
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+DI & diszkrét idejű & \\
+$h[k]$ & impulzusválasz: az $u[k]=\delta[k]$ gerjesztésre adott válasz & \\
+$\delta[k]$ & egységimpulzus: $k=0$-ra 1, minden más ütemben 0 &
+\end{jelolesek}
+Az egyenletbe $u[k]=\delta[k]$-t írunk, és ütemenként lépünk előre. Az impulzusválaszt nyugalomban lévő rendszerre értjük, ezért $h[-1]=0$. A gerjesztés $u[k-1]$ alakban szerepel, vagyis egy ütem késéssel hat:
+\begin{align*}
+h[0]&=0{,}5\,h[-1]+3\,\delta[-1]=0+0=0,\\
+h[1]&=0{,}5\,h[0]+3\,\delta[0]=0+3=3,\\
+h[2]&=0{,}5\,h[1]+3\,\delta[1]=0{,}5\cdot3+0=1{,}5.
+\end{align*}
+\csapda{A 4,5 (a) az \emph{ugrásválasz} értéke $k=2$-ben: ott $u[1]=1$, ezért még 3 hozzáadódik. A 0 (c) a $h[0]$, a 3 (b) a $h[1]$. Az e) azért téves, mert a kiindulási értékeket az impulzusválasz meghatározása rögzíti: az impulzus előtt minden érték nulla.}
+\end{megoldas}
+\end{feladat}

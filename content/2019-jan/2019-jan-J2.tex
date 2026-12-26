@@ -1,0 +1,74 @@
+% META {"id":"2019-jan-J2","section":"dido","answer":"1. d, 2. egyik sem pontos (az e áll legközelebb, 0,5 helyett -0,5 kell), 3. e","key":"wrong"}
+\begin{feladat}{2019-jan}{Jelek és rendszerek 2.}{3}
+\resz{1} Adja meg az ábrán látható hálózat rendszeregyenletét!
+\begin{abra}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[forrasjel,label=below:{$u[k]$}](u) at (0,0){};
+\node[osszegzo](s1) at (1.2,0){};\node[osszegzo](s2) at (5.6,0){};
+\node[nyelojel,label=below:{$y[k]$}](y) at (6.8,0){};
+\node[erosito,label=below:$4$](k4) at (4.4,0){};
+\node[kesleltet=270](T) at (3.4,-1.05){};
+\node[erosito=180,label=below:{$-0{,}5$}](a) at (2.4,-2.1){};
+\node[erosito,label=below:$6$](b) at (4.4,-2.1){};
+\draw[jelnyil] (u) -- (s1);\draw (s1) -- (k4);\draw[jelnyil] (k4) -- (s2);\draw[jelnyil] (s2) -- (y);
+\draw (3.4,0) -- (T) -- (3.4,-2.1) -- (a) (3.4,-2.1) -- (b);
+\draw[jelnyil] (a) -- (1.2,-.9) -- (s1);\draw[jelnyil] (b) -- (5.6,-.9) -- (s2);
+\pont{3.4,0}\pont{3.4,-2.1}
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(2)
+\task nem létezik
+\task $4y[k]+6y[k-1]=u[k]+0{,}5u[k-1]$
+\task $y[k]+2y[k-1]=0{,}25u[k]+0{,}167u[k-1]$
+\task $y[k]+0{,}5y[k-1]=4u[k]+6u[k-1]$
+\task $0{,}25y[k]+0{,}167y[k-1]=u[k]+2u[k-1]$
+\end{tasks}
+\resz{2} Határozza meg a diszkrét rendszer impulzusválaszát! (\emph{Sajtóhiba: a helyes válaszban a hatvány alapja $0{,}5$ helyett $-0{,}5$.})
+\begin{tasks}(2)
+\task $4\delta[k]+\varepsilon[k]4(0{,}5)^k$
+\task $\varepsilon[k]4(0{,}5)^k$
+\task $4\delta[k]+\varepsilon[k+1]4(0{,}5)^{k+1}$
+\task $\varepsilon[k-1]4(0{,}5)^k$
+\task $4\delta[k]+\varepsilon[k-1]4(0{,}5)^{k-1}$
+\end{tasks}
+\resz{3} Adja meg a rendszer átviteli karakterisztikáját, amennyiben az létezik!
+\begin{tasks}(3)
+\task nem létezik
+\task $\dfrac{6+4e^{-j\vartheta}}{0{,}5+e^{-j\vartheta}}$
+\task $\dfrac{4+6e^{j\vartheta}}{1+0{,}5e^{j\vartheta}}$
+\task $\dfrac{1+0{,}5e^{-j\vartheta}}{4+6e^{-j\vartheta}}$
+\task $\dfrac{4+6e^{-j\vartheta}}{1+0{,}5e^{-j\vartheta}}$
+\end{tasks}
+\begin{megoldas}{1. d), 2. e) (a sajtóhibát javítva: $-0{,}5$ a hatvány alapja), 3. e)}
+\begin{jelolesek}
+$w[k]$ & a bal oldali összegző kimenete, segédváltozó & \\
+$h[k]$ & impulzusválasz: az $u[k]=\delta[k]$ gerjesztésre adott válasz & \\
+$z^{-1}$ & a $z$-tartományban az együtemnyi késleltetés szorzója & \\
+$H(z),\ H(e^{j\vartheta})$ & átviteli függvény, ill. átviteli karakterisztika &
+\end{jelolesek}
+\lepes{(1) Egyenletek az ábráról.} A középső téglalap késleltető: a bemenetére jutó $w[k]$-ból $w[k-1]$ lesz. A két összegzőre:
+\begin{align*}
+w[k]&=u[k]-0{,}5\,w[k-1],\\
+y[k]&=4\,w[k]+6\,w[k-1].
+\end{align*}
+\lepes{A segédváltozó kiejtése.} A $z$-tartományban az első egyenletből $W(z)=U(z)/(1+0{,}5z^{-1})$, ezt a másodikba írva
+\[ H(z)=\frac{Y(z)}{U(z)}=\frac{4+6z^{-1}}{1+0{,}5z^{-1}}\;\Rightarrow\; y[k]+0{,}5y[k-1]=4u[k]+6u[k-1]. \]
+\csapda{A visszacsatolás szorzója a bal oldalra átrendezve előjelet vált: $-0{,}5$-ből $+0{,}5$ lesz. A b) válaszban a gerjesztés és a válasz szerepe fel van cserélve. A c) az együtthatók reciprokát írja be ($1/4=0{,}25$; $1/6\approx0{,}167$; $1/0{,}5=2$), az e)-ben mindkét hiba megvan.}
+
+\lepes{(2) Impulzusválasz.} A rendszeregyenletbe $u[k]=\delta[k]$-t írunk, és ütemenként lépünk, $h[-1]=0$-ról indulva:
+\begin{align*}
+h[0]&=4,\\
+h[1]&=-0{,}5\cdot4+6=4,\\
+h[2]&=-0{,}5\cdot4=-2,\\
+h[3]&=-0{,}5\cdot(-2)=1.
+\end{align*}
+$k\ge2$-től a jobb oldal nulla, ezért minden érték az előző $-0{,}5$-szerese. Képletben:
+\[ h[k]=4\delta[k]+\varepsilon[k-1]\,4\,(-0{,}5)^{k-1}. \]
+\csapda{Az a) $h[0]=8$-at, a d) $h[0]=0$-t adna. A b) $h[0]=4$-et ad, de $h[1]=2$-t. A c)-ben $\varepsilon[k+1]$ miatt már $k=-1$-ben is lenne válasz, pedig a rendszer kauzális.}
+\kulcshiba{A megoldókulcs e)-t jelöl, de a nyomtatott képletben $(0{,}5)^{k-1}$ áll. Ebből $h[2]=+2$ jönne ki a helyes $-2$ helyett. A VIK Wiki hibalistája is $-0{,}5$-re javítja. A vizsgán e) volt a várt válasz.}
+
+\lepes{(3) Átviteli karakterisztika.} Akkor létezik, ha a rendszer gerjesztés--válasz stabilis. Az egyetlen pólus $-0{,}5$, ez az egységkörön belül van, tehát létezik. A $H(z)$-ből $z=e^{j\vartheta}$ helyettesítéssel kapjuk:
+\[ H(e^{j\vartheta})=\frac{4+6e^{-j\vartheta}}{1+0{,}5e^{-j\vartheta}}. \]
+\csapda{A késleltetéshez $e^{-j\vartheta}$ tartozik, nem $e^{+j\vartheta}$: a c) ezt rontja el, és $e^{-j\vartheta}$-val bővítve a b) is ugyanez a függvény. Ezek a helyes karakterisztika konjugáltjai, az amplitúdójuk jó, a fázisuk ellentett előjelű. A d) a helyes tört reciproka.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,22 @@
+% META {"id":"2019-jan-J8","section":"dido","answer":"b","key":"ok"}
+\begin{feladat}{2019-jan}{Jelek és rendszerek 8.}{1}
+Egy diszkrét idejű rendszer állapotegyenletei ${x_1[k+1]}=-0{,}2x_1[k]+2u[k]$; ${x_2[k+1]}=2x_1[k]-0{,}3x_2[k]+u[k]$, $y[k]=12x_1[k]+4u[k]$. Amennyiben lehetséges, határozza meg a válasz végértékét (határértékét $k\to\infty$ esetén), ha $u[k]=\varepsilon[k]$.
+\begin{tasks}(5)
+\task $12$\task $24$\task $84$\task $42$\task nem létezik
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$\lambda_{1,2}$ & a rendszermátrix sajátértékei & \\
+$x_{1\infty},\ y_\infty$ & az $x_1$ állapotváltozó és a válasz végértéke &
+\end{jelolesek}
+\lepes{1. Létezik-e végérték?} Az $x_1$ egyenletében nem szerepel $x_2$, a rendszermátrix tehát háromszög alakú, sajátértékei a főátló elemei: $\lambda_1=-0{,}2$ és $\lambda_2=-0{,}3$. Mindkettő abszolút értéke kisebb 1-nél, a rendszer stabil. Állandó gerjesztésre ezért a válasz is állandó értékhez tart.
+
+\lepes{2. Az állapotváltozó végértéke.} Beállás után $x_1[k+1]=x_1[k]=x_{1\infty}$, és $u=1$:
+\[ x_{1\infty}=-0{,}2\,x_{1\infty}+2\;\Rightarrow\;x_{1\infty}=\frac{2}{1+0{,}2}=\frac{5}{3}\approx1{,}667. \]
+Az $x_2$ végértékére nincs szükség, mert $x_2$ a válaszban nem szerepel.
+
+\lepes{3. A válasz végértéke.}
+\[ y_\infty=12\,x_{1\infty}+4\cdot1=12\cdot\frac53+4=24. \]
+\csapda{A végérték hiányára (e) csak akkor kellene gondolni, ha valamelyik sajátérték abszolút értéke elérné az 1-et. A negatív sajátérték ezt nem jelenti: attól a jel csak váltakozva közelít a végértékhez.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,26 @@
+% META {"id":"2016-jan-J5","section":"dido","answer":"c","key":"ok"}
+\begin{feladat}{2016-jan}{Jelek és rendszerek 5.}{1}
+Egy diszkrét idejű rendszer rendszeregyenlete $y[k]-0{,}8y[k-1]+0{,}2y[k-2]=0{,}5u[k-3]$. Mit mondhatunk a rendszer stabilitásáról?
+\begin{tasks}(1)
+\task G-V stabilis, mert $|p_{1,2}|<1$, de aszimptotikusan nem stabilis
+\task nem G-V stabilis, mert $\mathrm{Re}\{p_{1,2}\}>0$, és aszimptotikusan sem stabilis
+\task G-V stabilis, mert $|p_{1,2}|<1$, de az aszimptotikus stabilitás nem dönthető el
+\task aszimptotikusan stabilis, mert $|p_{1,2}|<1$, a G-V stabilitás nem dönthető el
+\task aszimptotikusan nem stabilis, mert $\mathrm{Re}\{p_{1,2}\}>0$, de lehet G-V stabilis.
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$p_{1,2}$ & az átviteli függvény pólusai & \\
+G-V stabilis & gerjesztés--válasz stabilis: korlátos gerjesztésre korlátos a válasz & \\
+aszimptotikusan stabilis & gerjesztés nélkül minden állapotváltozó nullához tart &
+\end{jelolesek}
+\lepes{1. Pólusok.} A rendszeregyenletből az átviteli függvény
+\[ H(z)=\frac{0{,}5z^{-3}}{1-0{,}8z^{-1}+0{,}2z^{-2}}=\frac{0{,}5}{z\,(z^2-0{,}8z+0{,}2)}. \]
+A $z=0$ pólus csak késleltetést jelent, ez nem ront a stabilitáson. A másik kettő:
+\[ p_{1,2}=\frac{0{,}8\pm\sqrt{0{,}8^2-4\cdot0{,}2}}{2}=0{,}4\pm j\,0{,}2,\qquad |p_{1,2}|=\sqrt{0{,}4^2+0{,}2^2}=\sqrt{0{,}2}\approx0{,}447. \]
+\lepes{2. G-V stabilitás.} Diszkrét időben az a feltétel, hogy minden pólus az egységkörön belül legyen. Itt $|p_{1,2}|<1$, a rendszer tehát G-V stabilis.
+
+\lepes{3. Aszimptotikus stabilitás.} Ez a belső állapotváltozókról szól. A rendszeregyenlet viszont csak a gerjesztés és a válasz kapcsolatát adja meg. Lehet a rendszerben olyan állapotváltozó, amelyet a gerjesztés nem mozgat meg, vagy amely a válaszban nem látszik. A hozzá tartozó sajátérték kiesik a rendszeregyenletből, ezért nem tudjuk, hogy az egységkörön belül van-e. Az aszimptotikus stabilitás ebből az egyenletből nem dönthető el.
+\csapda{A d) éppen fordítva állítja: a pólusok a G-V stabilitást döntik el, az aszimptotikushoz a rendszermátrix sajátértékei kellenének. Az a) többet állít annál, amit tudunk. A b) és az e) a folytonos idejű feltételt használja: ott számít a pólus valós részének előjele, diszkrét időben az abszolút értéke.}
+\end{megoldas}
+\end{feladat}

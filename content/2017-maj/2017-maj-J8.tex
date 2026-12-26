@@ -1,0 +1,20 @@
+% META {"id":"2017-maj-J8","section":"dido","answer":"e","key":"ok"}
+\begin{feladat}{2017-maj}{Jelek és rendszerek 8.}{1}
+Periodikus-e az $u[k]=4\cos\left(3k/17+\pi/2\right)$ diszkrét idejű jel? Ha igen, adja meg a periódusa hosszát!
+\begin{tasks}(3)
+\task $17/3$\task $34/3$\task $17$\task $34$\task Nem periodikus
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$\vartheta$ & diszkrét idejű körfrekvencia: ennyit nő a koszinusz szöge egy ütem alatt, itt $3/17$ & $[\unit{rad}]$\\
+$L$ & a periódus ütemszáma, pozitív egész & $[-]$\\
+$M$ & ennyi teljes kört tesz meg a szög $L$ ütem alatt, pozitív egész & $[-]$
+\end{jelolesek}
+\lepes{1. A feltétel.} $L$ ütem alatt a szög $\vartheta L$-lel nő. A jel akkor ismétlődik, ha ez egész számú teljes kör: $\vartheta L=2\pi M$. A $\vartheta/2\pi=M/L$ aránynak tehát két egész szám hányadosának, vagyis racionálisnak kell lennie.
+
+\lepes{2. Behelyettesítés.}
+\[ \frac{\vartheta}{2\pi}=\frac{3/17}{2\pi}=\frac{3}{34\pi}. \]
+A $\pi$ irracionális, és itt nincs mivel kiejteni, ezért az arány is irracionális. Nincs olyan egész $L$, amely után a jel pontosan ismétlődik: nem periodikus.
+\csapda{A döntő az, hogy szerepel-e a $k$ szorzójában a $\pi$. Ha a szög $3\pi k/17$ lenne, a periódus valóban 34 ütem (d) lenne. A $\pi/2$ kezdőfázisban álló $\pi$ nem számít, az csak eltolja a jelet. A $17/3$ (a) az $1/\vartheta$ értéke, a $34/3$ (b) pedig a $2\pi/\vartheta=34\pi/3$, amelyből kimaradt a $\pi$.}
+\end{megoldas}
+\end{feladat}
