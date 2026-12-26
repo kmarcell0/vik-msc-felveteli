@@ -11,7 +11,7 @@ Minden mennyiség egy koherens egységrendszerben adott. Mekkora a tekercs áram
 \task 0,00
 \end{tasks}
 \begin{megoldas}{c)}
-\lepes{1. Az áram Laplace-transzformáltja.} A tekercs egyenlete $u=L\,\frac{\mathrm{d}i}{\mathrm{d}t}$. Mivel a tekercs energiamentes, $i(0)=0$, és a deriválás egyszerűen $s$-sel való szorzás:
+\lepes{1. Az áram Laplace-transzformáltja.} A tekercs egyenlete $u=L\,\frac{\mathrm{d}i}{\mathrm{d}t}$. Mivel a tekercs energiamentes, árama közvetlenül a $t=0$ előtt nulla, $i(-0)=0$, és a deriválás egyszerűen $s$-sel való szorzás:
 \[ U(s)=sL\,I(s)\;\Rightarrow\;I(s)=\frac{U(s)}{sL}. \]
 \lepes{2. Végértéktétel.} Ha a végérték létezik, akkor $i(\infty)=\lim_{s\to0}s\,I(s)$. Itt létezik, mert $s\,I(s)$ egyetlen pólusa $-0{,}8$, ez a bal félsíkon van. Az $s$ kiesik:
 \[ i(\infty)=\lim_{s\to0}\frac{U(s)}{L}=\frac{U(0)}{L}=\frac{10+\dfrac{4}{0{,}8}}{3{,}8}=\frac{15}{3{,}8}\approx3{,}95. \]
