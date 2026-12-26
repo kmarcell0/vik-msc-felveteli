@@ -1,0 +1,59 @@
+% META {"id":"2009-jan-D2","section":"sorrendi","answer":"(i) b, (ii) idődiagram","key":"ok"}
+\begin{feladat}{2009-jan}{Digitális technika 2. (i)--(ii)}{4}
+J-K flip-flopokból az alábbi sorrendi hálózatot építettük.
+\begin{abra}
+\begin{tikzpicture}
+\blokk{F1}{0,0}{J=$J_1$,K=$K_1$,>C=~}{Q=$Q_1$,-,-}
+\blokk{F2}{4,0}{J=$J_2$,K=$K_2$,>C=~}{Q=$Q_2$,-,-}
+\draw (F1-J) -- (-2,.45) node[left]{$X$} (-1.6,.45) |- (F1-K);\pont{-1.6,.45}
+\draw (F1-C) -- (-2,-.45) node[left]{Órajel};
+\draw (F1-Q) -- (1.6,.45) (1.6,1.1) node[above]{$Z_1$} -- (1.6,-.45) -- (F2-C);\pont{1.6,.45}
+\draw (F2-J) -- (2.4,.45) (2.4,1.1) node[above]{$1$} -- (2.4,0) -- (F2-K);\pont{2.4,.45}
+\draw (F2-Q) -- (5.6,.45) -- (5.6,1.1) node[above]{$Z_2$};
+\end{tikzpicture}
+\end{abra}
+\resz{i} Jelölje meg, hogy $X=1$ esetén mit valósít meg a hálózat!
+\begin{tasks}(2)
+\task kétbites szinkron számláló
+\task kétbites aszinkron számláló
+\task kétbites léptető regiszter
+\task egyik sem
+\end{tasks}
+\resz{ii} Rajzolja be a mellékelt ábrába a $Z_1$, $Z_2$ kimeneti jelsorozatot, ha a flip-flop felfutó élvezérelt működésű!
+\begin{abra}
+\begin{idodiagram}[egyseg=5mm,racs={1,2,...,13}]
+\jelalak{Órajel}{10101010101010}
+\jelalak{$X$}{00001111111111}
+\jelalak{$Z_1$}{0-------------}
+\jelalak{$Z_2$}{0-------------}
+\end{idodiagram}
+\end{abra}
+\begin{megoldas}{(i) b), (ii) idődiagram a 3. lépésben}
+\lepes{1. Mikor billennek a flip-flopok?} A J-K flip-flop az órajel aktív élénél $J=K=0$ esetén tart, $J=K=1$ esetén átbillen az ellenkező értékre. Az első flip-flopnál $J_1=K_1=X$, így $X=1$ mellett az órajel minden felfutó élénél billen. A másodiknál $J_2=K_2=1$, ezért az mindig billen, ha a saját órajelbemenetén felfutó él érkezik. Ez a bemenet viszont $Q_1$-re van kötve: $Z_2$ akkor vált, amikor $Z_1$ 0-ról 1-re megy.
+
+\lepes{2. (i) Mi ez a hálózat?} $Z_1$ az órajel, $Z_2$ pedig $Z_1$ frekvenciáját felezi. A két flip-flop $00$-ból indulva az alábbi állapotokon halad végig:
+\begin{center}
+\begin{tikzpicture}
+\foreach \s/\d [count=\i from 0] in {00/0,11/3,10/2,01/1}{\node[allapot](\i) at (2*\i,0){\s};\node[below=1pt,felirat] at (2*\i,-.45){\d};}
+\draw[atmenet] (0)--(1);\draw[atmenet] (1)--(2);\draw[atmenet] (2)--(3);\draw[atmenet] (3) to[bend right=25] (0);
+\node[left=6pt] at (0.west){$Z_2Z_1$:};
+\end{tikzpicture}
+\end{center}
+Ez kettes számrendszerben számlál (lefelé: $0,3,2,1,0,\ldots$). A második flip-flop nem a közös órajelet kapja, hanem az első kimenetét, tehát csak az első billenése \emph{után} billenhet. Az ilyen számláló \textbf{aszinkron}, a válasz \textbf{b)}. Szinkron számlálónál (a) az órajel mindkét flip-flopra közvetlenül menne. Léptető regiszternél (c) a közös órajel mellett a második flip-flop adatbemenete kapná $Q_1$-et.
+
+\lepes{3. (ii) Az idődiagram.} A kezdeti érték $Z_1=Z_2=0$, és $X$ a 2. felfutó éllel egy időben lesz 1. A hivatalos megoldás szerint ez az él már $X=1$-et lát, tehát itt kezdődik a számlálás. Ettől kezdve $Z_1$ minden felfutó órajelélnél, $Z_2$ minden felfutó $Z_1$ élnél vált:
+\begin{center}
+\begin{idodiagram}[egyseg=5mm,racs={2,4,...,12}]
+\jelalak{Órajel}{10101010101010}
+\jelalak{$X$}{00001111111111}
+\jelalak[jo]{$Z_1$}{00001100110011}
+\jelalak[jo]{$Z_2$}{00001111000011}
+\end{idodiagram}
+\end{center}
+(A függőleges vonalak itt csak a felfutó éleket jelölik. A flip-flopok késleltetése az ábrán nem látszik: $Z_2$ valójában kicsit $Z_1$ után vált.)
+
+\csapda{$Z_2$ a $Z_1$ \emph{felfutó} élénél vált, nem a lefutónál. Ha a második flip-flop lefutó élre billenne, a sorozat felfelé számlálna ($0,1,2,3$).}
+
+\emph{Megjegyzés.} $X$ pontosan az órajel élénél vált, ez valóságos flip-flopnál határeset. Ha úgy vesszük, hogy a 2. él még a régi $X=0$ értéket látja, akkor ugyanez a két jelalak egy teljes órajelperiódussal később, a 3. felfutó élnél kezdődik. Az így elcsúszó rajz a hálózat működését ugyanúgy helyesen mutatja.
+\end{megoldas}
+\end{feladat}

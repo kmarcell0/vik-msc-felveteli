@@ -1,0 +1,71 @@
+% META {"id":"2017-proba-D2","section":"sorrendi","answer":"1. a, 2. b","key":"ok"}
+\begin{feladat}{2017-proba}{Digitális technika 2.}{2}
+J-K flip-flopokból az alábbi sorrendi hálózatot építettük.
+\begin{abra}
+\begin{tikzpicture}
+\blokk{F1}{0,0}{J=$J_1$,C=$C_1$,K=$K_1$}{Q=$Q_1$,-,-}
+\blokk{F2}{5,0}{J=$J_2$,C=$C_2$,K=$K_2$}{Q=$Q_2$,-,-}
+\kapu{and}{G}{2.5,.65}{2}
+\draw (F1-Q) -- (G-2) (G-o) -| (3.5,.45) -- (F2-J) (3.5,.45) |- (F2-K);
+\pont{3.5,.45}
+\draw (F1-J) -- (-2.2,.45) node[left]{$X$} (-1.7,.45) |- (F1-K) (-1.7,.45) |- (G-1);
+\pont{-1.7,.45}
+\draw (-2.2,-1.2) node[left]{Órajel} -| (-1.4,0) -- (F1-C) (-1.4,-1.2) -| (3.2,0) -- (F2-C);
+\pont{-1.4,-1.2}
+\draw (1.4,.45) -- (1.4,1.5) node[above]{$Z_1$} (F2-Q) -- (6.6,.45) -- (6.6,1.5) node[above]{$Z_2$};
+\pont{1.4,.45}
+\node[below,felirat] at (1.4,.4){$y_1$};\node[below,felirat] at (6.5,.4){$y_2$};
+\end{tikzpicture}
+\end{abra}
+\resz{1} Jelölje meg, hogy $X=1$ esetén mit valósít meg a hálózat!
+\begin{tasks}(2)
+\task kétbites szinkron számláló
+\task kétbites aszinkron számláló
+\task kétbites léptető regiszter
+\task egyik sem
+\end{tasks}
+\resz{2} Adja meg, hogy az alábbi jelalakok közül melyik lehet ennek a hálózatnak a helyes kimenete, ha a flip-flopok felfutó élvezérelt működésűek!
+\begin{tasks}(4)
+\task \begin{idodiagram}[egyseg=2.7mm,sormag=4mm,betu=\scriptsize,racs={1,2,...,8}]\jelalak{órajel}{101010101}\jelalak{$x$}{000111111}\jelalak{$Z_1$}{000110011}\jelalak{$Z_2$}{000001111}\end{idodiagram}
+\task \begin{idodiagram}[egyseg=2.7mm,sormag=4mm,betu=\scriptsize,racs={1,2,...,8}]\jelalak{órajel}{101010101}\jelalak{$x$}{000111111}\jelalak{$Z_1$}{000011001}\jelalak{$Z_2$}{000000111}\end{idodiagram}
+\task \begin{idodiagram}[egyseg=2.7mm,sormag=4mm,betu=\scriptsize,racs={1,2,...,8}]\jelalak{órajel}{101010101}\jelalak{$x$}{000111111}\jelalak{$Z_1$}{000001100}\jelalak{$Z_2$}{000000011}\end{idodiagram}
+\task \begin{idodiagram}[egyseg=2.7mm,sormag=4mm,betu=\scriptsize,racs={1,2,...,8}]\jelalak{órajel}{101010101}\jelalak{$x$}{000111111}\jelalak{$Z_1$}{000000111}\jelalak{$Z_2$}{000011001}\end{idodiagram}
+\end{tasks}
+\begin{megoldas}{1. a), 2. b)}
+\lepes{1. Mit csinál egy J-K flip-flop?} Órajelélnél a $J$ és a $K$ bemenet dönti el a következő $Q$ értéket: $J=K=0$ tartás, $J=1,\,K=0$ beírja az 1-et, $J=0,\,K=1$ a 0-t, $J=K=1$ pedig átbillenti a kimenetet az ellenkezőjére. Itt mindkét flip-flop $J$ és $K$ bemenete össze van kötve, ezért csak két eset marad: 0-nál \emph{tart}, 1-nél \emph{billen}.
+
+\lepes{2. A bemenetek a rajzról.}
+\[ J_1=K_1=X,\qquad J_2=K_2=X\cdot Q_1. \]
+$X=1$ esetén az első flip-flop minden aktív órajelélnél billen, a második csak akkor, ha az él \emph{előtt} $Q_1=1$ volt. $X=0$-nál mindkettő tart.
+
+\lepes{3. Az állapotok sorozata.} $X=1$ mellett $Q_2Q_1=00$-ból indulva:
+\begin{center}
+\begin{tikzpicture}
+\foreach \s [count=\i from 0] in {00,01,10,11}{\node[allapot](\i) at (2*\i,0){\s};\node[below=1pt,felirat] at (2*\i,-.45){\i};}
+\draw[atmenet] (0)--(1);\draw[atmenet] (1)--(2);\draw[atmenet] (2)--(3);\draw[atmenet] (3) to[bend right=25] (0);
+\node[left=6pt] at (0.west){$Q_2Q_1$:};
+\end{tikzpicture}
+\end{center}
+A sorozat $0,1,2,3,0,\ldots$, tehát a hálózat kettes számrendszerben számol, $Q_1$ az alacsonyabb helyiérték. Az órajel \emph{közvetlenül} jut mindkét flip-flopra, így egyszerre billennek. Ez \textbf{kétbites szinkron számláló}, az első kérdésre az \textbf{a)} válasz.
+Aszinkron számlálónál a második flip-flop órajelét az első kimenete adná. Léptető regiszternél a második flip-flop egyszerűen átvenné $Q_1$ értékét, ehhez $J_2=Q_1$ és $K_2=\overline{Q}_1$ kellene.
+
+\lepes{4. A jelalak.} A kezdeti érték $Z_1=Z_2=0$. A felfutó élek előtti $X$ és $Q_1$ értéket kell nézni:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item 1. felfutó él: $X=0$, mindkét kimenet marad 0.
+\item 2. él: $X=1$, $Q_1$ billen 1-re. Az él előtt $Q_1=0$ volt, ezért $Q_2$ marad 0.
+\item 3. él: $Q_1$ visszabillen 0-ra. Az él előtt $Q_1=1$ volt, ezért $Q_2$ 1-re billen.
+\item 4. él: $Q_1$ 1-re billen, $Q_2$ tart.
+\end{itemize}
+\begin{center}
+\begin{idodiagram}[egyseg=5mm,racs={2,4,6,8}]
+\jelalak{órajel}{101010101}
+\jelalak{$x$}{000111111}
+\jelalak[jo]{$Z_1$}{000011001}
+\jelalak[jo]{$Z_2$}{000000111}
+\end{idodiagram}
+\end{center}
+(A függőleges vonalak itt csak a felfutó éleket jelölik.) Ez a \textbf{b)} jelalak.
+
+\csapda{Az a) és a c) ábrán a kimenetek \emph{lefutó} élnél váltanak, ez lefutó élre működő flip-flopok jelalakja lenne. A d) ábrán $Z_1$ és $Z_2$ fel van cserélve: ott $Z_2$ váltana minden élnél, pedig az első flip-flop kimenete $Z_1$.}
+\end{megoldas}
+\end{feladat}

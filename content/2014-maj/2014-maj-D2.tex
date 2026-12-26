@@ -1,0 +1,52 @@
+% META {"id":"2014-maj-D2","section":"sorrendi","answer":"idődiagram","key":"ok"}
+\begin{feladat}{2014-maj}{Digitális technika 2.}{2}
+Lefutó-élvezérelt J-K flip-flopokból az alábbi sorrendi hálózatot építettük. A $Z_1=1$, $Z_2=1$ kezdeti értékből indítva rajzolja be az alábbi ábrába a hálózat kimenetének jelalakját, ha a hálózat bemeneteit az ábra szerint vezéreljük!
+\begin{abra}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\blokk{F1}{0,0}{J=$J_1$,K=$K_1$,>C=~}{Q=$Q_1$,-,Qn=$\overline{Q}_1$}
+\blokk{F2}{3.9,0}{J=$J_2$,K=$K_2$,>C=~}{Q=$Q_2$,-,-}
+\draw (F1-J) -- (-2,.45) node[left]{$X$} (-1.6,0) -- (-1.6,1.2) -| (2.3,0) -- (F2-K) (-1.6,0) -- (F1-K) (2.3,.45) -- (F2-J);
+\pont{-1.6,.45}\pont{2.3,.45}
+\draw (F1-C) -- (-2,-.45) node[left]{Órajel} (F1-Qn) -- (F2-C);
+\draw[nyil] (F1-Q) -- (1.6,.45) -- (1.6,.95);\node[right,felirat] at (1.6,.8){$Z_1$};
+\draw[nyil] (F2-Q) -- (5.5,.45) -- (5.5,.95);\node[right,felirat] at (5.5,.8){$Z_2$};
+\end{tikzpicture}\qquad
+\begin{idodiagram}[egyseg=1.7mm,racs={9,13,17,21,25,29}]
+\jelalak{Órajel}{00000000011110000111100001111000}
+\jelalak{$X$}{00000000001111100001111111111111}
+\jelalak{$Z_1$}{1111111-------------------------}
+\jelalak{$Z_2$}{1111111-------------------------}
+\end{idodiagram}
+\end{abra}
+\begin{megoldas}{idődiagram a 3. lépésben}
+\lepes{1. Mikor billennek a flip-flopok?} Mindkettőnél $J=K=X$, ezért aktív élnél $X=0$ esetén tartanak, $X=1$ esetén az ellenkező értékre billennek. Az aktív él itt a \emph{lefutó} él.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Az első flip-flop órajele a külső órajel: annak lefutó éleinél kell megnézni $X$-et.
+\item A második órajele $\overline{Q}_1$. Ez akkor fut le, amikor $Q_1$ \emph{felfut}. $Z_2$ tehát csak $Z_1$ $0\to1$ váltásakor változhat.
+\end{itemize}
+\lepes{2. Az élek sorban.} Az órajelnek három lefutó éle van, és $X$ mindháromnál 1:
+\begin{center}
+\begin{igazsagtabla}{c|c|c|c|c}
+lefutó él & $X$ & $Z_1$ & $\overline{Q}_1$ & $Z_2$\\\hline
+kezdet & & 1 & 0 & 1\\
+1. & 1 & $1\to0$ & $0\to1$ (felfutó) & 1, tart\\
+2. & 1 & $0\to1$ & $1\to0$ (lefutó) & $1\to0$\\
+3. & 1 & $1\to0$ & $0\to1$ (felfutó) & 0, tart
+\end{igazsagtabla}
+\end{center}
+A 2. élnél a második flip-flop is billen, mert ott $J_2=K_2=X=1$.
+
+\lepes{3. A jelalak.}
+\begin{center}
+\begin{idodiagram}[egyseg=2.6mm,racs={13,21,29}]
+\jelalak{Órajel}{00000000011110000111100001111000}
+\jelalak{$X$}{00000000001111100001111111111111}
+\jelalak[jo]{$Z_1$}{11111111111110000000011111111000}
+\jelalak[jo]{$Z_2$}{11111111111111111111100000000000}
+\end{idodiagram}
+\end{center}
+(A függőleges vonalak itt csak a lefutó éleket jelölik.)
+
+\csapda{$X$ az 1. és a 2. lefutó él között rövid időre 0-ra vált, de ez nem számít. Az élvezérelt flip-flop csak az él pillanatában veszi figyelembe a bemenetét, és a 2. lefutó élnél $X$ már újra 1. A másik gyakori hiba $Z_2$-t $Z_1$ lefutó élénél váltani: a második flip-flop $\overline{Q}_1$-et kapja, nem $Q_1$-et.}
+\end{megoldas}
+\end{feladat}
