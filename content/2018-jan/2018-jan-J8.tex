@@ -1,0 +1,24 @@
+% META {"id":"2018-jan-J8","section":"energia","answer":"a","key":"ok"}
+\begin{feladat}{2018-jan}{Jelek és rendszerek 8.}{1}
+Egy háromfázisú motor a kisfeszültségű ($U_{\mathrm{n}}=\qty{400}{V}$) hálózatra csatlakozik. A motor névleges árama \qty{6,5}{A}, teljesítménytényezője $0{,}88$ (induktív). Feszültségkimaradáskor a motornak tovább kell működnie, amit egy akkumulátortelepről táplált inverterrel (DC/AC átalakító) oldunk meg. Hány darab $\qty{24}{V}_{\text{DC}}$ feszültségű, \qty{70}{Ah} kapacitású akkumulátort kell beépíteni, ha a motor hatásos teljesítményigényét legfeljebb 6 órára kell ezekből biztosítanunk? Az inverter hatásfoka \qty{95}{\percent}.
+\begin{tasks}(4)
+\task 15\task 10\task 5\task 25
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$P$ & a motor háromfázisú hatásos teljesítménye & $[\unit{W}]$\\
+$W_{\mathrm{m}},\ W_{\mathrm{a}}$ & a motor által felvett, ill. az akkumulátorokból kivett energia & $[\unit{kWh}]$\\
+$W_1$ & egy akkumulátorban tárolt energia & $[\unit{kWh}]$\\
+$\eta$ & az inverter hatásfoka & $[-]$\\
+$n$ & az akkumulátorok száma & $[\text{db}]$
+\end{jelolesek}
+\lepes{1. A motor teljesítménye.} Háromfázisú fogyasztónál a névleges feszültség a vonali feszültség effektív értéke, ezért
+\[ P=\sqrt3\,U_{\mathrm{n}}I\cos\varphi=\sqrt3\cdot\qty{400}{V}\cdot\qty{6,5}{A}\cdot0{,}88\approx\qty{3963}{W}. \]
+\lepes{2. A szükséges energia.} A motor 6 óra alatt $W_{\mathrm{m}}=\qty{3,963}{kW}\cdot\qty{6}{h}=\qty{23,78}{kWh}$ energiát vesz fel. Az inverter az akkumulátorokból kivett energiának csak a \qty{95}{\percent}-át adja tovább, ezért azoknak többet kell leadniuk:
+\[ W_{\mathrm{a}}=\frac{W_{\mathrm{m}}}{\eta}=\frac{\qty{23,78}{kWh}}{0{,}95}=\qty{25,03}{kWh}. \]
+\lepes{3. Az akkumulátorok száma.} Egy akkumulátor energiája a feszültség és a kapacitás szorzata: $W_1=\qty{24}{V}\cdot\qty{70}{Ah}=\qty{1680}{Wh}=\qty{1,68}{kWh}$. Így
+\[ n=\frac{W_{\mathrm{a}}}{W_1}=\frac{\qty{25,03}{kWh}}{\qty{1,68}{kWh}}=14{,}9, \]
+felfelé kerekítve \textbf{15} darab kell. Az energia szempontjából mindegy, hogy az akkumulátorokat sorba vagy párhuzamosan kötjük.
+\csapda{Az 5 darab (c) válasz) akkor jön ki, ha a motornak csak egy fázisát vesszük figyelembe ($14{,}9/3\approx5$).}
+\end{megoldas}
+\end{feladat}

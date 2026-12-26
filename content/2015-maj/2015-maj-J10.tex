@@ -1,0 +1,27 @@
+% META {"id":"2015-maj-J10","section":"energia","answer":"a","key":"ok"}
+\begin{feladat}{2015-maj}{Jelek és rendszerek 10.}{1}
+Egy egyfázisú fogyasztói berendezés a $\qty{230}{V}_{\text{eff}}$ névleges feszültségű hálózatra csatlakozik. A készülék az ábrán feltüntetett \qty{50}{Hz} frekvenciájú szinuszos áramot veszi fel a hálózatból. Határozza meg a készülék működtetésének éves villamosenergia-költségét, ha naponta 2 órát üzemel! (A villamos energia ára \qty{37,6}{\Ft/kWh}.)
+\begin{abra}\includegraphics[width=.68\linewidth]{2015-maj-J10.png}\end{abra}
+\begin{tasks}(5)
+\task \qty{27183}{\Ft}\task \qty{31388}{\Ft}\task \qty{44384}{\Ft}\task \qty{62828}{\Ft}\task \qty{74472}{\Ft}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$U,\ I$ & a feszültség és az áram effektív értéke & $[\unit{V}],\ [\unit{A}]$\\
+$\Delta t$ & a két görbe nullátmenete közötti idő & $[\unit{s}]$\\
+$T$ & periódusidő, \qty{50}{Hz}-en \qty{20}{ms} & $[\unit{s}]$\\
+$P$ & a felvett hatásos teljesítmény & $[\unit{W}]$\\
+$W$ & az éves energiafogyasztás & $[\unit{kWh}]$
+\end{jelolesek}
+\lepes{1. Leolvasás az ábráról.} A p index csúcsértéket jelöl. A teljesítményhez effektív érték kell, ezért $\sqrt2$-vel osztunk:
+\[ U=\frac{\qty{327}{V}}{\sqrt2}=\qty{231}{V},\qquad I=\frac{\qty{7}{A}}{\sqrt2}=\qty{4,95}{A}. \]
+A két görbe nullátmenete között $\Delta t=\qty{1,67}{ms}$ telik el. Egy teljes periódus $360^\circ$, ezért a fázisszög
+\[ \varphi=\frac{\Delta t}{T}\cdot360^\circ=\frac{\qty{1,67}{ms}}{\qty{20}{ms}}\cdot360^\circ\approx30^\circ. \]
+\lepes{2. Hatásos teljesítmény.} A villanyóra ezt méri:
+\[ P=UI\cos\varphi=\qty{231}{V}\cdot\qty{4,95}{A}\cdot\cos30^\circ\approx\qty{990}{W}. \]
+\lepes{3. Energia és költség.} Napi 2 óra egy évben $365\cdot\qty{2}{h}=\qty{730}{h}$ üzemidő:
+\[ W=\qty{0,990}{kW}\cdot\qty{730}{h}\approx\qty{723}{kWh},\qquad \text{költség}=\qty{723}{kWh}\cdot\qty{37,6}{\Ft/kWh}\approx\qty{27200}{\Ft}. \]
+Ez az \textbf{a)} válasz, a kis eltérés a kerekítésekből adódik.
+\csapda{A \qty{31388}{\Ft} (b) válasz) a $\cos\varphi$ nélküli, vagyis a látszólagos teljesítménnyel számolt költség. A \qty{62828}{\Ft} (d) válasz) ezen felül csúcsértékekkel számol effektív érték helyett, ezért kétszer akkora.}
+\end{megoldas}
+\end{feladat}

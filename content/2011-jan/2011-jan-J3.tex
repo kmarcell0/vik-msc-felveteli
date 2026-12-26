@@ -1,0 +1,29 @@
+% META {"id":"2011-jan-J3","section":"energia","answer":"d","key":"ok"}
+\begin{feladat}{2011-jan}{Jelek és rendszerek 3.}{2}
+Egy \qty{230}{V}, \qty{50}{Hz} névleges feszültségű, szakaszosan üzemelő, kisteljesítményű villamos motort UPS-ről (UPS = szünetmentes áramforrás) kívánunk táplálni. A motor áramának időfüggvénye: $0{,}4\sin(2\pi f\cdot t)$ [Amper], teljesítménytényezője $\cos\varphi=0{,}82$. A motor 2 óránként kapcsol be és ekkor 30 percig üzemel. Az UPS inverterének energia-átalakítási hatásfoka \qty{85}{\percent}. Adja meg, hogy legalább mekkora kapacitású (Ah) \qty{12}{V}-os akkumulátort kell vásárolnunk, hogy a rendszer 48 óráig üzemképes maradjon a hálózati áramellátás megszűnését követően is.
+\begin{tasks}(5)
+\task \qty{9}{Ah}\task \qty{17}{Ah}\task \qty{38}{Ah}\task \qty{65}{Ah}\task \qty{100}{Ah}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$U,\ I$ & a motor feszültségének és áramának effektív értéke & $[\unit{V}],\ [\unit{A}]$\\
+$P$ & a motor hatásos teljesítménye üzem közben & $[\unit{W}]$\\
+$t_{\mathrm{be}}$ & a motor összes üzemideje az áthidalandó idő alatt & $[\unit{h}]$\\
+$W_{\mathrm{m}},\ W_{\mathrm{a}}$ & a motor által felvett, ill. az akkumulátorból kivett energia & $[\unit{Wh}]$\\
+$\eta$ & az inverter hatásfoka & $[-]$\\
+$K$ & az akkumulátor szükséges kapacitása & $[\unit{Ah}]$
+\end{jelolesek}
+\lepes{Az ötlet.} Kiszámítjuk, mennyi energiát használ el a motor az áramszünet alatt. Ehhez hozzászámoljuk az inverter veszteségét, majd az akkumulátor feszültségével osztva megkapjuk a töltést amperórában.
+
+\lepes{1. A motor teljesítménye.} A megadott $0{,}4\sin(2\pi f\cdot t)$ áram \emph{csúcsértéke} \qty{0,4}{A}, az effektív érték ennek $\sqrt2$-ed része. A \qty{230}{V} már effektív érték.
+\[ I=\frac{\qty{0,4}{A}}{\sqrt2}=\qty{0,283}{A},\qquad P=UI\cos\varphi=\qty{230}{V}\cdot\qty{0,283}{A}\cdot0{,}82\approx\qty{53,3}{W}. \]
+\lepes{2. Üzemidő és energia.} 48 óra alatt a motor 48/2\,$=$\,24-szer kapcsol be, alkalmanként fél órára, ezért $t_{\mathrm{be}}=24\cdot\qty{0,5}{h}=\qty{12}{h}$.
+\[ W_{\mathrm{m}}=P\,t_{\mathrm{be}}=\qty{53,3}{W}\cdot\qty{12}{h}\approx\qty{640}{Wh}. \]
+\lepes{3. Az inverter vesztesége.} Az inverter az akkumulátorból kivett energiának csak a \qty{85}{\percent}-át adja tovább, ezért az akkumulátornak többet kell leadnia:
+\[ W_{\mathrm{a}}=\frac{W_{\mathrm{m}}}{\eta}=\frac{\qty{640}{Wh}}{0{,}85}\approx\qty{753}{Wh}. \]
+\lepes{4. Kapacitás.} Egy \qty{12}{V}-os akkumulátorban $\qty{12}{V}\cdot K$ energia van, tehát
+\[ K=\frac{W_{\mathrm{a}}}{\qty{12}{V}}=\frac{\qty{753}{Wh}}{\qty{12}{V}}\approx\qty{62,8}{Ah}. \]
+A legkisebb kapható érték, amely ezt eléri, a \textbf{d)} \qty{65}{Ah}. A \qty{38}{Ah} már kevés lenne.
+\csapda{Ha a \qty{0,4}{A} csúcsértéket effektív értéknek vesszük, \qty{88,8}{Ah} jön ki, és feleslegesen a \qty{100}{Ah}-s akkumulátort (e) válasz) választanánk.}
+\end{megoldas}
+\end{feladat}

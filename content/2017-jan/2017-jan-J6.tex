@@ -1,0 +1,27 @@
+% META {"id":"2017-jan-J6","section":"energia","answer":"b","key":"ok"}
+\begin{feladat}{2017-jan}{Jelek és rendszerek 6.}{1}
+Egy egyfázisú fogyasztót \qty{230}{V}-os kisfeszültségű \qty{50}{Hz}-es hálózatról táplálunk, és oszcilloszkópon jelenítjük meg a tápfeszültség, valamint a hálózatból felvett áram időfüggvényét. Határozza meg a készülék működtetésének egy évre (365 napra) jutó villamosenergia-költségét, ha a készülék folyamatosan üzemel, és az energia ára \qty{37,76}{\Ft/kWh}! Kisfeszültségen csak a hatásos energiáért kell fizetni.
+\begin{abra}\includegraphics[width=.74\linewidth]{2017-jan-J6.png}\end{abra}
+\begin{tasks}(5)
+\task \qty{242320}{\Ft}\task \qty{418697}{\Ft}\task \qty{483762}{\Ft}\task \qty{837392}{\Ft}\task \qty{967524}{\Ft}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U,\ I$ & a feszültség és az áram effektív értéke & $[\unit{V}],\ [\unit{A}]$\\
+$\Delta t$ & az áram késése a feszültséghez képest & $[\unit{s}]$\\
+$T$ & periódusidő, \qty{50}{Hz}-en \qty{20}{ms} & $[\unit{s}]$\\
+$P$ & a felvett hatásos teljesítmény & $[\unit{W}]$\\
+$W$ & az éves energiafogyasztás & $[\unit{kWh}]$
+\end{jelolesek}
+\lepes{1. Leolvasás az ábráról.} A p index csúcsértéket jelöl. A teljesítményhez effektív érték kell, ezért $\sqrt2$-vel osztunk:
+\[ U=\frac{\qty{325}{V}}{\sqrt2}=\qty{229,8}{V},\qquad I=\frac{\qty{9}{A}}{\sqrt2}=\qty{6,364}{A}. \]
+Az áram $\Delta t=\qty{1,67}{ms}$-mal később megy át nullán, mint a feszültség. Egy teljes periódus $360^\circ$, így
+\[ \varphi=\frac{\Delta t}{T}\cdot360^\circ=\frac{\qty{1,67}{ms}}{\qty{20}{ms}}\cdot360^\circ=30{,}06^\circ. \]
+\lepes{2. Hatásos teljesítmény.} A feladat szerint csak a hatásos energiáért kell fizetni, ezért a $\cos\varphi$-vel szorzott teljesítmény kell:
+\[ P=UI\cos\varphi=\qty{229,8}{V}\cdot\qty{6,364}{A}\cdot\cos30{,}06^\circ\approx\qty{1266}{W}. \]
+\lepes{3. Energia és költség.} Egy év $365\cdot24=\qty{8760}{h}$:
+\[ W=\qty{1,266}{kW}\cdot\qty{8760}{h}\approx\qty{11090}{kWh},\qquad \text{költség}=\qty{11090}{kWh}\cdot\qty{37,76}{\Ft/kWh}\approx\qty{418700}{\Ft}. \]
+Ez a \textbf{b)} válasz.
+\csapda{A többi válasz egy-egy tipikus hiba: \qty{242320}{\Ft} (a) a meddő energiával ($\sin\varphi$), \qty{483762}{\Ft} (c) a látszólagossal ($\cos\varphi$ nélkül) jön ki. A d) és az e) csúcsértékekkel számol effektív érték helyett, ezért kétszer akkora, mint a b), illetve a c).}
+\end{megoldas}
+\end{feladat}

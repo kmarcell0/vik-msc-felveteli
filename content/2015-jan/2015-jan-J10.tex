@@ -1,0 +1,25 @@
+% META {"id":"2015-jan-J10","section":"energia","answer":"c","key":"ok"}
+\begin{feladat}{2015-jan}{Jelek és rendszerek 10.}{1}
+Egy elektronikus készülék a $\qty{230}{V}_{\text{eff}}$ névleges fázisfeszültségű hálózatra csatlakozik. Tegyük fel, hogy a készülék stand-by (készenléti) üzemben az alábbi ábrán feltüntetett áramot veszi fel. Határozza meg a készenléti fogyasztás éves villamosenergia-költségét, ha a készülék az év \qty{70}{\percent}-ában stand-by üzemben van! (A villamos energia ára \qty{40}{\Ft/kWh}.)
+\begin{abra}\includegraphics[width=.74\linewidth]{2015-jan-J10.png}\end{abra}
+\begin{tasks}(5)
+\task \qty{1541585}{\Ft}\task \qty{15420}{\Ft}\task \qty{1542}{\Ft}\task \qty{2180}{\Ft}\task \qty{218}{\Ft}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U,\ I$ & a feszültség és az áram effektív értéke & $[\unit{V}],\ [\unit{A}]$\\
+$P$ & a felvett hatásos teljesítmény & $[\unit{W}]$\\
+$W$ & az éves energiafogyasztás & $[\unit{kWh}]$
+\end{jelolesek}
+\lepes{1. Leolvasás az ábráról.} Az ábra az áram \emph{csúcsértékét} jelöli, ez \qty{43}{mA}. A teljesítményhez effektív érték kell, ezért $\sqrt2$-vel osztunk. A feszültség \qty{230}{V}-ja már effektív érték.
+\[ I=\frac{\qty{43}{mA}}{\sqrt2}=\qty{30,4}{mA}. \]
+A két görbe nullátmenete között $26^\circ$ a különbség. Az áram siet, de ez a hatásos teljesítményt nem befolyásolja, mert $\cos(-26^\circ)=\cos26^\circ=0{,}899$.
+
+\lepes{2. Készenléti teljesítmény.} Csak a hatásos teljesítmény jelent energiafogyasztást, ezt méri a villanyóra:
+\[ P=UI\cos\varphi=\qty{230}{V}\cdot\qty{0,0304}{A}\cdot0{,}899\approx\qty{6,29}{W}. \]
+\lepes{3. Energia és költség.} Egy év $365\cdot24=\qty{8760}{h}$, ennek \qty{70}{\percent}-a $0{,}7\cdot\qty{8760}{h}=\qty{6132}{h}$.
+\[ W=\qty{6,29}{W}\cdot\qty{6132}{h}\approx\qty{38,55}{kWh},\qquad \text{költség}=\qty{38,55}{kWh}\cdot\qty{40}{\Ft/kWh}\approx\qty{1542}{\Ft}. \]
+Ez a \textbf{c)} válasz.
+\csapda{A \qty{2180}{\Ft} (d) válasz) akkor jön ki, ha a \qty{43}{mA} csúcsértéket effektív értéknek vesszük. Az a) válasz az \unit{Wh} és a \unit{kWh} összekeverése: ezerszeres eltérés.}
+\end{megoldas}
+\end{feladat}
