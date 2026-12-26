@@ -1,0 +1,35 @@
+% META {"id":"2012-maj-D3","section":"hazard","answer":"a) nem, b) nem, c) igen, d) igen","key":"ok"}
+\begin{feladat}{2012-maj}{Digitális technika 3.}{1}
+Az alábbi hazárdok közül melyik fordulhat elő, és melyik nem egy kétszintű kombinációs hálózatban?
+\begin{center}
+\begin{igennem}
+\sor{\textbf{a)} Rendszerhazárd}
+\sor{\textbf{b)} Dinamikus hazárd}
+\sor{\textbf{c)} Funkcionális hazárd}
+\sor{\textbf{d)} Statikus hazárd}
+\end{igennem}
+\end{center}
+\begin{megoldas}{a) nem, b) nem, c) igen, d) igen}
+A hazárd nemkívánatos átmeneti jelenség, amelyet a kapuk és vezetékek eltérő késleltetése okoz.
+
+\lepes{a) Rendszerhazárd: nem.} Szinkron \emph{sorrendi} hálózat jelensége: az órajel nem pontosan egyszerre ér a flip-flopokhoz, és az egyik már a másik \emph{új} értékét tárolja el. Kombinációs hálózatban nincs flip-flop, így ez nem léphet fel.
+
+\lepes{b) Dinamikus hazárd: nem.} Egy bemenet változik, a kimenetnek egyszer kellene váltania, de háromszor (vagy többször) vált. Ehhez a változó bemenetnek legalább három különböző késleltetésű úton kell a kimenetre jutnia, és ehhez legalább három szint kell. Kétszintű ÉS--VAGY hálózatban (ahol egy szorzatban egy változó csak egyszer szerepel), ha $F$ értéke valóban megváltozik, a változó bemenet a kimenetet befolyásoló szorzatokban csak egyenesen vagy csak negálva szerepel. Az ilyen szorzatok egy irányba váltanak, és a kimenet egyszer vált.
+
+\lepes{c) Funkcionális hazárd: igen.} Akkor lép fel, ha \emph{több} bemenet változik egyszerre. A valóságban sosem pontosan egyszerre változnak, ezért a hálózat egy pillanatra egy közbülső kombinációt lát, és ha ott $F$ értéke más, a kimeneten tüske jelenik meg. Ez magából a függvényből következik, nem a megvalósításból, ezért a szintek számától függetlenül előfordulhat.
+
+\lepes{d) Statikus hazárd: igen.} Egy bemenet változik, a kimenetnek állandónak kellene maradnia, de rövid időre átvált. A legegyszerűbb példa kétszintű: $F=AB+\overline{A}C$, ahol $B=C=1$. Ekkor $F=A+\overline{A}$, és $A$ lefutásakor az $AB$ szorzat már 0, az $\overline{A}C$ viszont az inverter késése miatt még nem 1.
+\begin{center}
+\begin{idodiagram}[egyseg=4mm,sormag=4mm]\jelalak{hibátlan}{1111111}\jelalak[baj]{statikus hazárd}{1110111}\end{idodiagram}\qquad\begin{idodiagram}[egyseg=4mm,sormag=4mm]\jelalak{hibátlan}{0001111}\jelalak[baj]{dinamikus hazárd}{0001011}\end{idodiagram}
+\end{center}
+\begin{center}
+\begin{igennem}
+\sor[n]{\textbf{a)} Rendszerhazárd}
+\sor[n]{\textbf{b)} Dinamikus hazárd}
+\sor[i]{\textbf{c)} Funkcionális hazárd}
+\sor[i]{\textbf{d)} Statikus hazárd}
+\end{igennem}
+\end{center}
+\csapda{A statikus hazárd további (redundáns) szorzatokkal megszüntethető, a fenti példában a $BC$ taggal. A funkcionális hazárd így nem szüntethető meg, mert magából a függvényből következik. Azzal előzhető meg, hogy egyszerre csak egy bemenetet változtatunk.}
+\end{megoldas}
+\end{feladat}

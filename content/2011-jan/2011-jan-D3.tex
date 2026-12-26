@@ -1,0 +1,35 @@
+% META {"id":"2011-jan-D3","section":"hazard","answer":"rendszerhazard: nem, dinamikus: igen, lenyeges: nem, statikus: igen","key":"ok"}
+\begin{feladat}{2011-jan}{Digitális technika 3.}{2}
+Jelölje meg, hogy az alábbi hazárdok közül melyek fordulhatnak elő, és melyek nem egy négyszintű kombinációs hálózatban!
+\begin{center}
+\begin{igennem}
+\sor{Rendszerhazárd}
+\sor{Dinamikus hazárd}
+\sor{Lényeges hazárd}
+\sor{Statikus hazárd}
+\end{igennem}
+\end{center}
+\begin{megoldas}{nem, igen, nem, igen}
+\lepes{1. Két csoport.} A hazárd nemkívánatos átmeneti jelenség, amelyet a kapuk és vezetékek eltérő késleltetése okoz. A statikus és a dinamikus hazárd \emph{kombinációs} hálózatokban lép fel. A rendszerhazárdhoz és a lényeges hazárdhoz \emph{tárolás} (flip-flop vagy visszacsatolás) kell, ezek a sorrendi hálózatok jelenségei. Egy kombinációs hálózatban nincs tároló, ezért ez a kettő kizárható.
+
+\lepes{2. Egyenként.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{Rendszerhazárd}: szinkron hálózatban az órajel nem pontosan egyszerre ér a flip-flopokhoz, és az egyik már a másik \emph{új} értékét tárolja el. Órajel és flip-flop nélkül nincs. \textbf{Nem.}
+\item \emph{Dinamikus hazárd}: egy bemenet változik, a kimenetnek egyszer kellene váltania, de háromszor (vagy többször) vált. Ehhez a változó bemenetnek legalább három különböző késleltetésű úton kell a kimenetre jutnia, ami három szinttől lehetséges. Négy szint tehát elég. \textbf{Igen.}
+\item \emph{Lényeges hazárd}: aszinkron sorrendi hálózatban a bemenet változása és az általa kiváltott, visszacsatolt állapotváltozás versenyez egymással. Visszacsatolás nélkül nincs. \textbf{Nem.}
+\item \emph{Statikus hazárd}: egy bemenet változik, a kimenetnek állandónak kellene maradnia, de rövid időre átvált. Már két szinttől előfordulhat. \textbf{Igen.}
+\end{itemize}
+\begin{center}
+\begin{idodiagram}[egyseg=4mm,sormag=4mm]\jelalak{hibátlan}{1111111}\jelalak[baj]{statikus hazárd}{1110111}\end{idodiagram}\qquad\begin{idodiagram}[egyseg=4mm,sormag=4mm]\jelalak{hibátlan}{0001111}\jelalak[baj]{dinamikus hazárd}{0001011}\end{idodiagram}
+\end{center}
+\begin{center}
+\begin{igennem}
+\sor[n]{Rendszerhazárd}
+\sor[i]{Dinamikus hazárd}
+\sor[n]{Lényeges hazárd}
+\sor[i]{Statikus hazárd}
+\end{igennem}
+\end{center}
+\csapda{A szintek száma a dinamikus hazárdnál dönt: kétszintű hálózatnál ott „nem” lenne a válasz, a másik három sor nem változna.}
+\end{megoldas}
+\end{feladat}

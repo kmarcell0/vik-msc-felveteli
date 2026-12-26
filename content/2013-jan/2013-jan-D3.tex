@@ -1,0 +1,49 @@
+% META {"id":"2013-jan-D3","section":"hazard","answer":"a) igen, b) nem, c) nem, d) nem","key":"ok"}
+\begin{feladat}{2013-jan}{Digitális technika 3.}{1}
+Jelölje meg, hogy az alábbi hazárdok közül melyek fordulhatnak elő, és melyek nem egy szinkron sorrendi hálózatban!
+\begin{center}
+\begin{igennem}
+\sor{\textbf{a)} Rendszerhazárd}
+\sor{\textbf{b)} Dinamikus hazárd}
+\sor{\textbf{c)} Funkcionális hazárd}
+\sor{\textbf{d)} Lényeges hazárd}
+\end{igennem}
+\end{center}
+\begin{megoldas}{a) igen, b) nem, c) nem, d) nem}
+Szinkron sorrendi hálózatban az állapotot flip-flopok tárolják, amelyek közös órajel élére lépnek. Hibát az okoz, ami az élek pillanatában rossz értéket juttat a flip-flopokba.
+
+\lepes{a) Rendszerhazárd: igen.} Az órajel a vezetékek és kapuk eltérő késése miatt nem pontosan egyszerre ér minden flip-flophoz. Amelyik később kapja, az már a többiek \emph{új} kimenetét látja a bemenetén a régi helyett. Azonos élre működő, egyszerű élvezérelt flip-flopoknál ez a veszély fennáll, mert a bemenet az él pillanatában számít, és a kimenet rögtön utána vált. Az ábrán $D_1=1$, $Q_1$ és $Q_2$ kezdetben 0. Az első él után $Q_1=1$, $Q_2$-nek pedig a régi 0-t kellene átvennie. A második flip-flop azonban később kapja az élt, amikor $D_2=Q_1$ már 1:
+\begin{center}
+\begin{tikzpicture}
+\blokk{F1}{0,0}{D=$D_1$,>C=$C_1$}{Q=$Q_1$}
+\blokk{F2}{4,0}{D=$D_2$,>C=$C_2$}{Q=$Q_2$}
+\draw (F1-Q) -- (1.8,0 |- F1-Q) |- (F2-D) (-2,-1.1) node[left]{órajel} -| (-1.5,0 |- F1-C) -- (F1-C) (-1.5,-1.1) -- node[pos=.55,draw,fill=white,inner sep=2pt]{\footnotesize késés} (2.5,-1.1) |- (F2-C);
+\pont{-1.5,-1.1}
+\end{tikzpicture}
+\qquad
+\begin{idodiagram}[egyseg=5mm,sormag=4.5mm,racs={2,4}]
+\jelalak{$C_1$}{00111111}
+\jelalak{$Q_1$}{00011111}
+\jelalak{$C_2$}{00001111}
+\jelalak{$Q_2$ helyesen}{00000000}
+\jelalak[baj]{$Q_2$ hibásan}{00000111}
+\end{idodiagram}
+\end{center}
+Védekezés: master--slave vagy data-lock-out flip-flop, amelynek kimenete csak az órajel másik élénél vált.
+
+\lepes{b) Dinamikus hazárd: nem.} Egyetlen bemenet változásakor a kimenet egy váltás helyett többször vált. Ez a kombinációs hálózatok átmeneti jelensége. A flip-flopok előtti kombinációs részben megjelenhet ugyan, de két órajelél között lecseng, a flip-flop már a végleges értéket tárolja el.
+
+\lepes{c) Funkcionális hazárd: nem.} Több bemenet egyidejű változásakor a hálózat rövid ideig közbülső kombinációt lát. Ez is kombinációs jelenség, és ugyanúgy lecseng a következő órajelélig.
+
+\lepes{d) Lényeges hazárd: nem.} Aszinkron sorrendi hálózatban a bemenet változása és az általa kiváltott, közvetlenül visszacsatolt állapotváltozás versenyez egymással. Szinkron hálózatban a visszacsatolást az órajel megszakítja, az új állapot csak a következő élnél hat vissza.
+\begin{center}
+\begin{igennem}
+\sor[i]{\textbf{a)} Rendszerhazárd}
+\sor[n]{\textbf{b)} Dinamikus hazárd}
+\sor[n]{\textbf{c)} Funkcionális hazárd}
+\sor[n]{\textbf{d)} Lényeges hazárd}
+\end{igennem}
+\end{center}
+\csapda{A b) és a c) azért „nem”, mert a kérdés a szinkron hálózat állapotváltozásait elrontó hazárdokra vonatkozik. A kombinációs rész belső pontjain ettől még lehetnek tüskék, ezért kell az órajel periódusának hosszabbnak lennie a beállási időnél.}
+\end{megoldas}
+\end{feladat}

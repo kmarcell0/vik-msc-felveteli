@@ -1,0 +1,60 @@
+% META {"id":"2014-jan-D2","section":"hazard","answer":"statikus: nem, dinamikus: nem, kritikus versenyhelyzet: nem, rendszerhazard: igen","key":"ok"}
+\begin{feladat}{2014-jan}{Digitális technika 2.}{1}
+Jelölje meg, hogy a mellékelt hálózatban mely hazárdok fordulhatnak elő, és melyek nem, ha az alkalmazott flip-flopok lefutóél-vezéreltek!
+\begin{abra}
+\begin{tikzpicture}
+\blokk[osztas=.7]{F1}{0,0}{J=$J$,>C={},K=$K$}{Q=$Q$,-,Qn=$\overline{Q}$}
+\blokk[osztas=.7]{F2}{3.6,0}{J=$J$,>C={},K=$K$}{Q=$Q$,-,Qn=$\overline{Q}$}
+\kapu{and}{G1}{7.8,.5}{2}
+\kapu{and}{G2}{7.8,-.9}{2}
+\kapu{not}{N}{6.3,-.7}{1}
+\draw (F1-Q) -- (F2-J) (F1-Qn) -- (F2-K);
+\draw (F2-Q) -- (G1-1) (F2-Qn) -- (5,0 |- F2-Qn) |- (G2-2);
+\draw (-2.2,1.6) node[left]{$V$} -| (5.5,.3) |- (N-1) (5.5,.3) -- (G1-2) (N-o) -- (G2-1);\pont{5.5,.3}
+\draw (-2.2,.7) node[left]{$X$} -- (F1-J) (-1.8,.7) |- (F1-K);\pont{-1.8,.7}
+\draw (-2.2,-1.5) node[left]{CLK} -| (-1.4,0) -- (F1-C) (-1.4,-1.5) -| (2.1,0) -- (F2-C);\pont{-1.4,-1.5}
+\draw[nyil] (G1-o) -- +(.5,0) node[right]{$Z_1$};\draw[nyil] (G2-o) -- +(.5,0) node[right]{$Z_2$};
+\end{tikzpicture}
+\end{abra}
+\begin{center}
+\begin{igennem}
+\sor{Statikus hazárd}
+\sor{Dinamikus hazárd}
+\sor{Kritikus versenyhelyzet}
+\sor{Rendszerhazárd}
+\end{igennem}
+\end{center}
+\begin{megoldas}{nem, nem, nem, igen}
+\begin{jelolesek}
+$Q_1,\ Q_2$ & a bal, illetve a jobb oldali flip-flop kimenete & $[-]$
+\end{jelolesek}
+\lepes{1. A hálózat felépítése.} A két flip-flop közös órajelet kap, tehát a hálózat \emph{szinkron}. Az első $Q_1$ és $\overline{Q}_1$ kimenete közvetlenül a második $J$ és $K$ bemenetére megy. A kombinációs rész csak a kimeneteken van:
+\[ Z_1=V\,Q_2,\qquad Z_2=\overline{V}\,\overline{Q}_2. \]
+\lepes{2. Statikus hazárd: nem.} Egy bemenet változik, a kimenetnek állandónak kellene maradnia, de rövid időre átvált. Ehhez a változó jelnek legalább két úton kellene ugyanarra a kimenetre jutnia. Itt $V$ és a flip-flop kimenete is csak egy úton jut $Z_1$-re, és csak egy úton $Z_2$-re.
+
+\lepes{3. Dinamikus hazárd: nem.} A kimenet egy váltás helyett legalább háromszor vált. Ehhez legalább három, eltérő késleltetésű út kell egy jel és a kimenet között, ami itt nincs.
+
+\lepes{4. Kritikus versenyhelyzet: nem.} Aszinkron hálózatok jelensége: ha egy átmenetnél több állapotváltozó változik, a sorrendjüktől függhet, melyik stabil állapotba jut a hálózat. Szinkron hálózatban az állapotváltozók csak az órajelélnél lépnek, és az új értékük csak a következő élnél hat vissza.
+
+\lepes{5. Rendszerhazárd: igen.} Az órajel nem pontosan egyszerre ér a két flip-flophoz. Ha a jobb oldali később kapja a lefutó élt, a bal oldali kimenete addigra már átválthat, és a jobb oldali $J$, $K$ bemenetén a régi helyett az új érték van. Az ábrán $X=1$, kezdetben $Q_1=Q_2=0$. Az első él után $Q_1=1$, és $Q_2$-nek a régi $Q_1$ szerint 0-nak kell maradnia:
+\begin{center}
+\begin{idodiagram}[egyseg=6mm,sormag=4.5mm,racs={2,4}]
+\jelalak{CLK a bal oldalinál}{11000000}
+\jelalak{$Q_1$}{00011111}
+\jelalak{CLK a jobb oldalinál}{11110000}
+\jelalak{$Q_2$ helyesen}{00000000}
+\jelalak[baj]{$Q_2$ hibásan}{00000111}
+\end{idodiagram}
+\end{center}
+Védekezés: master--slave vagy data-lock-out flip-flop, amelynek kimenete csak az órajel másik élénél vált.
+\begin{center}
+\begin{igennem}
+\sor[n]{Statikus hazárd}
+\sor[n]{Dinamikus hazárd}
+\sor[n]{Kritikus versenyhelyzet}
+\sor[i]{Rendszerhazárd}
+\end{igennem}
+\end{center}
+\csapda{A $Z_1$, $Z_2$ kimeneteken tüske megjelenhet, ha $V$ és $Q_2$ egyszerre változik, de ez \emph{funkcionális} hazárd, és nem szerepel a listában.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,67 @@
+% META {"id":"2010-jan-D1","section":"hazard","answer":"f1 = 1: 0000, 0010, 0100, 0110; f2 = B /D + C D; F = 1: 0100, 0110. Statikus: f1: A valtozasa D=1-nel; f2: D valtozasa B=C=1-nel; F: 0011-1011, 0111-1111, 0010-0011. Dinamikus: F: 0110-0111","key":"none"}
+\begin{feladat}{2010-jan}{Digitális technika 1.}{4}
+Adott az alábbi logikai hálózat. Adja meg az $f_1$, $f_2$, $F$ függvények Karnaugh-táblázatát, és jelölje meg mindhárom táblában, hogy mely bemeneti változásoknál tartalmaznak statikus, illetve dinamikus hazárdot!
+\begin{abra}
+\begin{tikzpicture}
+\kapu{nor}{G1}{3.4,3}{2}\kapu{nand}{G2}{3.4,1.8}{2}\kapu{nand}{G3}{3.4,.6}{2}
+\kapu{not}{N}{1.5,1.6}{1}
+\kapu{nor}{H1}{5.8,3.5}{2}\kapu{nand}{H2}{5.8,1.2}{2}
+\kapu{and}{K}{8,2.6}{2}
+\draw (0,3.2) node[left]{$A$} -- (G1-1) (1.9,3.2) |- (H1-1);\pont{1.9,3.2}
+\draw (0,2) node[left]{$B$} -- (G2-1) (0,.8) node[left]{$C$} -- (G3-1) (0,.4) node[left]{$D$} -- (G3-2);
+\draw (.6,.4) |- (N-1) (N-o) -- (G2-2) (2.4,1.6) |- (G1-2);\pont{.6,.4}\pont{2.4,1.6}
+\draw (G1-o) -| (4.7,3.2) |- (H1-2) (G2-o) -| (4.7,1.5) |- (H2-1) (G3-o) -| (4.7,.9) |- (H2-2);
+\draw (H1-o) -- node[above]{$f_1$} (7,3.5) |- (K-1) (H2-o) -- node[below]{$f_2$} (7,1.2) |- (K-2) (K-o) -- +(.4,0) node[right]{$F$};
+\end{tikzpicture}
+
+\medskip
+\kmap{f_1}{,,,,,,,,,,,,,,,}\qquad\kmap{f_2}{,,,,,,,,,,,,,,,}\qquad\kmap{F}{,,,,,,,,,,,,,,,}
+\end{abra}
+\begin{megoldas}{lásd a kitöltött és megjelölt táblákat}
+\lepes{1. A függvények kiolvasása.} A két felső kapu NOR (a kimenete csak akkor 1, ha minden bemenete 0), a három alsó NAND (csak akkor 0, ha minden bemenete 1), az utolsó ÉS. A De~Morgan-szabállyal:
+\begin{align*}
+f_1&=\overline{A+\overline{A+\overline{D}}}=\overline{A}\,(A+\overline{D}),\\
+f_2&=\overline{\overline{B\overline{D}}\cdot\overline{CD}}=B\overline{D}+CD,\\
+F&=f_1 f_2.
+\end{align*}
+Az $f_1$ képletében szándékosan nem végezzük el az $\overline{A}\,A=0$ egyszerűsítést: a megépített hálózatban $A$ két úton jut el $f_1$-hez, és éppen ez okozza a hazárdot.
+
+\lepes{2. A táblák.} A vonal azt jelöli, hol 1 a változó. A sorok $AB=00,\,01,\,11,\,10$, az oszlopok $CD=00,\,01,\,11,\,10$.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $f_1=1$, ha $A=0$ és $D=0$: a felső két sor két szélső cellája.
+\item $f_2=1$, ha $B=1,\ D=0$ vagy $C=1,\ D=1$: a két középső sor szélső cellái és a teljes harmadik oszlop.
+\item $F=1$, ahol mindkettő 1: csak $ABCD=0100$ és $0110$.
+\end{itemize}
+
+\lepes{3. A két hazárd.} Egyszerre egy bemenet változik. \emph{Statikus hazárd}: a kimenetnek állandónak kellene maradnia, de rövid időre átvált. \emph{Dinamikus hazárd}: a kimenetnek egyszer kellene váltania, de háromszor (vagy többször) vált. Mindkettőhöz az kell, hogy a változó bemenet több, eltérő késleltetésű úton érje el a kimenetet.
+
+\lepes{4. Keresés.} Beírjuk az állandó bemeneteket, a változót viszont egyenesen és negálva is meghagyjuk. Ha $x\,\overline{x}$ vagy $x+\overline{x}$ marad, az statikus hazárd. $B$ és $C$ csak egy úton jut a kimenetre, ezért elég $A$ és $D$ változását nézni.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{$A$ változik, $D=1$}: $f_1=\overline{A}\,(A+0)=\overline{A}\,A$, statikus hazárd bármely $B$, $C$ mellett. $F$-re ez csak akkor jut át, ha $f_2=1$. Mivel $D=1$ esetén $f_2=C$, ez a $C=1$ oszlop: $0011\leftrightarrow1011$ és $0111\leftrightarrow1111$.
+\item \emph{$A$ változik, $D=0$}: $f_1=\overline{A}\,(A+1)=\overline{A}$, nincs hazárd.
+\item \emph{$D$ változik, $B=C=1$}: $f_2=\overline{D}+D$, statikus hazárd mindkét $A$ mellett. Ha $A=1$, akkor $f_1=0$, így $F$ végig 0. Ha $A=0$, akkor $f_1=\overline{D}$ és $F=\overline{D}\,(\overline{D}+D)$: $F$-nek egyszer kell váltania, de $f_2$ rövid kihagyása miatt háromszor is válthat. Ez a \emph{dinamikus} hazárd, $0110\leftrightarrow0111$.
+\item \emph{$D$ változik, $A=0$, $B=0$, $C=1$}: $f_1=\overline{D}$ és $f_2=D$, tehát $F=\overline{D}\,D$. Ez statikus hazárd $F$-ben, $0010\leftrightarrow0011$, pedig itt sem $f_1$, sem $f_2$ önmagában nem hazárdos.
+\item \emph{$D$ változik, $C=0$}: $A=0$ mellett $f_1=\overline{D}$ és $f_2=B\overline{D}$ egy irányba vált, $A=1$ mellett $F$ végig 0. Nincs hazárd.
+\end{itemize}
+Piros vonal: statikus, bekarikázott kék vonal: dinamikus hazárd. A felső és az alsó szélen lévő jel ugyanaz az átmenet, mert a tábla átfordul.
+\begin{center}
+\kmap[\draw[baj,line width=2pt] (1.5,.22)--+(0,-.44);\draw[baj,line width=2pt] (1.5,-1.78)--+(0,-.44);\draw[baj,line width=2pt] (1.5,-3.78)--+(0,-.44);\draw[baj,line width=2pt] (2.5,.22)--+(0,-.44);\draw[baj,line width=2pt] (2.5,-1.78)--+(0,-.44);\draw[baj,line width=2pt] (2.5,-3.78)--+(0,-.44);]{f_1}{1,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0}\qquad
+\kmap[\draw[baj,line width=2pt] (2.78,-1.5)--+(.44,0);\draw[baj,line width=2pt] (2.78,-2.5)--+(.44,0);]{f_2}{0,0,1,0,1,0,1,1,1,0,1,1,0,0,1,0}\qquad
+\kmap[\draw[baj,line width=2pt] (2.5,.22)--+(0,-.44);\draw[baj,line width=2pt] (2.5,-1.78)--+(0,-.44);\draw[baj,line width=2pt] (2.5,-3.78)--+(0,-.44);\draw[baj,line width=2pt] (2.78,-.5)--+(.44,0);\draw[fo,line width=2pt] (2.78,-1.5)--+(.44,0);\draw[fo,line width=.8pt] (3,-1.5) circle (.32);]{F}{0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0}
+\end{center}
+\lepes{5. Az utolsó statikus hazárd időben.} $A=0$, $B=0$, $C=1$, minden kapu késleltetése egységnyi. $D$ felfutása után $f_2$ két kapun, $f_1$ három kapun át vált, ezért rövid ideig mindkettő 1:
+\begin{center}
+\begin{idodiagram}[egyseg=7mm,racs={1,2,3,4,5}]
+\jelalak{$D$}{0111111}
+\jelalak{$\overline{D}$}{1100000}
+\jelalak{$f_1$}{1111000}
+\jelalak{$f_2$}{0001111}
+\jelalak[baj]{$F$}{0000100}
+\end{idodiagram}
+\end{center}
+\emph{Megjegyzés az ábrához.} A vizsgalapon a kapuk régi, D alakú jellel szerepeltek. Ahol a bemeneti vonal átfut a kapun az ívig, az VAGY, ahol az egyenes oldalnál véget ér, az ÉS kapu. A kimeneti kör negálást jelent.
+
+
+\emph{Eltérés a közkézen forgó megoldástól.} Ehhez a vizsgához hivatalos kulcs nincs, csak egy nem hivatalos megoldás. Az a táblákban és a többi hazárdban egyezik, de az $F$ függvény $0010\leftrightarrow0011$ átmenetének statikus hazárdját nem jelöli.
+\end{megoldas}
+\end{feladat}

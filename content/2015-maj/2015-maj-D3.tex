@@ -1,0 +1,55 @@
+% META {"id":"2015-maj-D3","section":"hazard","answer":"a) nem, b) nem, c) igen, d) nem","key":"ok"}
+\begin{feladat}{2015-maj}{Digitális technika 3.}{1}
+Az alábbi szinkron sorrendi hálózatban a felsorolt hazárdjelenségek közül melyik fordulhat elő, és melyik nem, ha mindkét flip-flop egyszerű élvezérelt működésű?
+\begin{abra}
+\begin{tikzpicture}
+\blokk[osztas=.6]{F1}{0,0}{D=$D_1$,C=$C_1$}{Q=$Q_1$,-}
+\blokk[osztas=.6]{F2}{4.6,0}{D=$D_2$,C=$C_2$}{Q=$Q_2$,-}
+\kapu{and}{G}{2.6,.5}{2}
+\draw (-2.2,.3) node[left]{$X$} -- (F1-D) (-1.6,.3) |- (1.5,1.1) |- (G-1);\pont{-1.6,.3}
+\draw (F1-Q) -- (G-2) (1.75,.3) -- (1.75,1.7) node[above]{$Z_1$};\pont{1.75,.3}
+\node[felirat,below] at (1.75,.3){$y_1$};
+\draw (G-o) -- (3.2,.5) |- (F2-D);
+\draw (F2-Q) -- (6.2,.3) node[felirat,below]{$y_2$} -- (6.2,1.7) node[above]{$Z_2$};
+\draw (-2.2,-1.2) node[left]{Órajel} -| (-1.4,-.3) -- (F1-C) (-1.4,-1.2) -| (3,-.3) -- (F2-C);\pont{-1.4,-1.2}
+\end{tikzpicture}
+\end{abra}
+\begin{center}
+\begin{igennem}
+\sor{\textbf{a)} Statikus hazárd}
+\sor{\textbf{b)} Dinamikus hazárd}
+\sor{\textbf{c)} Rendszerhazárd}
+\sor{\textbf{d)} Lényeges hazárd}
+\end{igennem}
+\end{center}
+\begin{megoldas}{a) nem, b) nem, c) igen, d) nem}
+\lepes{A hálózat felépítése.} A két D flip-flop közös órajelet kap, a kombinációs rész egyetlen ÉS kapu:
+\[ D_1=X,\qquad D_2=X\,y_1,\qquad Z_1=y_1,\qquad Z_2=y_2. \]
+\lepes{a) Statikus hazárd: nem.} Egy bemenet változik, a kimenetnek állandónak kellene maradnia, de rövid időre átvált. Ehhez a változó jelnek legalább két úton kellene ugyanarra a pontra jutnia. Itt $X$ és $y_1$ is csak egy úton, egyetlen kapun át jut $D_2$-re.
+
+\lepes{b) Dinamikus hazárd: nem.} A kimenet egy váltás helyett legalább háromszor vált. Ehhez legalább három, eltérő késleltetésű út, vagyis legalább háromszintű hálózat kell. Itt egy szint van.
+
+\lepes{c) Rendszerhazárd: igen.} Az órajel nem pontosan egyszerre ér a két flip-flophoz. Az egyszerű élvezérelt flip-flop az él pillanatában veszi át a bemenetét, és a kimenete rögtön utána vált. Ha a második később kapja az élt, $D_2$-n már $y_1$ \emph{új} értéke hat. Az ábrán $X=1$, kezdetben $y_1=y_2=0$. Az első él után $y_1=1$, és $y_2$-nek a régi $y_1$ szerint 0-nak kell maradnia:
+\begin{center}
+\begin{idodiagram}[egyseg=6mm,sormag=4.5mm,racs={2,4}]
+\jelalak{$C_1$}{00111111}
+\jelalak{$y_1$}{00011111}
+\jelalak{$C_2$}{00001111}
+\jelalak{$y_2$ helyesen}{00000000}
+\jelalak[baj]{$y_2$ hibásan}{00000111}
+\end{idodiagram}
+\end{center}
+Az ÉS kapu késése csökkenti a veszélyt, de nem zárja ki. Védekezés: master--slave vagy data-lock-out flip-flop, amelynek kimenete csak az órajel másik élénél vált.
+
+\lepes{d) Lényeges hazárd: nem.} Aszinkron sorrendi hálózatban a bemenet változása és az általa kiváltott, közvetlenül visszacsatolt állapotváltozás versenyez egymással. Ez a hálózat szinkron, az új állapot csak a következő órajelélnél hat.
+\begin{center}
+\begin{igennem}
+\sor[n]{\textbf{a)} Statikus hazárd}
+\sor[n]{\textbf{b)} Dinamikus hazárd}
+\sor[i]{\textbf{c)} Rendszerhazárd}
+\sor[n]{\textbf{d)} Lényeges hazárd}
+\end{igennem}
+\end{center}
+\csapda{Az „egyszerű élvezérelt” kitétel a lényeg. Data-lock-out flip-flopokkal a c) válasza is „nem” lenne, ha az órajel csúszása kisebb az impulzus szélességénél.}
+\end{megoldas}
+\end{feladat}
