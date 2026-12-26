@@ -16,11 +16,11 @@ $h_{\mathrm{d}}[k]$ & a diszkrét szimulátor impulzusválasza &
 \lepes{1. A folytonos rendszer impulzusválasza.} Az impulzusválasz az átviteli függvény inverz Laplace-transzformáltja:
 \[ H(s)=\frac{1}{s+2}\;\Rightarrow\;h(t)=\varepsilon(t)\,e^{-2t}. \]
 \lepes{2. A szimuláció szabálya.} A folytonos válasz a konvolúciós integrál. Ezt a szimulátor $T$ szélességű téglalapok összegével közelíti, minden téglalap magassága a szakasz végén vett érték:
-\[ y(kT)=\int_{0}^{kT}h(\tau)\,u(kT-\tau)\,\mathrm{d}\tau\;\approx\;\sum_{i=1}^{k}T\,h(iT)\,u\bigl((k-i)T\bigr). \]
+\[ y(kT)=\int_{0}^{\infty}h(\tau)\,u(kT-\tau)\,\mathrm{d}\tau\;\approx\;\sum_{i=1}^{\infty}T\,h(iT)\,u\bigl((k-i)T\bigr). \]
 Ez egy diszkrét konvolúció, amelyben $h_{\mathrm{d}}[i]=T\,h(iT)$, ha $i\ge1$. Az első szakasz ($0\ldots T$) végpontja $i=1$, ezért az összeg 1-től indul, és a szimulátor impulzusválaszában $\varepsilon[k-1]$ áll. Általában, ha $h(t)=A\,\delta(t)+\varepsilon(t)f(t)$, akkor $h_{\mathrm{d}}[k]=A\,\delta[k]+\varepsilon[k-1]\,T f(kT)$.
 
 \lepes{3. Behelyettesítés.} Itt $A=0$, $f(t)=e^{-2t}$ és $T=0{,}05$ (ms-ban, mert ez az idő egysége):
 \[ h_{\mathrm{d}}[k]=\varepsilon[k-1]\cdot0{,}05\cdot e^{-2\cdot0{,}05k}=\varepsilon[k-1]\,0{,}05\left(e^{-0{,}1}\right)^k\approx\varepsilon[k-1]\,0{,}05\,(0{,}905)^k. \]
-\csapda{A b) csak a $k=0$ ütemben tér el. Ha a téglalapok magasságát a szakaszok \emph{elején} vennénk, az összeg 0-tól indulna, és ez jönne ki. A tárgyban használt szabály a szakasz végével számol, ezért a hivatalos megoldás az a). A c) a kitevőt is eltolja: a $k=1$ minta így $T\,h(0)$ volna $T\,h(T)$ helyett. A d) és az e) $\delta[k]$ tagja akkor kellene, ha $h(t)$-ben Dirac-impulzus lenne, de itt nincs, mert $H(s)$ nagy $s$-re nullához tart.}
+\csapda{A b) csak a $k=0$ ütemben tér el. Ha a téglalapok magasságát a szakaszok \emph{elején} vennénk, az összeg 0-tól indulna, és ez jönne ki. A tárgy képlettárában a szakasz végével számoló, $\varepsilon[k-1]$-es szabály szerepel, ezért a hivatalos megoldás az a). A c) a kitevőt is eltolja: a $k=1$ minta így $T\,h(0)$ volna $T\,h(T)$ helyett. A d) és az e) $\delta[k]$ tagja akkor kellene, ha $h(t)$-ben Dirac-impulzus lenne, de itt nincs, mert $H(s)$ nagy $s$-re nullához tart. Az e)-ben ráadásul a hatványalap előjele is hibás: $e^{-0{,}1}$ pozitív szám.}
 \end{megoldas}
 \end{feladat}

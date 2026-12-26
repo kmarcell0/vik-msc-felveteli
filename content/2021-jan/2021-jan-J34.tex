@@ -13,11 +13,11 @@ Egy folytonos idejű rendszer impulzusválasza $h(t)=\varepsilon(t)\exp(-0{,}6t)
 $h_{\mathrm{d}}[k]$ & a diszkrét szimulátor impulzusválasza & 
 \end{jelolesek}
 \lepes{1. A szimuláció szabálya.} A folytonos rendszer válasza a konvolúciós integrál. A szimulátor ezt $T$ szélességű téglalapok összegével közelíti, minden téglalap magassága a szakasz végén vett érték:
-\[ y(kT)=\int_{0}^{kT}h(\tau)\,u(kT-\tau)\,\mathrm{d}\tau\;\approx\;\sum_{i=1}^{k}T\,h(iT)\,u\bigl((k-i)T\bigr). \]
+\[ y(kT)=\int_{0}^{\infty}h(\tau)\,u(kT-\tau)\,\mathrm{d}\tau\;\approx\;\sum_{i=1}^{\infty}T\,h(iT)\,u\bigl((k-i)T\bigr). \]
 Ez egy diszkrét konvolúció, ezért a szimulátor impulzusválasza a minták $T$-szerese. Az első szakasz végpontja $i=1$, ezért a sorozat csak a $k=1$ ütemben indul:
 \[ h_{\mathrm{d}}[k]=\varepsilon[k-1]\,T\,h(kT). \]
 \lepes{2. Behelyettesítés.} Az idő és a mintavételi periódusidő is ms-ban van, ezért a számok közvetlenül beírhatók:
 \[ h_{\mathrm{d}}[k]=\varepsilon[k-1]\cdot0{,}124\cdot e^{-0{,}6\cdot0{,}124k}=\varepsilon[k-1]\,0{,}124\left(e^{-0{,}0744}\right)^k\approx\varepsilon[k-1]\,0{,}124\cdot(0{,}928)^k. \]
-\csapda{A $0{,}549$ (d) és e) az $e^{-0{,}6}$: a kitevőből kimaradt a $T$. A b)-ből és az e)-ből a $T$ szorzó hiányzik, pedig az a téglalapok szélessége. Az a) csak a $k=0$ ütemben tér el: akkor jönne ki, ha a téglalapok magasságát a szakaszok \emph{elején} vennénk. A tárgyban használt szabály a szakasz végével számol, ezért a hivatalos válasz a c).}
+\csapda{A $0{,}549$ (d) és e) az $e^{-0{,}6}$: a kitevőből kimaradt a $T$. A b)-ből és az e)-ből a $T$ szorzó hiányzik, pedig az a téglalapok szélessége. Az a) csak a $k=0$ ütemben tér el: akkor jönne ki, ha a téglalapok magasságát a szakaszok \emph{elején} vennénk. A tárgy képlettárában a szakasz végével számoló, $\varepsilon[k-1]$-es szabály szerepel, ezért a hivatalos válasz a c).}
 \end{megoldas}
 \end{feladat}

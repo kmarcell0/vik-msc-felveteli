@@ -9,7 +9,7 @@ Adja meg a $h(t)=\varepsilon(t)Ae^{-\beta t}\quad(\beta>0)$ impulzusválaszú, f
 $h_{\mathrm{d}}[k]$ & a diszkrét idejű szimulátor impulzusválasza & \\
 $H_{\mathrm{d}}(z)$ & a szimulátor átviteli függvénye & 
 \end{jelolesek}
-\lepes{1. A szimulátor impulzusválasza.} A feladat az impulzusválaszt adja meg, ezért az impulzusválasz szimulációjával dolgozunk: a szimulátor impulzusválasza $h(t)$ mintáiból áll, $T$-vel szorozva.
+\lepes{1. A szimulátor impulzusválasza.} A feladat az impulzusválaszt adja meg, ezért az impulzusválasz szimulációjával dolgozunk: a szimulátor impulzusválasza $h(t)$ mintáiból áll, $T$-vel szorozva. A tárgyban használt szabály szerint az első minta a $k=1$ ütemben jelenik meg, ezért áll előtte $\varepsilon[k-1]$:
 \[ h_{\mathrm{d}}[k]=\varepsilon[k-1]\,T\,h(kT)=\varepsilon[k-1]\,TA\,e^{-\beta kT}=\varepsilon[k-1]\,TA\left(e^{-\beta T}\right)^k. \]
 A kitevőben $\beta T=\beta\cdot\frac{0{,}1}{\beta}=0{,}1$, tehát az ütemenkénti szorzó $q=e^{-0{,}1}\approx0{,}905$.
 
