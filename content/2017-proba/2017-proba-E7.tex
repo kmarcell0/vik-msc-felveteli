@@ -1,0 +1,34 @@
+% META {"id":"2017-proba-E7","section":"stabilizator","answer":"c","key":"ok"}
+\begin{feladat}{2017-proba}{Elektronika 7.}{1}
+Műveleti erősítős, Zener-diódás referenciaforrás áramkörben a műveleti erősítő bemenetein a jelnullához képest $+\qty{7}{V}$-ot mérünk. Mennyi a beépített Zener-dióda feszültsége, ha a kimenő feszültség \qty{12}{V}?
+\begin{tasks}(4)
+\task \qty{19}{V}\task \qty{7}{V}\task \qty{5}{V}\task \qty{9,5}{V}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{Z}}$ & a Zener-dióda feszültsége & $[\unit{V}]$\\
+$U_{\mathrm{ki}}$ & a kimenő feszültség & $[\unit{V}]$\\
+$U_-,U_+$ & az invertáló és a nem invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$
+\end{jelolesek}
+A feladat nem ad ábrát, ezért a kapcsolást kell felidézni. A Zener-dióda itt a kimenet és az invertáló bemenet között van, $R_3$ ad neki áramot. A nem invertáló bemenet az $R_1$--$R_2$ osztón át kapja vissza a kimenőfeszültség egy részét. A dióda a kimenet változását szinte teljes egészében visszavezeti az invertáló bemenetre, az osztó csak egy részét a másikra, ezért az eredő visszacsatolás negatív. (A „jelnulla” a kapcsolás földpontja.)
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){};
+\draw (O.-) -- ++(-.4,0) coordinate(m) -- ++(0,1.1) coordinate(f) to[zD,l=$U_{\mathrm{Z}}$] (f -| O.out) -- (O.out) to[short,*-o] ++(.9,0) node[right]{$U_{\mathrm{ki}}=\qty{12}{V}$};
+\draw (m) to[short,*-] ++(-1.5,0) to[R,l_=$R_3$] ++(0,-2.6) node[ground]{};
+\draw (O.+) -- ++(-.4,0) -- ++(0,-.9) coordinate(p) to[R,l=$R_1$] (p -| O.out) -- (O.out);
+\draw (p) to[R,l=$R_2$] ++(0,-1.7) node[ground]{};
+\pont{p}
+\node[above left] at (m) {$\qty{7}{V}$};\node[left=2pt] at (p) {$\qty{7}{V}$};
+\end{circuitikz}
+\end{center}
+\lepes{1. A két bemenet azonos feszültségű.} A műveleti erősítő negatív visszacsatolásban addig állítja a kimenetét, amíg a bemenetei közötti különbség nulla nem lesz, ezért $U_-=U_+=\qty{7}{V}$.
+
+\lepes{2. A dióda feszültsége.} A dióda a \qty{12}{V}-os kimenet és a \qty{7}{V}-os bemenet között van, tehát a kettő különbsége esik rajta:
+\[ U_{\mathrm{Z}}=U_{\mathrm{ki}}-U_-=\qty{12}{V}-\qty{7}{V}=\qty{5}{V}. \]
+\lepes{3. Mitől lesz éppen \qty{12}{V} a kimenet?} Az osztó miatt $U_+=U_{\mathrm{ki}}R_2/(R_1+R_2)$, és a dióda miatt $U_-=U_{\mathrm{ki}}-U_{\mathrm{Z}}$. A kettő egyenlőségéből
+\[ U_{\mathrm{ki}}=U_{\mathrm{Z}}\left(1+\frac{R_2}{R_1}\right), \]
+vagyis az $R_2/R_1=7/5$ arány állítja be az \qty{5}{V}-os diódából a \qty{12}{V}-ot.
+\csapda{A \qty{19}{V} (a) a két feszültség összege, a \qty{9,5}{V} (d) az átlaguk. A \qty{7}{V} (b) akkor lenne jó, ha a dióda a nem invertáló bemenet és a föld között volna: ilyen referenciaforrás is van, ott a bemeneteken közvetlenül $U_{\mathrm{Z}}$ mérhető. A szöveg ezt nem zárja ki, a hivatalos megoldás viszont a fent rajzolt kapcsolást tételezi fel.}
+\end{megoldas}
+\end{feladat}

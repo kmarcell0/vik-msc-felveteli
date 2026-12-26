@@ -7,7 +7,7 @@ Adott az alábbi kapcsolás: $R_1=\qty{10}{\kilo\ohm}$, $R_2=\qty{40}{\kilo\ohm}
 \draw (O.-) -- ++(-.5,0) coordinate(m) to[R,l_=$R_1$,*-o] ++(-2.1,0) node[left]{$u_{\mathrm{be}}$};
 \coordinate (k) at ($(O.out)+(.5,0)$);
 \draw (m) -- ++(0,.8) coordinate(f) to[R,l_=$R_2$,*-*] (f -| k) coordinate(g) -- (k);
-\draw (f) -- ++(0,.9) coordinate(h) to[C,l=$C$] ($(h)!.45!(h -| k)$) to[R,l=$R_3$] (h -| k) -- (g);
+\draw (f) -- ++(0,.9) coordinate(h) to[C] ($(h)!.45!(h -| k)$) to[R,l=$R_3$] (h -| k) -- (g);
 \draw (O.+) to[R,l=$R_4$] ++(-1.9,0) -- ++(0,-.4) node[ground]{};
 \draw (O.out) to[short,-*] (k) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
 \draw (k) to[R,l=$R_5$] ++(0,-1.7) node[ground]{};

@@ -1,0 +1,58 @@
+% META {"id":"2021-jan-E11","section":"muvfrek","answer":"1. a, 2. d","key":"ok"}
+\begin{feladat}{2021-jan}{Elektronika, 11. kérdés}{2}
+\providecommand{\jelleg}[1]{\begin{tikzpicture}[x=5mm,y=5mm,baseline=(current bounding box.center)]
+\draw[-{Stealth[length=2mm]}] (0,0)--(4.2,0) node[above]{\small$\omega$};\draw[line width=1.5pt] #1;\end{tikzpicture}}
+Tekintse az ábrán látható, ideális erősítőt tartalmazó kapcsolást! A paraméterek értéke $R_1=\qty{11}{\kilo\ohm}$, $R_2=\qty{42}{\kilo\ohm}$, $R_3=\qty{10}{\kilo\ohm}$, $R_4=\qty{40}{\kilo\ohm}$, $R_5=\qty{44}{\kilo\ohm}$, $R_6=\qty{10}{\kilo\ohm}$, $C_{\mathrm{p}}=\qty{25}{pF}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\coordinate (m) at ($(O.-)+(-.6,.35)$);\coordinate (n) at ($(O.+)+(-.6,-.35)$);
+\draw (O.-) -- ++(-.2,0) |- (m) to[R,l_=$R_6$,*-] ++(-2,0) -- ++(0,-.2) node[ground]{};
+\draw (O.+) -- ++(-.2,0) |- (n) to[short,*-*] ++(-1.3,0) coordinate(c) to[R,l=$R_1$,-o] ++(-2,0) node[left]{$u_{\mathrm{be}}$};
+\draw (m) to[R,l_=$R_4$] (n) to[R,l=$R_2$] ++(0,-1.7) node[ground]{};
+\draw (c) to[C,l_=$C_{\mathrm{p}}$] ++(0,-1.7) node[ground]{};
+\coordinate (k) at ($(O.out)+(.4,0)$);
+\draw (m) -- ++(0,.8) coordinate(f) to[R,l=$R_5$] (f -| k) -- (k);
+\draw (O.out) to[short,-*] (k) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (k) to[R,l=$R_3$] ++(0,-1.7) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Alább megadunk öt különböző jellegű töréspontos amplitúdó Bode-diagramot.
+\begin{tasks}(5)
+\task \jelleg{(.3,.8)--(1.8,.8)--(3.2,-.6)}
+\task \jelleg{(.3,-.6)--(1.5,.6)--(2.6,.6)--(3.8,-.6)}
+\task \jelleg{(.1,-.7)--(.9,-.7)--(2.1,.5)--(3.6,.5)}
+\task \jelleg{(.3,.4)--(1.2,.4)--(2.4,-.8)--(3.7,-.8)}
+\task \jelleg{(.3,-1)--(1.9,.6)--(3.5,.6)}
+\end{tasks}
+\resz{1} A fentiek közül milyen jellegű az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségátvitel töréspontos amplitúdó Bode-diagramja?
+
+\resz{2} A fentiek közül milyen jellegű a $Z_{\mathrm{be}}$ bemenő impedancia töréspontos amplitúdó Bode-diagramja?
+\begin{megoldas}{(1) a), (2) d)}
+\begin{jelolesek}
+$u_+$ & a nem invertáló bemenet feszültsége & $[\unit{V}]$\\
+$\omega_{\mathrm{p}},\ \omega_{\mathrm{z}}$ & pólus és zérus törésponti körfrekvenciája & $[\unit{rad/s}]$
+\end{jelolesek}
+Az ideális erősítő két bemenete azonos feszültségű, ezért a közéjük kötött $R_4$-en egyik frekvencián sem folyik áram. A nem invertáló bemenet felől tehát csak $R_1$, $R_2$ és $C_{\mathrm{p}}$ számít.
+
+\lepes{(1) Feszültségátvitel.} A nem invertáló bemenettől a kimenetig az erősítés $1+R_5/R_6=5{,}4$, frekvenciától függetlenül. A jelleget $u_+/u_{\mathrm{be}}$ adja meg:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Kisfrekvencián $C_{\mathrm{p}}$ szakadás, az átvitel véges: $\frac{42}{53}\cdot5{,}4\approx4{,}28$.
+\item Nagyfrekvencián $C_{\mathrm{p}}$ rövidre zárja a nem invertáló bemenetet, az átvitel nullához tart.
+\end{itemize}
+Ez aluláteresztő jelleg egyetlen törésponttal: az \textbf{a)} ábra. A pólus helyét $C_{\mathrm{p}}$ és a kapcsairól látott ellenállás szabja meg:
+\[ \omega_{\mathrm{p}}=\frac{1}{(R_1\parallel R_2)\,C_{\mathrm{p}}}=\frac{1}{\qty{8,72}{\kilo\ohm}\cdot\qty{25}{pF}}\approx\qty{4,59}{Mrad/s}. \]
+\lepes{(2) Bemenő impedancia.} A bemenetről nézve $R_1$ sorban van az $R_2\parallel C_{\mathrm{p}}$ taggal:
+\[ Z_{\mathrm{be}}=R_1+\frac{R_2}{1+sR_2C_{\mathrm{p}}}. \]
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Kisfrekvencián $C_{\mathrm{p}}$ szakadás: $Z_{\mathrm{be}}=R_1+R_2=\qty{53}{\kilo\ohm}$.
+\item Nagyfrekvencián $C_{\mathrm{p}}$ rövidzár: $Z_{\mathrm{be}}=R_1=\qty{11}{\kilo\ohm}$.
+\end{itemize}
+Magasabb vízszintes szakaszból alacsonyabb, de nem nulla szintre csökken: ez a \textbf{d)} ábra. A két töréspont:
+\begin{align*}
+\omega_{\mathrm{p}}&=\frac{1}{R_2C_{\mathrm{p}}}=\frac{1}{\qty{42}{\kilo\ohm}\cdot\qty{25}{pF}}\approx\qty{0,95}{Mrad/s},\\
+\omega_{\mathrm{z}}&=\frac{1}{(R_1\parallel R_2)\,C_{\mathrm{p}}}\approx\qty{4,59}{Mrad/s}.
+\end{align*}
+\csapda{A (2) kérdésnél az a) ábra azt jelentené, hogy a bemenő impedancia nullához tart. $R_1$ azonban sorban van, ezért $Z_{\mathrm{be}}$ nem lehet kisebb \qty{11}{\kilo\ohm}-nál. Az (1) kérdésnél a d) ábrához az kellene, hogy nagyfrekvencián is jusson jel a nem invertáló bemenetre, például egy $C_{\mathrm{p}}$-vel sorba kötött ellenállás miatt.}
+\end{megoldas}
+\end{feladat}

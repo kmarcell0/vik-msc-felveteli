@@ -1,0 +1,34 @@
+% META {"id":"2018-jan-E6","section":"stabilizator","answer":"a","key":"ok"}
+\begin{feladat}{2018-jan}{Elektronika 6.}{1}
+Soros áteresztő tranzisztoros stabilizátor kimenő feszültsége \qty{12}{V}. A kimenő teljesítmény \qty{36}{W}. A bemenő feszültség a \mbox{$+\qty{24}{V}$\,\dots\,$+\qty{36}{V}$} tartományban változik. Mennyi az áteresztő tranzisztor maximális disszipációs teljesítménye?
+\begin{tasks}(4)
+\task \qty{72}{W}\task \qty{36}{W}\task \qty{108}{W}\task \qty{90}{W}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$U_{\mathrm{be}},U_{\mathrm{ki}}$ & bemenő és kimenő feszültség & $[\unit{V}]$\\
+$I_{\mathrm{ki}}$ & a terhelés árama & $[\unit{A}]$\\
+$P_{\mathrm{ki}}$ & kimenő teljesítmény & $[\unit{W}]$\\
+$P_{\mathrm{T}}$ & az áteresztő tranzisztor disszipációja & $[\unit{W}]$
+\end{jelolesek}
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn,rotate=90](T) at (0,0){};
+\coordinate (h) at (0,0 |- T.C);
+\draw (T.C) to[short,-o] (-2.2,0 |- h) node[left]{$U_{\mathrm{be}}$};
+\draw (T.E) -- (1.6,0 |- h) coordinate(k) to[short,*-o] (3.2,0 |- h) node[right]{$U_{\mathrm{ki}}=\qty{12}{V}$};
+\draw (k) to[R] ++(0,-1.9) node[ground]{};
+\node[right] at ($(k)+(.25,-.95)$) {terhelés};
+\draw (T.B) -- ++(0,-.3) node[below]{szabályozó};
+\draw[nyil] ($(T.C)+(-.2,.45)$) -- ($(T.E)+(.2,.45)$) node[midway,above]{$U_{\mathrm{be}}-U_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{center}
+\lepes{1. A tranzisztor árama.} Az áteresztő tranzisztor sorba van kötve a terheléssel, ezért a teljes terhelőáram átfolyik rajta (a bázisáramot és a szabályozó fogyasztását elhanyagoljuk):
+\[ I_{\mathrm{ki}}=\frac{P_{\mathrm{ki}}}{U_{\mathrm{ki}}}=\frac{\qty{36}{W}}{\qty{12}{V}}=\qty{3}{A}. \]
+Ez az áram nem függ a bemenő feszültségtől, mert a kimenet stabilizált.
+
+\lepes{2. A tranzisztor feszültsége.} A bemenő és a kimenő feszültség különbsége a tranzisztoron esik. Ez a legnagyobb bemenő feszültségnél a legnagyobb:
+\[ P_{\mathrm{T,max}}=(U_{\mathrm{be,max}}-U_{\mathrm{ki}})\,I_{\mathrm{ki}}=(\qty{36}{V}-\qty{12}{V})\cdot\qty{3}{A}=\qty{72}{W}. \]
+\csapda{A \qty{36}{W} (b) a legkisebb bemenő feszültséghez tartozó, vagyis a minimális disszipáció: $\qty{12}{V}\cdot\qty{3}{A}$. A \qty{108}{W} (c) a teljes felvett teljesítmény, $\qty{36}{V}\cdot\qty{3}{A}$, ebből \qty{36}{W} a terhelésre jut. A \qty{90}{W} (d) a közepes, \qty{30}{V}-os bemenő feszültséghez tartozó teljes felvett teljesítmény.}
+\end{megoldas}
+\end{feladat}

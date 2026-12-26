@@ -1,0 +1,31 @@
+% META {"id":"2018-jun-E3","section":"muvfrek","answer":"b","key":"ok"}
+\begin{feladat}{2018-jun}{Elektronika 3.}{1}
+Adott az alábbi kapcsolás: $R_1=\qty{10}{\kilo\ohm}$, $R_2=\qty{40}{\kilo\ohm}$, $R_3=\qty{10}{\kilo\ohm}$, $R_4=\qty{6}{\kilo\ohm}$, $R_5=\qty{4}{\kilo\ohm}$, $R_6=\qty{4}{\kilo\ohm}$, $C=\qty{10}{nF}$. A műveleti erősítő ideális.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\coordinate (m) at ($(O.-)+(-.6,.35)$);\coordinate (n) at ($(O.+)+(-.6,-.35)$);
+\draw (O.-) -- ++(-.2,0) |- (m) to[R,l_=$R_1$,*-o] ++(-2.1,0) node[left]{$u_{\mathrm{be}}$};
+\draw (O.+) -- ++(-.2,0) |- (n) to[R,l=$R_5$,*-] ++(-1.8,0) -- ++(0,-.3) node[ground]{};
+\draw (m) to[R,l_=$R_4$] (n);
+\coordinate (k) at ($(O.out)+(.5,0)$);
+\draw (m) -- ++(0,.7) coordinate(f) to[R,l_=$R_2$,*-*] (f -| k) coordinate(g) -- (k);
+\draw (f) -- ++(0,.9) coordinate(h) to[C] ($(h)!.45!(h -| k)$) to[R,l=$R_3$] (h -| k) -- (g);
+\draw (O.out) to[short,-*] (k) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (k) to[R,l=$R_6$] ++(0,-1.7) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségerősítés egyenáramú értéke?
+\begin{tasks}(5)
+\task $4$\task $-4$\task $2$\task $-2$\task $-0{,}8$
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. A kondenzátor egyenáramon szakadás.} A $C$--$R_3$ ágban nem folyik áram, a visszacsatolásból csak $R_2$ marad.
+
+\lepes{2. $R_4$, $R_5$ és $R_6$ nem számít.} $R_4$ a műveleti erősítő két bemenete között van. Ideális, visszacsatolt erősítőnél a két bemenet azonos feszültségű, ezért $R_4$-en nem folyik áram. A nem invertáló bemenetbe sem folyik áram, így $R_5$ is árammentes, a nem invertáló bemenet pontosan \qty{0}{V}-on van. $R_6$ csak terheli a kimenetet, az ideális erősítő kimeneti feszültségén ez nem változtat.
+
+\lepes{3. Erősítés.} Az invertáló bemenet virtuális földpont, ezért $R_1$ árama teljes egészében $R_2$-n folyik tovább:
+\[ \frac{u_{\mathrm{be}}}{R_1}=-\frac{u_{\mathrm{ki}}}{R_2} \;\Rightarrow\; \frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}=-\frac{R_2}{R_1}=-\frac{\qty{40}{\kilo\ohm}}{\qty{10}{\kilo\ohm}}=-4. \]
+\csapda{A $-0{,}8$ (e) a \emph{nagyfrekvenciás} érték: ott $C$ rövidzár, és $R_2\parallel R_3=\qty{8}{\kilo\ohm}$ a visszacsatoló ellenállás. A $4$ (a) az invertáló kapcsolás negatív előjelét hagyja el.}
+\end{megoldas}
+\end{feladat}

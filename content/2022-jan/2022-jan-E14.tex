@@ -1,0 +1,36 @@
+% META {"id":"2022-jan-E14","section":"muvfrek","answer":"d","key":"ok"}
+\begin{feladat}{2022-jan}{Elektronika, 14. kérdés}{1}
+Adott az alábbi kapcsolás: $R_1=\qty{7,3}{\kilo\ohm}$, $R_2=\qty{40,4}{\kilo\ohm}$, $R_3=\qty{12,7}{\kilo\ohm}$, $R_4=\qty{8,3}{\kilo\ohm}$, $R_5=\qty{4,7}{\kilo\ohm}$, $C=\qty{10}{nF}$. A műveleti erősítő ideális: minden, nem specifikált paramétere alapértelmezés szerinti extrém értékű, 0 ill.\ $\infty$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\draw (O.-) -- ++(-.5,0) coordinate(m) to[R,l_=$R_1$,*-o] ++(-2.1,0) node[left]{$u_{\mathrm{in}}$};
+\coordinate (k) at ($(O.out)+(.5,0)$);
+\draw (m) -- ++(0,.8) coordinate(f) to[R,l_=$R_2$,*-*] (f -| k) coordinate(g) -- (k);
+\draw (f) -- ++(0,.9) coordinate(h) to[C,l=$C$] ($(h)!.45!(h -| k)$) to[R,l=$R_3$] (h -| k) -- (g);
+\draw (O.+) to[R,l=$R_4$] ++(-1.9,0) -- ++(0,-.4) node[ground]{};
+\draw (O.out) to[short,-*] (k) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{out}}$};
+\draw (k) to[R,l=$R_5$] ++(0,-1.7) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Határozza meg a nagyfrekvenciás bemenő ellenállás értékét! ($R_{\mathrm{in}}={?}$, $\omega\to\infty$)
+\begin{tasks}(6)
+\task \qty{47,70}{\kilo\ohm}\task végtelen\task \qty{14,31}{\kilo\ohm}\task \qty{7,30}{\kilo\ohm}\task \qty{21,66}{\kilo\ohm}\task \qty{15,60}{\kilo\ohm}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$i_{\mathrm{in}}$ & a bemeneten befolyó áram & $[\unit{A}]$\\
+$u_-$ & az invertáló bemenet feszültsége & $[\unit{V}]$
+\end{jelolesek}
+A bemenő ellenállás a bemenő feszültség és a bemeneten befolyó áram hányadosa: $R_{\mathrm{in}}=u_{\mathrm{in}}/i_{\mathrm{in}}$.
+
+\lepes{1. Az invertáló bemenet feszültsége.} A nem invertáló bemenetbe nem folyik áram, ezért $R_4$-en nem esik feszültség, ez a bemenet \qty{0}{V}-on van. Az ideális, negatívan visszacsatolt erősítő a másik bemenetét is ide állítja: $u_-=\qty{0}{V}$, ez a virtuális földpont.
+
+\lepes{2. Érvényes ez nagyfrekvencián is?} Igen. $\omega\to\infty$ esetén $C$ rövidzár, a visszacsatoló ágban $R_2\parallel R_3$ marad, tehát van negatív visszacsatolás. Az ideális erősítő erősítése minden frekvencián végtelen.
+
+\lepes{3. A bemenő áram.} $R_1$ bal végén $u_{\mathrm{in}}$, jobb végén \qty{0}{V} van:
+\[ i_{\mathrm{in}}=\frac{u_{\mathrm{in}}-0}{R_1}\;\Rightarrow\; R_{\mathrm{in}}=\frac{u_{\mathrm{in}}}{i_{\mathrm{in}}}=R_1=\qty{7,30}{\kilo\ohm}. \]
+A visszacsatoló ág csak azt szabja meg, mekkora kimenőfeszültség kell ennek az áramnak az elvezetéséhez, a bemenő áramot nem befolyásolja. Ezért itt a bemenő ellenállás kis- és nagyfrekvencián ugyanakkora.
+\csapda{Az a), az e) és az f) válasz sorosan továbbszámol $R_1$ után, mintha az invertáló bemenet nem virtuális földpont lenne: $R_1+R_2=\qty{47,70}{\kilo\ohm}$ (a), $R_1+R_4=\qty{15,60}{\kilo\ohm}$ (f), $R_1+R_2\parallel R_3+R_5=\qty{21,66}{\kilo\ohm}$ (e). Végtelen (b) a nem invertáló alapkapcsolás bemenő ellenállása lenne, ahol a jel közvetlenül az erősítő bemenetére jut.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,37 @@
+% META {"id":"2019-jan-E1","section":"muvfrek","answer":"f","key":"ok"}
+\begin{feladat}{2019-jan}{Elektronika (E1) 1.}{1}
+Adott az alábbi kapcsolás: $R_1=R_2=R_3=\qty{10}{\kilo\ohm}$, $R_4=R_5=\qty{30}{\kilo\ohm}$, $C=\qty{10}{nF}$. A műveleti erősítő ideális.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\draw (O.-) -- ++(-.4,0) coordinate(m) to[R,l_=$R_2$,*-*] ++(-1.9,0) coordinate(x) to[R,l_=$R_1$,-o] ++(-1.9,0) node[left]{$u_{\mathrm{be}}$};
+\draw (x) to[R,l=$R_3$] ++(0,-1.8) node[ground]{};
+\draw (O.+) -- ++(-.4,0) -- ++(0,-.4) node[ground]{};
+\coordinate (k) at ($(O.out)+(.5,0)$);
+\draw (m) -- ++(0,.8) coordinate(f) to[R,l_=$R_4$,*-*] (f -| k) coordinate(g) -- (k);
+\draw (f) -- ++(0,.8) coordinate(h) to[C,l=$C$] (h -| k) -- (g);
+\draw (O.out) to[short,-*] (k) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (k) to[R,l=$R_5$] ++(0,-1.7) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségerősítés egyenáramú értéke?
+\begin{tasks}(8)
+\task $1{,}5$\task $-1{,}5$\task $2$\task $-2$\task $3$\task $-1$\task $-3$\task $1$
+\end{tasks}
+\begin{megoldas}{f)}
+\begin{jelolesek}
+$u_{\mathrm{h}},\ R_{\mathrm{h}}$ & az $u_{\mathrm{be}}$, $R_1$, $R_3$ rész helyettesítő (Thévenin-) generátorának feszültsége és belső ellenállása & $[\unit{V}],\ [\unit{\ohm}]$
+\end{jelolesek}
+\lepes{1. Egyszerűsítés.} Egyenáramon $C$ szakadás, a visszacsatoló ágban csak $R_4$ marad. $R_5$ csak terheli a kimenetet, az ideális erősítő kimeneti feszültségén ez nem változtat.
+
+\lepes{2. A bemeneti osztó helyettesítése.} $R_1$ és $R_3$ osztó, de $R_2$ terheli, ezért a leosztott feszültség mellett a belső ellenállás is számít. A Thévenin-helyettesítő kép:
+\begin{align*}
+u_{\mathrm{h}}&=\frac{R_3}{R_1+R_3}\,u_{\mathrm{be}}=\frac{\qty{10}{\kilo\ohm}}{\qty{20}{\kilo\ohm}}\,u_{\mathrm{be}}=\frac12\,u_{\mathrm{be}},\\
+R_{\mathrm{h}}&=R_1\parallel R_3=\qty{5}{\kilo\ohm}.
+\end{align*}
+\lepes{3. Invertáló erősítő.} Az $u_{\mathrm{h}}$ generátor az $R_{\mathrm{h}}+R_2=\qty{15}{\kilo\ohm}$ soros ellenálláson át hajtja a virtuális földpontot:
+\[ u_{\mathrm{ki}}=-\frac{R_4}{R_{\mathrm{h}}+R_2}\,u_{\mathrm{h}}=-\frac{\qty{30}{\kilo\ohm}}{\qty{15}{\kilo\ohm}}\cdot\frac12\,u_{\mathrm{be}}=-1\cdot u_{\mathrm{be}}. \]
+Az erősítés tehát $-1$.
+\csapda{A $-1{,}5$ (b) terheletlen osztóval számol ($\frac12\cdot\frac{30}{10}$), pedig $R_2$ jobb vége virtuális földpont, így $R_2$ párhuzamos $R_3$-mal, és lejjebb húzza az osztó kimenetét. A $-2$ (d) az $R_{\mathrm{h}}$-t figyelembe veszi, az osztást viszont nem. A $-3$ (g) az $R_1$--$R_3$ osztót teljesen kihagyja ($-R_4/R_2$). Az $1$ (h) csak az előjelet hibázza el, az $1{,}5$ (a), a $2$ (c) és a $3$ (e) az előjelhiba mellett az előbbi hibák egyikét is tartalmazza.}
+\end{megoldas}
+\end{feladat}

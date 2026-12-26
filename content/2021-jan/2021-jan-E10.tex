@@ -1,0 +1,37 @@
+% META {"id":"2021-jan-E10","section":"muvfrek","answer":"b","key":"ok"}
+\begin{feladat}{2021-jan}{Elektronika, 10. kérdés}{1}
+Az ábrán látható kapcsolásban a műveleti erősítő minden szempontból ideális. A paraméterek értéke $R_1=\qty{11}{\kilo\ohm}$, $R_2=\qty{42}{\kilo\ohm}$, $R_3=\qty{10}{\kilo\ohm}$, $R_4=\qty{40}{\kilo\ohm}$, $R_5=\qty{44}{\kilo\ohm}$, $R_6=\qty{10}{\kilo\ohm}$, $C_{\mathrm{p}}=\qty{25}{pF}$.
+
+Határozza meg az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségerősítés egyenáramú értékét!
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\coordinate (m) at ($(O.-)+(-.6,.35)$);\coordinate (n) at ($(O.+)+(-.6,-.35)$);
+\draw (O.-) -- ++(-.2,0) |- (m) to[R,l_=$R_6$,*-] ++(-2,0) -- ++(0,-.2) node[ground]{};
+\draw (O.+) -- ++(-.2,0) |- (n) to[short,*-*] ++(-1.3,0) coordinate(c) to[R,l=$R_1$,-o] ++(-2,0) node[left]{$u_{\mathrm{be}}$};
+\draw (m) to[R,l_=$R_4$] (n) to[R,l=$R_2$] ++(0,-1.7) node[ground]{};
+\draw (c) to[C,l_=$C_{\mathrm{p}}$] ++(0,-1.7) node[ground]{};
+\coordinate (k) at ($(O.out)+(.4,0)$);
+\draw (m) -- ++(0,.8) coordinate(f) to[R,l=$R_5$] (f -| k) -- (k);
+\draw (O.out) to[short,-*] (k) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (k) to[R,l=$R_3$] ++(0,-1.7) node[ground]{};
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(5)
+\task $1{,}12$\task $4{,}28$\task $-1{,}13$\task $7{,}61$\task végtelen
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$u_-,\ u_+$ & az invertáló és a nem invertáló bemenet feszültsége & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Mi nem számít?} Egyenáramon $C_{\mathrm{p}}$ szakadás. $R_4$ a műveleti erősítő két bemenete között van. Ideális, visszacsatolt erősítőnél $u_-=u_+$, ezért $R_4$-en nem folyik áram, el is hagyható. $R_3$ csak terheli a kimenetet, az ideális erősítő kimeneti feszültségén ez nem változtat.
+
+\lepes{2. Bemeneti osztó.} A nem invertáló bemenetbe nem folyik áram, így $R_1$ és $R_2$ terheletlen osztó:
+\[ u_+=\frac{R_2}{R_1+R_2}\,u_{\mathrm{be}}=\frac{\qty{42}{\kilo\ohm}}{\qty{53}{\kilo\ohm}}\,u_{\mathrm{be}}\approx0{,}792\,u_{\mathrm{be}}. \]
+\lepes{3. Nem invertáló erősítő.} $u_-$ a kimenet $R_5$--$R_6$ osztóval leosztott értéke. Az $u_-=u_+$ feltételből
+\[ u_{\mathrm{ki}}=\left(1+\frac{R_5}{R_6}\right)u_+=\left(1+\frac{\qty{44}{\kilo\ohm}}{\qty{10}{\kilo\ohm}}\right)u_+=5{,}4\,u_+. \]
+A kettő szorzata:
+\[ \frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}=\frac{42}{53}\cdot5{,}4\approx4{,}28. \]
+\csapda{A „végtelen” (e) magának a műveleti erősítőnek az erősítése, a visszacsatolt kapcsolásé véges. Negatív érték (c) nem lehet, mert a jel a nem invertáló bemenetre jut. Ha a bemeneti osztót kihagyjuk, $5{,}4$ jönne ki, ez nincs a válaszok között.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,38 @@
+% META {"id":"2018-jun-E4","section":"muvfrek","answer":"c","key":"ok"}
+\begin{feladat}{2018-jun}{Elektronika 4.}{1}
+Adott az alábbi kapcsolás: $R_1=\qty{10}{\kilo\ohm}$, $R_2=\qty{40}{\kilo\ohm}$, $R_3=\qty{10}{\kilo\ohm}$, $R_4=\qty{6}{\kilo\ohm}$, $R_5=\qty{4}{\kilo\ohm}$, $R_6=\qty{4}{\kilo\ohm}$, $C=\qty{10}{nF}$. A műveleti erősítő ideális.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\coordinate (m) at ($(O.-)+(-.6,.35)$);\coordinate (n) at ($(O.+)+(-.6,-.35)$);
+\draw (O.-) -- ++(-.2,0) |- (m) to[R,l_=$R_1$,*-o] ++(-2.1,0) node[left]{$u_{\mathrm{be}}$};
+\draw (O.+) -- ++(-.2,0) |- (n) to[R,l=$R_5$,*-] ++(-1.8,0) -- ++(0,-.3) node[ground]{};
+\draw (m) to[R,l_=$R_4$] (n);
+\coordinate (k) at ($(O.out)+(.5,0)$);
+\draw (m) -- ++(0,.7) coordinate(f) to[R,l_=$R_2$,*-*] (f -| k) coordinate(g) -- (k);
+\draw (f) -- ++(0,.9) coordinate(h) to[C] ($(h)!.45!(h -| k)$) to[R,l=$R_3$] (h -| k) -- (g);
+\draw (O.out) to[short,-*] (k) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (k) to[R,l=$R_6$] ++(0,-1.7) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora $R_5$ áramának abszolút értéke, ha $u_{\mathrm{be}}=\qty{2}{V}$?
+\begin{tasks}(5)
+\task \qty{0,1}{mA}\task \qty{0,2}{mA}\task \qty{0}{mA}\task \qty{0,5}{mA}\task \qty{1}{mA}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$u_-,\ u_+$ & az invertáló és a nem invertáló bemenet feszültsége & $[\unit{V}]$\\
+$i_1,\ i_4,\ i_5$ & $R_1$, $R_4$ és $R_5$ árama & $[\unit{A}]$
+\end{jelolesek}
+Az ideális műveleti erősítő két tulajdonsága elég a válaszhoz.
+
+\lepes{1. A bemenetek között nincs feszültség.} Végtelen erősítésnél a negatív visszacsatolás a két bemenetet azonos feszültségre állítja: $u_-=u_+$. $R_4$ éppen a két bemenet között van, ezért
+\[ i_4=\frac{u_--u_+}{R_4}=\qty{0}{mA}. \]
+\lepes{2. A bemenetbe nem folyik áram.} A nem invertáló bemenet csomópontjában $R_4$, $R_5$ és az erősítő bemenete találkozik. Az erősítő bemenő árama nulla, ezért $R_5$-ön csak annyi áram folyhat, amennyi $R_4$-en érkezik:
+\[ i_5=i_4=\qty{0}{mA}. \]
+Az eredmény $u_{\mathrm{be}}$ értékétől független. Következménye, hogy $R_5$-ön nem esik feszültség, vagyis $u_+=u_-=\qty{0}{V}$.
+
+\lepes{3. Merre folyik tovább $R_1$ árama?} Az invertáló bemenet virtuális földpont, így $i_1=\qty{2}{V}/\qty{10}{\kilo\ohm}=\qty{0,2}{mA}$. Ez az áram a visszacsatoló ágon, $R_2$-n át jut az erősítő kimenetére, nem $R_4$-en át a földre.
+\csapda{A \qty{0,2}{mA} (b) $R_1$ árama, nem $R_5$-é. A \qty{0,1}{mA} (a) akkor jönne ki, ha $R_1$, $R_4$ és $R_5$ egyszerű soros kör lenne: $\qty{2}{V}/\qty{20}{\kilo\ohm}$. A \qty{0,5}{mA} (d) pedig a teljes $u_{\mathrm{be}}$-t $R_5$-re helyezi: $\qty{2}{V}/\qty{4}{\kilo\ohm}$.}
+\end{megoldas}
+\end{feladat}

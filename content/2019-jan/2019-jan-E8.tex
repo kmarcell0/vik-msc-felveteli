@@ -1,0 +1,26 @@
+% META {"id":"2019-jan-E8","section":"stabilizator","answer":"c","key":"ok"}
+\begin{feladat}{2019-jan}{Elektronika (E2) 3.}{1}
+Zener-diódás stabilizátor diódáján \qty{10}{mA}-es áram esetén a feszültségesés \qty{5,1}{V}, míg \qty{110}{mA}-es áram esetén \qty{5,2}{V}. A stabilizátor soros ellenállása \qty{5}{\ohm}. Mekkora lesz a stabilizátor kimeneti ellenállása?
+\begin{tasks}(4)
+\task \qty{5}{\ohm}\task \qty{1}{\ohm}\task \qty{0,83}{\ohm}\task \qty{6}{\ohm}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$r_{\mathrm{Z}}$ & a Zener-dióda dinamikus (differenciális) ellenállása & $[\unit{\ohm}]$\\
+$R$ & a stabilizátor soros ellenállása & $[\unit{\ohm}]$\\
+$R_{\mathrm{ki}}$ & kimeneti ellenállás: a kimenő feszültség esése egységnyi terhelőáram-növekedésre & $[\unit{\ohm}]$
+\end{jelolesek}
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) node[left]{$U_{\mathrm{be}}$} to[R,l=$R$,o-*] (2.8,0) coordinate(k) to[short,-o] (4.4,0) node[right]{$U_{\mathrm{ki}}$};
+\draw (2.8,-1.7) node[ground]{} to[zD] (k);
+\node[right] at (3.1,-.95) {$r_{\mathrm{Z}}$};
+\end{circuitikz}
+\end{center}
+\lepes{1. A dióda dinamikus ellenállása.} A kimeneti ellenállás a feszültség és az áram \emph{változásáról} szól, ezért a diódából is a változások aránya kell. A két megadott pontból:
+\[ r_{\mathrm{Z}}=\frac{\Delta U_{\mathrm{Z}}}{\Delta I_{\mathrm{Z}}}=\frac{\qty{5,2}{V}-\qty{5,1}{V}}{\qty{110}{mA}-\qty{10}{mA}}=\frac{\qty{0,1}{V}}{\qty{0,1}{A}}=\qty{1}{\ohm}. \]
+\lepes{2. A kimenet felől nézve.} A bemenő feszültség állandó, a változása nulla, ezért a változásokra nézve $R$ bemenet felőli vége is a földön van. A kimenetről $R$ és $r_{\mathrm{Z}}$ párhuzamosan látszik:
+\[ R_{\mathrm{ki}}=R\parallel r_{\mathrm{Z}}=\frac{\qty{5}{\ohm}\cdot\qty{1}{\ohm}}{\qty{5}{\ohm}+\qty{1}{\ohm}}\approx\qty{0,83}{\ohm}. \]
+\csapda{A \qty{6}{\ohm} (d) a két ellenállást sorba kapcsolja, pedig a kimenetről nézve mindkettő a föld felé vezet. Az \qty{1}{\ohm} (b) csak a diódát, az \qty{5}{\ohm} (a) csak a soros ellenállást veszi figyelembe. A párhuzamos eredő mindkettőnél kisebb.}
+\end{megoldas}
+\end{feladat}

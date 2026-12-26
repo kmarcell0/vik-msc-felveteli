@@ -1,0 +1,28 @@
+% META {"id":"2018-jun-E6","section":"stabilizator","answer":"b","key":"ok"}
+\begin{feladat}{2018-jun}{Elektronika 6.}{1}
+Zener-diódás stabilizátor-áramkör Zener-diódájának feszültsége $+\qty{15}{V}$. A bemenő feszültség a $+\qty{25}{V}$\,\dots\ $+\qty{30}{V}$ tartományban változik. A kapcsolás kimenő teljesítménye \qty{30}{W}. A kapcsolás soros ellenállása \qty{4,95}{\ohm}. Mennyi az ellenálláson disszipálódó maximális teljesítmény?
+\begin{tasks}(4)
+\task \qty{19,8}{W}\task \qty{45,5}{W}\task \qty{95,4}{W}\task \qty{112,7}{W}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_{\mathrm{be}},U_{\mathrm{ki}}$ & bemenő és kimenő feszültség & $[\unit{V}]$\\
+$U_{\mathrm{Z}}$ & a Zener-dióda feszültsége & $[\unit{V}]$\\
+$R$ & soros ellenállás & $[\unit{\ohm}]$\\
+$U_R,\ P_R$ & az ellenállás feszültsége és disszipációja & $[\unit{V}],\ [\unit{W}]$
+\end{jelolesek}
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) node[left]{$U_{\mathrm{be}}$} to[R,l=$R$,o-*] (2.8,0) coordinate(k) to[short,-o] (4.4,0) node[right]{$U_{\mathrm{ki}}$};
+\draw (2.8,-1.7) node[ground]{} to[zD] (k);
+\node[right] at (3.1,-.95) {$U_{\mathrm{Z}}=\qty{15}{V}$};
+\end{circuitikz}
+\end{center}
+\lepes{1. Mennyi feszültség jut az ellenállásra?} A dióda párhuzamos a kimenettel, ezért $U_{\mathrm{ki}}=U_{\mathrm{Z}}=\qty{15}{V}$ állandó. A bemenő feszültség többi része az ellenálláson esik. Ez a legnagyobb bemenő feszültségnél a legtöbb:
+\[ U_{R,\mathrm{max}}=U_{\mathrm{be,max}}-U_{\mathrm{Z}}=\qty{30}{V}-\qty{15}{V}=\qty{15}{V}. \]
+\lepes{2. A teljesítmény.}
+\[ P_{R,\mathrm{max}}=\frac{U_{R,\mathrm{max}}^2}{R}=\frac{(\qty{15}{V})^2}{\qty{4,95}{\ohm}}\approx\qty{45,5}{W}. \]
+\lepes{3. Mire kell a \qty{30}{W}?} Annak ellenőrzésére, hogy a dióda mindig vezet. A terhelés árama $\qty{30}{W}/\qty{15}{V}=\qty{2}{A}$. A legkisebb bemenő feszültségnél az ellenálláson $\qty{10}{V}/\qty{4,95}{\ohm}\approx\qty{2,02}{A}$ folyik, tehát a diódára még jut \qty{20}{mA}. A kimenő feszültség így valóban \qty{15}{V} marad. A legnagyobb bemenő feszültségnél az ellenállás árama $\qty{15}{V}/\qty{4,95}{\ohm}\approx\qty{3,03}{A}$, a többletet a dióda vezeti el.
+\csapda{A \qty{19,8}{W} (a) csak a terhelés áramával számol: $(\qty{2}{A})^2\cdot\qty{4,95}{\ohm}$. Az ellenálláson azonban a Zener-dióda árama is átfolyik, ez a legnagyobb bemenő feszültségnél több mint \qty{1}{A}.}
+\end{megoldas}
+\end{feladat}

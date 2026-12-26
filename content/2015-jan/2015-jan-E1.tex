@@ -32,6 +32,7 @@ Adott az alábbi kapcsolás: $R_1=\qty{1}{\kilo\ohm}$, $R_2=\qty{9}{\kilo\ohm}$.
 \begin{jelolesek}
 $\beta$ & visszacsatolási tényező: a kimenet hányad része jut az invertáló bemenetre & $[-]$\\
 $\omega_0$ & a visszacsatolt erősítő törésponti (sajátkör-)frekvenciája & $[\unit{rad/s}]$\\
+$U_{\mathrm{ki,hiba}}$ & az ofszet miatt a kimeneten megjelenő hibafeszültség & $[\unit{V}]$\\
 $\zeta$ & a másodfokú nevező csillapítási tényezője & $[-]$
 \end{jelolesek}
 \lepes{(i) Nem invertáló alapkapcsolás.} A jel a nem invertáló bemenetre jut, $R_1$ bal vége földön van. Ideális erősítőnél az invertáló bemenet is $U_{\mathrm{be}}$-n van, és ez a kimenet $R_2$--$R_1$ osztóval leosztott értéke:
@@ -43,7 +44,7 @@ $\beta A_0=10^4$ mellett az 1 elhanyagolható. A nevező másodfokú, a törésp
 \frac{\omega_0^2}{\omega_1\omega_2}&=\beta A_0,\\
 \omega_0&=\sqrt{\beta A_0\,\omega_1\omega_2}=2\pi\sqrt{10^4\cdot10^2\cdot10^6}\ \unit{rad/s}=2\pi\cdot10^6\,\unit{rad/s}\approx\qty{6,28}{Mrad/s}.
 \end{align*}
-Egyetlen töréspont van, mert a két pólus konjugált komplex pár: $\zeta=(\omega_1+\omega_2)/(2\omega_0)\approx0{,}5<1$. A töréspontos diagram $\omega_0$-ig vízszintes (\qty{20}{dB}), utána \qty{-40}{dB/dekád} meredek.
+Egyetlen töréspont van, mert a két pólus konjugált komplex pár: $\zeta=(\omega_1+\omega_2)/(2\omega_0)\approx0{,}5<1$. A töréspontos diagram $\omega_0$-ig vízszintes (\qty{20}{dB}), utána \qty{-40}{dB/dekád} meredek. (A valódi görbe \qty{3}{dB}-es pontja a kis csillapítás miatt kicsit feljebb, körülbelül \qty{8}{Mrad/s}-nál van, de a kérdés a törésponti frekvenciára vonatkozik.)
 \begin{center}
 \begin{bodeabra}[dekad=11mm,mag=5mm]{2}{8}{-40}{100}
 \draw[asz,fo] (2,100) -- (2.798,100) -- (6.798,20) -- (8,-28.1);
@@ -57,6 +58,6 @@ Az ábra egy gyorsabb utat is mutat. Az első pólus után $|A|$ úgy csökken, 
 
 \lepes{(iii) Ofszet.} Az ofszetfeszültség a műveleti erősítő bemenetével sorba kötött forrásként modellezhető, ezért a kapcsolás ugyanúgy erősíti, mint $U_{\mathrm{be}}$-t:
 \[ |U_{\mathrm{ki,hiba}}|=\left(1+\frac{R_2}{R_1}\right)\cdot\qty{5}{mV}=10\cdot\qty{5}{mV}=\qty{50}{mV}. \]
-\csapda{(i) és (iii): a $9$ (a), a $-9$ (b) és a \qty{45}{mV} (d) az invertáló kapcsolás $R_2/R_1$ arányával számol. (ii): a \qty{6,28}{MHz} (a) mértékegysége rossz, a helyes frekvencia \qty{1}{MHz}. Az \qty{1}{Mrad/s} (c) kihagyja a $2\pi$-t. A \qty{10}{MHz} (e) az $A_0\omega_1/2\pi$ szorzat, itt a $\beta=0{,}1$ marad ki. A \qty{10}{Mrad/s}-ból (d) a $\beta$ és a $2\pi$ is hiányzik.}
+\csapda{(i) és (iii): a $9$ (a), a $-9$ (b) és a \qty{45}{mV} (d) az invertáló kapcsolás $R_2/R_1$ arányával számol, a $0{,}11$ (g) ennek a reciproka. A $-10$ (e) nagysága jó, de a jel a nem invertáló bemenetre jut, ezért az előjele pozitív. (ii): a \qty{6,28}{MHz} (a) mértékegysége rossz, a helyes frekvencia \qty{1}{MHz}. Az \qty{1}{Mrad/s} (c) kihagyja a $2\pi$-t. A \qty{10}{MHz} (e) az $A_0\omega_1/2\pi$ szorzat, itt a $\beta=0{,}1$ marad ki. A \qty{10}{Mrad/s}-ból (d) a $\beta$ és a $2\pi$ is hiányzik.}
 \end{megoldas}
 \end{feladat}
