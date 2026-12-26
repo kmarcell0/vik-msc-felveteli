@@ -1,0 +1,20 @@
+% META {"id":"2017-maj-MT3","section":"jelzaj","answer":"c","key":"ok"}
+\begin{feladat}{2017-maj}{Méréstechnika 3.}{1}
+Az $U_{x,p}=\qty{2}{V}$ csúcsértékű, $f_x=\qty{1}{kHz}$ frekvenciájú szinuszos jelet két additív zajforrás terheli: $U_{n,p}=\qty{20}{mV}$ csúcsértékű, $f_n=\qty{50}{Hz}$ frekvenciájú, szinuszosnak tekinthető hálózati zavarjel, valamint $\sigma=\qty{20}{mV}$ szórású sávkorlátozott fehérzaj. Adja meg a jel-zaj viszony ($\mathrm{SNR}$) értékét!
+\begin{tasks}(4)
+\task $\mathrm{SNR}=\qty{40}{dB}$\task $\mathrm{SNR}=\qty{37,0}{dB}$\task $\mathrm{SNR}=\qty{35,2}{dB}$\task $\mathrm{SNR}=\qty{70,5}{dB}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$P_x$ & a hasznos jel teljesítménye, vagyis az effektív értékének négyzete & $[\unit{V^2}]$\\
+$P_{\mathrm n}$ & a két zavaró jel együttes teljesítménye & $[\unit{V^2}]$
+\end{jelolesek}
+\lepes{1. A hasznos jel teljesítménye.} Szinusznál az effektív érték négyzete a csúcsérték négyzetének fele:
+\[ P_x=\frac{U_{x,p}^2}{2}=\frac{(\qty{2}{V})^2}{2}=\qty{2}{V^2}. \]
+\lepes{2. A zaj teljesítménye.} A két zavaró jel független, ezért a teljesítményük összeadódik. A hálózati zavarjel szinuszos, csúcsértékkel adott, tehát feleznünk kell. A fehérzaj szórása viszont már maga az effektív érték:
+\[ P_{\mathrm n}=\frac{U_{n,p}^2}{2}+\sigma^2=\frac{(\qty{20}{mV})^2}{2}+(\qty{20}{mV})^2=\qty{2e-4}{V^2}+\qty{4e-4}{V^2}=\qty{6e-4}{V^2}. \]
+\lepes{3. Jel-zaj viszony.}
+\[ \mathrm{SNR}=10\lg\frac{\qty{2}{V^2}}{\qty{6e-4}{V^2}}=10\lg3333\approx\qty{35,2}{dB}. \]
+\csapda{A \qty{40}{dB} (a) csak a hálózati zavarjelet veszi zajnak ($20\lg100$, a két csúcsérték arányából). A \qty{37,0}{dB} (b) akkor jön ki, ha csak a fehérzajjal számolunk, vagy ha mindenhol csúcsértéket írunk effektív érték helyett. A \qty{70,5}{dB} (d) a jó arány $20\lg$-vel.}
+\end{megoldas}
+\end{feladat}

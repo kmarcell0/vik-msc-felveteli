@@ -1,0 +1,19 @@
+% META {"id":"2016-jan-MT3","section":"jelzaj","answer":"b","key":"ok"}
+\begin{feladat}{2016-jan}{Méréstechnika 3.}{1}
+Egy $U_x=\qty{2}{V}$ effektív értékű periodikus jelet mérünk. Más mérésből ismert, hogy a jelet szélessávú zaj terheli, a jel-zaj viszony $\mathrm{SNR}=\qty{10}{dB}$. Valódi effektívérték-mérő műszerrel mekkorának mérjük a zajos jel effektív értékét?
+\begin{tasks}(4)
+\task \qty{2,05}{V}\task \qty{2,1}{V}\task \qty{2,2}{V}\task \qty{3}{V}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_{\mathrm n}$ & a zaj effektív értéke & $[\unit{V}]$\\
+$U_{\mathrm{mért}}$ & a műszer által mutatott effektív érték & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. A zaj nagysága.} A jel-zaj viszony teljesítményarány, a teljesítmény pedig az effektív érték négyzetével arányos:
+\[ \frac{U_x^2}{U_{\mathrm n}^2}=10^{10/10}=10\;\Rightarrow\; U_{\mathrm n}^2=\frac{(\qty{2}{V})^2}{10}=\qty{0,4}{V^2}. \]
+\lepes{2. Mit mér a műszer?} A valódi effektívérték-mérő a teljes, zajos jel négyzetes középértékének gyökét mutatja, a zajt nem tudja leválasztani. A jel és a zaj független, ezért a négyzetek adódnak össze:
+\[ U_{\mathrm{mért}}=\sqrt{U_x^2+U_{\mathrm n}^2}=\sqrt{\qty{4}{V^2}+\qty{0,4}{V^2}}\approx\qty{2,1}{V}. \]
+Feltételezzük, hogy a műszer sávszélessége elég nagy a teljes zaj méréséhez.
+\csapda{A \qty{2,2}{V} (c) a $10\,\%$ zajt közvetlenül a feszültséghez adja hozzá. A $10\,\%$ azonban teljesítményarány, a feszültség ezért csak $\sqrt{1{,}1}\approx1{,}05$-szörösére nő.}
+\end{megoldas}
+\end{feladat}

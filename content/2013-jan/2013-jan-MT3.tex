@@ -1,0 +1,20 @@
+% META {"id":"2013-jan-MT3","section":"jelzaj","answer":"a","key":"ok"}
+\begin{feladat}{2013-jan}{Méréstechnika 3.}{1}
+Egy $U_x=\qty{0,775}{V}$ effektív értékű, $f=\qty{1}{kHz}$ frekvenciájú háromszögjelet a $0\ldots\qty{1}{MHz}$ frekvenciaintervallumba eső fehér zaj terhel, a jel-zaj viszony $\mathrm{SNR}=\qty{10}{dB}$. A zajjal terhelt jelet egy $R=\qty{600}{\ohm}$ értékű ellenállásra vezetjük. Adja meg az ellenálláson disszipálódó teljesítményt!
+\begin{tasks}(4)
+\task \qty{1,1}{mW}\task \qty{1,01}{mW}\task \qty{1,73}{mW}\task \qty{1,07}{mW}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$P_x,\ P_{\mathrm n}$ & a háromszögjel, illetve a zaj által az ellenálláson leadott teljesítmény & $[\unit{W}]$\\
+$P$ & a teljes disszipált teljesítmény & $[\unit{W}]$
+\end{jelolesek}
+\lepes{1. A hasznos jel teljesítménye.} Az effektív érték éppen azt mondja meg, mekkora egyenfeszültség melegítené ugyanennyire az ellenállást. Mivel az effektív értéket adták meg, a jel alakja (háromszög) már nem számít:
+\[ P_x=\frac{U_x^2}{R}=\frac{(\qty{0,775}{V})^2}{\qty{600}{\ohm}}\approx\qty{1,00}{mW}. \]
+\lepes{2. A zaj teljesítménye.} A \qty{10}{dB} jel-zaj viszony tízszeres teljesítményarány:
+\[ \frac{P_x}{P_{\mathrm n}}=10^{10/10}=10\;\Rightarrow\; P_{\mathrm n}=\frac{\qty{1,00}{mW}}{10}=\qty{0,10}{mW}. \]
+\lepes{3. Összegzés.} A jel és a zaj független egymástól, ezért a teljesítményük összeadódik:
+\[ P=P_x+P_{\mathrm n}=\qty{1,00}{mW}+\qty{0,10}{mW}=\qty{1,1}{mW}. \]
+\csapda{Az \qty{1,01}{mW} (b) a \qty{10}{dB}-t tízszeres \emph{feszültségaránynak} veszi, így a zaj teljesítménye csak a jelének századrésze lenne. Az \qty{1,73}{mW} (c) $\sqrt3$-mal szoroz, ami a háromszögjel csúcstényezője, de effektív értékből számolva nincs rá szükség.}
+\end{megoldas}
+\end{feladat}

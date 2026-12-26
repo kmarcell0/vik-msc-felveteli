@@ -1,0 +1,27 @@
+% META {"id":"2014-jan-MT3","section":"jelzaj","answer":"c vagy d","key":"ok"}
+\begin{feladat}{2014-jan}{Méréstechnika 3.}{1}
+Egy periodikus jel az $[f_0,\ 3f_0,\ 5f_0]$ frekvencián tartalmaz komponenseket, amelyek rendre $[0,\ -10,\ -20]$ dB amplitúdójúak. A \qty{0}{dB}-hez tartozó feszültségszint $U_{\mathrm{ref}}=\qty{0,775}{V}$. Adja meg a jel torzítási tényezőjét!
+\begin{tasks}(4)
+\task $k\approx11\,\%$\task $k\approx21\,\%$\task $k\approx31\,\%$\task $k\approx33\,\%$
+\end{tasks}
+\begin{megoldas}{c) vagy d), a definíciótól függően}
+\begin{jelolesek}
+$U_1,\ U_3,\ U_5$ & az alapharmonikus, a 3. és az 5. harmonikus feszültsége & $[\unit{V}]$\\
+$k$ & torzítási tényező: a felharmonikusok együttes effektív értéke egy vonatkoztatási értékhez képest & $[-]$
+\end{jelolesek}
+\lepes{1. Átszámítás decibelről.} A szintek feszültségre (amplitúdóra) vonatkoznak, ezért $20\lg$ szerint alakítjuk vissza őket. Az alapharmonikushoz viszonyítva:
+\[ \frac{U_3}{U_1}=10^{-10/20}\approx0{,}316,\qquad \frac{U_5}{U_1}=10^{-20/20}=0{,}1. \]
+A torzítási tényező arány, ezért $U_{\mathrm{ref}}$ kiesik.
+
+\lepes{2. A felharmonikusok együtt.} Különböző frekvenciájú összetevőknél az effektív értékek négyzete adódik össze:
+\[ \frac{\sqrt{U_3^2+U_5^2}}{U_1}=\sqrt{0{,}1+0{,}01}=\sqrt{0{,}11}\approx0{,}33. \]
+\lepes{3. Mihez viszonyítunk?} A torzítási tényezőnek két elterjedt definíciója van:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item az \emph{alapharmonikushoz} képest: $k=\sqrt{0{,}11}\approx33\,\%$, ez a \textbf{d)};
+\item a \emph{teljes jel} effektív értékéhez képest, ez a \textbf{c)}:
+\end{itemize}
+\[ k=\frac{\sqrt{U_3^2+U_5^2}}{\sqrt{U_1^2+U_3^2+U_5^2}}=\sqrt{\frac{0{,}11}{1{,}11}}\approx31\,\%. \]
+A feladat nem mondja meg, melyiket kéri, ezért a hivatalos kulcs mindkettőt elfogadja. Kis torzításnál a kettő alig tér el, itt viszont a felharmonikusok már jelentősek.
+\csapda{A $11\,\%$ (a) a \emph{teljesítmények} aránya, $0{,}1+0{,}01=0{,}11$. A torzítási tényező effektív értékek aránya, ezért még gyököt kell vonni.}
+\end{megoldas}
+\end{feladat}

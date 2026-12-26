@@ -1,0 +1,30 @@
+% META {"id":"2013-maj-MT3","section":"jelzaj","answer":"a","key":"ok"}
+\begin{feladat}{2013-maj}{Méréstechnika 3.}{1}
+Egy $R_1=\qty{600}{\ohm}$ ellenállású szinuszgenerátoron $U_p=\qty{5}{V}$ csúcsértékű jelet állítunk be. A generátor kimenetét \emph{párhuzamosan} kapcsoljuk egy $R_2=\qty{50}{\ohm}$ ellenállású zajgenerátorral, amely a $0\ldots\qty{10}{kHz}$ frekvenciaintervallumba eső fehér zajt állít elő. Ezzel a módszerrel összegezzük a két jelet. Üresjárásban mekkora effektív értékű zajt állít elő a zajgenerátor, ha az összegzett jelre vonatkozó jel-zaj viszony \qty{0}{dB}?
+\begin{tasks}(4)
+\task \qty{0,295}{V}\task \qty{0,417}{V}\task \qty{3,536}{V}\task \qty{5}{V}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$U_x$ & a szinuszgenerátor üresjárási feszültségének effektív értéke & $[\unit{V}]$\\
+$U_{\mathrm n}$ & a zajgenerátor üresjárási feszültségének effektív értéke (ezt keressük) & $[\unit{V}]$\\
+$U_{x,\mathrm{ki}},\ U_{\mathrm{n,ki}}$ & a szinusz, illetve a zaj effektív értéke a közös kimeneten & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Helyettesítőkép.} Mindkét generátor egy ideális feszültségforrás és a vele sorba kötött belső ellenállás. Az \qty{5}{V}-ot üresjárási csúcsértéknek vesszük. A párhuzamos kapcsolás után:
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) node[ground]{} to[sV,l=$U_x$] (0,1.8) to[R,l=$R_1$] (2.8,1.8) to[R,l=$R_2$] (5.6,1.8) to[sV,l=$U_{\mathrm n}$] (5.6,0) node[ground]{};
+\draw (2.8,1.8) to[short,-o] (2.8,.9) node[below]{ki};
+\pont{2.8,1.8}
+\end{circuitikz}
+\end{center}
+\lepes{2. Szuperpozíció.} Egyszerre csak az egyik forrást hagyjuk meg, a másikat rövidzárral helyettesítjük. Mindkét esetben egy feszültségosztót kapunk:
+\[ U_{x,\mathrm{ki}}=U_x\,\frac{R_2}{R_1+R_2},\qquad U_{\mathrm{n,ki}}=U_{\mathrm n}\,\frac{R_1}{R_1+R_2}. \]
+\lepes{3. A 0 dB feltétel.} A \qty{0}{dB} azt jelenti, hogy a jel és a zaj teljesítménye, tehát az effektív értéke is egyenlő a kimeneten. Az $R_1+R_2$ nevező kiesik:
+\[ U_x R_2=U_{\mathrm n}R_1\;\Rightarrow\; U_{\mathrm n}=U_x\frac{R_2}{R_1}. \]
+\lepes{4. Behelyettesítés.} Szinusznál az effektív érték a csúcsérték $\sqrt2$-ed része:
+\[ U_x=\frac{\qty{5}{V}}{\sqrt2}\approx\qty{3,536}{V},\qquad U_{\mathrm n}=\qty{3,536}{V}\cdot\frac{\qty{50}{\ohm}}{\qty{600}{\ohm}}\approx\qty{0,295}{V}. \]
+Szemléletesen: a kis belső ellenállású zajgenerátor „erősebb”, ezért sokkal kisebb feszültség is elég tőle.
+\csapda{A \qty{0,417}{V} (b) a csúcsértékkel számol: $5\cdot50/600$. A \qty{3,536}{V} (c) és az \qty{5}{V} (d) figyelmen kívül hagyja, hogy a belső ellenállások miatt a két forrás nem azonos súllyal jut a kimenetre.}
+\end{megoldas}
+\end{feladat}

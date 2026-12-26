@@ -1,0 +1,21 @@
+% META {"id":"2017-jan-MT3","section":"jelzaj","answer":"b","key":"ok"}
+\begin{feladat}{2017-jan}{Méréstechnika 3.}{1}
+Egy zajjal terhelt szinuszos jelre vonatkozóan a jel-zaj viszony $\mathrm{SNR}=\qty{-20}{dB}$. Mit jelent ez?
+\begin{tasks}(1)
+\task A zaj teljesítménye 10-szerese a jel teljesítményének.
+\task A zaj teljesítménye 100-szorosa a jel teljesítményének.
+\task A jel teljesítménye 100-szorosa a zaj teljesítményének.
+\task Nem lehetséges, mert negatív $\mathrm{SNR}$ érték nem fordulhat elő.
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$P_x,\ P_{\mathrm n}$ & a jel, illetve a zaj teljesítménye & $[\unit{W}]$
+\end{jelolesek}
+\lepes{1. A definíció visszafejtése.} A jel-zaj viszony a jel és a zaj teljesítményének aránya decibelben:
+\[ \mathrm{SNR}=10\lg\frac{P_x}{P_{\mathrm n}}=\qty{-20}{dB}\;\Rightarrow\;\frac{P_x}{P_{\mathrm n}}=10^{-20/10}=\frac{1}{100}. \]
+\lepes{2. Értelmezés.} A jel teljesítménye a zajénak századrésze, tehát a zaj teljesítménye 100-szorosa a jelének. Ez a \textbf{b)}.
+
+\lepes{3. A többi válasz.} A c) fordítva mondja: az a $+\qty{20}{dB}$ esete. A d) hamis, mert a logaritmus 1-nél kisebb arányra negatív, vagyis a negatív $\mathrm{SNR}$ csak azt jelenti, hogy a zaj erősebb a jelnél. Ilyen jel ismert frekvencián, elég keskeny sávú szűréssel vagy átlagolással még kimérhető.
+\csapda{Az a) tízszerese a \emph{feszültségek} aránya: a zaj effektív értéke 10-szerese a jelének ($20\lg10=\qty{20}{dB}$). A válasz viszont teljesítményről szól, ahhoz $10\lg$ tartozik.}
+\end{megoldas}
+\end{feladat}

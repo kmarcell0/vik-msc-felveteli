@@ -1,0 +1,19 @@
+% META {"id":"2015-maj-MT3","section":"jelzaj","answer":"c","key":"ok"}
+\begin{feladat}{2015-maj}{Méréstechnika 3.}{1}
+Egy $f_0=\qty{25}{kHz}$ frekvenciájú zajos szinuszos jel jel-zaj viszonya $\mathrm{SNR}=\qty{16}{dB}$. A jelet terhelő sávkorlátozott fehér zaj a $B=0\ldots\qty{3}{MHz}$ sávba esik. A zajos jelet egy $f_c=\qty{30}{kHz}$ törésponti frekvenciájú aluláteresztő szűrővel szűrjük. Mekkora lesz szűrés után a jel-zaj viszony?
+\begin{tasks}(4)
+\task \qty{16}{dB}\task \qty{22}{dB}\task \qty{36}{dB}\task \qty{56}{dB}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\mathrm{SNR}_{\mathrm{ki}}$ & jel-zaj viszony a szűrés után & $[\unit{dB}]$
+\end{jelolesek}
+\lepes{1. A hasznos jel.} A \qty{25}{kHz}-es szinusz a \qty{30}{kHz}-es törésponti frekvencia alatt van. A szűrőt ideálisnak véve a jel teljesítménye nem változik. (Egy valódi, elsőfokú szűrő a törésponthoz ilyen közel már észrevehetően gyengítené.)
+
+\lepes{2. A zaj.} A fehér zaj teljesítménye arányos a sávszélességgel. A \qty{3}{MHz}-es sávból \qty{30}{kHz} marad, ez a zajteljesítmény századrésze. A javulás decibelben:
+\[ 10\lg\frac{\qty{3}{MHz}}{\qty{30}{kHz}}=10\lg100=\qty{20}{dB}. \]
+\lepes{3. Eredmény.}
+\[ \mathrm{SNR}_{\mathrm{ki}}=\qty{16}{dB}+\qty{20}{dB}=\qty{36}{dB}. \]
+\csapda{Az \qty{56}{dB} (d) a sávszélességek arányára $20\lg$-t használ ($16+40$). A sávszélesség azonban a zaj \emph{teljesítményével} arányos, ezért $10\lg$ kell. A \qty{16}{dB} (a) akkor maradna, ha a szűrő a zajból semmit sem venne el.}
+\end{megoldas}
+\end{feladat}

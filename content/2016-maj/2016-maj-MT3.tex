@@ -1,0 +1,23 @@
+% META {"id":"2016-maj-MT3","section":"jelzaj","answer":"d","key":"ok"}
+\begin{feladat}{2016-maj}{Méréstechnika 3.}{1}
+Egy $f_x=\qty{9}{kHz}$ frekvenciájú, zajjal terhelt szinuszos jelet mérünk. Zajszűrésre egy $f_c=\qty{10}{kHz}$ törésponti frekvenciájú aluláteresztő szűrőt alkalmazunk, ekkor a jel-zaj viszony $\mathrm{SNR}=\qty{40}{dB}$. A szűrés előtt a $0\ldots\qty{1}{MHz}$ intervallumba eső zaj effektív értéke $U_n=\qty{10}{mV}$. Adja meg a jel-zaj viszonyt abban az esetben, ha a zaj felső határfrekvenciája \qty{100}{kHz}-re csökken, de minden egyéb paraméter változatlan!
+\begin{tasks}(4)
+\task \qty{60}{dB}\task \qty{50}{dB}\task \qty{40}{dB}\task \qty{30}{dB}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$B_1,\ B_2$ & a zaj sávszélessége eredetileg (\qty{1}{MHz}) és a változás után (\qty{100}{kHz}) & $[\unit{Hz}]$\\
+$P_{\mathrm{n1}},\ P_{\mathrm{n2}}$ & a szűrőn átjutó zaj teljesítménye a két esetben & $[\unit{V^2}]$
+\end{jelolesek}
+\lepes{1. Mi marad változatlan?} „Minden egyéb paraméter változatlan”, tehát a zaj effektív értéke a szűrés \emph{előtt} továbbra is \qty{10}{mV}. Ugyanakkora összes zajteljesítmény most tizedakkora sávban oszlik el, ezért a zaj sűrűsége (az \qty{1}{Hz}-re jutó teljesítmény) a tízszeresére nő.
+
+\lepes{2. Mennyi zaj jut át a szűrőn?} A szűrő mindkét esetben a $0\ldots\qty{10}{kHz}$ sávot engedi át. A teljes zajteljesítményből ennek a sávnak a hányada jut át:
+\begin{align*}
+P_{\mathrm{n1}}&=U_n^2\,\frac{f_c}{B_1}=(\qty{10}{mV})^2\cdot\frac{\qty{10}{kHz}}{\qty{1}{MHz}}=\qty{1}{mV^2},\\
+P_{\mathrm{n2}}&=U_n^2\,\frac{f_c}{B_2}=(\qty{10}{mV})^2\cdot\frac{\qty{10}{kHz}}{\qty{100}{kHz}}=\qty{10}{mV^2}.
+\end{align*}
+\lepes{3. Az új jel-zaj viszony.} A hasznos jel ugyanakkora, a zaj teljesítménye a szűrő után tízszeres:
+\[ \mathrm{SNR}=\qty{40}{dB}-10\lg\frac{P_{\mathrm{n2}}}{P_{\mathrm{n1}}}=\qty{40}{dB}-\qty{10}{dB}=\qty{30}{dB}. \]
+\csapda{A \qty{40}{dB} (c) akkor lenne jó, ha a zaj \emph{sűrűsége} maradna állandó: ilyenkor a szűrő sávjában semmi sem változna, csak a szűrés előtti effektív érték csökkenne. A feladat viszont az effektív értéket adta meg paraméterként. Az \qty{50}{dB} (b) a \qty{10}{dB}-t rossz előjellel veszi figyelembe.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,26 @@
+% META {"id":"2015-jan-MT3","section":"jelzaj","answer":"c","key":"ok"}
+\begin{feladat}{2015-jan}{Méréstechnika 3.}{1}
+Egy zajos periodikus jel torzítási tényezője $k=0{,}1\,\%$. Az alábbiak közül melyik állítás az, amelyik \emph{biztosan nem igaz} a jelre?
+\begin{tasks}(2)
+\task A jel közel szinuszos.\task A jel-zaj viszony $\mathrm{SNR}=\qty{40}{dB}$.
+\task Az 1. és a 3. harmonikus azonos amplitúdójú.\task A 3. harmonikus zérus amplitúdójú.
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_1$ & az alapharmonikus (1. harmonikus) effektív értéke & $[\unit{V}]$\\
+$U_2,\ U_3,\ \ldots$ & a felharmonikusok effektív értéke & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Mit mér a torzítási tényező?} A felharmonikusok együttes effektív értékét viszonyítja az alapharmonikuséhoz (vagy a teljes jeléhez, kis torzításnál a kettő közel azonos):
+\[ k=\frac{\sqrt{U_2^2+U_3^2+\dots}}{U_1}=0{,}001. \]
+A felharmonikusok tehát \emph{összesen} is csak ezredakkorák, mint az alapharmonikus.
+
+\lepes{2. Az állítások egyenként.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) Igaz: a jel szinte kizárólag az alapharmonikusból áll, ezért közel szinuszos.
+\item b) Lehet igaz: a zaj nem harmonikus összetevő, a jel-zaj viszony a torzítási tényezőtől független adat.
+\item c) \textbf{Biztosan nem igaz}: ha $U_3=U_1$ volna, akkor $k$ legalább $100\,\%$ lenne. A teljes effektív értékre vonatkoztatva is legalább $1/\sqrt2\approx71\,\%$.
+\item d) Lehet igaz: a $0{,}1\,\%$ származhat más felharmonikusokból is, például a másodikból vagy az ötödikből.
+\end{itemize}
+\csapda{A kérdés tagadó: nem az igaz állítást keressük, hanem azt, amelyik ellentmond a megadott adatnak. A b) és a d) az adatokból nem következik, de nem is zárható ki.}
+\end{megoldas}
+\end{feladat}

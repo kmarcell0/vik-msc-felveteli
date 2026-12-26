@@ -1,0 +1,18 @@
+% META {"id":"2014-maj-MT3","section":"jelzaj","answer":"b","key":"ok"}
+\begin{feladat}{2014-maj}{Méréstechnika 3.}{1}
+Egy periodikus jel az $[f_0,\ 3f_0,\ 5f_0]$ frekvencián tartalmaz komponenseket, amelyek rendre $[0,\ -20,\ -30]$ dB amplitúdójúak. A \qty{0}{dB}-hez tartozó feszültségszint $U_{\mathrm{ref}}=\qty{0,775}{V}$. Adja meg a felharmonikusok és az alapharmonikus teljesítményének arányát!
+\begin{tasks}(4)
+\task $0{,}01$\task $0{,}011$\task $0{,}1$\task $0{,}11$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$P_1,\ P_3,\ P_5$ & az alapharmonikus, a 3. és az 5. harmonikus teljesítménye & $[\unit{V^2}]$
+\end{jelolesek}
+\lepes{1. Teljesítményarány decibelből.} Egy összetevő decibelben megadott szintje ugyanaz a szám, akár feszültségre ($20\lg$), akár teljesítményre ($10\lg$) számoljuk. Most teljesítmény kell, ezért $10\lg$ szerint alakítunk vissza. Az alapharmonikus szintje \qty{0}{dB}, így a szintek közvetlenül a hozzá viszonyított arányt adják:
+\[ \frac{P_3}{P_1}=10^{-20/10}=0{,}01,\qquad \frac{P_5}{P_1}=10^{-30/10}=0{,}001. \]
+\lepes{2. Összegzés.} Különböző frekvenciájú összetevők teljesítménye összeadódik:
+\[ \frac{P_3+P_5}{P_1}=0{,}01+0{,}001=0{,}011. \]
+Az $U_{\mathrm{ref}}$ értéke nem kell, mert arányt keresünk.
+\csapda{A $0{,}1$ (c) a feszültségek aránya: a felharmonikusok együttes effektív értéke $\sqrt{0{,}011}\approx0{,}105$-szerese az alapharmonikusénak. A $0{,}01$ (a) csak a 3. harmonikust veszi figyelembe.}
+\end{megoldas}
+\end{feladat}
