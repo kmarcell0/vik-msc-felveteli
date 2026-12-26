@@ -15,7 +15,7 @@ RCO & átviteli kimenet (a végérték jelzése), itt nem kell &
 \end{jelolesek}
 \lepes{1. Miben más a BCD-számláló?} A bináris számláló a $0,1,\ldots,15$ sorozatot ismétli. A BCD-számláló egy decimális számjegyet ír le, ezért 9 után újra 0-nak kell következnie. A 9-et tehát fel kell ismerni, és akkor a számlálót 0-ba kell vinni.
 
-\lepes{2. A 9 felismerése.} A 9 binárisan $Q_DQ_CQ_BQ_A=1001$. A $0\ldots9$ értékek közül egyedül a 9-nél igaz, hogy $Q_D$ \emph{és} $Q_A$ is 1 (a 8-nál $Q_A=0$, a kisebbeknél $Q_D=0$). Elég tehát ezt a kettőt figyelni, $Q_B$ és $Q_C$ nem kell. A 10 és 15 közötti értékek a működő számlálóban nem fordulnak elő, ezért ott a kapu kimenete közömbös.
+\lepes{2. A 9 felismerése.} A 9 binárisan $Q_DQ_CQ_BQ_A=1001$. A $0\ldots9$ értékek közül egyedül a 9-nél igaz, hogy $Q_D$ \emph{és} $Q_A$ is 1 (a 8-nál $Q_A=0$, a kisebbeknél $Q_D=0$). Elég tehát ezt a kettőt figyelni, $Q_B$ és $Q_C$ nem kell. A $10\ldots15$ értékek a működő számlálóban nem fordulnak elő, ezért ott a kapu kimenete közömbös.
 
 \lepes{3. A nullázás.} A /CL és a /LD is 0-ra aktív, ezért ÉS helyett NAND kapu kell: a kimenete pontosan a 9-nél lesz 0. Két egyenértékű bekötés van:
 \begin{center}
