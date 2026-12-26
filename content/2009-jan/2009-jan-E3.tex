@@ -42,9 +42,10 @@ A bitágak alsó végét egy-egy kapcsoló vagy a földre, vagy az invertáló b
 \item $r=R$: a $2R$ két ellenállás \emph{sorba} kötve. $N=2(n+1)+(n-1)=3n+1$.
 \item $r=2R$: az $R$ két ellenállás \emph{párhuzamosan}. $N=(n+1)+2(n-1)=3n-1$.
 \end{itemize}
-Mivel $2R$ értékűből van több, azt érdemes egyetlen ellenállásból megvalósítani. Kevesebb nem lehet: a két érték különböző, ezért legalább az egyikhez két ellenállás kell, és a második esetben éppen a ritkábbikhoz használunk kettőt. A minimum tehát
+Mivel $2R$ értékűből van több, azt érdemes egyetlen ellenállásból megvalósítani. Ezzel a létrával kevesebb nem lehet: $R$ és $2R$ különböző, ezért legalább az egyikhez két ellenállás kell, és a második esetben éppen a ritkábbikhoz használunk kettőt. A minimum tehát
 \[ N_{\min}=\boldsymbol{3n-1}. \]
 Például $n=8$ bitnél 23 ellenállás elég a kézenfekvő 25 helyett.
-\csapda{A $3n+1$ a kézenfekvő $r=R$ választásból adódik. Ez is működő kapcsolás, a hivatalos kulcs el is fogadja, de nem a legkevesebb ellenállás. A visszacsatoló ellenállás a dobozon kívül van, azt nem kell beszámolni.}
+\lepes{Mit mond a kulcs?} A hivatalos kulcs csak a két végeredményt közli ($3n-1$, megjegyzésben: „$3n+1$ elfogadható”), indoklás nélkül. A fenti levezetés a miénk: a szokásos, lezárt létrából indul ki, és mindkét számot kiadja. Hogy a kulcs miért fogadja el a nagyobbat is, azt nem írja le, valószínűleg a soros összerakás miatt.
+\csapda{A $3n+1$ a kézenfekvő $r=R$ választásból adódik. Ez is működő kapcsolás, de nem a legkevesebb ellenállás, pedig a kérdés a minimumra vonatkozik. A visszacsatoló ellenállás a dobozon kívül van, azt nem kell beszámolni.}
 \end{megoldas}
 \end{feladat}
