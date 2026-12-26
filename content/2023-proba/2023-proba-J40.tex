@@ -1,0 +1,35 @@
+% META {"id":"2023-proba-J40","section":"foldzarlat","answer":"b","key":"ok"}
+\begin{feladat}{2023-proba}{Jelek és rendszerek, 40. kérdés}{1}
+Egy 126/\qty{11}{kV}-os névleges feszültségű Y\textsubscript{n}d1 kapcsolású transzformátor nagyfeszültségű oldali csillagpontját és az alállomási földelést összekötő vezetékben $\qty{900}{A}_{\text{eff}}$ áram folyik, mert a transzformátort tápláló valamelyik \qty{132}{kV}-os vezetéken egyfázisú földzárlat lépett fel. A transzformátor a középfeszültségű oldalon ki van kapcsolva. Számítsa ki, hogy ebben az üzemállapotban mekkora áram folyik a \qty{11}{kV}-os delta kapcsolású tekercsekben.
+\begin{tasks}(5)
+\task $I_\Delta=\qty{300}{A}_{\text{eff}}$\task $I_\Delta=\qty{1,98}{kA}_{\text{eff}}$\task $I_\Delta=\qty{10,3}{kA}_{\text{eff}}$\task $I_\Delta=\qty{0}{A}_{\text{eff}}$\task $I_\Delta=\qty{3,27}{kA}_{\text{eff}}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$I_0$ & a zérus sorrendű áram a nagyfeszültségű oldalon, fázisonként (effektív érték) & $[\unit{A}]$\\
+$I_\Delta$ & a delta tekercsekben körben folyó áram (effektív érték) & $[\unit{A}]$\\
+$N_1,\ N_2$ & a nagyfeszültségű és a delta tekercs menetszáma & $[-]$
+\end{jelolesek}
+\lepes{1. Mekkora áram jut egy fázisra?} A \qty{11}{kV}-os oldal nyitva van, ezért ott a kapcsokon nem folyik áram. A deltán belül viszont a három tekercs zárt kört alkot, és mindhármukban csak ugyanaz az áram folyhat körbe.
+\begin{center}
+\begin{circuitikz}[scale=.85,transform shape]
+\foreach \x in {0,1.7,3.4}{\draw (\x,2.6) to[L] (\x,.8) -- (\x,.5);\draw[nyil,fo] (\x-.42,1.35) -- (\x-.42,2.05) node[midway,left]{$I_0$};}
+\draw (0,.5) -- (3.4,.5) (1.7,.5) -- (1.7,-.7) node[ground]{};
+\pont{1.7,.5}
+\draw[nyil,fo] (1.95,-.55) -- (1.95,.25) node[midway,right]{$3I_0=\qty{900}{A}$};
+\draw (5.8,2) to[L] (7.4,2) to[L] (9,2) to[L] (10.6,2) -- (10.6,.9) -- (5.8,.9) -- (5.8,2);
+\foreach \x in {5.8,7.4,9}{\pont{\x,2}\draw (\x,2) -- (\x,2.75);\draw[fill=white] (\x,2.8) circle (.06);}
+\draw[nyil,jo] (8.8,1.15) -- (7.6,1.15) node[midway,above]{$I_\Delta$};
+\node at (8.2,.45){\qty{11}{kV}, delta, nyitott kapcsok};
+\node at (1.7,3){\qty{126}{kV}, földelt csillag};
+\end{circuitikz}
+\end{center}
+Az egy oszlopon lévő két tekercs gerjesztése kiegyenlíti egymást, ezért a nagyfeszültségű oldalon is mindhárom fázisban azonos (zérus sorrendű) áram folyik. A csillagpont vezetékében ezek összege jelenik meg:
+\[ 3I_0=\qty{900}{A}\;\Rightarrow\; I_0=\frac{\qty{900}{A}}{3}=\qty{300}{A}. \]
+\lepes{2. A menetszámáttétel.} A névleges \qty{126}{kV} és \qty{11}{kV} vonali feszültség. A csillagba kötött tekercsre ennek $\sqrt3$-ad része jut, a deltába kötött tekercsre a teljes vonali feszültség:
+\[ \frac{N_1}{N_2}=\frac{\qty{126}{kV}/\sqrt3}{\qty{11}{kV}}=6{,}613. \]
+\lepes{3. A delta tekercs árama.} A gerjesztések egyensúlyából ($N_1I_0=N_2I_\Delta$, a kis mágnesező áramot elhanyagolva):
+\[ I_\Delta=I_0\,\frac{N_1}{N_2}=\qty{300}{A}\cdot6{,}613\approx\qty{1,98}{kA}. \]
+\csapda{A \qty{0}{A} (d) válasz) a \emph{kapcsok} árama, nem a tekercseké: a zárt deltában terhelés nélkül is folyik áram. A \qty{300}{A} (a) válasz) a nagyfeszültségű oldal fázisárama, átszámítás nélkül. A \qty{10,3}{kA} (c) válasz) a teljes \qty{900}{A}-t számolja át, ráadásul a vonali feszültségek arányával ($126/11$). A \qty{3,27}{kA} (e) válasz) a $\qty{300}{A}\cdot120/11$ szorzat: itt is kimarad a $\sqrt3$, és a \qty{126}{kV} helyére \qty{120}{kV} kerül.}
+\end{megoldas}
+\end{feladat}

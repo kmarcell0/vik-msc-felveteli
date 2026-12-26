@@ -1,0 +1,31 @@
+% META {"id":"2010-jun-J6","section":"szimmosszetevo","answer":"e","key":"ok"}
+\begin{feladat}{2010-jun}{Jelek és rendszerek 6.}{2}
+Egy háromfázisú rendszer fázisfeszültsége $U_a=\qty{230}{V}$, $U_b=209\,\mathrm{e}^{-\mathrm{j}120^\circ}\,\unit{V}$ és $U_c=209\,\mathrm{e}^{\mathrm{j}120^\circ}\,\unit{V}$. Számítsa ki a feszültség szimmetrikus összetevőit!
+\begin{tasks}(3)
+\task $\begin{array}[t]{@{}l@{\;=\;}l@{}}U_0&\qty{230}{V}\\U_1&\qty{209}{V}\\U_2&\qty{209}{V}\end{array}$
+\task $\begin{array}[t]{@{}l@{\;=\;}l@{}}U_0&205\,\mathrm{e}^{\mathrm{j}0^\circ}\,\unit{V}\\U_1&205\,\mathrm{e}^{-\mathrm{j}120^\circ}\,\unit{V}\\U_2&205\,\mathrm{e}^{\mathrm{j}120^\circ}\,\unit{V}\end{array}$
+\task $\begin{array}[t]{@{}l@{\;=\;}l@{}}U_0&7\,\mathrm{e}^{\mathrm{j}0^\circ}\,\unit{V}\\U_1&216\,\mathrm{e}^{\mathrm{j}120^\circ}\,\unit{V}\\U_2&7\,\mathrm{e}^{-\mathrm{j}120^\circ}\,\unit{V}\end{array}$
+\task $\begin{array}[t]{@{}l@{\;=\;}l@{}}U_0&\qty{205}{V}\\U_1&\qty{205}{V}\\U_2&\qty{205}{V}\end{array}$
+\task $\begin{array}[t]{@{}l@{\;=\;}l@{}}U_0&7\,\mathrm{e}^{\mathrm{j}0^\circ}\,\unit{V}\\U_1&216\,\mathrm{e}^{\mathrm{j}0^\circ}\,\unit{V}\\U_2&7\,\mathrm{e}^{\mathrm{j}0^\circ}\,\unit{V}\end{array}$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$\overline{U}_0,\ \overline{U}_1,\ \overline{U}_2$ & zérus, pozitív és negatív sorrendű összetevő, az $a$ fázisra vonatkoztatva & $[\unit{V}]$\\
+$\overline{a}$ & forgató operátor, $\overline{a}=\mathrm{e}^{\mathrm{j}120^\circ}$, $\overline{a}^2=\mathrm{e}^{-\mathrm{j}120^\circ}$ & $[-]$
+\end{jelolesek}
+\lepes{1. Mit jelentenek az összetevők?} Bármilyen aszimmetrikus háromfázisú rendszer felbontható három szimmetrikus részre: egy $a,b,c$ sorrendű (pozitív), egy fordított sorrendű (negatív) és egy olyan részre, amely mindhárom fázisban azonos (zérus). A képletek:
+\begin{align*}
+\overline{U}_0&=\tfrac13\bigl(\overline{U}_a+\overline{U}_b+\overline{U}_c\bigr),\\
+\overline{U}_1&=\tfrac13\bigl(\overline{U}_a+\overline{a}\,\overline{U}_b+\overline{a}^2\,\overline{U}_c\bigr),\\
+\overline{U}_2&=\tfrac13\bigl(\overline{U}_a+\overline{a}^2\,\overline{U}_b+\overline{a}\,\overline{U}_c\bigr).
+\end{align*}
+\lepes{2. Behelyettesítés.} A pozitív sorrendnél az $\overline{a}$ és az $\overline{a}^2$ szorzó éppen visszaforgatja a $b$ és a $c$ fázist $0^\circ$-ra, így a három tag egyszerűen összeadódik. A másik két esetben a $b$ és a $c$ tag $+120^\circ$-on és $-120^\circ$-on marad. Ezek összege $2\cdot209\cdot\cos120^\circ=-209$:
+\begin{align*}
+\overline{U}_0&=\tfrac13\bigl(230+209\,\mathrm{e}^{-\mathrm{j}120^\circ}+209\,\mathrm{e}^{\mathrm{j}120^\circ}\bigr)=\tfrac13(230-209)=\qty{7}{V},\\
+\overline{U}_1&=\tfrac13(230+209+209)=\qty{216}{V},\\
+\overline{U}_2&=\tfrac13\bigl(230+209\,\mathrm{e}^{\mathrm{j}120^\circ}+209\,\mathrm{e}^{-\mathrm{j}120^\circ}\bigr)=\tfrac13(230-209)=\qty{7}{V}.
+\end{align*}
+Mindhárom eredmény pozitív valós szám, tehát a szögük $0^\circ$. Ellenőrzés: az összetevők összege az $a$ fázis feszültsége, $7+216+7=\qty{230}{V}$.
+\csapda{A c) válasz nagyságai jók, de a szögei nem: ott az összetevők összege nem adná ki a $\qty{230}{V}\,\mathrm{e}^{\mathrm{j}0^\circ}$ értéket. Az a) egyszerűen a három fázisfeszültség nagyságát ismétli meg.}
+\end{megoldas}
+\end{feladat}

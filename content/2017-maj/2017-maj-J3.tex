@@ -1,0 +1,31 @@
+% META {"id":"2017-maj-J3","section":"szimmosszetevo","answer":"d","key":"ok"}
+\begin{feladat}{2017-maj}{Jelek és rendszerek 3.}{1}
+Egy irodaházat ellátó 10/\qty{0,4}{kV}-os transzformátor kisfeszültségű oldalán mért fázisfeszültségek: $U_a=225\cdot\mathrm{e}^{\mathrm{j}0^\circ}\,\unit{V}$, $U_b=225\cdot\mathrm{e}^{-\mathrm{j}120^\circ}\,\unit{V}$, $U_c=225\cdot\mathrm{e}^{\mathrm{j}120^\circ}\,\unit{V}$; a fázisáramok szimmetrikus összetevői: $I_1=200\cdot\mathrm{e}^{-\mathrm{j}30^\circ}\,\unit{A}$, $I_0=10\cdot\mathrm{e}^{-\mathrm{j}60^\circ}\,\unit{A}$, $I_2=15\cdot\mathrm{e}^{\mathrm{j}75^\circ}\,\unit{A}$. Mekkora az irodaház háromfázisú hatásos és meddő teljesítményfelvétele?
+\begin{tasks}(2)
+\task $P_{\mathrm{3f}}=\qty{135}{kW}$,\quad $Q_{\mathrm{3f}}=\qty{67,5}{k\var}$
+\task $P_{\mathrm{3f}}=\qty{178,6}{kW}$,\quad $Q_{\mathrm{3f}}=\qty{92,7}{k\var}$
+\task $P_{\mathrm{3f}}=\qty{188,9}{kW}$,\quad $Q_{\mathrm{3f}}=\qty{59,5}{k\var}$
+\task $P_{\mathrm{3f}}=\qty{116,9}{kW}$,\quad $Q_{\mathrm{3f}}=\qty{67,5}{k\var}$
+\task $P_{\mathrm{3f}}=\qty{202,5}{kW}$,\quad $Q_{\mathrm{3f}}=\qty{116,9}{k\var}$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$\overline{U}_0,\ \overline{U}_1,\ \overline{U}_2$ & a feszültség zérus, pozitív és negatív sorrendű összetevője & $[\unit{V}]$\\
+$\overline{S}_{\mathrm{3f}}$ & háromfázisú komplex teljesítmény, $\overline{S}_{\mathrm{3f}}=P_{\mathrm{3f}}+\mathrm{j}Q_{\mathrm{3f}}$ & $[\unit{VA}]$\\
+${}^{*}$ & komplex konjugált: a szög előjelet vált & \\
+$\varphi$ & az $a$ fázis feszültsége és a pozitív sorrendű áram közötti szög & $[{}^\circ]$
+\end{jelolesek}
+\lepes{1. Melyik áramösszetevő számít?} A három fázisfeszültség egyenlő nagy, és $120^\circ$-onként követi egymást $a$, $b$, $c$ sorrendben. Ez tisztán pozitív sorrendű rendszer. A teljesítmény mindhárom sorrendben külön számolható, és a három rész összeadódik:
+\[ \overline{S}_{\mathrm{3f}}=3\left(\overline{U}_0\overline{I}_0^{\,*}+\overline{U}_1\overline{I}_1^{\,*}+\overline{U}_2\overline{I}_2^{\,*}\right)=3\,\overline{U}_1\overline{I}_1^{\,*}, \]
+mert $\overline{U}_0=\overline{U}_2=0$. Az $I_0$ és az $I_2$ áram valóban folyik, és egyenlőtlenné teszi a fázisok teljesítményét, de a három fázisban okozott eltérések összege nulla. Ezek az adatok tehát feleslegesek.
+
+\lepes{2. A fázisszög.} $\overline{U}_1=\overline{U}_a$ szöge $0^\circ$, az $\overline{I}_1$ áramé $-30^\circ$, tehát $\varphi=0^\circ-(-30^\circ)=30^\circ$. Az áram késik, a fogyasztó induktív, $Q_{\mathrm{3f}}$ pozitív.
+
+\lepes{3. Teljesítmény.}
+\begin{align*}
+P_{\mathrm{3f}}&=3\,U_aI_1\cos\varphi=3\cdot\qty{225}{V}\cdot\qty{200}{A}\cdot\cos30^\circ\approx\qty{116,9}{kW},\\
+Q_{\mathrm{3f}}&=3\,U_aI_1\sin\varphi=3\cdot\qty{225}{V}\cdot\qty{200}{A}\cdot\sin30^\circ=\qty{67,5}{k\var}.
+\end{align*}
+\csapda{Az a) válaszban a \qty{135}{kW} valójában a látszólagos teljesítmény ($3\cdot\qty{225}{V}\cdot\qty{200}{A}=\qty{135}{kVA}$), kimaradt a $\cos\varphi$. Az e) válasz mindkét értéke $\sqrt3$-szoros: ez akkor jön ki, ha a hármas szorzó mellé vonali feszültséget ($\sqrt3\cdot\qty{225}{V}$) írunk.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,26 @@
+% META {"id":"2014-maj-J3","section":"szimmosszetevo","answer":"d","key":"ok"}
+\begin{feladat}{2014-maj}{Jelek és rendszerek 3.}{1}
+Egy irodaházat ellátó háromfázisú transzformátor kisfeszültségű oldalán szimmetrikus fázisfeszültségeket mérünk: $U_{\text{eff}}=231\,[\unit{V}]$, $\phi_u=0^\circ,\,-120^\circ,\,120^\circ$. A fázisáramok szimmetrikus összetevői: $I_1=120\cdot\mathrm{e}^{-\mathrm{j}30^\circ}$, $I_0=10\cdot\mathrm{e}^{-\mathrm{j}60^\circ}$, $I_2=7\cdot\mathrm{e}^{+\mathrm{j}45^\circ}\,[\unit{A}]$. Mekkora az irodaház $Q_{3f}$ háromfázisú meddő teljesítményfelvétele?
+\begin{tasks}(5)
+\task \qty{72}{k\var}\task \qty{-41,58}{k\var}\task \qty{83,1}{k\var}\task \qty{41,58}{k\var}\task \qty{-83,1}{k\var}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$\overline{U}_0,\ \overline{U}_1,\ \overline{U}_2$ & a feszültség zérus, pozitív és negatív sorrendű összetevője & $[\unit{V}]$\\
+$\overline{S}_{3f}$ & háromfázisú komplex teljesítmény, $\overline{S}_{3f}=P_{3f}+\mathrm{j}Q_{3f}$ & $[\unit{VA}]$\\
+${}^{*}$ & komplex konjugált: a szög előjelet vált & \\
+$\varphi$ & az $a$ fázis feszültsége és a pozitív sorrendű áram közötti szög & $[{}^\circ]$
+\end{jelolesek}
+(Az eredeti feladatlapon a harmadik áram jele tévesen szintén $I_1$. A felsorolásból egyértelmű, hogy a negatív sorrendű $I_2$ áramról van szó.)
+
+\lepes{1. Melyik áramösszetevő számít?} A három fázisfeszültség egyenlő nagy, és $120^\circ$-onként követi egymást $a$, $b$, $c$ sorrendben. Ez tisztán pozitív sorrendű rendszer. A teljesítmény mindhárom sorrendben külön számolható, és a három rész összeadódik:
+\[ \overline{S}_{3f}=3\left(\overline{U}_0\overline{I}_0^{\,*}+\overline{U}_1\overline{I}_1^{\,*}+\overline{U}_2\overline{I}_2^{\,*}\right)=3\,\overline{U}_1\overline{I}_1^{\,*}, \]
+mert $\overline{U}_0=\overline{U}_2=0$. Az $I_0$ és az $I_2$ áram valóban folyik, és egyenlőtlenné teszi a fázisok teljesítményét, de a három fázisban okozott eltérések összege nulla. Ezek az adatok tehát feleslegesek.
+
+\lepes{2. A fázisszög.} $\overline{U}_1=\overline{U}_a$ szöge $0^\circ$, az $\overline{I}_1$ áramé $-30^\circ$, tehát $\varphi=0^\circ-(-30^\circ)=30^\circ$. Az áram késik a feszültséghez képest, a fogyasztó induktív, ezért a felvett meddő teljesítmény pozitív.
+
+\lepes{3. Meddő teljesítmény.}
+\[ Q_{3f}=3\,U_{\text{eff}}I_1\sin\varphi=3\cdot\qty{231}{V}\cdot\qty{120}{A}\cdot\sin30^\circ=\qty{41,58}{k\var}. \]
+\csapda{A \qty{-41,58}{k\var} (b) válasz) akkor jön ki, ha az áram konjugálása elmarad. A \qty{83,1}{k\var} (c) válasz) a látszólagos teljesítmény számértéke ($3\cdot231\cdot120\approx\qty{83,2}{kVA}$), az e) ugyanez negatív előjellel, a \qty{72}{k\var} (a) válasz) pedig a hatásos teljesítményé ($\cos30^\circ$-kal számolva).}
+\end{megoldas}
+\end{feladat}

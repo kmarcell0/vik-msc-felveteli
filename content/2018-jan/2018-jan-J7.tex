@@ -1,0 +1,30 @@
+% META {"id":"2018-jan-J7","section":"szimmosszetevo","answer":"c","key":"ok"}
+\begin{feladat}{2018-jan}{Jelek és rendszerek 7.}{1}
+Egy 20/\qty{0,4}{kV}-os Dy\textsubscript{n}5 órás transzformátor kisebb feszültségű oldalán a következő feszültségeket mérjük az egyes fáziskivezetések és a nulla (csillagpont) között: $U_a=240\,\mathrm{e}^{\mathrm{j}0^\circ}\,\unit{V}$, $U_b=180\,\mathrm{e}^{-\mathrm{j}120^\circ}\,\unit{V}$, $U_c=180\,\mathrm{e}^{\mathrm{j}120^\circ}\,\unit{V}$. Határozza meg a fázisfeszültségek szimmetrikus összetevőinek abszolút értékét!
+\begin{tasks}(1)
+\task \makebox[32mm][l]{$U_0=\qty{60}{V}$}\makebox[32mm][l]{$U_1=\qty{600}{V}$}$U_2=\qty{60}{V}$
+\task \makebox[32mm][l]{$U_0=\qty{20}{V}$}\makebox[32mm][l]{$U_1=\qty{20}{V}$}$U_2=\qty{200}{V}$
+\task \makebox[32mm][l]{$U_0=\qty{20}{V}$}\makebox[32mm][l]{$U_1=\qty{200}{V}$}$U_2=\qty{20}{V}$
+\task \makebox[32mm][l]{$U_0=\qty{60}{V}$}\makebox[32mm][l]{$U_1=\qty{60}{V}$}$U_2=\qty{600}{V}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\overline{U}_0,\ \overline{U}_1,\ \overline{U}_2$ & zérus, pozitív és negatív sorrendű összetevő, az $a$ fázisra vonatkoztatva & $[\unit{V}]$\\
+$\overline{a}$ & forgató operátor, $\overline{a}=\mathrm{e}^{\mathrm{j}120^\circ}$, $\overline{a}^2=\mathrm{e}^{-\mathrm{j}120^\circ}$ & $[-]$
+\end{jelolesek}
+\lepes{1. A képletek.} Az aszimmetrikus rendszert három szimmetrikus részre bontjuk: $a,b,c$ sorrendű (pozitív), fordított sorrendű (negatív) és mindhárom fázisban azonos (zérus) részre:
+\begin{align*}
+\overline{U}_0&=\tfrac13\bigl(\overline{U}_a+\overline{U}_b+\overline{U}_c\bigr),\\
+\overline{U}_1&=\tfrac13\bigl(\overline{U}_a+\overline{a}\,\overline{U}_b+\overline{a}^2\,\overline{U}_c\bigr),\\
+\overline{U}_2&=\tfrac13\bigl(\overline{U}_a+\overline{a}^2\,\overline{U}_b+\overline{a}\,\overline{U}_c\bigr).
+\end{align*}
+\lepes{2. Behelyettesítés.} A pozitív sorrendnél az $\overline{a}$ és az $\overline{a}^2$ szorzó visszaforgatja a $b$ és a $c$ fázist $0^\circ$-ra, így a három tag egyszerűen összeadódik. A másik két esetben a $b$ és a $c$ tag $+120^\circ$-on és $-120^\circ$-on marad, összegük $2\cdot180\cdot\cos120^\circ=-180$:
+\begin{align*}
+U_0&=\tfrac13\,|240-180|=\qty{20}{V},\\
+U_1&=\tfrac13\,(240+180+180)=\qty{200}{V},\\
+U_2&=\tfrac13\,|240-180|=\qty{20}{V}.
+\end{align*}
+Ellenőrzés: itt mindhárom összetevő szöge $0^\circ$, ezért összegük az $a$ fázis feszültsége, $20+200+20=\qty{240}{V}$. A kapcsolási csoport (Dy\textsubscript{n}5) és az áttétel a számításhoz nem kell, mert a feszültségeket közvetlenül a kisfeszültségű oldalon mérték.
+\csapda{Az a) válasznál kimaradt az $\frac13$-os szorzó. A b) válaszban $U_1$ és $U_2$ fel van cserélve: a feszültségek $a,b,c$ sorrendben követik egymást, ezért a pozitív sorrendű összetevő a nagy. A d) mindkét hibát tartalmazza.}
+\end{megoldas}
+\end{feladat}

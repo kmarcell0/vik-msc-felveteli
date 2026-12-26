@@ -1,0 +1,50 @@
+% META {"id":"2011-maj-J3","section":"foldzarlat","answer":"a","key":"ok"}
+\begin{feladat}{2011-maj}{Jelek és rendszerek 3.}{2}
+Mekkora feszültség mérhető az alábbi hálózaton a transzformátor \qty{20}{kV}-os oldalán a kivezetett csillagpont és a föld között a jelölt helyen bekövetkező egyfázisú földzárlatkor?
+\begin{abra}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[draw,align=center,inner sep=4pt](H) at (-3.2,.3){\qty{120}{kV}-os\\földelt\\csillagpontú\\táphálózat};
+\draw (H.east |- 0,.25) -- (-1.4,.25);
+\draw[line width=1.6pt] (-1.4,.35) -- (-1.4,-.25) (3.4,.25) -- (3.4,-.25);
+\draw (-1.4,0) -- (-.75,0) (0,0) circle (.75) (1.3,0) circle (.75) (2.05,0) -- (3.4,0);
+\foreach \x in {0,1.3}{\foreach \a in {90,210,330}{\draw (\x,0) -- +(\a:.55);}}
+\draw (0,0) -- (0,-2) (1.3,0) -- (1.3,-.95) (1.3,-1.02) circle (.07);
+\draw[line width=1.6pt] (-.5,-2) -- (2,-2);
+\draw[nyil] (1.3,-1.7) -- (1.3,-1.12);
+\node[right] at (1.5,-1.1){$U_{\mathrm{csp}}={?}$};
+\draw[line width=1.1pt,-{Stealth}] (3.95,1.05) -- (3.5,.5) -- (3.95,.65) -- (3.45,.08);
+\node[right,align=center] at (4.2,.6){1FN\\egyfázisú\\földzárlat};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(3)
+\task $U_{\mathrm{csp}}=\dfrac{20}{\sqrt3}\,\unit{kV}$\task $U_{\mathrm{csp}}=\qty{20}{kV}$\task $U_{\mathrm{csp}}=20\sqrt2\,\unit{kV}$\task $U_{\mathrm{csp}}=20\sqrt3\,\unit{kV}$\task $U_{\mathrm{csp}}=\dfrac{120}{\sqrt3}\,\unit{kV}$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\overline{U}_A,\ \overline{U}_B,\ \overline{U}_C$ & a \qty{20}{kV}-os oldal fázisfeszültségei a csillagponthoz képest & $[\unit{kV}]$\\
+$\overline{U}_{\mathrm{csp}}$ & a csillagpont feszültsége a földhöz képest & $[\unit{kV}]$
+\end{jelolesek}
+\lepes{1. Hogyan van földelve a hálózat?} Az ábrán a \qty{120}{kV}-os tekercs csillagpontja földelt, a \qty{20}{kV}-osé viszont csak ki van vezetve, nincs a földdel összekötve. A \qty{20}{kV}-os hálózat tehát szigetelt csillagpontú. Egyfázisú földzárlatkor a zárlati áramnak nincs jó visszaútja a transzformátorhoz, csak a vezetékek kis földkapacitásán keresztül. Ezért nagy áram nem folyik, és a transzformátor három fázisfeszültsége a csillagponthoz képest gyakorlatilag nem változik.
+
+\lepes{2. Mi változik mégis?} A földhöz képesti feszültségek. Legyen a zárlatos fázis az $A$. Ez a földdel van összekötve, tehát a feszültsége a földhöz képest nulla:
+\[ \overline{U}_{\mathrm{csp}}+\overline{U}_A=0\;\Rightarrow\;\overline{U}_{\mathrm{csp}}=-\overline{U}_A. \]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\coordinate(N) at (0,0);\coordinate(A) at (90:2.4);\coordinate(B) at (-30:2.4);\coordinate(C) at (210:2.4);
+\draw[densely dashed,szurke] (A) -- (B) -- (C) -- cycle;
+\draw[nyil,fo] (N) -- (B) node[midway,above right,inner sep=1pt]{$\overline{U}_B$};
+\draw[nyil,fo] (N) -- (C) node[midway,above left,inner sep=1pt]{$\overline{U}_C$};
+\draw[nyil,fo] (-.06,0) -- (-.06,2.4) node[midway,left]{$\overline{U}_A$};
+\draw[nyil,baj] (.06,2.4) -- (.06,0) node[midway,right]{$\overline{U}_{\mathrm{csp}}$};
+\pont{A}\pont{N}
+\node[above] at (A){$A$ fázis = föld};\node[below] at (0,-.45){csillagpont};
+\node[below right] at (B){$B$};\node[below left] at (C){$C$};
+\end{tikzpicture}
+\end{center}
+A csillagpont tehát éppen fázisfeszültségnyire kerül a földtől.
+
+\lepes{3. Nagyság.} A \qty{20}{kV} a vonali feszültség, a fázisfeszültség ennek $\sqrt3$-ad része:
+\[ U_{\mathrm{csp}}=\frac{\qty{20}{kV}}{\sqrt3}\approx\qty{11,5}{kV}. \]
+\csapda{A \qty{20}{kV} (b) válasz) a két \emph{ép} fázis feszültsége a földhöz képest: ezek a zárlat alatt a fázisfeszültségről a vonali feszültségre nőnek (az ábrán a szaggatott $AB$ és $AC$ oldal). A $120/\sqrt3\,\unit{kV}$ (e) válasz) a másik, \qty{120}{kV}-os oldal fázisfeszültsége.}
+\end{megoldas}
+\end{feladat}
