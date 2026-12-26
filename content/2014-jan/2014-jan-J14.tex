@@ -1,0 +1,23 @@
+% META {"id":"2014-jan-J14","section":"dido","answer":"d","key":"ok"}
+\begin{feladat}{2014-jan}{Jelek és rendszerek 14.}{1}
+Írja fel a $h[k]=2\delta[k]+3\varepsilon[k-1]0{,}5^{k-1}$ impulzusválaszú rendszer rendszeregyenletét!
+\begin{tasks}(2)
+\task $y[k]+2y[k-1]=0{,}5u[k]$
+\task $y[k]+0{,}5y[k-1]=2u[k]+u[k-1]$
+\task $y[k]-2y[k-1]=0{,}5u[k]$
+\task $y[k]-0{,}5y[k-1]=2u[k]+2u[k-1]$
+\task $y[k]+0{,}5y[k-1]=2u[k]+3u[k-1]$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$H(z)$ & átviteli függvény: az impulzusválasz $z$-transzformáltja, $H(z)=Y(z)/U(z)$ & \\
+$z^{-1}$ & a $z$-tartományban az együtemnyi késleltetés szorzója &
+\end{jelolesek}
+\lepes{1. Átviteli függvény.} Tagonként transzformálunk. A $\delta[k]$ transzformáltja 1, az $\varepsilon[k]\,0{,}5^k$ jelé $1/(1-0{,}5z^{-1})$. A második tag ennek egy ütemmel késleltetett változata, ezért $z^{-1}$-gyel szorzódik:
+\[ H(z)=2+\frac{3z^{-1}}{1-0{,}5z^{-1}}=\frac{2(1-0{,}5z^{-1})+3z^{-1}}{1-0{,}5z^{-1}}=\frac{2+2z^{-1}}{1-0{,}5z^{-1}}. \]
+\lepes{2. Rendszeregyenlet.} $H(z)=Y(z)/U(z)$-t keresztbe szorozzuk, majd minden $z^{-1}$ helyére egy ütem késleltetést írunk:
+\[ (1-0{,}5z^{-1})\,Y(z)=(2+2z^{-1})\,U(z)\;\Rightarrow\; y[k]-0{,}5y[k-1]=2u[k]+2u[k-1]. \]
+\lepes{3. Ellenőrzés.} A megadott képletből $h[0]=2$, $h[1]=3$, $h[2]=1{,}5$. Az egyenletből $\delta[k]$ gerjesztéssel: $h[0]=2$, $h[1]=0{,}5\cdot2+2=3$, $h[2]=0{,}5\cdot3=1{,}5$. Egyezik.
+\csapda{A bal oldalon az előjel fordul: a $0{,}5^k$ alakú taghoz $-0{,}5y[k-1]$ tartozik. Az e) bal oldalán ez a jel hibás, a jobb oldalra pedig a $h[k]$ két együtthatóját írja le változatlanul, így $h[1]=2$ jönne ki. (A 3-ban a visszacsatolásból jövő $0{,}5\cdot2=1$ is benne van.) A b) számlálója $(2+z^{-1})$ éppen kétszerese a nevezőjének, ez a rendszer csak kettővel szoroz: $h[k]=2\delta[k]$. Az a) és a c) már $h[0]=0{,}5$-öt adna 2 helyett.}
+\end{megoldas}
+\end{feladat}

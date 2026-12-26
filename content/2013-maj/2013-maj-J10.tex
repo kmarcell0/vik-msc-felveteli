@@ -1,0 +1,20 @@
+% META {"id":"2013-maj-J10","section":"dido","answer":"a","key":"ok"}
+\begin{feladat}{2013-maj}{Jelek és rendszerek 10.}{1}
+Egy diszkrét idejű rendszer állapotváltozós leírása: $x[k+1]=0{,}5\,x[k]+2\,u[k]$, és $y[k]=2\,x[k]-u[k]$. Adja meg a rendszer impulzusválaszát a $k=1$ ütemben!
+\begin{tasks}(5)
+\task $4$\task $2$\task $-1$\task $2{,}5$\task $0$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$h[k]$ & impulzusválasz: az $u[k]=\delta[k]$ gerjesztésre adott válasz & \\
+$\delta[k]$ & egységimpulzus: $k=0$-ra 1, minden más ütemben 0 &
+\end{jelolesek}
+\lepes{1. Kezdeti állapot.} Az impulzusválaszt nyugalomban lévő rendszerre értjük, ezért $x[0]=0$.
+
+\lepes{2. Léptetés.} Az impulzus a $k=0$ ütemben beíródik az állapotváltozóba, és a következő ütemben látszik benne:
+\[ x[1]=0{,}5\,x[0]+2\,u[0]=0+2\cdot1=2. \]
+\lepes{3. Válasz.} A $k=1$ ütemben már $u[1]=\delta[1]=0$:
+\[ h[1]=2\,x[1]-u[1]=2\cdot2-0=4. \]
+\csapda{A $-1$ (c) a nulladik ütem értéke: $h[0]=2\cdot0-1$. A 2 (b) csak az állapotváltozó, $x[1]$, a kimeneti egyenlet 2-es szorzója nélkül.}
+\end{megoldas}
+\end{feladat}

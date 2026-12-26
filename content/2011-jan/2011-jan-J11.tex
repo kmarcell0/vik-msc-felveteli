@@ -1,0 +1,21 @@
+% META {"id":"2011-jan-J11","section":"dido","answer":"b","key":"ok"}
+\begin{feladat}{2011-jan}{Jelek és rendszerek 11.}{2}
+Egy másodrendű, diszkrét idejű, lineáris, invariáns rendszer $A$ rendszermátrixának két konjugált komplex sajátértéke $\lambda_1=0{,}8+j\,0{,}5$ és $\lambda_2=0{,}8-j\,0{,}5$. Mit mondhat a rendszer stabilitásáról?
+\begin{tasks}(1)
+\task G-V stabilis, mert $|\lambda_{1,2}|<1$, de aszimptotikusan nem stabilis.
+\task Aszimptotikusan stabilis és G-V stabilis, mert $|\lambda_{1,2}|<1$.
+\task Semmilyen értelemben nem stabilis, mert $\mathrm{Re}(\lambda_{1,2})>0$.
+\task G-V stabilis, mert $|\lambda_{1,2}|<1$, de az aszimptotikus stabilitás nem dönthető el.
+\task Aszimptotikusan stabilis, mert $\mathrm{Re}(\lambda_{1,2})>0$, de a G-V stabilitás nem ellenőrizhető.
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. A két fogalom.} \emph{Aszimptotikusan stabilis} a rendszer, ha gerjesztés nélkül, bármilyen kezdeti állapotból indulva az összes állapotváltozója nullához tart. \emph{Gerjesztés--válasz (G-V) stabilis}, ha minden korlátos gerjesztésre korlátos a válasza.
+
+\lepes{2. A feltétel.} Gerjesztés nélkül az állapot ütemenként $A$-val szorzódik, ezért az állapotváltozókban $\lambda_1^k$ és $\lambda_2^k$ alakú tagok vannak. Ezek akkor tartanak nullához, ha $|\lambda|<1$, vagyis ha a sajátérték az egységkörön belül van.
+\[ |\lambda_{1,2}|=\sqrt{0{,}8^2+0{,}5^2}=\sqrt{0{,}89}\approx0{,}943<1. \]
+A rendszer tehát aszimptotikusan stabilis.
+
+\lepes{3. G-V stabilitás.} Ha minden állapotváltozó lecseng, akkor az impulzusválasz is exponenciálisan lecseng, így korlátos gerjesztésre csak korlátos válasz jöhet. Az aszimptotikus stabilitásból tehát \emph{mindig} következik a G-V stabilitás. Fordítva nem: a kimeneten nem látszó állapotváltozó közben elszállhat.
+\csapda{Az a) önmagának mond ellent: a $|\lambda_{1,2}|<1$ éppen az aszimptotikus stabilitás feltétele. A c) a folytonos idejű feltételt használja: ott a sajátértékek valós részének kell negatívnak lennie, diszkrét időben viszont az abszolút értékük számít. Az e) indoklása ugyanezért hibás, és a G-V stabilitás is következik. A d) felcseréli a két fogalmat: a sajátértékek éppen az aszimptotikus stabilitást döntik el.}
+\end{megoldas}
+\end{feladat}

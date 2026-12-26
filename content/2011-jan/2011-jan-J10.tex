@@ -1,0 +1,21 @@
+% META {"id":"2011-jan-J10","section":"dido","answer":"c","key":"ok"}
+\begin{feladat}{2011-jan}{Jelek és rendszerek 10.}{2}
+Egy diszkrét idejű rendszer állapotváltozós leírása a következő: $x[k+1]=0{,}5\,x[k]+2\,u[k]$, \ $y[k]=-x[k]+u[k]$. A rendszer gerjesztése $u[k]=\varepsilon[k]$. Adja meg a válaszjelet a $k=1$ ütemben, azaz $y[1]$ értékét!
+\begin{tasks}(5)
+\task $2$\task $1$\task $-1$\task $3$\task $-2$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$x[k]$ & állapotváltozó: a rendszer „emlékezete” a $k$-adik ütemben & \\
+$\varepsilon[k]$ & egységugrás: $k<0$-ra 0, $k\ge0$-ra 1 &
+\end{jelolesek}
+\lepes{1. Kezdeti állapot.} Az első egyenlet a \emph{következő} ütem állapotát adja meg a mostani állapotból és gerjesztésből. A gerjesztés csak $k=0$-ban indul, előtte minden nulla, ezért $x[0]=0$.
+
+\lepes{2. Léptetés.} Az $y[1]$-hez $x[1]$ kell, ezt a $k=0$ ütem adataiból kapjuk:
+\begin{align*}
+x[1]&=0{,}5\,x[0]+2\,u[0]=0{,}5\cdot0+2\cdot1=2,\\
+y[1]&=-x[1]+u[1]=-2+1=-1.
+\end{align*}
+\csapda{Az 1 (b) az előző ütem válasza, $y[0]=-0+1$. A 2 (a) nem a válasz, hanem az állapotváltozó, $x[1]$. A $-2$ (e) akkor jön ki, ha kimarad az $u[1]$ tag, a 3 (d) pedig akkor, ha elvész $x[1]$ negatív előjele.}
+\end{megoldas}
+\end{feladat}

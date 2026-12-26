@@ -1,0 +1,21 @@
+% META {"id":"2013-jan-J11","section":"dido","answer":"d","key":"ok"}
+\begin{feladat}{2013-jan}{Jelek és rendszerek 11.}{1}
+Egy diszkrét idejű rendszer rendszeregyenlete: $y[k]=0{,}7y[k-1]+2u[k-1]$. Határozza meg a rendszer impulzusválaszának értékét a $k=2$ ütemre!
+\begin{tasks}(5)
+\task $0$\task $2{,}1$\task $1$\task $1{,}4$\task $0{,}7$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$h[k]$ & impulzusválasz: az $u[k]=\delta[k]$ gerjesztésre adott válasz & \\
+$\delta[k]$ & egységimpulzus: $k=0$-ra 1, minden más ütemben 0 &
+\end{jelolesek}
+Az egyenletbe $u[k]=\delta[k]$-t írunk, és ütemenként lépünk előre. Az impulzus előtt a rendszer nyugalomban van, ezért $h[-1]=0$. A jobb oldalon $u[k-1]$ áll, tehát az impulzus egy ütem késéssel, $k=1$-ben jelenik meg:
+\begin{align*}
+h[0]&=0{,}7\,h[-1]+2\,\delta[-1]=0+0=0,\\
+h[1]&=0{,}7\,h[0]+2\,\delta[0]=0+2=2,\\
+h[2]&=0{,}7\,h[1]+2\,\delta[1]=0{,}7\cdot2+0=1{,}4.
+\end{align*}
+Általánosan $h[k]=2\cdot0{,}7^{\,k-1}$, ha $k\ge1$.
+\csapda{A 0 (a) az impulzusválasz a $k=0$ ütemben. A 0,7 (e) akkor jön ki, ha a gerjesztés 2-es szorzója kimarad.}
+\end{megoldas}
+\end{feladat}

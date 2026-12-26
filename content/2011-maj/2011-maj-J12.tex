@@ -1,0 +1,25 @@
+% META {"id":"2011-maj-J12","section":"dido","answer":"a","key":"ok"}
+\begin{feladat}{2011-maj}{Jelek és rendszerek 12.}{2}
+Periodikus-e az $x[k]=3\cos\left(\sqrt2\,\dfrac{\pi}{3}k+\dfrac{\pi}{2}\right)$ diszkrét időfüggvény, és ha igen, mennyi a periódusa, $L$?
+\begin{tasks}(3)
+\task $x[k]$ nem periodikus
+\task $L=6$
+\task $L=\dfrac{6}{\sqrt2}$
+\task $L=\dfrac{3}{\pi\sqrt2}$
+\task $L=3$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\vartheta$ & diszkrét idejű körfrekvencia: ennyit nő a koszinusz szöge egy ütem alatt, itt $\sqrt2\,\pi/3$ & $[\unit{rad}]$\\
+$M$ & ennyi teljes kört tesz meg a szög egy periódus alatt, pozitív egész & $[-]$
+\end{jelolesek}
+\lepes{1. Mikor periodikus?} A jel csak egész $k$-ra létezik, ezért a periódus is csak egész számú ütem lehet. $L$ ütem alatt a szög $\vartheta L$-lel nő. A jel akkor ismétlődik, ha ez éppen egész számú teljes kör:
+\[ \vartheta L=2\pi M \quad\Rightarrow\quad \frac{\vartheta}{2\pi}=\frac{M}{L}. \]
+A feltétel tehát az, hogy $\vartheta/2\pi$ két egész szám hányadosa, vagyis racionális legyen.
+
+\lepes{2. Behelyettesítés.}
+\[ \frac{\vartheta}{2\pi}=\frac{\sqrt2\,\pi/3}{2\pi}=\frac{\sqrt2}{6}. \]
+A $\sqrt2$ irracionális, a hatoda is az. Nincs olyan egész $L$ és $M$, amelyre a feltétel teljesül, a jel nem periodikus. A $\pi/2$ kezdőfázis és a 3-as amplitúdó ezen nem változtat.
+\csapda{A $6/\sqrt2\approx4{,}24$ (c) a $2\pi/\vartheta$. Folytonos idejű jelnél ez lenne a periódusidő, de itt nem egész szám, és egyetlen egész számú többszöröse sem egész. A 6 (b) akkor jön ki, ha a $\sqrt2$ kimarad. A d) az $1/\vartheta$ értéke, kimaradt belőle a $2\pi$.}
+\end{megoldas}
+\end{feladat}

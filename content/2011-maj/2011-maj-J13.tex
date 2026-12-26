@@ -1,0 +1,17 @@
+% META {"id":"2011-maj-J13","section":"dido","answer":"a","key":"ok"}
+\begin{feladat}{2011-maj}{Jelek és rendszerek 13.}{2}
+Egy diszkrét idejű rendszer bemenetét $u$, kimenetét $y$ jelöli. A kimeneten a bemenő jel adott ütembeli, és az azt megelőző értékének átlaga jelenik meg (tehát a rendszer mozgó átlagot képez két egymást követő ütemből). Adja meg a rendszeregyenletet!
+\begin{tasks}(3)
+\task $y[k]=\dfrac12u[k]+\dfrac12u[k-1]$
+\task $y[k]=u[k]-u[k-1]$
+\task $\dfrac12y[k]+\dfrac12y[k-1]=u[k]$
+\task $y[k]=2u[k]+2u[k-1]$
+\task nem létezik
+\end{tasks}
+\begin{megoldas}{a)}
+A szöveget szó szerint képletbe írjuk. Az adott ütembeli érték $u[k]$, az azt megelőző ütemé $u[k-1]$. Két szám átlaga az összegük fele:
+\[ y[k]=\frac{u[k]+u[k-1]}{2}=\frac12u[k]+\frac12u[k-1]. \]
+Gyors ellenőrzés: állandó bemenetnél ($u[k]=u[k-1]=U$) az átlag is $U$, és a képlet valóban $\frac12U+\frac12U=U$-t ad.
+\csapda{A d) az összeg \emph{kétszeresét} veszi, állandó $U$ bemenetre $4U$-t adna. A b) különbséget képez, állandó bemenetre 0-t ad. A c)-ben fel van cserélve a két jel: ott a \emph{kimenet} átlaga egyenlő a bemenettel, ez visszacsatolt, másik rendszer. Az e) sem igaz, hiszen az egyenletet éppen felírtuk.}
+\end{megoldas}
+\end{feladat}
