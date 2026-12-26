@@ -46,5 +46,10 @@ The solved book explains each one and lists them at the end.
   signals and digital; worth adding if more practice is needed.
 - The original PDFs stay on the server in `sources/` and are not in this public repository.
 
+## Layout
+723 pages with solutions, 252 without. Known cosmetic flaws: some pages end early because an exercise is kept whole, a few longer
+question texts are on the page before their figure (2018 June Electronics 2, 2016 May Electronics 5), and 2021 January Digital 2
+runs 1.5 mm into the margin.
+
 ## Rebuild
 See `README.md`. `CLAUDE.md` describes the project for future agents.
