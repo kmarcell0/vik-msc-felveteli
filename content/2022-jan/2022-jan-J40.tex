@@ -1,0 +1,34 @@
+% META {"id":"2022-jan-J40","section":"trafo","answer":"e","key":"ok"}
+\begin{feladat}{2022-jan}{Jelek és rendszerek, 40. kérdés}{1}
+Egy egyfázisú, $S_{\mathrm{n}}=\qty{2,5}{kVA}$ névleges teljesítményű, 231/\qty{48}{V} feszültségáttételű, $\varepsilon=6{,}7\,\%$ droppal rendelkező transzformátoron az alábbi kapcsolás szerinti mérést végezzük. $U_1=\qty{12}{V}$ effektív értékű szinuszos feszültséget kapcsolunk a primer oldalra és mérjük a szekunder oldali rövidzárban folyó áramot. Mekkora az $I_2$ áram effektív értéke?
+\begin{abra}
+\begin{tikzpicture}[x=9mm,y=9mm]
+\draw (0,0) rectangle (3.2,3.4) (.5,.45) rectangle (2.7,2.95);
+\foreach \y in {.6,1.9}{\foreach \x in {-.75,.5}{\draw[pattern=north east lines,pattern color=black!55] (\x,\y) rectangle +(.75,.8);}}
+\draw (-.75,2.7) -- (-1.3,2.7) (-.75,1.9) -- (-1.3,1.9) -- (-1.3,1.7);
+\draw[line width=1.2pt] (-1.55,1.7) -- (-1.05,1.7);
+\draw (-.75,1.4) -- (-1.8,1.4) -- (-1.8,.6) -- (-.75,.6);
+\pont{-1.3,2.7}\pont{-1.3,1.4}\pont{-1.3,.6}
+\draw[nyil] (-1.75,2.65) -- (-1.75,1.95) node[midway,left]{$U_1$};
+\draw[nyil] (-2.1,.65) -- (-2.1,1.35) node[midway,left]{$I_2={?}$};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(5)
+\task \qty{36,57}{A}\task \qty{51,49}{A}\task \qty{44,78}{A}\task \qty{55,31}{A}\task \qty{40,38}{A}
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$U_{\mathrm{1n}},\ U_{\mathrm{2n}}$ & a primer, ill. a szekunder névleges feszültség (effektív érték) & $[\unit{V}]$\\
+$I_{\mathrm{2n}}$ & névleges szekunder áram (effektív érték) & $[\unit{A}]$\\
+$\varepsilon$ & a transzformátor dropja: a rövidzárási feszültség a névleges százalékában & $[\%]$\\
+$U_{\mathrm{1z}}$ & rövidzárási feszültség: ekkora primer feszültség hajt névleges áramot, ha a szekunder rövidre van zárva & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Mit mond a drop?} Rövidre zárt szekundernél a transzformátor csak egy kis soros impedanciaként viselkedik. Az $\varepsilon$ azt adja meg, hogy a névleges primer feszültség hány százaléka elég ahhoz, hogy ilyenkor mindkét oldalon a névleges áram folyjon:
+\[ U_{\mathrm{1z}}=\varepsilon\,U_{\mathrm{1n}}=0{,}067\cdot\qty{231}{V}=\qty{15,477}{V}. \]
+\lepes{2. A névleges szekunder áram.} Egyfázisú transzformátornál $S_{\mathrm{n}}=U_{\mathrm{2n}}I_{\mathrm{2n}}$, tehát
+\[ I_{\mathrm{2n}}=\frac{S_{\mathrm{n}}}{U_{\mathrm{2n}}}=\frac{\qty{2500}{VA}}{\qty{48}{V}}=\qty{52,08}{A}. \]
+\lepes{3. Arányosítás.} A soros impedancia állandó, ezért az áram arányos a rákapcsolt feszültséggel. A \qty{12}{V} jóval kevesebb, mint $U_{\mathrm{1z}}$, így az áram is kisebb a névlegesnél:
+\[ I_2=I_{\mathrm{2n}}\,\frac{U_1}{U_{\mathrm{1z}}}=\qty{52,08}{A}\cdot\frac{\qty{12}{V}}{\qty{15,477}{V}}\approx\qty{40,38}{A}. \]
+Az \qty{55,31}{A} (d) válasz) számolás nélkül is kizárható: \qty{15,477}{V} alatt az áram nem érheti el a névleges \qty{52,08}{A}-t.
+\end{megoldas}
+\end{feladat}

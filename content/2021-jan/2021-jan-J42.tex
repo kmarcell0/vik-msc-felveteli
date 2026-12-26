@@ -1,0 +1,27 @@
+% META {"id":"2021-jan-J42","section":"trafo","answer":"b","key":"ok"}
+\begin{feladat}{2021-jan}{Jelek és rendszerek, 42. kérdés}{1}
+Egy háromfázisú D/y\textsubscript{n} kapcsolású, 21/\qty{0,4}{kV} névleges feszültségáttételű, \qty{2,5}{MVA} teljesítményű transzformátor rövidzárási impedanciája ($\varepsilon$) 7\,\%. A transzformátor adatlapján a rövidzárási wattos veszteség adat ($P_{\mathrm{v}}^{\mathrm{3F}}$) nem olvasható. Melyik lehet a jó érték?
+\begin{tasks}(5)
+\task \qty{175}{W}\task \qty{17,5}{kW}\task \qty{17,5}{W}\task \qty{175}{kW}\task \qty{1,75}{MW}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$S_{\mathrm{n}}$ & névleges háromfázisú látszólagos teljesítmény & $[\unit{VA}]$\\
+$S_{\mathrm{z}}$ & a rövidzárási mérés közben felvett háromfázisú látszólagos teljesítmény & $[\unit{VA}]$\\
+$\varepsilon_r$ & ohmos drop: az $\varepsilon$ ellenállásból származó része & $[\%]$
+\end{jelolesek}
+\lepes{1. Felső korlát a rövidzárási mérésből.} A rövidzárási veszteséget névleges áramnál mérik, rövidre zárt szekunderrel. Ehhez a névleges feszültségnek csak az $\varepsilon$-szorosa kell, így a felvett látszólagos teljesítmény is ennyiszerese a névlegesnek:
+\[ S_{\mathrm{z}}=\varepsilon\,S_{\mathrm{n}}=0{,}07\cdot\qty{2,5}{MVA}=\qty{175}{kVA}. \]
+A hatásos teljesítmény ennél nem lehet nagyobb, ezért az \qty{1,75}{MW} (e) válasz) kiesik.
+
+\lepes{2. Mekkora része hatásos?} Ekkora transzformátornál a rövidzárási impedancia túlnyomórészt a tekercsek szórt induktivitásából áll, az ellenállás ennek csak töredéke. A \qty{175}{kW} (d) válasz) azt jelentené, hogy az impedancia tisztán ohmos ($\cos\varphi=1$), ez kizárt. A veszteség tehát jóval kisebb \qty{175}{kW}-nál.
+
+\lepes{3. Melyik nagyságrend reális?} A veszteség és a névleges teljesítmény aránya éppen az ohmos drop, $\varepsilon_r=P_{\mathrm{v}}^{\mathrm{3F}}/S_{\mathrm{n}}$. Ez MVA nagyságú transzformátoroknál 1\,\% körüli érték.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \qty{17,5}{kW}: $\varepsilon_r=\qty{17,5}{kW}/\qty{2500}{kVA}=0{,}7\,\%$, ez reális.
+\item \qty{175}{W}: $\varepsilon_r=0{,}007\,\%$, a \qty{17,5}{W} pedig még tízszer kisebb. Ilyen kis ellenállású tekercs nem készíthető.
+\end{itemize}
+A jó érték tehát \qty{17,5}{kW}. Ezt az adatokból nem lehet pontosan kiszámolni, csak nagyságrendileg kiválasztani.
+\csapda{Az $\varepsilon S_{\mathrm{n}}=\qty{175}{kVA}$ látszólagos teljesítmény, nem veszteség. Veszteséget csak az ohmos droppal kapunk: $P_{\mathrm{v}}^{\mathrm{3F}}=\varepsilon_rS_{\mathrm{n}}$.}
+\end{megoldas}
+\end{feladat}

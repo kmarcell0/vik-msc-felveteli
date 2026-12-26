@@ -1,0 +1,21 @@
+% META {"id":"2016-jan-J11","section":"trafo","answer":"c","key":"ok"}
+\begin{feladat}{2016-jan}{Jelek és rendszerek 11.}{1}
+Egy 22/\qty{0,4}{kV}-os, \qty{1,25}{MVA} teljesítményű háromfázisú transzformátor dropja $\varepsilon=6\,\%$, ohmos dropja $\varepsilon_r=1{,}25\,\%$. A háromfázisú rövidzárási wattos veszteségadat a berendezés gépkönyvében nem szerepel. Számítsa ki!
+\begin{tasks}(3)
+\task $P_V^{3F}=\qty{156}{W}$\task $P_V^{3F}=\qty{1,56}{kW}$\task $P_V^{3F}=\qty{15,6}{kW}$\task $P_V^{3F}=\qty{156}{kW}$\task $P_V^{3F}=\qty{1,56}{MW}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$S_{\mathrm{n}}$ & névleges háromfázisú látszólagos teljesítmény & $[\unit{VA}]$\\
+$U_{\mathrm{f}},\ I_{\mathrm{n}}$ & névleges fázisfeszültség és fázisáram, ugyanazon az oldalon & $[\unit{V}],\ [\unit{A}]$\\
+$R$ & a két tekercs ellenállása fázisonként, erre az oldalra átszámítva & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{1. Mit jelent az ohmos drop?} Az $\varepsilon$ azt mondja meg, hogy névleges áramnál a névleges feszültség hány százaléka esik a transzformátor belső (soros) impedanciáján. Az $\varepsilon_r$ ennek az ohmos része:
+\[ \varepsilon_r=\frac{I_{\mathrm{n}}R}{U_{\mathrm{f}}}. \]
+\lepes{2. Miért ez adja a veszteséget?} Rövidzárási mérésnél a tekercsekben névleges áram folyik, a feszültség viszont kicsi, ezért a vasveszteség elhanyagolható. A felvett hatásos teljesítmény a tekercsek melegítésére fordítódik, ezt pedig csak az ellenállás okozza:
+\[ P_V^{3F}=3I_{\mathrm{n}}^2R=3U_{\mathrm{f}}I_{\mathrm{n}}\cdot\frac{I_{\mathrm{n}}R}{U_{\mathrm{f}}}=S_{\mathrm{n}}\,\varepsilon_r. \]
+\lepes{3. Behelyettesítés.}
+\[ P_V^{3F}=\qty{1,25e6}{VA}\cdot0{,}0125=\qty{15625}{W}\approx\qty{15,6}{kW}. \]
+\csapda{A 6\,\%-os teljes droppal $\qty{1,25}{MVA}\cdot0{,}06=\qty{75}{kVA}$ jön ki, de ez a rövidzárási mérés \emph{látszólagos} teljesítménye. Ennek nagyobb része meddő, a szórt induktivitások miatt. A többi válasz nagyságrendi hiba, például a d) az $\varepsilon_r=12{,}5\,\%$-hoz tartozna.}
+\end{megoldas}
+\end{feladat}

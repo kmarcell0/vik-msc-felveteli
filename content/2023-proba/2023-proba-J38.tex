@@ -1,0 +1,24 @@
+% META {"id":"2023-proba-J38","section":"trafo","answer":"e","key":"ok"}
+\begin{feladat}{2023-proba}{Jelek és rendszerek, 38. kérdés}{1}
+Egy csillag/delta kapcsolású, 126/\qty{11}{kV}-os névleges vonali feszültségű, \qty{12}{MVA} háromfázisú teljesítményű transzformátor üresjárási árama a névleges áram 0,4\,\%-a. Az adattáblán a háromfázisú, üresjárási wattos veszteség adatában az első három karakter olvashatatlan. Melyik lehet a jó érték?
+\begin{tasks}(5)
+\task $P_v^{3F}=\qty{18}{W}$\task $P_v^{3F}=\qty{18}{mW}$\task $P_v^{3F}=\qty{1,8}{MW}$\task $P_v^{3F}=\qty{48}{kW}$\task $P_v^{3F}=\qty{18}{kW}$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$S_{\mathrm{n}}$ & névleges háromfázisú látszólagos teljesítmény & $[\unit{VA}]$\\
+$S_0$ & üresjárásban felvett háromfázisú látszólagos teljesítmény & $[\unit{VA}]$\\
+$\cos\varphi_0$ & az üresjárási teljesítménytényező & $[-]$
+\end{jelolesek}
+\lepes{1. Felső korlát az üresjárási áramból.} Üresjárásban a transzformátor névleges feszültséget kap, de a névleges áramnak csak a 0,4\,\%-át veszi fel. A látszólagos teljesítmény ezért a névlegesnek szintén a 0,4\,\%-a:
+\[ S_0=0{,}004\cdot S_{\mathrm{n}}=0{,}004\cdot\qty{12}{MVA}=\qty{48}{kVA}. \]
+A hatásos teljesítmény ennél nem lehet nagyobb, ezért az \qty{1,8}{MW} (c) válasz) kiesik.
+
+\lepes{2. Mekkora része hatásos?} Az üresjárási áram nagyrészt mágnesező áram: a vasmag fluxusát tartja fenn, ezért $90^\circ$-kal késik a feszültséghez képest, és meddő teljesítményt jelent. Csak a kisebb része fedezi a vasveszteséget. A \qty{48}{kW} (d) válasz) azt jelentené, hogy $\cos\varphi_0=1$, vagyis nincs mágnesező áram. Ez vasmagos transzformátornál kizárt.
+
+\lepes{3. Melyik nagyságrend reális?} A \qty{18}{kW}-hoz tartozó teljesítménytényező
+\[ \cos\varphi_0=\frac{\qty{18}{kW}}{\qty{48}{kVA}}=0{,}375, \]
+ez üresjárásban reális érték. A veszteség ekkor a névleges teljesítmény 0,15\,\%-a. A \qty{18}{W} (a) és a \qty{18}{mW} (b) ennek ezredrésze, illetve milliomod része, ennyivel egy \qty{12}{MVA}-es gép több tonnás vasmagját nem lehet átmágnesezni.
+\csapda{A \qty{48}{kW} éppen a 0,4\,\%-ból számolt érték, de az \emph{látszólagos} teljesítmény (\qty{48}{kVA}). A feszültségek és a kapcsolási csoport ehhez a becsléshez nem kellenek.}
+\end{megoldas}
+\end{feladat}

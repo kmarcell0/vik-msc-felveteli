@@ -1,0 +1,37 @@
+% META {"id":"2017-maj-J1","section":"trafo","answer":"b","key":"ok"}
+\begin{feladat}{2017-maj}{Jelek és rendszerek 1.}{1}
+Egy \qty{2,4}{kVA} névleges teljesítményű, egyfázisú, 240/\qty{48}{V} feszültségáttételű transzformátoron rövidzárási mérést végzünk. $U_1=\qty{12}{V}$ effektív értékű, \qty{50}{Hz}-es szinuszos feszültséget kapcsolunk a primer oldalra és mérjük a szekunder oldali rövidzárban folyó áramot. Mekkora az áram csúcsértéke?
+\begin{abra}
+\begin{tikzpicture}[x=9mm,y=9mm]
+\draw (0,0) rectangle (3.2,3.4) (.5,.45) rectangle (2.7,2.95);
+\foreach \y in {.6,1.9}{\foreach \x in {-.75,.5}{\draw[pattern=north east lines,pattern color=black!55] (\x,\y) rectangle +(.75,.8);}}
+\draw (-.75,2.7) -- (-1.3,2.7) (-.75,1.9) -- (-1.3,1.9) -- (-1.3,1.7);
+\draw[line width=1.2pt] (-1.55,1.7) -- (-1.05,1.7);
+\draw (-.75,1.4) -- (-1.8,1.4) -- (-1.8,.6) -- (-.75,.6);
+\pont{-1.3,2.7}\pont{-1.3,1.4}\pont{-1.3,.6}
+\draw[nyil] (-1.75,1.95) -- (-1.75,2.65) node[midway,left]{$U_1$};
+\draw[nyil] (-2.1,1.35) -- (-2.1,.65) node[midway,left]{$I_2={?}$};
+\node[right,align=left] at (3.7,1.7){$U_1/U_2=240/\qty{48}{V}$\\ $S_{\mathrm{n}}=\qty{2,4}{kVA}$\\ $\varepsilon=5\,\%$};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(5)
+\task $I_2=\qty{50}{A}$\task $I_2=50\sqrt2\,\unit{A}$\task $I_2=\dfrac{30}{\sqrt2}\,\unit{A}$\task $I_2=10\sqrt2\,\unit{A}$\task $I_2=\qty{10}{A}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_{\mathrm{1n}},\ U_{\mathrm{2n}}$ & a primer, ill. a szekunder névleges feszültség (effektív érték) & $[\unit{V}]$\\
+$I_{\mathrm{2n}}$ & névleges szekunder áram (effektív érték) & $[\unit{A}]$\\
+$\varepsilon$ & a transzformátor dropja: a rövidzárási feszültség a névleges százalékában & $[\%]$\\
+$U_{\mathrm{1z}}$ & rövidzárási feszültség: ekkora primer feszültség hajt névleges áramot, ha a szekunder rövidre van zárva & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Mit mond a drop?} Rövidre zárt szekundernél a transzformátor csak egy kis soros impedanciaként viselkedik. Az $\varepsilon$ azt adja meg, hogy a névleges primer feszültség hány százaléka elég ahhoz, hogy ilyenkor mindkét oldalon a névleges áram folyjon:
+\[ U_{\mathrm{1z}}=\varepsilon\,U_{\mathrm{1n}}=0{,}05\cdot\qty{240}{V}=\qty{12}{V}. \]
+Éppen ekkora feszültséget kapcsoltunk rá, tehát névleges áram folyik.
+
+\lepes{2. A névleges szekunder áram.} Egyfázisú transzformátornál $S_{\mathrm{n}}=U_{\mathrm{2n}}I_{\mathrm{2n}}$, tehát
+\[ I_{\text{2,eff}}=I_{\mathrm{2n}}=\frac{S_{\mathrm{n}}}{U_{\mathrm{2n}}}=\frac{\qty{2400}{VA}}{\qty{48}{V}}=\qty{50}{A}. \]
+\lepes{3. Csúcsérték.} A kérdés a csúcsérték. Szinuszos áramnál ez az effektív érték $\sqrt2$-szerese:
+\[ I_{\text{2,csúcs}}=\sqrt2\cdot\qty{50}{A}=50\sqrt2\,\unit{A}\approx\qty{70,7}{A}. \]
+\csapda{Az \qty{50}{A} (a) válasz) az effektív érték. A \qty{10}{A} (e) válasz) a \emph{primer} áram effektív értéke ($\qty{2400}{VA}/\qty{240}{V}$), a $10\sqrt2\,\unit{A}$ (d) válasz) pedig a primer áram csúcsértéke.}
+\end{megoldas}
+\end{feladat}
