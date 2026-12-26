@@ -1,0 +1,230 @@
+[
+ {
+  "key": "digit",
+  "title": "Digitális technika",
+  "sections": [
+   {
+    "key": "logfv",
+    "title": "Logikai függvények kanonikus alakja, mintermek és maxtermek"
+   },
+   {
+    "key": "karnaugh",
+    "title": "Karnaugh-táblák és igazságtáblázatok felírása"
+   },
+   {
+    "key": "minimal",
+    "title": "Egyszerűsítés, prímimplikánsok, hazárdmentes alakok"
+   },
+   {
+    "key": "hazard",
+    "title": "Hazárdok"
+   },
+   {
+    "key": "sorrendi",
+    "title": "Flip-flopok és szinkron sorrendi hálózatok elemzése"
+   },
+   {
+    "key": "allapottabla",
+    "title": "Állapottáblák felvétele"
+   },
+   {
+    "key": "szamlalo",
+    "title": "Számlálók"
+   },
+   {
+    "key": "aritmetika",
+    "title": "Összeadók és komparátorok"
+   },
+   {
+    "key": "aszinkron",
+    "title": "Aszinkron sorrendi hálózatok"
+   },
+   {
+    "key": "memoria",
+    "title": "Memóriák és 8085 assembly"
+   }
+  ]
+ },
+ {
+  "key": "elektronika",
+  "title": "Elektronika",
+  "sections": [
+   {
+    "key": "tranzisztor",
+    "title": "Tranzisztoros kapcsolások"
+   },
+   {
+    "key": "vegfok",
+    "title": "Végfokozatok"
+   },
+   {
+    "key": "muverosito",
+    "title": "Műveleti erősítős alapkapcsolások"
+   },
+   {
+    "key": "muvfrek",
+    "title": "Műveleti erősítők frekvenciafüggése és nemlineáris kapcsolásai"
+   },
+   {
+    "key": "stabilizator",
+    "title": "Stabilizátorok és referenciaforrások"
+   },
+   {
+    "key": "dcdc",
+    "title": "Kapcsolóüzemű DC/DC átalakítók"
+   },
+   {
+    "key": "termikus",
+    "title": "Termikus méretezés"
+   },
+   {
+    "key": "pll",
+    "title": "PLL, fázisdetektorok és frekvenciaszintézis"
+   }
+  ]
+ },
+ {
+  "key": "merestechnika",
+  "title": "Méréstechnika",
+  "sections": [
+   {
+    "key": "hibaszamitas",
+    "title": "Hibaszámítás"
+   },
+   {
+    "key": "feszultseg",
+    "title": "Feszültség- és árammérés"
+   },
+   {
+    "key": "jelzaj",
+    "title": "Jel-zaj viszony, szintek és torzítás"
+   },
+   {
+    "key": "idofrek",
+    "title": "Idő- és frekvenciamérés"
+   },
+   {
+    "key": "impedancia",
+    "title": "Impedanciák és helyettesítőképek"
+   },
+   {
+    "key": "vezetekes",
+    "title": "Többvezetékes impedanciamérés"
+   },
+   {
+    "key": "oszcilloszkop",
+    "title": "Oszcilloszkópok és mintavételezés"
+   },
+   {
+    "key": "spektrum",
+    "title": "DFT és spektrumanalízis"
+   }
+  ]
+ },
+ {
+  "key": "jelek",
+  "title": "Jelek és rendszerek",
+  "sections": [
+   {
+    "key": "halozat",
+    "title": "Hálózatszámítás alapjai és bekapcsolási jelenségek"
+   },
+   {
+    "key": "fazor",
+    "title": "Szinuszos és periodikus áramú hálózatok"
+   },
+   {
+    "key": "fidotart",
+    "title": "Folytonos idejű rendszerek időtartományban"
+   },
+   {
+    "key": "fourier",
+    "title": "Fourier-sor, spektrum és sávszélesség"
+   },
+   {
+    "key": "atvkar",
+    "title": "Átviteli karakterisztika, Bode- és Nyquist-diagram"
+   },
+   {
+    "key": "laplace",
+    "title": "Laplace-transzformáció és átviteli függvény"
+   },
+   {
+    "key": "dido",
+    "title": "Diszkrét idejű jelek és rendszerek időtartományban"
+   },
+   {
+    "key": "dfrek",
+    "title": "Diszkrét idejű jelek és rendszerek frekvenciatartományban"
+   },
+   {
+    "key": "ztranszf",
+    "title": "z-transzformáció és átviteli függvény"
+   },
+   {
+    "key": "mintavetel",
+    "title": "Mintavételezés és diszkrét szimuláció"
+   }
+  ]
+ },
+ {
+  "key": "energetika",
+  "title": "Villamos energetika",
+  "sections": [
+   {
+    "key": "egyfazis",
+    "title": "Egyfázisú teljesítmény és fázisjavítás"
+   },
+   {
+    "key": "haromfazis",
+    "title": "Háromfázisú fogyasztók teljesítménye"
+   },
+   {
+    "key": "energia",
+    "title": "Energiafogyasztás és akkumulátorok"
+   },
+   {
+    "key": "trafo",
+    "title": "Transzformátorok és mágneses körök"
+   },
+   {
+    "key": "szimmosszetevo",
+    "title": "Szimmetrikus összetevők"
+   },
+   {
+    "key": "foldzarlat",
+    "title": "Földzárlat és csillagpont"
+   }
+  ]
+ },
+ {
+  "key": "matek",
+  "title": "Matematika",
+  "sections": [
+   {
+    "key": "sik",
+    "title": "Egyenesek és síkok"
+   },
+   {
+    "key": "szamsor",
+    "title": "Sorozatok és számsorok"
+   },
+   {
+    "key": "fvsor",
+    "title": "Függvénysorok és hatványsorok"
+   },
+   {
+    "key": "taylor",
+    "title": "Taylor-sorok"
+   },
+   {
+    "key": "tobbvalt",
+    "title": "Többváltozós függvények"
+   },
+   {
+    "key": "integral",
+    "title": "Kettős integrálok"
+   }
+  ]
+ }
+]
