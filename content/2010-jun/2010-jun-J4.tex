@@ -1,0 +1,38 @@
+% META {"id":"2010-jun-J4","section":"halozat","answer":"c","key":"ok"}
+\begin{feladat}{2010-jun}{Jelek és rendszerek 4.}{2}
+Adja meg az $i$ áram lehetséges értékeit az ábrán látható, egyenárammal gerjesztett nemlineáris hálózatban, amelyben $i_S(t)=I_0=\qty{5}{mA}$ és $R=\qty{2}{\kilo\ohm}$!
+\begin{abra}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.6pt]
+\draw (0,0) rectangle (3.4,2.4);
+\draw (1.4,0) -- (1.4,2.4);
+\draw[fill=white] (0,1.2) circle (.42);\draw (-.42,1.2) -- (.42,1.2);
+\draw[nyil] (-.75,.75) -- (-.75,1.7) node[midway,left]{$i_S(t)$};
+\draw[fill=white] (1.23,.65) rectangle (1.57,1.75);\node[right] at (1.65,1.2){$R$};
+\draw[fill=white] (3.23,.65) rectangle (3.57,1.75);\draw (3.12,.65) -- (3.12,1.75);
+\draw[nyil] (3.95,1.75) -- (3.95,.65);\node[right] at (4,1.45){$u$};\node[right] at (4,.95){$i$};
+\node[right,align=left] at (5.4,1.2){A nemlineáris ellenállás karakterisztikája\\{}$[\unit{V},\unit{mA}]$ egységekben:\\[4pt]
+$\displaystyle u=\begin{cases}0{,}2\,i^2 & i\ge 0\\ 0 & i<0\end{cases}$};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(2)
+\task $i_1=\qty{-13,66}{mA}$ és $i_2=\qty{3,66}{mA}$
+\task $i=0$
+\task $i=\qty{3,66}{mA}$
+\task $i=\qty{-13,66}{mA}$
+\task nincs megoldás
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. Csomóponti egyenlet.} A forrás felfelé hajtja az áramot, ez a felső csomóponton szétoszlik $R$ és a nemlineáris ellenállás között. A három elem párhuzamos, ezért mindegyiken ugyanaz az $u$ feszültség van:
+\[ I_0=\frac{u}{R}+i. \]
+Végig \unit{V}, \unit{mA}, \unit{\kilo\ohm} egységekkel számolunk. Ez koherens, így elég a számértékeket írni: $5=\dfrac{u}{2}+i$.
+
+\lepes{2. Első ág: $i\ge0$, itt $u=0{,}2\,i^2$.} Behelyettesítve másodfokú egyenletet kapunk:
+\[ 5=\frac{0{,}2\,i^2}{2}+i\;\Rightarrow\;0{,}1\,i^2+i-5=0\;\Rightarrow\; i=\frac{-1\pm\sqrt{1+4\cdot0{,}1\cdot5}}{2\cdot0{,}1}=\frac{-1\pm\sqrt3}{0{,}2}. \]
+A két gyök \qty{3,66}{mA} és \qty{-13,66}{mA}. A negatív gyök nem felel meg az ág $i\ge0$ feltételének, ezért el kell vetni. Marad $i=\qty{3,66}{mA}$.
+
+\lepes{3. Második ág: $i<0$, itt $u=0$.} Ekkor $R$-en nem folyik áram, így $i=I_0=\qty{5}{mA}$. Ez pozitív, tehát ellentmond az ág feltételének: itt nincs megoldás.
+
+\lepes{4. Ellenőrzés.} $u=0{,}2\cdot3{,}66^2=\qty{2,68}{V}$, így $u/R=\qty{1,34}{mA}$, és $\qty{1,34}{mA}+\qty{3,66}{mA}=\qty{5}{mA}$. Az egyetlen lehetséges érték $i=\qty{3,66}{mA}$.
+\csapda{Az a) és a d) válasz a hamis gyököt is megtartja. Szakaszonként megadott karakterisztikánál minden gyökről ellenőrizni kell, hogy a saját szakaszába esik-e.}
+\end{megoldas}
+\end{feladat}

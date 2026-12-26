@@ -1,0 +1,27 @@
+% META {"id":"2010-jun-J1","section":"halozat","answer":"c","key":"ok"}
+\begin{feladat}{2010-jun}{Jelek és rendszerek 1.}{2}
+Egy $R$ ellenállást és egy $C$ kapacitású kondenzátort sorba kötünk, és az így létrejött kétpólusra a $t=0$ pillanatban $U_0$ egyenfeszültséget kapcsolunk. Adja meg a kondenzátor áramának időfüggvényét!
+\begin{tasks}(3)
+\task $\varepsilon(t)U_0\left(1-e^{-\frac{t}{RC}}\right)$
+\task $\varepsilon(t)\dfrac{U_0}{R}$
+\task $\varepsilon(t)\dfrac{U_0}{R}e^{-\frac{t}{RC}}$
+\task $\varepsilon(t)U_0e^{-\frac{t}{RC}}$
+\task $\delta(t)+\varepsilon(t)\dfrac{U_0}{R}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\varepsilon(t)$ & egységugrás: $t<0$ esetén 0, $t>0$ esetén 1 & $[-]$\\
+$u_C(t)$ & a kondenzátor feszültsége & $[\unit{V}]$\\
+$\tau$ & időállandó: ennyi idő alatt csökken az áram az $e$-ed részére & $[\unit{s}]$
+\end{jelolesek}
+Az elsőrendű hálózat áramát három adat határozza meg: a kezdeti érték, a végérték és az időállandó. Nem kell differenciálegyenletet megoldani.
+
+\lepes{1. Közvetlenül a bekapcsolás után ($t=+0$).} A kondenzátor feszültsége nem tud ugrani, ezért még $u_C(+0)=0$, vagyis a kondenzátor rövidzárként viselkedik. A teljes $U_0$ az ellenálláson esik:
+\[ i(+0)=\frac{U_0}{R}. \]
+\lepes{2. Hosszú idő után ($t\to\infty$).} A kondenzátor feltöltődött, $u_C=U_0$. Az ellenálláson nem marad feszültség, így áram sem folyik: $i(\infty)=0$.
+
+\lepes{3. Időállandó.} Soros $RC$-körben $\tau=RC$. A két érték között az átmenet exponenciális:
+\[ i(t)=\varepsilon(t)\Bigl[i(\infty)+\bigl(i(+0)-i(\infty)\bigr)e^{-t/\tau}\Bigr]=\varepsilon(t)\,\frac{U_0}{R}\,e^{-\frac{t}{RC}}. \]
+\csapda{Az a) válasz a kondenzátor \emph{feszültsége}, a d) pedig az ellenállásé. Mindkettő \unit{V} egységű, tehát áram már ezért sem lehet. A b) szerint az áram sosem csökkenne, pedig a feltöltött kondenzátor egyenáramon szakadás.}
+\end{megoldas}
+\end{feladat}

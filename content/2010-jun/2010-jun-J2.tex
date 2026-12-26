@@ -1,0 +1,21 @@
+% META {"id":"2010-jun-J2","section":"halozat","answer":"a","key":"ok"}
+\begin{feladat}{2010-jun}{Jelek és rendszerek 2.}{2}
+Egy lineáris, invariáns Kirchhoff-hálózat három sajátértéke $\lambda_1=-2\cdot10^{3}\,\unit{s^{-1}}$, illetve $\lambda_{2,3}=(-0{,}4\pm j3)\cdot10^{3}\,\unit{s^{-1}}$. Határozza meg a hálózat \emph{legnagyobb} időállandóját!
+\begin{tasks}(5)
+\task \qty{2,5}{ms}
+\task \qty{0,5}{ms}
+\task $\dfrac13\,\unit{ms}$
+\task \qty{0,4}{s}
+\task \qty{3}{s}
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. Sajátérték és időállandó.} A hálózat szabad válasza $e^{\lambda_i t}$ alakú tagokból áll. Komplex sajátértéknél ez két tényezőre bontható:
+\[ e^{\lambda t}=e^{\mathrm{Re}\{\lambda\}\,t}\cdot e^{j\,\mathrm{Im}\{\lambda\}\,t}. \]
+A második tényező abszolút értéke mindig 1: ez csak rezgés, az $\mathrm{Im}\{\lambda\}$ a rezgés körfrekvenciája. A lecsengést kizárólag a valós rész adja. Mivel az időállandóval $e^{-t/\tau}$ alakban írjuk a lecsengést,
+\[ \tau_i=\frac{1}{\left|\mathrm{Re}\{\lambda_i\}\right|}. \]
+\lepes{2. Behelyettesítés.}
+\[ \tau_1=\frac{1}{\qty{2000}{s^{-1}}}=\qty{0,5}{ms},\qquad \tau_{2,3}=\frac{1}{\qty{400}{s^{-1}}}=\qty{2,5}{ms}. \]
+A legnagyobb időállandó \qty{2,5}{ms}, vagyis a leglassabban a képzetes tengelyhez legközelebbi sajátértékpárhoz tartozó rezgés cseng le.
+\csapda{A c) válasz a képzetes részből számol ($1/3000\ \unit{s}$), pedig az a rezgés gyorsaságát adja meg, nem a lecsengését. A b) a \emph{legkisebb} időállandó.}
+\end{megoldas}
+\end{feladat}

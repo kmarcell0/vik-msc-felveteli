@@ -1,0 +1,22 @@
+% META {"id":"2010-jan-J1","section":"halozat","answer":"b","key":"ok"}
+\begin{feladat}{2010-jan}{Jelek és rendszerek 1.}{2}
+Egészítse ki a \unit{V}, \unit{mA}, \unit{\kilo\ohm}, \unit{H}, \ldots\ mértékegységrendszert a kapacitás, az idő, valamint a teljesítmény koherens mértékegységével!
+\begin{tasks}(5)
+\task \unit{\micro F}, \unit{\micro s}, \unit{mW}
+\task \unit{\micro F}, \unit{ms}, \unit{mW}
+\task \unit{nF}, \unit{\micro s}, \unit{W}
+\task \unit{F}, \unit{s}, \unit{W}
+\task \unit{nF}, \unit{ms}, \unit{kW}
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{Mit jelent a koherens?} Egy mértékegységrendszer akkor koherens, ha a fizikai képletekbe a puszta számértékeket írhatjuk, és nem kell közben 10-hatványokkal átváltani. A hiányzó egységeket ezért úgy kapjuk meg, hogy a képletekbe a megadott egységeket helyettesítjük.
+
+\lepes{1. Idő.} A megadottak közül a henryben van idő. A tekercs egyenletéből, $u=L\,\frac{\mathrm{d}i}{\mathrm{d}t}$, az idő egysége:
+\[ [t]=\frac{[L]\,[i]}{[u]}=\frac{\unit{H}\cdot\unit{mA}}{\unit{V}}=\frac{\unit{V.s}}{\unit{A}}\cdot\frac{10^{-3}\,\unit{A}}{\unit{V}}=10^{-3}\,\unit{s}=\unit{ms}. \]
+\lepes{2. Kapacitás.} Az $RC$ szorzat időállandó, tehát idő egységű:
+\[ [C]=\frac{[t]}{[R]}=\frac{\unit{ms}}{\unit{\kilo\ohm}}=\frac{10^{-3}\,\unit{s}}{10^{3}\,\unit{\ohm}}=10^{-6}\,\unit{F}=\unit{\micro F}. \]
+\lepes{3. Teljesítmény.} A $P=UI$ képletből:
+\[ [P]=\unit{V}\cdot\unit{mA}=\unit{mW}. \]
+\csapda{Az a) válaszban csak az idő rossz: \unit{\micro s} és \unit{\kilo\ohm} mellé \unit{nF} és \unit{mH} tartozna. A d) az SI-alaprendszer, de az \unit{A}-rel és \unit{\ohm}-mal koherens, nem \unit{mA}-rel és \unit{\kilo\ohm}-mal.}
+\end{megoldas}
+\end{feladat}

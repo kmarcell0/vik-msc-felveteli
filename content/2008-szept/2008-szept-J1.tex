@@ -1,0 +1,24 @@
+% META {"id":"2008-szept-J1","section":"halozat","answer":"d","key":"ok"}
+\begin{feladat}{2008-szept}{Jelek és rendszerek 1.}{2}
+Az $L=\qty{20}{mH}$ induktivitású veszteségmentes tekercs árama: $i(t)=\left[20+30\cos(\omega t+45^\circ)\right]\,\unit{mA}$, $\omega=\qty{5}{krad/s}$. Adja meg a tekercs feszültségének időfüggvényét!
+\begin{tasks}(3)
+\task $10+30\cos(\omega t)\ \unit{V}$
+\task $3\cos(\omega t+90^\circ)\ \unit{V}$
+\task $\sqrt{10}\,\sin(\omega t)\ \unit{V}$
+\task $3\cos(\omega t+135^\circ)\ \unit{V}$
+\task $2e^{-5t}\ \unit{V}$
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. A tekercs egyenlete.} A veszteségmentes tekercs feszültsége az áram változási sebességével arányos:
+\[ u(t)=L\,\frac{\mathrm{d}i(t)}{\mathrm{d}t}. \]
+Az áram két tagból áll, ezeket külön vizsgáljuk. A \qty{20}{mA}-es egyenáram nem változik, a deriváltja nulla, ezért nem hoz létre feszültséget. Csak a koszinuszos tag számít.
+
+\lepes{2. A koszinuszos tag deriválása.} A belső függvény deriváltja $\omega$, a koszinuszé $-\sin$:
+\[ u(t)=-\omega L\cdot\qty{30}{mA}\cdot\sin(\omega t+45^\circ). \]
+Az amplitúdó:
+\[ \omega L\cdot\qty{30}{mA}=\qty{5000}{rad/s}\cdot\qty{0,02}{H}\cdot\qty{0,03}{A}=\qty{100}{\ohm}\cdot\qty{0,03}{A}=\qty{3}{V}. \]
+\lepes{3. Visszaírás koszinuszra.} Mivel $-\sin\alpha=\cos(\alpha+90^\circ)$, a feszültség $90^\circ$-kal siet az áramhoz képest:
+\[ u(t)=3\cos(\omega t+45^\circ+90^\circ)\ \unit{V}=3\cos(\omega t+135^\circ)\ \unit{V}. \]
+\csapda{A b) válasz a $90^\circ$-os sietést nullától számolja, és elfelejti az áram $45^\circ$-os kezdőfázisát. Az a) válaszban egyenfeszültség is van, pedig az ideális tekercs egyenáramon rövidzár.}
+\end{megoldas}
+\end{feladat}

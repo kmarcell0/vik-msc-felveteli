@@ -1,0 +1,23 @@
+% META {"id":"2010-jun-J15","section":"halozat","answer":"d","key":"ok"}
+\begin{feladat}{2010-jun}{Jelek és rendszerek 15.}{2}
+Egy rezisztív kétkapu ellenállás-karakterisztikája szimmetrikus áram-referenciairányok mellett $\mathbf R=\begin{pmatrix}2&1\\3&2\end{pmatrix}\unit{m\ohm}$. Reciprok, illetve szimmetrikus-e a kétkapu?
+\begin{tasks}(2)
+\task reciprok, szimmetrikus
+\task nem reciprok, szimmetrikus
+\task reciprok, nem szimmetrikus
+\task nem reciprok, nem szimmetrikus
+\task nem állapítható meg
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Mit jelentenek a mátrix elemei?} Szimmetrikus referenciairánynál mindkét kapu árama a kétkapuba befelé mutat:
+\[ u_1=R_{11}i_1+R_{12}i_2,\qquad u_2=R_{21}i_1+R_{22}i_2. \]
+$R_{12}$ azt mondja meg, mekkora feszültséget kelt a 2. kapu árama az 1. kapun, $R_{21}$ pedig ugyanezt fordított irányban. $R_{11}$ és $R_{22}$ a két kapu bemeneti ellenállása, ha a másik kapu szakadással van lezárva.
+
+\lepes{2. Reciprocitás.} A kétkapu reciprok, ha a két irányú átvitel egyforma, vagyis $R_{12}=R_{21}$. Itt $R_{12}=\qty{1}{m\ohm}\ne R_{21}=\qty{3}{m\ohm}$, tehát \textbf{nem reciprok}.
+
+\lepes{3. Szimmetria.} A kétkapu szimmetrikus, ha a két kaput felcserélve kívülről semmi sem változik. Ehhez a csere utáni mátrixnak meg kell egyeznie az eredetivel:
+\[ \begin{pmatrix}R_{22}&R_{21}\\R_{12}&R_{11}\end{pmatrix}=\begin{pmatrix}2&3\\1&2\end{pmatrix}\unit{m\ohm}\ne\begin{pmatrix}2&1\\3&2\end{pmatrix}\unit{m\ohm}. \]
+Két feltétel kell tehát egyszerre: $R_{11}=R_{22}$ \emph{és} $R_{12}=R_{21}$. Az első teljesül, a második nem, ezért a kétkapu \textbf{nem szimmetrikus}.
+\csapda{A b) válasz csak az $R_{11}=R_{22}$ feltételt nézi. A szimmetria a reciprocitást is megköveteli, ezért „nem reciprok, de szimmetrikus” kétkapu nem létezik.}
+\end{megoldas}
+\end{feladat}
