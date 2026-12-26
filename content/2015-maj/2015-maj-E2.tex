@@ -1,0 +1,39 @@
+% META {"id":"2015-maj-E2","section":"tranzisztor","answer":"d","key":"ok"}
+\begin{feladat}{2015-maj}{Elektronika 2.}{1}
+Adott az alábbi kapcsolás: $R_1=R_2=\qty{10}{\kilo\ohm}$, $R_{\mathrm{g}}=\qty{5}{\kilo\ohm}$, $R_{\mathrm{C}}=\qty{7,5}{\kilo\ohm}$, $U_{\mathrm{t}}=\qty{10}{V}$, $C_{\mathrm{E}}\to\infty$. A műveleti erősítő ideális. A tápfeszültségek a műveleti erősítőt is ellátják.
+
+A tranzisztor figyelembe veendő adatai: bázis--emitter nyitófeszültség $U_{\mathrm{BE0}}=\qty{0,6}{V}$, kollektor--emitter maradékfeszültség $U_{\mathrm{m}}=\qty{1}{V}$, földelt emitteres áramerősítés $\beta=B=\infty$, munkaponti emitteráram $I_{\mathrm{E0}}=\qty{1}{mA}$. Üzemi hőmérsékleten a termikus feszültség $U_{\mathrm{T}}=\qty{26}{mV}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\node[op amp,noinv input up,anchor=+](O) at (1.5,.95){$\infty$};
+\draw (T.C) -- (0,.95) coordinate(c) -- (O.+);
+\draw (c) to[R,l=$R_{\mathrm{C}}$,*-o] (0,2.7) node[right=2pt]{$+U_{\mathrm{t}}$};
+\coordinate (o) at ($(O.out)+(.5,0)$);
+\draw (T.B) to[R,l_=$R_{\mathrm{g}}$] (-2.6,0) to[sV] (-2.6,-1.9) node[ground]{};
+\draw[nyil] (-3.25,-.4) -- (-3.25,-1.5) node[midway,left]{$u_{\mathrm{be}}$};
+\draw (O.out) to[short,-*] (o) to[short,-o] ++(.7,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (O.-) -- (1.5,-.9) coordinate(m) to[R,l=$R_2$,*-] (o |- m) -- (o);
+\draw (m) to[R,l=$R_1$] ++(0,-1.7) node[ground]{};
+\draw (T.E) -- (0,-.9) coordinate(e) to[R,l=$R_{\mathrm{E}}$,*-o] (0,-2.7) node[right=2pt]{$-U_{\mathrm{t}}$};
+\draw (e) to[C,l=$C_{\mathrm{E}}$] (-1.6,-.9) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora a kimeneti feszültség $U_{\mathrm{ki0}}$ munkaponti értéke?
+\begin{tasks}(5)
+\task \qty{2}{V}\task \qty{7,5}{V}\task \qty{0}{V}\task \qty{5}{V}\task \qty{-5}{V}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$U_{\mathrm{C0}}$ & a kollektor egyenszintje a földhöz képest & $[\unit{V}]$\\
+$A_{\mathrm{M}}$ & a műveleti erősítős fokozat erősítése a kollektortól a kimenetig & $[-]$
+\end{jelolesek}
+\lepes{1. A kollektor szintje.} $B=\infty$ miatt a kollektoráram megegyezik az emitterárammal (\qty{1}{mA}). Az ideális műveleti erősítő bemenetén nem folyik áram, tehát $R_{\mathrm{C}}$-n is pontosan \qty{1}{mA} folyik:
+\[ U_{\mathrm{C0}}=U_{\mathrm{t}}-I_{\mathrm{E0}}R_{\mathrm{C}}=\qty{10}{V}-\qty{1}{mA}\cdot\qty{7,5}{\kilo\ohm}=\qty{2,5}{V}. \]
+\lepes{2. A műveleti erősítő.} A kollektor a pozitív ($+$) bemenetre csatlakozik, a visszacsatolás $R_2$-n és $R_1$-en át a negatívra: ez nem invertáló erősítő. Nincs benne kondenzátor, ezért az egyenfeszültséget is ugyanúgy erősíti, mint a jelet:
+\[ A_{\mathrm{M}}=1+\frac{R_2}{R_1}=1+\frac{\qty{10}{\kilo\ohm}}{\qty{10}{\kilo\ohm}}=2,\qquad U_{\mathrm{ki0}}=A_{\mathrm{M}}U_{\mathrm{C0}}=2\cdot\qty{2,5}{V}=\qty{5}{V}. \]
+Ez a $\pm\qty{10}{V}$-os tápok között van, tehát a műveleti erősítő elő tudja állítani.
+
+\csapda{A \qty{7,5}{V} (b) az $R_{\mathrm{C}}$-n eső feszültség, nem a kimenet szintje.}
+\end{megoldas}
+\end{feladat}

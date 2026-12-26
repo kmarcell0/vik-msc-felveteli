@@ -1,0 +1,43 @@
+% META {"id":"2016-maj-E4","section":"tranzisztor","answer":"b","key":"ok"}
+\begin{feladat}{2016-maj}{Elektronika 4.}{1}
+Adott az alábbi kapcsolás: $U_{\mathrm{t}}=\qty{16}{V}$, $R_1=\qty{200}{\kilo\ohm}$, $R_3=\qty{3}{\kilo\ohm}$, $R_4=\qty{2}{\kilo\ohm}$, $C_1\to\infty$, $C_2\to\infty$. A növekményes MOS tranzisztor adatai: $U_{\mathrm{p}}=\qty{4}{V}$, $I_{\mathrm{D00}}=\qty{4}{mA}$, transzfer karakterisztikája
+\[ I_{\mathrm{D}}=I_{\mathrm{D00}}\left(\frac{U_{\mathrm{GS}}-U_{\mathrm{p}}}{U_{\mathrm{p}}}\right)^{2},\qquad U_{\mathrm{GS}}\ge U_{\mathrm{p}}, \]
+a munkaponti áram: $I_{\mathrm{D0}}=\qty{1}{mA}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[nigfete](M) at (0,0){};
+\coordinate (n) at (-1.4,0 |- M.G);
+\draw (M.D) -- (0,.9) coordinate(d) to[R,l=$R_3$,*-*] (0,2.7) coordinate(t) to[short,-o] (.9,2.7) node[right]{$+U_{\mathrm{t}}$};
+\draw (d) to[short,-o] (.9,.9) node[right]{$u_{\mathrm{ki}}$};
+\draw (M.G) -- (n) to[R,l=$R_1$,*-] (n |- t) -- (t);
+\draw (n) to[R,l_=$R_2$] (-1.4,-2.6) node[ground]{};
+\draw (n) to[C,l_=$C_1$,-o] (-3,0 |- n) -- (-3.6,0 |- n) coordinate(g) to[sV] (-3.6,-2.6) node[ground]{};
+\draw[nyil] (-4.25,-.9) -- (-4.25,-2) node[midway,left]{$u_{\mathrm{be}}$};
+\draw (M.S) -- (0,-.9) coordinate(s) to[R,l_=$R_4$,*-] (0,-2.6) node[ground]{};
+\draw (s) -- (1.2,-.9) to[C,l=$C_2$] (1.2,-2.6) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora az $R_2$ ellenállás értéke?
+\begin{tasks}(5)
+\task \qty{100}{\kilo\ohm}\task \qty{200}{\kilo\ohm}\task \qty{20}{\kilo\ohm}\task \qty{10}{\kilo\ohm}\task \qty{120}{\kilo\ohm}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_{\mathrm{GS0}}$ & gate--source feszültség a munkapontban & $[\unit{V}]$\\
+$U_{\mathrm{G0}},U_{\mathrm{S0}}$ & a gate és a source egyenszintje a földhöz képest & $[\unit{V}]$
+\end{jelolesek}
+Az áramból haladunk visszafelé: áram $\to U_{\mathrm{GS0}}\to$ a gate szintje $\to$ az osztó aránya.
+
+\lepes{1. Mekkora $U_{\mathrm{GS0}}$ kell \qty{1}{mA}-hez?}
+\[ \qty{1}{mA}=\qty{4}{mA}\left(\frac{U_{\mathrm{GS0}}-\qty{4}{V}}{\qty{4}{V}}\right)^2\;\Rightarrow\;\frac{U_{\mathrm{GS0}}-\qty{4}{V}}{\qty{4}{V}}=\frac12\;\Rightarrow\;U_{\mathrm{GS0}}=\qty{6}{V}. \]
+(A $-\tfrac12$ gyök \qty{2}{V}-ot adna, ez kisebb $U_{\mathrm{p}}$-nél, ott a tranzisztor zárva van.)
+
+\lepes{2. A source és a gate szintje.} A drain-áram $R_4$-en folyik át a föld felé, ez megemeli a source-ot:
+\[ U_{\mathrm{S0}}=I_{\mathrm{D0}}R_4=\qty{1}{mA}\cdot\qty{2}{\kilo\ohm}=\qty{2}{V},\qquad U_{\mathrm{G0}}=U_{\mathrm{S0}}+U_{\mathrm{GS0}}=\qty{2}{V}+\qty{6}{V}=\qty{8}{V}. \]
+\lepes{3. Az osztó.} A MOS tranzisztor gate-jén nem folyik egyenáram, és $C_1$ sem vezet egyenáramot, ezért $R_1$ és $R_2$ terheletlen osztó, az áramuk közös:
+\[ R_2=\frac{U_{\mathrm{G0}}}{(U_{\mathrm{t}}-U_{\mathrm{G0}})/R_1}=\frac{\qty{8}{V}}{\qty{8}{V}}\cdot\qty{200}{\kilo\ohm}=\qty{200}{\kilo\ohm}. \]
+Ellenőrzés: a drain $\qty{16}{V}-\qty{1}{mA}\cdot\qty{3}{\kilo\ohm}=\qty{13}{V}$-on van, így $U_{\mathrm{DS0}}=\qty{11}{V}$ nagyobb, mint $U_{\mathrm{GS0}}-U_{\mathrm{p}}=\qty{2}{V}$. A tranzisztor elzáródásos tartományban van, a képlet használható.
+
+\csapda{Ha a source \qty{2}{V}-os szintjét kihagyjuk, $U_{\mathrm{G0}}=\qty{6}{V}$-tal \qty{120}{\kilo\ohm} jön ki (e).}
+\end{megoldas}
+\end{feladat}

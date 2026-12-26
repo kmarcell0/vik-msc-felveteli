@@ -1,0 +1,37 @@
+% META {"id":"2016-jan-E4","section":"tranzisztor","answer":"a","key":"ok"}
+\begin{feladat}{2016-jan}{Elektronika 4.}{1}
+Adott az alábbi kapcsolás: $C_1=C_2=C_3=\infty$, $R_{\mathrm{B}}=\qty{200}{\kilo\ohm}$, $R_{\mathrm{C}}=R_{\mathrm{f}}=\qty{2,2}{\kilo\ohm}$, $R_{\mathrm{E1}}=\qty{700}{\ohm}$, $R_{\mathrm{E2}}=\qty{4}{\kilo\ohm}$, $U_{\mathrm{t}}=\qty{10}{V}$, $B=\beta=\infty$, $U_{\mathrm{BE0}}=\qty{0,6}{V}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn,rotate=90,yscale=-1](T) at (0,0){};
+\coordinate (h) at (0,0 |- T.E);
+\draw (T.E) to[R,l_=$R_{\mathrm{E1}}$] (-2.6,0 |- h) coordinate(e) to[C,l_=$C_1$,*-o] (-4.6,0 |- h) coordinate(a);
+\draw (e) to[R,l_=$R_{\mathrm{E2}}$,-o] ++(0,-2) node[below]{$-U_{\mathrm{t}}$};
+\draw[nyil] ($(a)+(0,-.2)$) -- ++(0,-1) node[midway,left]{$u_{\mathrm{be}}$};
+\draw ($(a)+(0,-1.4)$) to[short,o-] ++(0,-.3) node[ground]{};
+\coordinate (b) at (T.B);\pont{b}
+\draw (b) -- (-.45,0 |- b) to[R,l_=$R_{\mathrm{B}}$] (-.45,-2) node[ground]{};
+\draw (b) -- (.45,0 |- b) to[C,l=$C_3$] (.45,-2) node[ground]{};
+\draw (T.C) -- (1.9,0 |- h) coordinate(c) to[R,l=$R_{\mathrm{C}}$,*-o] ++(0,-2) node[below]{$+U_{\mathrm{t}}$};
+\draw (c) to[C,l=$C_2$] (3.8,0 |- h) coordinate(f) to[R,l=$R_{\mathrm{f}}$,*-] ++(0,-1.8) node[ground]{};
+\draw (f) to[short,-o] (5.4,0 |- h) coordinate(k);
+\draw[nyil] ($(k)+(0,-.2)$) -- ++(0,-1) node[midway,right]{$u_{\mathrm{ki}}$};
+\draw ($(k)+(0,-1.4)$) to[short,o-] ++(0,-.3) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mennyi a tranzisztor munkaponti emitterárama?
+\begin{tasks}(5)
+\task \qty{2}{mA}\task \qty{1}{mA}\task \qty{0,1}{mA}\task \qty{1,73}{mA}\task \qty{3}{mA}
+\end{tasks}
+\begin{megoldas}{a)}
+A munkapont egyenáramú kérdés, ezért minden kondenzátort szakadásnak veszünk. Ami marad: a földelt $R_{\mathrm{B}}$ a bázison, $R_{\mathrm{E1}}$ és $R_{\mathrm{E2}}$ sorosan az emitter és $-U_{\mathrm{t}}$ között, valamint $R_{\mathrm{C}}$ a kollektor és $+U_{\mathrm{t}}$ között.
+
+\lepes{1. A bázis és az emitter szintje.} $B=\infty$ miatt nincs bázisáram, így $R_{\mathrm{B}}$-n nem esik feszültség, a bázis \qty{0}{V}-on van. A nyitott tranzisztor emittere $U_{\mathrm{BE0}}$-val lejjebb, $\qty{-0,6}{V}$-on van.
+
+\lepes{2. Az emitteráram.} Az emitter és a $\qty{-10}{V}$-os táp között a két ellenálláson összesen $\qty{10}{V}-\qty{0,6}{V}$ esik:
+\[ I_{\mathrm{E0}}=\frac{U_{\mathrm{t}}-U_{\mathrm{BE0}}}{R_{\mathrm{E1}}+R_{\mathrm{E2}}}=\frac{\qty{10}{V}-\qty{0,6}{V}}{\qty{0,7}{\kilo\ohm}+\qty{4}{\kilo\ohm}}=\frac{\qty{9,4}{V}}{\qty{4,7}{\kilo\ohm}}=\qty{2}{mA}. \]
+Ellenőrzés: a kollektor $\qty{10}{V}-\qty{2}{mA}\cdot\qty{2,2}{\kilo\ohm}=\qty{5,6}{V}$-on van, magasabban a bázisnál, tehát a tranzisztor normál aktív tartományban működik.
+
+A nagy, \qty{200}{\kilo\ohm}-os $R_{\mathrm{B}}$ megtévesztő: véges $B$ esetén számítana, itt azonban nem folyik rajta áram.
+\end{megoldas}
+\end{feladat}

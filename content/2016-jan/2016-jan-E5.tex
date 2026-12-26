@@ -1,0 +1,45 @@
+% META {"id":"2016-jan-E5","section":"tranzisztor","answer":"d","key":"ok"}
+\begin{feladat}{2016-jan}{Elektronika 5.}{1}
+Adott az alábbi kapcsolás: $C_1=C_2=C_3=\infty$, $R_{\mathrm{B}}=\qty{200}{\kilo\ohm}$, $R_{\mathrm{C}}=R_{\mathrm{f}}=\qty{2,2}{\kilo\ohm}$, $R_{\mathrm{E1}}=\qty{700}{\ohm}$, $R_{\mathrm{E2}}=\qty{4}{\kilo\ohm}$, $U_{\mathrm{t}}=\qty{10}{V}$, $B=\beta=\infty$, $U_{\mathrm{BE0}}=\qty{0,6}{V}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn,rotate=90,yscale=-1](T) at (0,0){};
+\coordinate (h) at (0,0 |- T.E);
+\draw (T.E) to[R,l_=$R_{\mathrm{E1}}$] (-2.6,0 |- h) coordinate(e) to[C,l_=$C_1$,*-o] (-4.6,0 |- h) coordinate(a);
+\draw (e) to[R,l_=$R_{\mathrm{E2}}$,-o] ++(0,-2) node[below]{$-U_{\mathrm{t}}$};
+\draw[nyil] ($(a)+(0,-.2)$) -- ++(0,-1) node[midway,left]{$u_{\mathrm{be}}$};
+\draw ($(a)+(0,-1.4)$) to[short,o-] ++(0,-.3) node[ground]{};
+\coordinate (b) at (T.B);\pont{b}
+\draw (b) -- (-.45,0 |- b) to[R,l_=$R_{\mathrm{B}}$] (-.45,-2) node[ground]{};
+\draw (b) -- (.45,0 |- b) to[C,l=$C_3$] (.45,-2) node[ground]{};
+\draw (T.C) -- (1.9,0 |- h) coordinate(c) to[R,l=$R_{\mathrm{C}}$,*-o] ++(0,-2) node[below]{$+U_{\mathrm{t}}$};
+\draw (c) to[C,l=$C_2$] (3.8,0 |- h) coordinate(f) to[R,l=$R_{\mathrm{f}}$,*-] ++(0,-1.8) node[ground]{};
+\draw (f) to[short,-o] (5.4,0 |- h) coordinate(k);
+\draw[nyil] ($(k)+(0,-.2)$) -- ++(0,-1) node[midway,right]{$u_{\mathrm{ki}}$};
+\draw ($(k)+(0,-1.4)$) to[short,o-] ++(0,-.3) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora a tranzisztor munkaponti ($u_{\mathrm{be}}=0$) disszipációs teljesítménye?
+\begin{tasks}(5)
+\task \qty{11,2}{mW}\task \qty{11,2}{W}\task \qty{12,4}{W}\task \qty{12,4}{mW}\task \qty{40}{mW}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$I_{\mathrm{E0}}$ & munkaponti emitteráram & $[\unit{A}]$\\
+$U_{\mathrm{C0}},U_{\mathrm{E0}}$ & a kollektor és az emitter egyenszintje a földhöz képest & $[\unit{V}]$\\
+$P_{\mathrm{D}}$ & a tranzisztoron hővé alakuló teljesítmény & $[\unit{W}]$
+\end{jelolesek}
+A disszipáció a kollektor--emitter feszültség és az áram szorzata. Mindkettő egyenáramú mennyiség, ezért a kondenzátorok szakadások, és $R_{\mathrm{f}}$ nem játszik szerepet.
+
+\lepes{1. Emitteráram.} $B=\infty$ miatt $R_{\mathrm{B}}$-n nem folyik áram, a bázis \qty{0}{V}-on, az emitter $U_{\mathrm{E0}}=\qty{-0,6}{V}$-on van:
+\[ I_{\mathrm{E0}}=\frac{U_{\mathrm{E0}}-(-U_{\mathrm{t}})}{R_{\mathrm{E1}}+R_{\mathrm{E2}}}=\frac{\qty{-0,6}{V}+\qty{10}{V}}{\qty{0,7}{\kilo\ohm}+\qty{4}{\kilo\ohm}}=\qty{2}{mA}. \]
+\lepes{2. A tranzisztor feszültsége.} Ugyanez az áram folyik $R_{\mathrm{C}}$-n is:
+\begin{align*}
+U_{\mathrm{C0}}&=U_{\mathrm{t}}-I_{\mathrm{E0}}R_{\mathrm{C}}=\qty{10}{V}-\qty{2}{mA}\cdot\qty{2,2}{\kilo\ohm}=\qty{5,6}{V},\\
+U_{\mathrm{C0}}-U_{\mathrm{E0}}&=\qty{5,6}{V}-(\qty{-0,6}{V})=\qty{6,2}{V}.
+\end{align*}
+\lepes{3. Teljesítmény.}
+\[ P_{\mathrm{D}}=(U_{\mathrm{C0}}-U_{\mathrm{E0}})\,I_{\mathrm{E0}}=\qty{6,2}{V}\cdot\qty{2}{mA}=\qty{12,4}{mW}. \]
+\csapda{A \qty{11,2}{mW} (a) a kollektor földhöz mért \qty{5,6}{V}-jával számol. Az emitter nem a földön, hanem $\qty{-0,6}{V}$-on van. A \qty{40}{mW} (e) a teljes \qty{20}{V} táppal számol, az ellenállásokon eső feszültség nélkül.}
+\end{megoldas}
+\end{feladat}

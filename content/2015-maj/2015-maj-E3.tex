@@ -1,0 +1,51 @@
+% META {"id":"2015-maj-E3","section":"tranzisztor","answer":"c","key":"ok"}
+\begin{feladat}{2015-maj}{Elektronika 3.}{1}
+Adott az alábbi kapcsolás: $R_1=R_2=\qty{10}{\kilo\ohm}$, $R_{\mathrm{g}}=\qty{5}{\kilo\ohm}$, $R_{\mathrm{C}}=\qty{7,5}{\kilo\ohm}$, $U_{\mathrm{t}}=\qty{10}{V}$, $C_{\mathrm{E}}\to\infty$. A műveleti erősítő ideális. A tápfeszültségek a műveleti erősítőt is ellátják.
+
+A tranzisztor figyelembe veendő adatai: bázis--emitter nyitófeszültség $U_{\mathrm{BE0}}=\qty{0,6}{V}$, kollektor--emitter maradékfeszültség $U_{\mathrm{m}}=\qty{1}{V}$, földelt emitteres áramerősítés $\beta=B=\infty$, munkaponti emitteráram $I_{\mathrm{E0}}=\qty{1}{mA}$. Üzemi hőmérsékleten a termikus feszültség $U_{\mathrm{T}}=\qty{26}{mV}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\node[op amp,noinv input up,anchor=+](O) at (1.5,.95){$\infty$};
+\draw (T.C) -- (0,.95) coordinate(c) -- (O.+);
+\draw (c) to[R,l=$R_{\mathrm{C}}$,*-o] (0,2.7) node[right=2pt]{$+U_{\mathrm{t}}$};
+\coordinate (o) at ($(O.out)+(.5,0)$);
+\draw (T.B) to[R,l_=$R_{\mathrm{g}}$] (-2.6,0) to[sV] (-2.6,-1.9) node[ground]{};
+\draw[nyil] (-3.25,-.4) -- (-3.25,-1.5) node[midway,left]{$u_{\mathrm{be}}$};
+\draw (O.out) to[short,-*] (o) to[short,-o] ++(.7,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (O.-) -- (1.5,-.9) coordinate(m) to[R,l=$R_2$,*-] (o |- m) -- (o);
+\draw (m) to[R,l=$R_1$] ++(0,-1.7) node[ground]{};
+\draw (T.E) -- (0,-.9) coordinate(e) to[R,l=$R_{\mathrm{E}}$,*-o] (0,-2.7) node[right=2pt]{$-U_{\mathrm{t}}$};
+\draw (e) to[C,l=$C_{\mathrm{E}}$] (-1.6,-.9) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora a maximális amplitúdója a munkapontra szuperponálódó kimeneti szinuszos jelnek?
+\begin{tasks}(5)
+\task \qty{3,5}{V}\task \qty{2,1}{V}\task \qty{4,2}{V}\task \qty{7,5}{V}\task \qty{5}{V}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{C0}},U_{\mathrm{E0}}$ & a kollektor és az emitter egyenszintje a földhöz képest & $[\unit{V}]$\\
+$U_{\mathrm{ki0}}$ & a kimenet egyenszintje & $[\unit{V}]$\\
+$\hat U_{\mathrm{C}},\hat U_{\mathrm{ki}}$ & a kollektor és a kimenet szinuszos jelének amplitúdója & $[\unit{V}]$
+\end{jelolesek}
+Meg kell keresni minden korlátot, amelybe a jel beleütközhet, és a legszigorúbb dönt.
+
+\lepes{1. Munkapont.} A bázis egyenszintje \qty{0}{V} (nincs bázisáram), ezért $U_{\mathrm{E0}}=\qty{-0,6}{V}$, és ezt $C_{\mathrm{E}}$ jel közben is állandóan tartja. A műveleti erősítő bemenete nem terheli a kollektort:
+\[ U_{\mathrm{C0}}=U_{\mathrm{t}}-I_{\mathrm{E0}}R_{\mathrm{C}}=\qty{10}{V}-\qty{1}{mA}\cdot\qty{7,5}{\kilo\ohm}=\qty{2,5}{V}. \]
+A nem invertáló fokozat erősítése $1+R_2/R_1=2$, tehát $U_{\mathrm{ki0}}=2\cdot\qty{2,5}{V}=\qty{5}{V}$, és a kollektor jele a kimeneten is kétszeres.
+
+\lepes{2. A tranzisztor korlátai a kollektoron.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Lefelé (telítés): a tranzisztoron legalább $U_{\mathrm{m}}=\qty{1}{V}$ marad, a kollektor tehát legfeljebb $\qty{-0,6}{V}+\qty{1}{V}=\qty{0,4}{V}$-ig mehet le. A mozgástér $\qty{2,5}{V}-\qty{0,4}{V}=\qty{2,1}{V}$.
+\item Felfelé (lezárás): a kollektoráram nullára csökken, a mozgástér $I_{\mathrm{E0}}R_{\mathrm{C}}=\qty{7,5}{V}$.
+\end{itemize}
+A kisebb érték számít: $\hat U_{\mathrm{C}}\le\qty{2,1}{V}$, ez a kimeneten $\hat U_{\mathrm{ki}}\le 2\cdot\qty{2,1}{V}=\qty{4,2}{V}$.
+
+\lepes{3. A műveleti erősítő korlátja.} Az ideális műveleti erősítő kimenete a tápfeszültségekig ($\pm\qty{10}{V}$) vezérelhető ki. A munkaponti \qty{5}{V}-tól felfelé $\qty{10}{V}-\qty{5}{V}=\qty{5}{V}$, lefelé \qty{15}{V} a mozgástér.
+
+A három korlát közül a legkisebb a tranzisztor telítése, tehát $\hat U_{\mathrm{ki}}=\qty{4,2}{V}$.
+
+\csapda{A \qty{2,1}{V} (b) a kollektoron mérhető amplitúdó, a kétszeres erősítés nélkül. Az \qty{5}{V} (e) csak a műveleti erősítő tápkorlátja.}
+\end{megoldas}
+\end{feladat}

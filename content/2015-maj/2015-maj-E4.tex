@@ -1,0 +1,43 @@
+% META {"id":"2015-maj-E4","section":"tranzisztor","answer":"b","key":"ok"}
+\begin{feladat}{2015-maj}{Elektronika 4.}{1}
+Adott az alábbi kapcsolás: $R_1=R_2=\qty{10}{\kilo\ohm}$, $R_{\mathrm{g}}=\qty{5}{\kilo\ohm}$, $R_{\mathrm{C}}=\qty{7,5}{\kilo\ohm}$, $U_{\mathrm{t}}=\qty{10}{V}$, $C_{\mathrm{E}}\to\infty$. A műveleti erősítő ideális. A tápfeszültségek a műveleti erősítőt is ellátják.
+
+A tranzisztor figyelembe veendő adatai: bázis--emitter nyitófeszültség $U_{\mathrm{BE0}}=\qty{0,6}{V}$, kollektor--emitter maradékfeszültség $U_{\mathrm{m}}=\qty{1}{V}$, földelt emitteres áramerősítés $\beta=B=\infty$, munkaponti emitteráram $I_{\mathrm{E0}}=\qty{1}{mA}$. Üzemi hőmérsékleten a termikus feszültség $U_{\mathrm{T}}=\qty{26}{mV}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\node[op amp,noinv input up,anchor=+](O) at (1.5,.95){$\infty$};
+\draw (T.C) -- (0,.95) coordinate(c) -- (O.+);
+\draw (c) to[R,l=$R_{\mathrm{C}}$,*-o] (0,2.7) node[right=2pt]{$+U_{\mathrm{t}}$};
+\coordinate (o) at ($(O.out)+(.5,0)$);
+\draw (T.B) to[R,l_=$R_{\mathrm{g}}$] (-2.6,0) to[sV] (-2.6,-1.9) node[ground]{};
+\draw[nyil] (-3.25,-.4) -- (-3.25,-1.5) node[midway,left]{$u_{\mathrm{be}}$};
+\draw (O.out) to[short,-*] (o) to[short,-o] ++(.7,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (O.-) -- (1.5,-.9) coordinate(m) to[R,l=$R_2$,*-] (o |- m) -- (o);
+\draw (m) to[R,l=$R_1$] ++(0,-1.7) node[ground]{};
+\draw (T.E) -- (0,-.9) coordinate(e) to[R,l=$R_{\mathrm{E}}$,*-o] (0,-2.7) node[right=2pt]{$-U_{\mathrm{t}}$};
+\draw (e) to[C,l=$C_{\mathrm{E}}$] (-1.6,-.9) node[ground]{};
+\end{circuitikz}
+\end{abra}
+$u_{\mathrm{be}}=0$ esetében mekkora a tranzisztor disszipációs teljesítménye?
+\begin{tasks}(5)
+\task \qty{10}{W}\task \qty{3,1}{mW}\task \qty{10}{mW}\task \qty{3,1}{W}\task \qty{5,2}{mW}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$P_{\mathrm{D}}$ & a tranzisztoron hővé alakuló teljesítmény & $[\unit{W}]$\\
+$U_{\mathrm{C0}},U_{\mathrm{E0}}$ & a kollektor és az emitter egyenszintje a földhöz képest & $[\unit{V}]$\\
+$U_{\mathrm{CE0}}$ & kollektor--emitter feszültség a munkapontban & $[\unit{V}]$
+\end{jelolesek}
+A disszipáció a tranzisztoron eső feszültség és a rajta folyó áram szorzata. A bázisáram nulla ($B=\infty$), ezért csak a kollektorkörrel kell számolni: $P_{\mathrm{D}}=U_{\mathrm{CE0}}I_{\mathrm{E0}}$. Az áram adott, a feszültséget kell meghatározni.
+
+\lepes{1. A tranzisztor feszültsége.} A bázis \qty{0}{V}-on van, mert $R_{\mathrm{g}}$-n nem folyik áram, így az emitter $U_{\mathrm{E0}}=\qty{-0,6}{V}$. A kollektor szintje a pozitív tápnál $R_{\mathrm{C}}$ feszültségével kisebb:
+\begin{align*}
+U_{\mathrm{C0}}&=U_{\mathrm{t}}-I_{\mathrm{E0}}R_{\mathrm{C}}=\qty{10}{V}-\qty{1}{mA}\cdot\qty{7,5}{\kilo\ohm}=\qty{2,5}{V},\\
+U_{\mathrm{CE0}}&=U_{\mathrm{C0}}-U_{\mathrm{E0}}=\qty{2,5}{V}-(\qty{-0,6}{V})=\qty{3,1}{V}.
+\end{align*}
+\lepes{2. Teljesítmény.}
+\[ P_{\mathrm{D}}=U_{\mathrm{CE0}}I_{\mathrm{E0}}=\qty{3,1}{V}\cdot\qty{1}{mA}=\qty{3,1}{mW}. \]
+\csapda{Volt szorozva milliamperrel milliwatt, nem watt (d). A \qty{10}{mW} (c) a teljes $U_{\mathrm{t}}$ tápfeszültséggel számol, pedig annak nagy része $R_{\mathrm{C}}$-n esik.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,41 @@
+% META {"id":"2016-maj-E5","section":"tranzisztor","answer":"b","key":"ok"}
+\begin{feladat}{2016-maj}{Elektronika 5.}{1}
+Adott az alábbi kapcsolás: $U_{\mathrm{t}}=\qty{16}{V}$, $R_1=\qty{200}{\kilo\ohm}$, $R_3=\qty{3}{\kilo\ohm}$, $R_4=\qty{2}{\kilo\ohm}$, $C_1\to\infty$, $C_2\to\infty$. A növekményes MOS tranzisztor adatai: $U_{\mathrm{p}}=\qty{4}{V}$, $I_{\mathrm{D00}}=\qty{4}{mA}$, transzfer karakterisztikája
+\[ I_{\mathrm{D}}=I_{\mathrm{D00}}\left(\frac{U_{\mathrm{GS}}-U_{\mathrm{p}}}{U_{\mathrm{p}}}\right)^{2},\qquad U_{\mathrm{GS}}\ge U_{\mathrm{p}}, \]
+a munkaponti áram: $I_{\mathrm{D0}}=\qty{1}{mA}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[nigfete](M) at (0,0){};
+\coordinate (n) at (-1.4,0 |- M.G);
+\draw (M.D) -- (0,.9) coordinate(d) to[R,l=$R_3$,*-*] (0,2.7) coordinate(t) to[short,-o] (.9,2.7) node[right]{$+U_{\mathrm{t}}$};
+\draw (d) to[short,-o] (.9,.9) node[right]{$u_{\mathrm{ki}}$};
+\draw (M.G) -- (n) to[R,l=$R_1$,*-] (n |- t) -- (t);
+\draw (n) to[R,l_=$R_2$] (-1.4,-2.6) node[ground]{};
+\draw (n) to[C,l_=$C_1$,-o] (-3,0 |- n) -- (-3.6,0 |- n) coordinate(g) to[sV] (-3.6,-2.6) node[ground]{};
+\draw[nyil] (-4.25,-.9) -- (-4.25,-2) node[midway,left]{$u_{\mathrm{be}}$};
+\draw (M.S) -- (0,-.9) coordinate(s) to[R,l_=$R_4$,*-] (0,-2.6) node[ground]{};
+\draw (s) -- (1.2,-.9) to[C,l=$C_2$] (1.2,-2.6) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségerősítés középfrekvenciás értéke?
+\begin{tasks}(5)
+\task $3000$\task $-3$\task $-1{,}5$\task $-300$\task $3$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_{\mathrm{GS0}}$ & gate--source feszültség a munkapontban & $[\unit{V}]$\\
+$g_{\mathrm{m}}$ & meredekség: a drain-áram változása egységnyi $U_{\mathrm{GS}}$ változásra & $[\unit{S}=\unit{A/V}]$
+\end{jelolesek}
+\lepes{1. A váltakozó áramú kép.} Középfrekvencián $C_1$ és $C_2$ rövidzár, a tápfeszültség pedig a földnek számít. $C_2$ a source-ot a földre köti, $C_1$ a teljes $u_{\mathrm{be}}$ jelet a gate-re viszi, vagyis $u_{\mathrm{gs}}=u_{\mathrm{be}}$. A $g_{\mathrm{m}}u_{\mathrm{be}}$ jeláram $R_3$-on alakul feszültséggé. Már csak a meredekség hiányzik.
+
+\lepes{2. A munkapont.} A karakterisztikából \qty{1}{mA}-nél
+\[ \frac{U_{\mathrm{GS0}}-U_{\mathrm{p}}}{U_{\mathrm{p}}}=\sqrt{\frac{I_{\mathrm{D0}}}{I_{\mathrm{D00}}}}=\sqrt{\frac{\qty{1}{mA}}{\qty{4}{mA}}}=\frac12\qquad(U_{\mathrm{GS0}}=\qty{6}{V}). \]
+\lepes{3. A meredekség.} A karakterisztika deriváltja a munkapontban:
+\[ g_{\mathrm{m}}=\frac{\mathrm{d}I_{\mathrm{D}}}{\mathrm{d}U_{\mathrm{GS}}}=\frac{2I_{\mathrm{D00}}}{U_{\mathrm{p}}}\cdot\frac{U_{\mathrm{GS0}}-U_{\mathrm{p}}}{U_{\mathrm{p}}}=\frac{2\cdot\qty{4}{mA}}{\qty{4}{V}}\cdot\frac12=\qty{1}{mS}. \]
+\lepes{4. Az erősítés.}
+\[ \frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}=-g_{\mathrm{m}}R_3=-\qty{1}{mS}\cdot\qty{3}{\kilo\ohm}=-3. \]
+Az előjel negatív, mert nagyobb gate-feszültségnél nagyobb áram folyik, $R_3$-on több feszültség esik, és a drain szintje csökken.
+
+\csapda{A $-1{,}5$ (c) akkor jön ki, ha a négyzet deriválásakor kimarad a 2-es szorzó, a $3$ (e) pedig akkor, ha az előjel.}
+\end{megoldas}
+\end{feladat}

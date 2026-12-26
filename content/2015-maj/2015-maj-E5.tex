@@ -1,0 +1,43 @@
+% META {"id":"2015-maj-E5","section":"tranzisztor","answer":"a","key":"ok"}
+\begin{feladat}{2015-maj}{Elektronika 5.}{1}
+Adott az alábbi kapcsolás: $R_1=R_2=\qty{10}{\kilo\ohm}$, $R_{\mathrm{g}}=\qty{5}{\kilo\ohm}$, $R_{\mathrm{C}}=\qty{7,5}{\kilo\ohm}$, $U_{\mathrm{t}}=\qty{10}{V}$, $C_{\mathrm{E}}\to\infty$. A műveleti erősítő ideális. A tápfeszültségek a műveleti erősítőt is ellátják.
+
+A tranzisztor figyelembe veendő adatai: bázis--emitter nyitófeszültség $U_{\mathrm{BE0}}=\qty{0,6}{V}$, kollektor--emitter maradékfeszültség $U_{\mathrm{m}}=\qty{1}{V}$, földelt emitteres áramerősítés $\beta=B=\infty$, munkaponti emitteráram $I_{\mathrm{E0}}=\qty{1}{mA}$. Üzemi hőmérsékleten a termikus feszültség $U_{\mathrm{T}}=\qty{26}{mV}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\node[op amp,noinv input up,anchor=+](O) at (1.5,.95){$\infty$};
+\draw (T.C) -- (0,.95) coordinate(c) -- (O.+);
+\draw (c) to[R,l=$R_{\mathrm{C}}$,*-o] (0,2.7) node[right=2pt]{$+U_{\mathrm{t}}$};
+\coordinate (o) at ($(O.out)+(.5,0)$);
+\draw (T.B) to[R,l_=$R_{\mathrm{g}}$] (-2.6,0) to[sV] (-2.6,-1.9) node[ground]{};
+\draw[nyil] (-3.25,-.4) -- (-3.25,-1.5) node[midway,left]{$u_{\mathrm{be}}$};
+\draw (O.out) to[short,-*] (o) to[short,-o] ++(.7,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (O.-) -- (1.5,-.9) coordinate(m) to[R,l=$R_2$,*-] (o |- m) -- (o);
+\draw (m) to[R,l=$R_1$] ++(0,-1.7) node[ground]{};
+\draw (T.E) -- (0,-.9) coordinate(e) to[R,l=$R_{\mathrm{E}}$,*-o] (0,-2.7) node[right=2pt]{$-U_{\mathrm{t}}$};
+\draw (e) to[C,l=$C_{\mathrm{E}}$] (-1.6,-.9) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ váltakozó áramú feszültségerősítés?
+\begin{tasks}(6)
+\task $-577$\task $577$\task $288$\task $-288$\task $2$\task $-2$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$u_{\mathrm{c}}$ & jelfeszültség a tranzisztor kollektorán & $[\unit{V}]$\\
+$g_{\mathrm{m}}=I_{\mathrm{E0}}/U_{\mathrm{T}}$ & meredekség: a kollektoráram változása egységnyi bázis--emitter feszültségváltozásra & $[\unit{S}]$
+\end{jelolesek}
+Két fokozat van egymás után, az erősítéseik összeszorzódnak.
+
+\lepes{1. A tranzisztoros fokozat.} $\beta=\infty$ miatt a bázisban jeláram sem folyik, ezért $R_{\mathrm{g}}$-n nem vész el jel. $C_{\mathrm{E}}$ rövidzár, az emitter váltakozó áramon a földön van, tehát a teljes $u_{\mathrm{be}}$ a bázis és az emitter közé jut. A $g_{\mathrm{m}}u_{\mathrm{be}}$ jeláram $R_{\mathrm{C}}$-n folyik (a műveleti erősítő bemenete nem terhel):
+\[ g_{\mathrm{m}}=\frac{\qty{1}{mA}}{\qty{26}{mV}}\approx\qty{38,5}{mS},\qquad \frac{u_{\mathrm{c}}}{u_{\mathrm{be}}}=-g_{\mathrm{m}}R_{\mathrm{C}}=-\frac{\qty{1}{mA}}{\qty{26}{mV}}\cdot\qty{7,5}{\kilo\ohm}\approx-288{,}5. \]
+Az előjel negatív: nagyobb bemenőjel $\to$ nagyobb áram $\to$ nagyobb esés $R_{\mathrm{C}}$-n $\to$ alacsonyabb kollektorszint.
+
+\lepes{2. A műveleti erősítős fokozat.} A kollektor jele a $+$ bemenetre jut, ez nem invertáló erősítő:
+\[ \frac{u_{\mathrm{ki}}}{u_{\mathrm{c}}}=1+\frac{R_2}{R_1}=1+\frac{\qty{10}{\kilo\ohm}}{\qty{10}{\kilo\ohm}}=2. \]
+\lepes{3. Összesen.}
+\[ \frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}=-288{,}5\cdot 2\approx-577. \]
+\csapda{A $-288$ (d) csak a tranzisztoros fokozat. Az $577$ (b) előjele hibás: a két fokozat közül pontosan egy, a tranzisztoros fordít fázist.}
+\end{megoldas}
+\end{feladat}

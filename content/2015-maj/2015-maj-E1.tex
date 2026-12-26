@@ -1,0 +1,35 @@
+% META {"id":"2015-maj-E1","section":"tranzisztor","answer":"e","key":"ok"}
+\begin{feladat}{2015-maj}{Elektronika 1.}{1}
+Adott az alábbi kapcsolás: $R_1=R_2=\qty{10}{\kilo\ohm}$, $R_{\mathrm{g}}=\qty{5}{\kilo\ohm}$, $R_{\mathrm{C}}=\qty{7,5}{\kilo\ohm}$, $U_{\mathrm{t}}=\qty{10}{V}$, $C_{\mathrm{E}}\to\infty$. A műveleti erősítő ideális. A tápfeszültségek a műveleti erősítőt is ellátják.
+
+A tranzisztor figyelembe veendő adatai: bázis--emitter nyitófeszültség $U_{\mathrm{BE0}}=\qty{0,6}{V}$, kollektor--emitter maradékfeszültség $U_{\mathrm{m}}=\qty{1}{V}$, földelt emitteres áramerősítés $\beta=B=\infty$, munkaponti emitteráram $I_{\mathrm{E0}}=\qty{1}{mA}$. Üzemi hőmérsékleten a termikus feszültség $U_{\mathrm{T}}=\qty{26}{mV}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\node[op amp,noinv input up,anchor=+](O) at (1.5,.95){$\infty$};
+\draw (T.C) -- (0,.95) coordinate(c) -- (O.+);
+\draw (c) to[R,l=$R_{\mathrm{C}}$,*-o] (0,2.7) node[right=2pt]{$+U_{\mathrm{t}}$};
+\coordinate (o) at ($(O.out)+(.5,0)$);
+\draw (T.B) to[R,l_=$R_{\mathrm{g}}$] (-2.6,0) to[sV] (-2.6,-1.9) node[ground]{};
+\draw[nyil] (-3.25,-.4) -- (-3.25,-1.5) node[midway,left]{$u_{\mathrm{be}}$};
+\draw (O.out) to[short,-*] (o) to[short,-o] ++(.7,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (O.-) -- (1.5,-.9) coordinate(m) to[R,l=$R_2$,*-] (o |- m) -- (o);
+\draw (m) to[R,l=$R_1$] ++(0,-1.7) node[ground]{};
+\draw (T.E) -- (0,-.9) coordinate(e) to[R,l=$R_{\mathrm{E}}$,*-o] (0,-2.7) node[right=2pt]{$-U_{\mathrm{t}}$};
+\draw (e) to[C,l=$C_{\mathrm{E}}$] (-1.6,-.9) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora legyen az $R_{\mathrm{E}}$ ellenállás ahhoz, hogy a tranzisztor munkaponti árama $I_{\mathrm{E0}}=\qty{1}{mA}$ legyen?
+\begin{tasks}(5)
+\task \qty{9}{\kilo\ohm}\task \qty{4,8}{\kilo\ohm}\task \qty{5}{\kilo\ohm}\task \qty{10}{\kilo\ohm}\task \qty{9,4}{\kilo\ohm}
+\end{tasks}
+\begin{megoldas}{e)}
+Csak az emitterkörrel kell foglalkozni, a műveleti erősítő az emitteráramot nem befolyásolja. Jelöljük $U_{\mathrm{B0}}$-lal és $U_{\mathrm{E0}}$-lal a bázis és az emitter földhöz mért egyenfeszültségét $[\unit{V}]$.
+
+\lepes{1. A bázis és az emitter szintje.} Munkapontban $u_{\mathrm{be}}=0$. $B=\infty$ miatt a bázisban nem folyik áram, ezért $R_{\mathrm{g}}$-n nem esik feszültség, és $U_{\mathrm{B0}}=\qty{0}{V}$. A nyitott tranzisztor emittere ennél $U_{\mathrm{BE0}}$-val van lejjebb: $U_{\mathrm{E0}}=\qty{-0,6}{V}$.
+
+\lepes{2. Ohm-törvény $R_{\mathrm{E}}$-re.} $R_{\mathrm{E}}$ az emitter és a $\qty{-10}{V}$-os táp között van. $C_{\mathrm{E}}$ egyenáramon szakadás, tehát az egész emitteráram $R_{\mathrm{E}}$-n folyik:
+\[ R_{\mathrm{E}}=\frac{U_{\mathrm{E0}}-(-U_{\mathrm{t}})}{I_{\mathrm{E0}}}=\frac{\qty{-0,6}{V}+\qty{10}{V}}{\qty{1}{mA}}=\qty{9,4}{\kilo\ohm}. \]
+\csapda{A \qty{10}{\kilo\ohm} (d) akkor jön ki, ha elfelejtjük levonni a \qty{0,6}{V} nyitófeszültséget.}
+\end{megoldas}
+\end{feladat}

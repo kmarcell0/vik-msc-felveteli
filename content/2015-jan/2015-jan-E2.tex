@@ -1,0 +1,48 @@
+% META {"id":"2015-jan-E2","section":"tranzisztor","answer":"(i) a, (ii) f","key":"ok"}
+\begin{feladat}{2015-jan}{Elektronika 2. (i)--(ii)}{2}
+Adott az alábbi kapcsolás: $C_1=C_2=C_3=\infty$, $R_{\mathrm{B}}=\qty{200}{\kilo\ohm}$, $R_{\mathrm{C}}=R_{\mathrm{f}}=\qty{2,2}{\kilo\ohm}$, $R_{\mathrm{E1}}=\qty{200}{\ohm}$, $U_{\mathrm{t}}=\qty{15}{V}$, $B=\beta=\infty$, $U_{\mathrm{BE0}}=\qty{0,6}{V}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn,rotate=90,yscale=-1](T) at (0,0){};
+\coordinate (h) at (0,0 |- T.E);
+\draw (T.E) to[R,l_=$R_{\mathrm{E1}}$] (-2.6,0 |- h) coordinate(e) to[C,l_=$C_1$,*-o] (-4.6,0 |- h) coordinate(a);
+\draw (e) to[R,l_=$R_{\mathrm{E2}}$,-o] ++(0,-2) node[below]{$-U_{\mathrm{t}}$};
+\draw[nyil] ($(a)+(0,-.2)$) -- ++(0,-1) node[midway,left]{$U_{\mathrm{be}}$};
+\draw ($(a)+(0,-1.4)$) to[short,o-] ++(0,-.3) node[ground]{};
+\coordinate (b) at (T.B);\pont{b}
+\draw (b) -- (-.45,0 |- b) to[R,l_=$R_{\mathrm{B}}$] (-.45,-2) node[ground]{};
+\draw (b) -- (.45,0 |- b) to[C,l=$C_3$] (.45,-2) node[ground]{};
+\draw (T.C) -- (1.9,0 |- h) coordinate(c) to[R,l=$R_{\mathrm{C}}$,*-o] ++(0,-2) node[below]{$+U_{\mathrm{t}}$};
+\draw (c) to[C,l=$C_2$] (3.8,0 |- h) coordinate(f) to[R,l=$R_{\mathrm{f}}$,*-] ++(0,-1.8) node[ground]{};
+\draw (f) to[short,-o] (5.4,0 |- h) coordinate(k);
+\draw[nyil] ($(k)+(0,-.2)$) -- ++(0,-1) node[midway,right]{$U_{\mathrm{ki}}$};
+\draw ($(k)+(0,-1.4)$) to[short,o-] ++(0,-.3) node[ground]{};
+\end{circuitikz}
+\end{abra}
+\resz{i} Mennyi a tranzisztor munkaponti emitterárama, ha $R_{\mathrm{E2}}=\qty{7}{\kilo\ohm}$?
+\begin{tasks}(5)
+\task \qty{2}{mA}\task \qty{1}{mA}\task \qty{0,1}{mA}\task \qty{1,73}{mA}\task \qty{3}{mA}
+\end{tasks}
+\resz{ii} Mekkora a középfrekvenciás feszültségerősítés értéke, ha a munkaponti emitteráram \qty{1}{mA}, a termikus feszültség \qty{26}{mV} és $R_{\mathrm{E2}}=\qty{14,2}{\kilo\ohm}$?
+\begin{tasks}(7)
+\task $0{,}076$\task $-0{,}076$\task $-9{,}73$\task $9{,}73$\task $-10$\task $4{,}87$\task $-4{,}87$
+\end{tasks}
+\begin{megoldas}{(i) a), (ii) f)}
+\begin{jelolesek}
+$I_{\mathrm{E0}}$ & munkaponti emitteráram & $[\unit{A}]$\\
+$U_{\mathrm{T}}$ & termikus feszültség & $[\unit{V}]$\\
+$r_{\mathrm{e}}=U_{\mathrm{T}}/I_{\mathrm{E0}}$ & a tranzisztor kisjelű ellenállása az emitter felől nézve & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{(i) Munkapont.} Egyenáramon a kondenzátorok szakadások. $B=\infty$ miatt a bázisban nem folyik áram, így $R_{\mathrm{B}}$-n nem esik feszültség: a bázis \qty{0}{V}-on, az emitter $\qty{-0,6}{V}$-on van. Az emitteráram egyetlen útja a soros $R_{\mathrm{E1}}+R_{\mathrm{E2}}$ a $\qty{-15}{V}$-os tápig:
+\[ I_{\mathrm{E0}}=\frac{U_{\mathrm{t}}-U_{\mathrm{BE0}}}{R_{\mathrm{E1}}+R_{\mathrm{E2}}}=\frac{\qty{15}{V}-\qty{0,6}{V}}{\qty{0,2}{\kilo\ohm}+\qty{7}{\kilo\ohm}}=\frac{\qty{14,4}{V}}{\qty{7,2}{\kilo\ohm}}=\qty{2}{mA}. \]
+\lepes{(ii) Középfrekvenciás erősítés.} A kondenzátorok most rövidzárak, a tápfeszültségek pedig váltakozó áramon a földet jelentik. $C_3$ a bázist a földre köti, a jel az emitter felől érkezik, a kimenet a kollektoron van: ez földelt bázisú fokozat.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Bemenet: $U_{\mathrm{be}}$ az $R_{\mathrm{E1}}$-en és a tranzisztor $r_{\mathrm{e}}=\qty{26}{mV}/\qty{1}{mA}=\qty{26}{\ohm}$ ellenállásán hajt át áramot. $R_{\mathrm{E2}}$ közvetlenül a bemenettel párhuzamos, ezért az erősítésbe nem szól bele.
+\item Kimenet: $\beta=\infty$ miatt ugyanez az áram folyik ki a kollektoron, a terhelése $R_{\mathrm{C}}\parallel R_{\mathrm{f}}=\qty{1,1}{\kilo\ohm}$.
+\end{itemize}
+\[ \frac{U_{\mathrm{ki}}}{U_{\mathrm{be}}}=\frac{R_{\mathrm{C}}\parallel R_{\mathrm{f}}}{R_{\mathrm{E1}}+r_{\mathrm{e}}}=\frac{\qty{1100}{\ohm}}{\qty{200}{\ohm}+\qty{26}{\ohm}}\approx 4{,}87. \]
+Az előjel pozitív: ha az emitter felé a jel nő, a tranzisztor árama csökken, így $R_{\mathrm{C}}$-n kisebb feszültség esik, és a kollektor is feljebb kerül.
+
+\csapda{A $-4{,}87$ (g) a földelt emitteres fokozat előjele. A $9{,}73$ (d) akkor jön ki, ha az $R_{\mathrm{f}}$ terhelés kimarad.}
+\end{megoldas}
+\end{feladat}
