@@ -17,9 +17,9 @@ Az impulzusválasz a $k=4$ ütem után nulla, tehát a rendszer véges impulzusv
 
 \lepes{2. Gerjesztés-válasz stabilitás.} A rendszer akkor gerjesztés-válasz stabilis, ha korlátos gerjesztésre mindig korlátos választ ad. Ennek feltétele, hogy az impulzusválasz abszolút összegezhető legyen:
 \[ \sum_{k}|h[k]|=2+3+1+1{,}5=7{,}5<\infty. \]
-A feltétel teljesül. A pólusokból is látszik: $H(z)=\dfrac{2z^4+3z^3-z^2+1{,}5}{z^4}$, a négyszeres pólus az origóban, az egységkörön belül van.
+A feltétel teljesül. A pólusokból is látszik: $H(z)=(2z^4+3z^3-z^2+1{,}5)/z^4$, a négyszeres pólus az origóban, az egységkörön belül van.
 
-\lepes{3. Miért nem az a)?} Az aszimptotikus stabilitás a rendszer \emph{állapotváltozóira} vonatkozik: gerjesztés nélkül mind nullához tart-e. Az átviteli függvény viszont csak a gerjesztés és a válasz kapcsolatát adja meg. Lehet a rendszernek olyan belső állapotváltozója is, amelynek a hatása a $H(z)$-ből kiesik, és az akár labilis is lehet. Ezért $H(z)$-ből biztosan csak a gerjesztés-válasz stabilitás állítható. (Ha tudnánk, hogy nincs ilyen rejtett rész, az aszimptotikus stabilitás is igaz volna.)
+\lepes{3. Miért nem az a)?} Az aszimptotikus stabilitás a rendszer \emph{belső állapotára} vonatkozik: gerjesztés nélkül minden állapotváltozó nullához tart-e. Ez akkor teljesül, ha a rendszermátrix minden sajátértéke az egységkörön belül van. Az átviteli függvény viszont csak a gerjesztés és a válasz kapcsolatát adja meg. Ha egy pólust egy zérus kiejt, a hozzá tartozó sajátérték a rendszerben megmarad, csak $H(z)$-ben nem látszik, és ez a sajátérték az egységkörön kívül is lehet. Ezért $H(z)$-ből biztosan csak a gerjesztés-válasz stabilitás állítható. (Ha tudnánk, hogy nincs ilyen rejtett sajátérték, az aszimptotikus stabilitás is igaz volna.)
 
 \lepes{4. A többi válasz.} A c) hamis: csak $z^{-1}$ nemnegatív hatványai szerepelnek, tehát $h[k]=0$, ha $k<0$, a rendszer kauzális. A d) a 2. lépés miatt hamis.
 \end{megoldas}
