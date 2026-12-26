@@ -1,0 +1,23 @@
+% META {"id":"2013-maj-J7","section":"atvkar","answer":"e","key":"ok"}
+\begin{feladat}{2013-maj}{Jelek és rendszerek 7.}{1}
+Egy aluláteresztő rendszer átviteli karakterisztikája $H(j\omega)=(j\omega+5)^{-1}$, amelyben a körfrekvencia mértékegysége \unit{Mrad/s}. Mekkora a rendszer sávszélessége, ha az áteresztősávban az erősítés legfeljebb 3 decibellel lehet kisebb a maximumnál?
+\begin{tasks}(5)
+\task \qty{1,5}{Mrad/s}\task \qty{2}{Mrad/s}\task \qty{3}{Mrad/s}\task \qty{10}{Mrad/s}\task \qty{5}{Mrad/s}
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$K(\omega)$ & amplitúdókarakterisztika (erősítés), $K(\omega)=|H(j\omega)|$ & \\
+$\omega_{\mathrm{h}}$ & határ-körfrekvencia, az áteresztő sáv széle & $[\unit{Mrad/s}]$
+\end{jelolesek}
+\lepes{1. Az erősítés és a maximuma.} A nevező abszolút értéke Pitagorasz-tétellel:
+\[ K(\omega)=\frac{1}{|j\omega+5|}=\frac{1}{\sqrt{\omega^2+5^2}}. \]
+A nevező a frekvenciával nő, ezért az erősítés $\omega=0$-nál a legnagyobb: $K_{\max}=1/5$.
+
+\lepes{2. Mit jelent a \qty{3}{dB}?} A \qty{3}{dB}-es csökkenés az amplitúdóban $10^{-3/20}\approx0{,}708\approx1/\sqrt2$-szeres szorzót jelent. A sáv szélén tehát az erősítés a maximum $1/\sqrt2$-ed része.
+
+\lepes{3. A sáv széle.}
+\[ \frac{1}{\sqrt{\omega_{\mathrm{h}}^2+5^2}}=\frac{1}{\sqrt2}\cdot\frac15\;\Rightarrow\;\omega_{\mathrm{h}}^2+5^2=2\cdot5^2\;\Rightarrow\;\omega_{\mathrm{h}}=\qty{5}{Mrad/s}. \]
+Az áteresztő sáv 0-tól \qty{5}{Mrad/s}-ig tart, a sávszélesség így \qty{5}{Mrad/s}. Általában is igaz, hogy az $1/(j\omega+a)$ alakú aluláteresztő \qty{3}{dB}-es sávszélessége $a$.
+\csapda{A \qty{3}{Mrad/s} (c) válasz) a decibelben megadott számot veszi át körfrekvenciának. A \qty{10}{Mrad/s} (d) válasz) akkor adódna, ha a sávot $-5$-től $5$-ig mérnénk, pedig a sávszélességet a pozitív frekvenciákon értelmezzük.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,19 @@
+% META {"id":"2012-maj-J7","section":"atvkar","answer":"d","key":"ok"}
+\begin{feladat}{2012-maj}{Jelek és rendszerek 7.}{1}
+A $K(\omega)=\dfrac{2}{\sqrt{1+\omega^6}}$ amplitúdókarakterisztikájú szűrő specifikációja szerint a szűrő áteresztő tartománya a $0\le\omega\le0{,}9$ körfrekvencia-intervallum. A maximumhoz képest legfeljebb hány decibellel csökken az erősítés ezen a tartományon?
+\begin{tasks}(5)
+\task \qty{3}{dB}\task \qty{20}{dB}\task \qty{2,65}{dB}\task \qty{1,85}{dB}\task \qty{1,12}{dB}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$\Delta K$ & az erősítés legnagyobb csökkenése a maximumhoz képest & $[\unit{dB}]$
+\end{jelolesek}
+\lepes{1. Hol van a maximum és a minimum?} A nevező $\omega$-val nő, ezért $K(\omega)$ végig csökken. A legnagyobb érték $K(0)=2$. A legkisebb érték az áteresztő tartományon a sáv szélén van, $\omega=0{,}9$-nél. A legnagyobb csökkenést tehát e két pont összehasonlítása adja.
+
+\lepes{2. Az arány.} A 2-es szorzó kiesik:
+\[ \frac{K(0)}{K(0{,}9)}=\sqrt{1+0{,}9^6}=\sqrt{1+0{,}5314}=\sqrt{1{,}5314}\approx1{,}2375. \]
+\lepes{3. Decibelben.} Az amplitúdóarányt $20\lg$-vel váltjuk át:
+\[ \Delta K=20\lg1{,}2375\approx\qty{1,85}{dB}. \]
+\csapda{A \qty{3}{dB} (a) válasz) az $\omega=1$ körfrekvenciához tartozik, mert ott $\sqrt{1+1}=\sqrt2$. A megadott sáv azonban már $0{,}9$-nél véget ér, ott a csökkenés kisebb.}
+\end{megoldas}
+\end{feladat}

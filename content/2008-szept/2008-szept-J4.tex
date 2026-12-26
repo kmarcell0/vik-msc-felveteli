@@ -1,0 +1,19 @@
+% META {"id":"2008-szept-J4","section":"atvkar","answer":"b","key":"ok"}
+\begin{feladat}{2008-szept}{Jelek és rendszerek 4.}{2}
+Egy rendszer amplitúdókarakterisztikájának Bode-diagramja az $\omega_1=\qty{6}{krad/s}$ és az $\omega_2=\qty{60}{krad/s}$ közötti tartományban \qty{20}{dB}/dekád meredekségű egyenes. Mekkora a kimeneten megjelenő $\omega=\qty{6}{krad/s}$ és $\omega=\qty{60}{krad/s}$ körfrekvenciájú szinuszos jelek amplitúdójának aránya, $\left|\dfrac{Y(6)}{Y(60)}\right|$, ha a bemeneten azonos amplitúdójúak?
+\begin{tasks}(5)
+\task 5\task $0{,}1$\task 10\task 20\task 2
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$K(\omega)$ & amplitúdókarakterisztika: a kimeneti és a bemeneti szinuszjel amplitúdójának aránya $\omega$ körfrekvencián & a két jel egységének hányadosa
+\end{jelolesek}
+\lepes{1. Hány dekád a két frekvencia távolsága?} Egy dekád tízszeres frekvenciaváltozást jelent. Mivel $\omega_2/\omega_1=60/6=10$, a két frekvencia pontosan 1 dekádra van egymástól.
+
+\lepes{2. Mennyit nő közben az erősítés?} A meredekség pozitív, ezért $\omega_1$-től $\omega_2$-ig az erősítés $\qty{20}{dB}/\text{dekád}\cdot1\ \text{dekád}=\qty{20}{dB}$-lel nő. A \qty{20}{dB} amplitúdóarányra átszámítva
+\[ \frac{K(\omega_2)}{K(\omega_1)}=10^{20/20}=10. \]
+\lepes{3. A keresett arány.} A bemeneti amplitúdók egyenlők, ezért a kimeneti amplitúdók aránya az erősítések aránya. A számlálóban a \emph{kisebb} frekvenciájú jel áll:
+\[ \left|\frac{Y(6)}{Y(60)}\right|=\frac{K(\omega_1)}{K(\omega_2)}=\frac{1}{10}=0{,}1. \]
+\csapda{A 10 (c) válasz) a fordított arány, $|Y(60)/Y(6)|$. A 20 (d) válasz) a decibelben megadott érték, nem az amplitúdók aránya.}
+\end{megoldas}
+\end{feladat}

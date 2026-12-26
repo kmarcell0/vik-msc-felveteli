@@ -1,0 +1,23 @@
+% META {"id":"2010-jun-J13","section":"atvkar","answer":"a","key":"ok"}
+\begin{feladat}{2010-jun}{Jelek és rendszerek 13.}{2}
+Egy folytonos idejű rendszer átviteli függvénye $H(s)=\dfrac{5}{s+2}$. Adja meg a $\varphi(\omega)$ fáziskarakterisztikát!
+\begin{tasks}(5)
+\task $-\operatorname{arctg}\dfrac{\omega}{2}$
+\task $\operatorname{tg}\dfrac{\omega}{5}$
+\task $\operatorname{arctg}\dfrac{\omega}{2}$
+\task $\operatorname{arctg}\dfrac{\omega}{5}$
+\task $-\operatorname{arctg}\dfrac{5}{\omega}$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$H(j\omega)$ & átviteli karakterisztika & \\
+$\varphi(\omega)$ & fáziskarakterisztika: $H(j\omega)$ szöge, ennyivel tolja el a rendszer a szinuszjel fázisát & $[\unit{rad}]$
+\end{jelolesek}
+\lepes{1. Átviteli karakterisztika.} A rendszer pólusa $-2$, a valós része negatív, tehát a rendszer gerjesztés--válasz stabilis. Ilyenkor az $s=j\omega$ helyettesítés megengedett:
+\[ H(j\omega)=\frac{5}{j\omega+2}. \]
+\lepes{2. A szög.} Hányados szöge a számláló és a nevező szögének különbsége. A számláló pozitív valós szám, a szöge 0. A nevező valós része 2, képzetes része $\omega$, a szöge tehát $\operatorname{arctg}(\omega/2)$. (A valós rész pozitív, ezért nem kell $\pi$-vel javítani.)
+\[ \varphi(\omega)=0-\operatorname{arctg}\frac{\omega}{2}=-\operatorname{arctg}\frac{\omega}{2}. \]
+\lepes{3. Ellenőrzés.} $\omega=0$-nál a fázis 0, nagy frekvencián $-\pi/2$-hez tart. Ez az elsőfokú aluláteresztő szokásos viselkedése. Az e) válasz $\omega\to0$-ra adna $-\pi/2$-t, tehát fordítva viselkedik.
+\csapda{A c) válasz a nevező szöge, onnan hiányzik az osztásból származó negatív előjel. A számlálóban álló 5 csak az erősítést változtatja, a fázist nem.}
+\end{megoldas}
+\end{feladat}

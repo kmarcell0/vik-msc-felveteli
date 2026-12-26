@@ -1,0 +1,17 @@
+% META {"id":"2009-jan-J7","section":"atvkar","answer":"e","key":"ok"}
+\begin{feladat}{2009-jan}{Jelek és rendszerek 7.}{2}
+Egy rendszer átviteli karakterisztikája $H(j\omega)=\dfrac{10+j\omega0{,}5}{1+j\omega50}$. Adja meg decibelben az amplitúdókarakterisztika értékét $\omega\to\infty$ körfrekvencián!
+\begin{tasks}(5)
+\task 10\task $-20$\task 0\task 20\task $-40$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$K(\omega)$ & amplitúdókarakterisztika, $K(\omega)=|H(j\omega)|$ & $[-]$
+\end{jelolesek}
+\lepes{1. Határérték.} Nagy $\omega$-nál a számlálóban a 10, a nevezőben az 1 elhanyagolható az $\omega$-val arányos tag mellett. Pontosabban: osszuk el a számlálót és a nevezőt is $j\omega$-val, ekkor az állandó tagokból nullához tartó tört lesz:
+\[ \lim_{\omega\to\infty}H(j\omega)=\lim_{\omega\to\infty}\frac{\frac{10}{j\omega}+0{,}5}{\frac{1}{j\omega}+50}=\frac{0{,}5}{50}=0{,}01. \]
+\lepes{2. Átváltás decibelbe.} Az amplitúdókarakterisztikát $20\lg$-vel fejezzük ki decibelben:
+\[ 20\lg K(\infty)=20\lg0{,}01=20\cdot(-2)=\qty{-40}{dB}. \]
+\csapda{A $\qty{-20}{dB}$ (b) válasz) akkor jön ki, ha $20\lg$ helyett $10\lg$-vel számolunk. A \qty{20}{dB} (d) válasz) az $\omega=0$-hoz tartozó érték, mert ott $K(0)=10$.}
+\end{megoldas}
+\end{feladat}

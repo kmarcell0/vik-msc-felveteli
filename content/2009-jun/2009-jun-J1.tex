@@ -1,0 +1,23 @@
+% META {"id":"2009-jun-J1","section":"atvkar","answer":"b","key":"ok"}
+\begin{feladat}{2009-jun}{Jelek és rendszerek 1.}{2}
+Valamely rendszer impulzusválasza $h(t)=\varepsilon(t)e^{-3t}$. Határozza meg a rendszer átviteli karakterisztikáját!
+\begin{tasks}(4)
+\task $3+j\omega$
+\task $1/(j\omega+3)$
+\task $3e^{j\omega}$
+\task $e^{j\omega+3}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$H(j\omega)$ & átviteli karakterisztika: az állandósult szinuszos válasz és a gerjesztés komplex amplitúdójának hányadosa & 
+\end{jelolesek}
+\lepes{1. A kapcsolat.} Az átviteli karakterisztika az impulzusválasz Fourier-transzformáltja. Ez akkor létezik, ha a rendszer gerjesztés--válasz stabilis, azaz $h(t)$ abszolút integrálható. Az $\varepsilon(t)e^{-3t}$ lecseng, tehát ez teljesül.
+
+\lepes{2. Számítás.} Az $\varepsilon(t)$ miatt elég nullától integrálni:
+\[ H(j\omega)=\int_{-\infty}^{\infty}h(t)e^{-j\omega t}\,\mathrm{d}t=\int_0^\infty e^{-(3+j\omega)t}\,\mathrm{d}t=\left[\frac{e^{-(3+j\omega)t}}{-(3+j\omega)}\right]_0^\infty=\frac{1}{j\omega+3}. \]
+A felső határon az érték nulla, mert $e^{-3t}\to0$.
+
+\lepes{3. Ellenőrzés.} $\omega=0$-nál $H(j0)=1/3$, és ez valóban az impulzusválasz alatti terület: $\int_0^\infty e^{-3t}\,\mathrm{d}t=1/3$. Az a) és a c) itt 3-at, a d) $e^3$-t adna.
+\csapda{Az a) válasz a helyes eredmény reciproka. Nagy frekvencián minden határon túl nőne, pedig ennek a rendszernek a válasza ott nullához tart.}
+\end{megoldas}
+\end{feladat}

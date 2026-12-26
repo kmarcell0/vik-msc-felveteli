@@ -1,0 +1,19 @@
+% META {"id":"2011-maj-J6","section":"atvkar","answer":"c","key":"ok"}
+\begin{feladat}{2011-maj}{Jelek és rendszerek 6.}{2}
+Egy folytonos idejű rendszer átviteli karakterisztikája $H(j\omega)=\dfrac{(j\omega)^2-1}{(j\omega)^2+7j\omega+10}$, $[\omega]=\unit{krad/s}$. Számítsa ki az erősítést $\omega=\qty{2}{krad/s}$ körfrekvencián, és adja meg decibel egységben kifejezve.
+\begin{tasks}(5)
+\task \qty{-4,84}{dB}\task \qty{4,84}{dB}\task \qty{-9,68}{dB}\task \qty{-2,5}{dB}\task \qty{-3,65}{dB}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$K(\omega)$ & erősítés (amplitúdókarakterisztika), $K(\omega)=|H(j\omega)|$ & $[-]$
+\end{jelolesek}
+\lepes{1. Behelyettesítés.} Az $\omega$ egysége \unit{krad/s}, így egyszerűen 2-t írunk be. Mivel $j^2=-1$, $(j2)^2=-4$:
+\[ H(j2)=\frac{-4-1}{-4+7\cdot j2+10}=\frac{-5}{6+j14}. \]
+\lepes{2. Abszolút érték.} A számlálóét és a nevezőét külön vesszük:
+\[ K(2)=\frac{|-5|}{|6+j14|}=\frac{5}{\sqrt{6^2+14^2}}=\frac{5}{\sqrt{232}}=\frac{5}{15{,}23}\approx0{,}3283. \]
+\lepes{3. Decibelben.}
+\[ 20\lg0{,}3283\approx\qty{-9,68}{dB}. \]
+\csapda{A \qty{-4,84}{dB} (a) válasz) akkor jön ki, ha $10\lg$-vel számolunk. A $10\lg$ teljesítmények arányára való, amplitúdóarányhoz $20\lg$ kell. A \qty{4,84}{dB} (b) válasz) előjele is rossz: az erősítés 1-nél kisebb, ezért decibelben negatív. Másik gyakori hiba, hogy $(j2)^2$ helyére $+4$ kerül.}
+\end{megoldas}
+\end{feladat}

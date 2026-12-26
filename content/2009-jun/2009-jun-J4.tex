@@ -1,0 +1,20 @@
+% META {"id":"2009-jun-J4","section":"atvkar","answer":"a","key":"ok"}
+\begin{feladat}{2009-jun}{Jelek és rendszerek 4.}{2}
+Egy rendszer átviteli karakterisztikája $H(j\omega)=\dfrac{1}{1+j\omega\,0{,}1}$. Adja meg decibelben az amplitúdókarakterisztika értékét $\omega=10$ körfrekvencián!
+\begin{tasks}(4)
+\task \qty{-3}{dB}\task \qty{6}{dB}\task \qty{2}{dB}\task \qty{3}{dB}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$K(\omega)$ & amplitúdókarakterisztika, $K(\omega)=|H(j\omega)|$ & $[-]$
+\end{jelolesek}
+\lepes{1. Behelyettesítés.} $\omega=10$-nél $\omega\cdot0{,}1=1$, ezért
+\[ H(j10)=\frac{1}{1+j}. \]
+\lepes{2. Abszolút érték.} A tört abszolút értéke a számláló és a nevező abszolút értékének hányadosa:
+\[ K(10)=\frac{1}{|1+j|}=\frac{1}{\sqrt{1^2+1^2}}=\frac{1}{\sqrt2}\approx0{,}707. \]
+\lepes{3. Decibelben.}
+\[ 20\lg\frac{1}{\sqrt2}=-10\lg2\approx\qty{-3}{dB}. \]
+Ez a rendszer elsőfokú aluláteresztő, és az $\omega=10$ éppen a törésponti (határ-) körfrekvenciája: itt az erősítés a maximumnál \qty{3}{dB}-lel kisebb.
+\csapda{A \qty{3}{dB} (d) válasz) előjelhibás. Ha az erősítés 1-nél kisebb, a decibelben megadott érték negatív. Itt $K(\omega)$ soha nem nagyobb 1-nél, ezért minden pozitív válasz eleve kizárható.}
+\end{megoldas}
+\end{feladat}

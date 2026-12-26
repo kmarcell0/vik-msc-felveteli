@@ -1,0 +1,35 @@
+% META {"id":"2015-maj-J8","section":"atvkar","answer":"(i) b, (ii) d","key":"ok"}
+\begin{feladat}{2015-maj}{Jelek és rendszerek 8. (i)--(ii)}{2}
+Egy folytonos idejű szűrő két pólusa $(-a+ja)\ \unit{1/\micro s}$ és $(-a-ja)\ \unit{1/\micro s}$ (ahol $a$ pozitív valós szám), a rendszernek nincs véges zérusa.
+\resz{i} Az alábbiak közül melyik lehet a szűrő $H(s)$ átviteli függvénye?
+\begin{tasks}(5)
+\task $\dfrac{s^2+a}{s^2-a}$
+\task $\dfrac{1}{s^2+2as+2a^2}$
+\task $\dfrac{s^2-2as-1}{s^2+2as+1}$
+\task $\dfrac{1}{s^2+2as+1}$
+\task $\dfrac{s-a}{s+a}$
+\end{tasks}
+\resz{ii} Adja meg azt az $a$ értéket, amelyre a rendszer fáziskarakterisztikája éppen $\omega_1=\qty{2}{Mrad/s}$ körfrekvencián ad $-\frac{\pi}{2}$ értéket!
+\begin{tasks}(5)
+\task $\dfrac{1}{\sqrt{1+2^2}}$
+\task $\sqrt2/2$
+\task $0{,}951$
+\task $\sqrt2$
+\task $2\sqrt2$
+\end{tasks}
+\begin{megoldas}{(i) b), (ii) d)}
+\begin{jelolesek}
+$\varphi(\omega)$ & fáziskarakterisztika: a $H(j\omega)$ komplex szám szöge & $[\unit{rad}]$
+\end{jelolesek}
+\lepes{(i) A nevező a pólusokból.} A pólusok a nevező gyökei. A két gyöktényezőt összeszorozva a képzetes részek kiesnek:
+\[ (s+a-ja)(s+a+ja)=(s+a)^2+a^2=s^2+2as+2a^2. \]
+Nincs véges zérus, tehát a számláló állandó. Ez a b) válasz. Az a), a c) és az e) számlálójának van gyöke, vagyis van véges zérusuk, ezért kiesnek. A d) nevezője csak akkor egyezne meg ezzel, ha $2a^2=1$ lenne, tehát általános $a$-ra az sem jó.
+
+\lepes{(ii) A fázis feltétele.} A pólusok valós része negatív, a rendszer stabilis, tehát $s=j\omega$ behelyettesíthető:
+\[ H(j\omega)=\frac{1}{(j\omega)^2+2a\,j\omega+2a^2}=\frac{1}{(2a^2-\omega^2)+j\,2a\omega}. \]
+A számláló szöge 0, ezért $\varphi(\omega)$ a nevező szögének ellentettje. A fázis akkor $-\pi/2$, ha a nevező szöge $+\pi/2$, vagyis a nevező tisztán képzetes, és a képzetes része pozitív. Az utóbbi teljesül, mert $a>0$ és $\omega_1>0$. Marad a valós rész feltétele:
+\[ 2a^2-\omega_1^2=0\;\Rightarrow\; a=\frac{\omega_1}{\sqrt2}=\frac{2}{\sqrt2}=\sqrt2. \]
+Az egységek illeszkednek, mert \qty{1}{Mrad/s} éppen \qty{1}{rad/\micro s}. A pólusok tehát $\sqrt2\,(-1\pm j)\ \unit{1/\micro s}$ értékűek.
+\csapda{A $2\sqrt2$ (e) válasz) akkor jön ki, ha az $\omega_1$-et $\sqrt2$-vel szorozzuk osztás helyett. A $\sqrt2/2$ (b) válasz) mellett a fázis már \qty{1}{Mrad/s}-nál eléri a $-\pi/2$-t.}
+\end{megoldas}
+\end{feladat}

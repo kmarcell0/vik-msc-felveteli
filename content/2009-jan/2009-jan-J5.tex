@@ -1,0 +1,25 @@
+% META {"id":"2009-jan-J5","section":"atvkar","answer":"c","key":"ok"}
+\begin{feladat}{2009-jan}{Jelek és rendszerek 5.}{2}
+Valamely rendszer átviteli függvénye: $H(s)=\dfrac{2s}{s-10}$. Adja meg a rendszer átviteli karakterisztikáját!
+\begin{tasks}(2)
+\task $H(j\omega)=\dfrac{2\omega}{j\omega-1}$
+\task $H(j\omega)=\dfrac{2j\omega}{j\omega+10}$
+\task* Nem értelmezett, mert nem gerjesztés--válasz (G--V) stabilis a rendszer
+\task $H(j\omega)=\dfrac{2\omega}{1-j\omega\,10}$
+\task $H(j\omega)=2$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$H(j\omega)$ & átviteli karakterisztika: megadja, hogyan változtatja meg a rendszer egy $\omega$ körfrekvenciájú szinuszjel amplitúdóját és fázisát állandósult állapotban & \\
+$h(t)$ & a rendszer impulzusválasza & 
+\end{jelolesek}
+\lepes{1. Mikor van átviteli karakterisztika?} Az átviteli karakterisztika az állandósult szinuszos válaszról szól. Ilyen csak akkor alakul ki, ha a bekapcsolási tranziens lecseng, vagyis ha a rendszer gerjesztés--válasz stabilis. A $H(s)$-ből ezért csak stabilis rendszernél szabad $s=j\omega$ helyettesítéssel $H(j\omega)$-t képezni.
+
+\lepes{2. Stabilitás.} A kauzális rendszer akkor G--V stabilis, ha $H(s)$ minden pólusának valós része negatív. Itt a nevező gyöke
+\[ s-10=0\;\Rightarrow\; p=+10>0, \]
+tehát a rendszer nem stabilis. Az impulzusválaszon is látszik: $H(s)=2+\dfrac{20}{s-10}$, ezért $h(t)=2\delta(t)+20\,\varepsilon(t)e^{10t}$, amely minden határon túl nő.
+
+\lepes{3. Következtetés.} Átviteli karakterisztika nem értelmezett.
+\csapda{A b) válasz a stabilis $\dfrac{2s}{s+10}$ rendszer karakterisztikája, a nevező előjele más. A gépies $s=j\omega$ helyettesítés eredménye, a $\dfrac{2j\omega}{j\omega-10}$, nincs is a válaszok között. Helyettesítés előtt mindig a pólusokat kell ellenőrizni.}
+\end{megoldas}
+\end{feladat}
