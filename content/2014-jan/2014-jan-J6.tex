@@ -1,0 +1,22 @@
+% META {"id":"2014-jan-J6","section":"fidotart","answer":"c","key":"ok"}
+\begin{feladat}{2014-jan}{Jelek és rendszerek 6.}{1}
+Adja meg a $H(j\omega)=\dfrac{4}{j\omega+5}$ átviteli karakterisztikájú folytonos idejű rendszer impulzusválaszának $h(-0)$ kiindulási és $h(+0)$ kezdeti értékét!
+\begin{tasks}(3)
+\task $h(-0)=0,\quad h(+0)=5$
+\task $h(-0)=4,\quad h(+0)=4$
+\task $h(-0)=0,\quad h(+0)=4$
+\task $h(-0)=5,\quad h(+0)=4$
+\task $h(-0)=5,\quad h(+0)=-4$
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. Az impulzusválasz.} Az átviteli karakterisztika az impulzusválasz spektruma. A táblázatból ismert pár
+\[ \varepsilon(t)\,e^{-\alpha t}\;\longleftrightarrow\;\frac{1}{j\omega+\alpha}\qquad(\alpha>0), \]
+ezért $\alpha=5$-tel és 4-es szorzóval
+\[ h(t)=4\,\varepsilon(t)\,e^{-5t}. \]
+\lepes{2. A két határérték.} $h(-0)$ az impulzusválasz értéke közvetlenül a Dirac-impulzus \emph{előtt}, $h(+0)$ közvetlenül \emph{utána}. $t<0$-ra $\varepsilon(t)=0$, tehát $h(-0)=0$. Ez várható is: a rendszer kauzális, az impulzus előtt nem válaszol. $t>0$-ra $\varepsilon(t)=1$, tehát $h(+0)=4e^{0}=4$.
+
+\lepes{3. Ellenőrzés.} A kezdetiérték-tétel $H(s)=4/(s+5)$-ből közvetlenül is megadja:
+\[ h(+0)=\lim_{s\to\infty}s\,H(s)=\lim_{s\to\infty}\frac{4s}{s+5}=4. \]
+\csapda{A b) válasz elfelejti az $\varepsilon(t)$ szorzót, így $t<0$-ra is nullától különböző értéket ad. Az a) az 5-öt tekinti kezdeti értéknek, pedig az a kitevőben áll: a lecsengés sebességét adja meg.}
+\end{megoldas}
+\end{feladat}

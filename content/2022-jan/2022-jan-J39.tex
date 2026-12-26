@@ -1,0 +1,15 @@
+% META {"id":"2022-jan-J39","section":"fidotart","answer":"d","key":"ok"}
+\begin{feladat}{2022-jan}{Jelek és rendszerek, 39. kérdés}{1}
+Egy folytonos idejű rendszer impulzusválasza $h(t)=8{,}2\,\delta(t)+\varepsilon(t)\,1{,}2\,e^{-0{,}2t}$. Határozza meg az ugrásválasz végértékét! ($g(t\to\infty)=\,?$)
+\begin{tasks}(5)
+\task 10,60\task 9,40\task 5,80\task 14,20\task 7,00
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Kapcsolat a két válasz között.} Az egységugrás a Dirac-impulzus integrálja, ezért lineáris, invariáns rendszerben az ugrásválasz az impulzusválasz integrálja. A végérték a teljes integrál:
+\[ g(\infty)=\int_{-0}^{\infty}h(t)\,\mathrm{d}t. \]
+\lepes{2. Tagonkénti integrálás.} A Dirac-impulzus integrálja 1, tehát az első tag 8,2-et ad. A lecsengő exponenciális jel alatti terület a kezdeti érték osztva a csillapítással:
+\[ g(\infty)=8{,}2+\int_0^\infty 1{,}2\,e^{-0{,}2t}\,\mathrm{d}t=8{,}2+\frac{1{,}2}{0{,}2}=8{,}2+6=14{,}2. \]
+\lepes{3. Ellenőrzés az átviteli függvénnyel.} $H(s)=8{,}2+\dfrac{1{,}2}{s+0{,}2}$, és a végérték az egyenáramú átvitel: $H(0)=8{,}2+6=14{,}2$.
+\csapda{A 9,40 (b) akkor jön ki, ha az exponenciális tag integrálja helyett a kezdeti értékét adjuk hozzá: $8{,}2+1{,}2$.}
+\end{megoldas}
+\end{feladat}

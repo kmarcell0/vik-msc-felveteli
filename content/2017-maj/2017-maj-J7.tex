@@ -1,0 +1,40 @@
+% META {"id":"2017-maj-J7","section":"fidotart","answer":"1. e, 2. a","key":"ok"}
+\begin{feladat}{2017-maj}{Jelek és rendszerek 7.}{2}
+Egy folytonos idejű rendszer ugrásválasza $g(t)=\varepsilon(t)\left(5e^{-4t}-5e^{-2t}\right)$.
+
+\resz{1} Határozza meg az impulzusválasz kezdeti értékét!
+\begin{tasks}(5)
+\task $10$\task $5$\task $0$\task $-5$\task $-10$
+\end{tasks}
+\resz{2} Adja meg a rendszer átviteli karakterisztikáját, ha az létezik!
+\begin{tasks}(3)
+\task $\dfrac{-10j\omega}{(j\omega)^2+6j\omega+8}$
+\task $\dfrac{(j\omega)^2+6j\omega+8}{-10j\omega}$
+\task $\dfrac{-10}{(j\omega)^2+6j\omega+8}$
+\task $\dfrac{(j\omega)^2+6j\omega+8}{-10}$
+\task Nem létezik
+\end{tasks}
+\begin{megoldas}{1. e), 2. a)}
+\begin{jelolesek}
+$h(t)$ & impulzusválasz: a $\delta(t)$ gerjesztésre adott válasz & $[\unit{1/s}]$\\
+$H(j\omega)$ & átviteli karakterisztika, a $h(t)$ spektruma & $[-]$\\
+$G(j\omega)$ & a $g(t)$ ugrásválasz spektruma & $[\unit{s}]$
+\end{jelolesek}
+\resz{1} Az impulzusválasz az ugrásválasz deriváltja. Mivel $g$ tartalmazza az $\varepsilon(t)$ tényezőt, előbb megnézzük, ugrik-e $t=0$-ban: $g(+0)=5-5=0$. Nem ugrik, ezért $h(t)$-ben nincs Dirac-impulzus, és elég a zárójelet deriválni:
+\[ h(t)=g'(t)=\varepsilon(t)\left(-20e^{-4t}+10e^{-2t}\right). \]
+A kezdeti érték
+\[ h(+0)=-20+10=-10. \]
+\csapda{A 0 (c) nem $h$, hanem $g$ kezdeti értéke.}
+
+\resz{2} Az ugrásválasz spektrumából indulunk, és felhasználjuk, hogy az impulzusválasz ennek a jelnek a deriváltja.
+
+\lepes{1. Létezik-e?} Az impulzusválasz lecsengő exponenciális tagokból áll, abszolút integrálható, tehát a rendszer gerjesztés-válasz stabilis. Az átviteli karakterisztika ezért létezik.
+
+\lepes{2. Az ugrásválasz spektruma.} Az $\varepsilon(t)e^{-\alpha t}\longleftrightarrow\dfrac{1}{j\omega+\alpha}$ párral
+\[ G(j\omega)=\frac{5}{j\omega+4}-\frac{5}{j\omega+2}=\frac{5(j\omega+2)-5(j\omega+4)}{(j\omega+4)(j\omega+2)}=\frac{-10}{(j\omega)^2+6j\omega+8}. \]
+\lepes{3. Deriválás.} Az időbeli deriválás a spektrumban $j\omega$-val való szorzás, így
+\[ H(j\omega)=j\omega\,G(j\omega)=\frac{-10j\omega}{(j\omega)^2+6j\omega+8}. \]
+\lepes{4. Ellenőrzés.} $H(j0)=0$, és valóban $g(\infty)=0$. Nagy $\omega$-ra $j\omega H(j\omega)\to-10$, ez az első rész $h(+0)$ értéke.
+\csapda{A c) válasz maga $G(j\omega)$: kimaradt a $j\omega$-val való szorzás. A b) és a d) a két kifejezés reciproka.}
+\end{megoldas}
+\end{feladat}

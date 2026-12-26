@@ -1,0 +1,44 @@
+% META {"id":"2019-maj-J4","section":"fidotart","answer":"1. b, 2. a, 3. a","key":"ok"}
+\begin{feladat}{2019-maj}{Jelek és rendszerek 4.}{3}
+{\sloppy Egy folytonos idejű rendszer ugrásválasza (vagyis az $u(t)=\varepsilon(t)$ gerjesztésre adott válasza) $g(t)=\varepsilon(t)\left(2+3e^{-4t}\right)$. (Megjegyzés: az alábbi feladatok megoldásához több úton is eljuthat.)\par}
+
+\resz{1} Adja meg a rendszer impulzusválaszát, ha létezik!
+\begin{tasks}(3)
+\task $-12\varepsilon(t)e^{-4t}$
+\task $5\delta(t)-12\varepsilon(t)e^{-4t}$
+\task $5\delta(t)$
+\task $2\delta(t)+3\varepsilon(t)e^{-4t}$
+\task nem létezik
+\end{tasks}
+\resz{2} Adja meg ugyanezen rendszer átviteli karakterisztikáját, ha létezik!
+\begin{tasks}(3)
+\task $\dfrac{5j\omega+8}{j\omega+4}$
+\task $\dfrac{3j\omega+12}{(j\omega)^2+8j\omega+41}$
+\task $\dfrac{3}{j\omega+4}$
+\task $\dfrac{5j\omega+8}{(j\omega)^2+4j\omega}$
+\task nem létezik
+\end{tasks}
+\resz{3} A rendszer gerjesztése $u(t)=100+30\cos(2t)$. Adja meg a válaszjel \emph{egyszerű középértékét}!
+\begin{tasks}(5)
+\task 200\task 100\task 30\task $\dfrac{30}{\sqrt2}$\task 70,7
+\end{tasks}
+\begin{megoldas}{1. b), 2. a), 3. a)}
+\begin{jelolesek}
+$h(t)$ & impulzusválasz: a $\delta(t)$ gerjesztésre adott válasz & $[\unit{1/s}]$\\
+$H(j\omega)$ & átviteli karakterisztika, a $h(t)$ spektruma & $[-]$\\
+$Y_0$ & a válasz egyszerű középértéke (egyenáramú összetevője) & $[-]$
+\end{jelolesek}
+\resz{1} Az impulzusválasz az ugrásválasz deriváltja. Az ugrásválasz $t=0$-ban nulláról $g(+0)=2+3=5$-re ugrik. Az ugrás deriváltja ugyanekkora súlyú Dirac-impulzus, utána már csak a zárójelet kell deriválni:
+\[ h(t)=g(+0)\,\delta(t)+\varepsilon(t)\,\frac{\mathrm{d}}{\mathrm{d}t}\left(2+3e^{-4t}\right)=5\delta(t)-12\varepsilon(t)e^{-4t}. \]
+\csapda{Az a) válaszból kimaradt a $t=0$-beli ugrás, a c)-ből a $t>0$ alatti változás. A d) csak a 2-höz tartozó $\varepsilon(t)$-t deriválta, a $3\varepsilon(t)e^{-4t}$ tagot változatlanul hagyta.}
+
+\resz{2} Az átviteli karakterisztika az impulzusválasz Fourier-transzformáltja. Létezik, mert $h(t)$-ben a Dirac-impulzus mellett csak lecsengő exponenciális tag van, a rendszer gerjesztés-válasz stabilis. Tagonként transzformálva:
+\[ H(j\omega)=5-\frac{12}{j\omega+4}=\frac{5(j\omega+4)-12}{j\omega+4}=\frac{5j\omega+8}{j\omega+4}. \]
+Ellenőrzés: $H(j0)=8/4=2$, ez éppen az ugrásválasz végértéke, $g(\infty)=2$.
+\csapda{A d) válasz a $H(j\omega)/(j\omega)$ kifejezés: ez nem a rendszert, hanem az ugrásválaszt írja le (a Laplace-transzformáltja $s=j\omega$-val). A c) csak a $3\varepsilon(t)e^{-4t}$ tag spektruma.}
+
+\resz{3} A rendszer lineáris és stabilis, ezért a gerjesztés minden összetevője külön, a saját frekvenciáján vett $H$ értékkel jut át. A $30\cos(2t)$ válasza is \qty{2}{rad/s} körfrekvenciájú szinuszos jel, ennek a középértéke nulla. Csak az állandó összetevő számít, ennek körfrekvenciája 0:
+\[ Y_0=H(j0)\cdot100=2\cdot100=200. \]
+\csapda{A 100 (b) a \emph{gerjesztés} középértéke. A $30/\sqrt2$ (d) a gerjesztés szinuszos összetevőjének effektív értéke, a középértékhez nincs köze.}
+\end{megoldas}
+\end{feladat}

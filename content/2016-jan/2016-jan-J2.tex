@@ -1,0 +1,34 @@
+% META {"id":"2016-jan-J2","section":"fidotart","answer":"(i) e, (ii) b","key":"ok"}
+\begin{feladat}{2016-jan}{Jelek és rendszerek 2. (i)--(ii)}{2}
+Egy folytonos idejű rendszer impulzusválasza $h(t)=-\delta(t)+3\varepsilon(t)e^{-t}$.
+
+\resz{i} Adjuk meg a rendszer ugrásválaszát (egységugrás gerjesztésre adott válaszát)!
+\begin{tasks}(3)
+\task $g(t)=-1-\varepsilon(t)3e^{-t}$
+\task $g(t)=-1+\varepsilon(t)3e^{-t}$
+\task $g(t)=1-2e^{-t}$
+\task! nem létezik, mert nem kauzális a rendszer
+\task! $g(t)=\varepsilon(t)[2-3e^{-t}]$
+\end{tasks}
+\resz{ii} Adjuk meg a rendszer válaszát a $t=+0$ időpillanatban, ha a gerjesztés a $0<t<T_0$ intervallumban állandó $U_0$ értékű, egyébként nulla!
+\begin{tasks}(3)
+\task $2U_0$\task $-U_0$\task $-U_0\,\delta(t)+U_0\,\varepsilon(t)$\task $U_0\,\delta(t)$\task $3U_0$
+\end{tasks}
+\begin{megoldas}{(i) e), (ii) b)}
+\lepes{(i) Integrálás.} Az egységugrás a Dirac-impulzus integrálja. Lineáris, invariáns rendszerben a válaszok között ugyanez a kapcsolat, tehát az ugrásválasz az impulzusválasz integrálja:
+\[ g(t)=\int_{-0}^{t}h(\tau)\,\mathrm{d}\tau. \]
+A két tagot külön integráljuk. A Dirac-impulzus integrálja egységugrás, az exponenciálisé pedig $t>0$-ra
+\[ \int_0^t 3e^{-\tau}\,\mathrm{d}\tau=\bigl[-3e^{-\tau}\bigr]_0^t=3\left(1-e^{-t}\right). \]
+Együtt:
+\[ g(t)=\varepsilon(t)\left[-1+3\left(1-e^{-t}\right)\right]=\varepsilon(t)\left[2-3e^{-t}\right]. \]
+\lepes{Gyors kizárás.} $h(t)=0$, ha $t<0$, ezért a rendszer kauzális, és a d) hamis. Kauzális rendszer ugrásválasza $t<0$-ra nulla. Az a), b) és c) kifejezés $t<0$-ra nem nulla, ezért csak az e) maradhat.
+\csapda{A b) válaszban az integrálás elmaradt: a Dirac-impulzus helyére $-1$ került, az exponenciális tag pedig változatlan.}
+
+\lepes{(ii) A gerjesztés két ugrás különbsége.} Az impulzus felírható $u(t)=U_0\left[\varepsilon(t)-\varepsilon(t-T_0)\right]$ alakban. A linearitás és az invariancia miatt a válasz
+\[ y(t)=U_0\left[g(t)-g(t-T_0)\right]. \]
+Közvetlenül a bekapcsolás után a második tag még nulla, mert $T_0>0$. Marad
+\[ y(+0)=U_0\,g(+0)=U_0\,(2-3)=-U_0. \]
+Szemléletesen: az exponenciális taghoz tartozó integrál $t=+0$-ban még nulla, csak a $-\delta(t)$ tag hat, amely a gerjesztés $-1$-szeresét azonnal a kimenetre adja.
+\csapda{A $3U_0$ (e) az \emph{impulzusválasz} kezdeti értékéből, a $2U_0$ (a) az ugrásválasz \emph{végértékéből} ered. A c) és a d) Dirac-impulzust tartalmaz, de az csak akkor jelenhet meg a válaszban, ha a gerjesztésben is van.}
+\end{megoldas}
+\end{feladat}

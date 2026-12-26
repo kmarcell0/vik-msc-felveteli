@@ -1,0 +1,21 @@
+% META {"id":"2014-maj-J4","section":"fidotart","answer":"c","key":"ok"}
+\begin{feladat}{2014-maj}{Jelek és rendszerek 4.}{1}
+Egy folytonos idejű, elsőrendű rendszer ugrásválasza (azaz az $\varepsilon(t)$ gerjesztésre adott válasza) a $t=\qty{0}{s}$ pillanatban zérus, a $t=\qty{5}{s}$ pillanatban 5 értékű, valamint állandósult értéke 8. Mekkora a rendszer időállandója?
+\begin{tasks}(5)
+\task \qty{1,19}{s}\task \qty{3,66}{s}\task \qty{5,10}{s}\task \qty{10,6}{s}\task \qty{14,8}{s}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$g(t)$ & az ugrásválasz & $[-]$\\
+$\tau$ & a rendszer időállandója & $[\unit{s}]$
+\end{jelolesek}
+\lepes{1. Az ugrásválasz alakja.} Elsőrendű rendszerben egyetlen exponenciális tag van, ez köti össze a kezdeti és az állandósult értéket:
+\[ g(t)=g(\infty)+\bigl[g(+0)-g(\infty)\bigr]e^{-t/\tau}=8+(0-8)\,e^{-t/\tau}=8\left(1-e^{-t/\tau}\right). \]
+\lepes{2. A harmadik adat.} Behelyettesítjük, hogy $g(\qty{5}{s})=5$, és kifejezzük az exponenciális tagot:
+\[ 5=8\left(1-e^{-\qty{5}{s}/\tau}\right)\;\Rightarrow\; e^{-\qty{5}{s}/\tau}=1-\frac58=\frac38. \]
+\lepes{3. Az időállandó.} Mindkét oldal logaritmusát vesszük:
+\[ \tau=\frac{\qty{5}{s}}{\ln(8/3)}=\frac{\qty{5}{s}}{0{,}981}=\qty{5,10}{s}. \]
+\lepes{4. Ellenőrzés ránézésre.} Egy időállandó alatt a válasz az állandósult érték \qty{63,2}{\percent}-át éri el. Itt \qty{5}{s} alatt $5/8=\qty{62,5}{\percent}$-ot ért el, tehát $\tau$ egy kicsivel nagyobb \qty{5}{s}-nál. Ez egyedül a c) válasz.
+\csapda{A \qty{10,6}{s} (d) válasz) az $e^{-\qty{5}{s}/\tau}=5/8$ egyenletből jön ki. A válasz azonban nem lecseng, hanem nulláról felfut, az exponenciális tag a \emph{még hiányzó} részt adja meg.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,32 @@
+% META {"id":"2017-jan-J9","section":"fidotart","answer":"1. c, 2. a","key":"ok"}
+\begin{feladat}{2017-jan}{Jelek és rendszerek 9.}{2}
+Egy folytonos idejű rendszer impulzusválasza $h(t)=3\delta(t)+\varepsilon(t)e^{-4t}$.
+
+\resz{1} Határozza meg a rendszer ugrásválaszának állandósult állapotbeli értékét!
+\begin{tasks}(5)
+\task 3\task 4\task 3,25\task 0,307\task 3,5
+\end{tasks}
+\resz{2} Adja meg az impulzusválasz Fourier-transzformáltját!
+\begin{tasks}(5)
+\task $\dfrac{3j\omega+13}{j\omega+4}$
+\task Nem létezik
+\task $\dfrac{3j\omega+4}{j\omega+13}$
+\task $\dfrac{3j\omega-13}{j\omega-4}$
+\task $\dfrac{3j\omega-4}{j\omega-13}$
+\end{tasks}
+\begin{megoldas}{1. c), 2. a)}
+\begin{jelolesek}
+$g(t)$ & az ugrásválasz: az $\varepsilon(t)$ gerjesztésre adott válasz & $[-]$\\
+$H(j\omega)$ & az impulzusválasz Fourier-transzformáltja, vagyis az átviteli karakterisztika & $[-]$
+\end{jelolesek}
+\resz{1} Az ugrásválasz az impulzusválasz integrálja, a végértéke tehát a teljes $h(t)$ integrálja. A Dirac-impulzus integrálja 1, az exponenciális tagé $1/4$:
+\[ g(\infty)=\int_{-0}^{\infty}h(t)\,\mathrm{d}t=3\cdot1+\int_0^\infty e^{-4t}\,\mathrm{d}t=3+\frac14=3{,}25. \]
+\csapda{A 3 (a) az ugrásválasz \emph{kezdeti} értéke: $t=+0$-ban csak a Dirac-impulzus tagja hat. A 4 (b) úgy jön ki, hogy az exponenciális tagnak az integrálja helyett a kezdeti értékét ($1$) adjuk a 3-hoz.}
+
+\resz{2} A Fourier-transzformáció lineáris, ezért tagonként számolhatunk:
+\[ \delta(t)\longleftrightarrow 1,\qquad \varepsilon(t)e^{-4t}\longleftrightarrow\frac{1}{j\omega+4}. \]
+A második pár azért érvényes, mert a jel lecseng, abszolút integrálható. Ezért a transzformált létezik, a b) hamis. Közös nevezőre hozva:
+\[ H(j\omega)=3+\frac{1}{j\omega+4}=\frac{3(j\omega+4)+1}{j\omega+4}=\frac{3j\omega+13}{j\omega+4}. \]
+\lepes{Ellenőrzés.} Az állandósult érték egyben az egyenáramú átvitel: $H(j0)=13/4=3{,}25$, ez megegyezik az első rész eredményével. A c) és az e) itt $4/13$-ot adna. A d) nevezője ($j\omega-4$) pedig $t>0$-ra növekvő, $e^{+4t}$ jellegű taghoz tartozna.
+\end{megoldas}
+\end{feladat}

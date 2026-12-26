@@ -1,0 +1,24 @@
+% META {"id":"2014-jan-J5","section":"fidotart","answer":"d","key":"ok"}
+\begin{feladat}{2014-jan}{Jelek és rendszerek 5.}{1}
+Egy folytonos idejű rendszerről tudjuk, hogy $u(t)=\varepsilon(t)$ gerjesztésre $y(t)=3\varepsilon(t)e^{2t}$ választ ad. Az alábbi tulajdonságok közül melyik az, amelyik \emph{biztosan nem} jellemzi a rendszert (azaz melyik tulajdonság \emph{hiányára} következtethetünk)?
+\begin{tasks}(3)
+\task idő-invariancia
+\task kauzalitás
+\task linearitás
+\task gerjesztés-válasz stabilitás
+\task nincs ilyen tulajdonság
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Hogyan gondolkodjunk?} Egyetlen gerjesztés--válasz pár csak \emph{cáfolni} tud egy tulajdonságot, igazolni nem. Azt a tulajdonságot keressük, amelynek ez az egy pár ellentmond.
+
+\lepes{2. Gerjesztés-válasz stabilitás.} Egy rendszer akkor gerjesztés-válasz stabilis, ha \emph{minden} korlátos gerjesztésre korlátos választ ad. Itt a gerjesztés korlátos, mert $|\varepsilon(t)|\le1$. A válasz viszont $3e^{2t}\to\infty$, ha $t\to\infty$. Egy ilyen ellenpélda elég: a rendszer biztosan nem stabilis.
+
+\lepes{3. A többi tulajdonság nem zárható ki.} Elég egy olyan rendszert mutatni, amely mindhárom másik tulajdonsággal rendelkezik, és mégis ezt a választ adja. Ilyen a
+\[ H(s)=\frac{Y(s)}{U(s)}=\frac{3/(s-2)}{1/s}=\frac{3s}{s-2} \]
+átviteli függvényű rendszer: lineáris, invariáns és kauzális.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Kauzalitás: a válasz nem előzi meg a gerjesztést, $t<0$-ra mindkettő nulla. Ez nem mond ellent a kauzalitásnak.
+\item Linearitás és idő-invariancia: ezek több gerjesztés válaszának összehasonlításából derülnek ki (összeg, számszoros, eltolás). Egy párból nem dönthető el.
+\end{itemize}
+\end{megoldas}
+\end{feladat}
