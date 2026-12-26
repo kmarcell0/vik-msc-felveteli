@@ -1,0 +1,39 @@
+% META {"id":"2021-jan-J36","section":"haromfazis","answer":"b","key":"ok"}
+\begin{feladat}{2021-jan}{Jelek és rendszerek, 36. kérdés}{1}
+Az alábbi R-L (ohmos-induktív) szimmetrikus, háromfázisú fogyasztót \qty{50}{Hz} frekvenciájú, $U_{\mathrm{f}}=\qty{231}{V}_{\text{eff}}$ fázisfeszültségű, szinuszos feszültségről tápláljuk. A fogyasztó adatai minden fázisban: $R=\qty{50}{\ohm}$, $L=\qty{49,3}{mH}$. Mekkora legyen a $\Delta$ kapcsolású fázisjavító kondenzátorok kapacitása, hogy a hálózatból felvett áram teljesítménytényezője ($\cos\varphi$) 1 legyen?
+\begin{abra}
+\begin{circuitikz}[scale=.8,transform shape]
+\foreach \x/\y in {0/4.6,.35/4.3,.7/4}{\draw[nyil] (\x,0) -- (\x,\y);}
+\node[left] at (0,1.7){$U_{\mathrm{f}}$};
+\draw (1.1,4.6) -- (8.8,4.6) (1.1,4.3) -- (7.4,4.3) (1.1,4) -- (6,4) (1.1,0) -- (4.4,0);
+\foreach \x/\y in {2.4/4.6,3.4/4.3,4.4/4}{\draw (\x,\y) -- (\x,3.1) to[R] (\x,1.6) to[L] (\x,.2) -- (\x,0);\pont{\x,\y}}
+\node[left] at (2.1,2.35){$R$};\node[left] at (2.1,.9){$L$};
+\draw (3.4,0) node[ground]{};
+\draw (6,4) -- (6,1.3) (8.8,4.6) -- (8.8,1.3) (7.4,4.3) -- (7.4,2.9);
+\draw (6.7,2.9) -- (8.1,2.9) (6.7,2.9) to[C] (6.7,1.3) (8.1,2.9) to[C] (8.1,1.3);
+\draw (6,1.3) -- (6.7,1.3) to[C] (8.1,1.3) -- (8.8,1.3);
+\node at (7.4,.55){$C$};
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(5)
+\task \qty{49,3}{\micro F}\task \qty{6}{\micro F}\task \qty{147,9}{\micro F}\task \qty{18}{\micro F}\task \qty{2}{\micro F}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$\omega$ & körfrekvencia, $2\pi\cdot\qty{50}{Hz}=\qty{314,16}{rad/s}$ & $[\unit{rad/s}]$\\
+$I_{RL}$ & egy fázis soros $R$--$L$ ágának árama (effektív érték) & $[\unit{A}]$\\
+$U_{\mathrm{v}}$ & vonali feszültség (két fázisvezető között), $\sqrt3\,U_{\mathrm{f}}$ & $[\unit{V}]$\\
+$Q_{L,\mathrm{3f}},\ Q_{C,\mathrm{3f}}$ & a három tekercs által felvett, ill. a három kondenzátor által leadott meddő teljesítmény & $[\unit{\var}]$
+\end{jelolesek}
+\lepes{1. A feltétel.} $\cos\varphi=1$ azt jelenti, hogy a hálózat nem ad meddő teljesítményt. A kondenzátoroknak tehát együtt pontosan annyit kell leadniuk, amennyit a tekercsek felvesznek: $Q_{C,\mathrm{3f}}=Q_{L,\mathrm{3f}}$.
+
+\lepes{2. A fogyasztó meddő teljesítménye.} Az $R$--$L$ ágak csillagba vannak kötve, mindegyikre a fázisfeszültség jut. A reaktancia $\omega L=\qty{314,16}{rad/s}\cdot\qty{0,0493}{H}=\qty{15,49}{\ohm}$.
+\begin{align*}
+I_{RL}^2&=\frac{U_{\mathrm{f}}^2}{R^2+(\omega L)^2}=\frac{(\qty{231}{V})^2}{(\qty{50}{\ohm})^2+(\qty{15,49}{\ohm})^2}=\qty{19,48}{A^2},\\
+Q_{L,\mathrm{3f}}&=3\,I_{RL}^2\,\omega L=3\cdot\qty{19,48}{A^2}\cdot\qty{15,49}{\ohm}\approx\qty{905}{\var}.
+\end{align*}
+\lepes{3. A kondenzátorok.} Deltában minden kondenzátor két fázisvezető közé van kötve, ezért a vonali feszültség jut rá: $U_{\mathrm{v}}=\sqrt3\cdot\qty{231}{V}=\qty{400}{V}$. A három kondenzátor együtt $Q_{C,\mathrm{3f}}=3\,U_{\mathrm{v}}^2\,\omega C$ meddő teljesítményt ad, így
+\[ C=\frac{Q_{L,\mathrm{3f}}}{3\,\omega U_{\mathrm{v}}^2}=\frac{\qty{905}{\var}}{3\cdot\qty{314,16}{rad/s}\cdot(\qty{400}{V})^2}\approx\qty{6}{\micro F}. \]
+\csapda{A \qty{18}{\micro F} (d) válasz) a csillagba kötött kondenzátor értéke: ott csak a fázisfeszültség jut a kondenzátorra. Deltában a feszültség $\sqrt3$-szoros, a meddő teljesítmény ennek négyzetével, háromszorosra nő, ezért harmadakkora kapacitás is elég: $\qty{18}{\micro F}/3=\qty{6}{\micro F}$.}
+\end{megoldas}
+\end{feladat}

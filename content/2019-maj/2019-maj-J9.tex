@@ -1,0 +1,28 @@
+% META {"id":"2019-maj-J9","section":"haromfazis","answer":"c","key":"ok"}
+\begin{feladat}{2019-maj}{Jelek és rendszerek 9.}{1}
+Egy háromfázisú, szimmetrikus, Y kapcsolású fogyasztó fázisonként $\qty{10}{A}_{\text{eff}}$ áramot vesz fel egy szimmetrikus, $\qty{400}{V}_{\text{eff}}$ vonali feszültségű hálózatról táplálva. A fogyasztó teljesítménytényezője $\cos\varphi=0{,}95$ (induktív). A fogyasztót egy 5 erű (3 fázis + N + PE), \qty{50}{m} hosszú, erenként \qty{10}{\milli\ohm/m} fajlagos ellenállású kábelen keresztül tápláljuk. Számítsa ki a fogyasztó háromfázisú hatásos- és meddőteljesítmény-felvételét, valamint a tápláló kábelben keletkező háromfázisú wattos veszteségét!
+\begin{tasks}(1)
+\task \makebox[32mm][l]{$P_{\mathrm{3f}}=\qty{3,6}{kW}$}\makebox[34mm][l]{$Q_{\mathrm{3f}}=\qty{1,7}{k\var}$}$P_{\mathrm{v3f}}=\qty{150}{W}$
+\task \makebox[32mm][l]{$P_{\mathrm{3f}}=\qty{6,6}{kW}$}\makebox[34mm][l]{$Q_{\mathrm{3f}}=\qty{1,9}{k\var}$}$P_{\mathrm{v3f}}=\qty{250}{W}$
+\task \makebox[32mm][l]{$P_{\mathrm{3f}}=\qty{6,6}{kW}$}\makebox[34mm][l]{$Q_{\mathrm{3f}}=\qty{2,2}{k\var}$}$P_{\mathrm{v3f}}=\qty{150}{W}$
+\task \makebox[32mm][l]{$P_{\mathrm{3f}}=\qty{6,93}{kW}$}\makebox[34mm][l]{$Q_{\mathrm{3f}}=\qty{4,4}{k\var}$}$P_{\mathrm{v3f}}=\qty{150}{W}$
+\task \makebox[32mm][l]{$P_{\mathrm{3f}}=\qty{12,2}{kW}$}\makebox[34mm][l]{$Q_{\mathrm{3f}}=\qty{4,4}{k\var}$}$P_{\mathrm{v3f}}=\qty{300}{W}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{v}},\ I$ & a vonali feszültség és a vezetékenkénti áram effektív értéke & $[\unit{V}],\ [\unit{A}]$\\
+$S_{\mathrm{3f}}$ & háromfázisú látszólagos teljesítmény & $[\unit{VA}]$\\
+$R_{\mathrm{er}}$ & a kábel egy erének ellenállása & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{1. Látszólagos teljesítmény.} Vonali feszültséggel számolva a három fázis együttes látszólagos teljesítménye:
+\[ S_{\mathrm{3f}}=\sqrt3\,U_{\mathrm{v}}I=\sqrt3\cdot\qty{400}{V}\cdot\qty{10}{A}=\qty{6928}{VA}. \]
+\lepes{2. Hatásos és meddő teljesítmény.} A hatásos részt a $\cos\varphi$, a meddőt a $\sin\varphi$ adja, ahol $\sin\varphi=\sqrt{1-0{,}95^2}=0{,}312$:
+\begin{align*}
+P_{\mathrm{3f}}&=S_{\mathrm{3f}}\cos\varphi=\qty{6928}{VA}\cdot0{,}95\approx\qty{6,6}{kW},\\
+Q_{\mathrm{3f}}&=S_{\mathrm{3f}}\sin\varphi=\qty{6928}{VA}\cdot0{,}312\approx\qty{2,2}{k\var}.
+\end{align*}
+\lepes{3. A kábel vesztesége.} Egy ér ellenállása $R_{\mathrm{er}}=\qty{50}{m}\cdot\qty{10}{\milli\ohm/m}=\qty{0,5}{\ohm}$. Szimmetrikus terhelésnél a három fázisáram összege minden pillanatban nulla, ezért a nullavezetőben (N) nem folyik áram. A védővezetőben (PE) hibamentes üzemben szintén nem. Veszteség tehát csak a három fáziserben keletkezik:
+\[ P_{\mathrm{v3f}}=3I^2R_{\mathrm{er}}=3\cdot(\qty{10}{A})^2\cdot\qty{0,5}{\ohm}=\qty{150}{W}. \]
+\csapda{A \qty{250}{W} (b) válasz) akkor jön ki, ha mind az öt érre \qty{10}{A}-rel számolunk. A \qty{6,93}{kW} (d) válasz) valójában a látszólagos teljesítmény, ott kimaradt a $\cos\varphi$.}
+\end{megoldas}
+\end{feladat}

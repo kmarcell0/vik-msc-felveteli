@@ -1,0 +1,22 @@
+% META {"id":"2022-jan-J42","section":"haromfazis","answer":"e","key":"ok"}
+\begin{feladat}{2022-jan}{Jelek és rendszerek, 42. kérdés}{1}
+Egy szimmetrikus, háromfázisú fogyasztót ellátó vezetéken a háromfázisú wattos hálózati veszteség \qty{330}{W} abban az esetben, amikor a fogyasztó teljesítménytényezője $0{,}87$. Mekkora lesz ez a hálózati veszteség akkor, ha a teljesítménytényezőt 1-re növeljük, míg a fogyasztó hatásos teljesítménye változatlan? (A csatlakozási ponton a feszültséget tekintsük állandónak.)
+\begin{tasks}(5)
+\task \qty{307,8}{W}\task \qty{330,0}{W}\task \qty{0,0}{W}\task \qty{287,1}{W}\task \qty{249,8}{W}
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$P$ & a fogyasztó háromfázisú hatásos teljesítménye & $[\unit{W}]$\\
+$U_{\mathrm{v}},\ I$ & vonali feszültség és a vezetékek árama (effektív érték) & $[\unit{V}],\ [\unit{A}]$\\
+$R$ & egy fázisvezető ellenállása & $[\unit{\ohm}]$\\
+$P_{\mathrm{v}}$ & a három vezető együttes vesztesége & $[\unit{W}]$
+\end{jelolesek}
+\lepes{1. Hogyan függ az áram a teljesítménytényezőtől?} A hatásos teljesítmény $P=\sqrt3\,U_{\mathrm{v}}I\cos\varphi$. Ha $P$ és $U_{\mathrm{v}}$ állandó, akkor
+\[ I=\frac{P}{\sqrt3\,U_{\mathrm{v}}\cos\varphi}, \]
+vagyis az áram fordítottan arányos a $\cos\varphi$-vel. Ha $\cos\varphi$ $0{,}87$-ről 1-re nő, az új áram a régi $0{,}87$-szerese: a meddő teljesítményhez tartozó áramot már nem kell a vezetéken átvinni.
+
+\lepes{2. Hogyan függ a veszteség az áramtól?} A vezeték vesztesége $P_{\mathrm{v}}=3I^2R$, az áram \emph{négyzetével} arányos. Ezért
+\[ P_{\mathrm{v,új}}=P_{\mathrm{v,régi}}\left(\frac{I_{\text{új}}}{I_{\text{régi}}}\right)^{2}=\qty{330}{W}\cdot0{,}87^2\approx\qty{249,8}{W}. \]
+\csapda{A \qty{287,1}{W} (d) válasz) akkor jön ki, ha lemarad a négyzet: $\qty{330}{W}\cdot0{,}87$. A veszteség nullára (c) válasz) sem csökkenhet, mert a hatásos teljesítményhez tartozó áram továbbra is folyik.}
+\end{megoldas}
+\end{feladat}

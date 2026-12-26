@@ -1,0 +1,24 @@
+% META {"id":"2020-jan-J12","section":"haromfazis","answer":"d","key":"ok"}
+\begin{feladat}{2020-jan}{Jelek és rendszerek 12.}{1}
+Egy háromfázisú, 10/\qty{0,4}{kV}-os, \qty{400}{kVA} névleges teljesítményű, szimmetrikusan terhelt transzformátor kisfeszültségű oldalán az L1--N fázisfeszültség és az L1 fázis áramának időfüggvényét az alábbi mérési regisztrátum mutatja. Tudjuk továbbá, hogy az áramot egy 100:1 áttételű áramváltó szekunder oldalán mérték. Határozza meg a transzformátor terhelésének mértékét \unit{\percent}-ban, a mérésből kiszámítható látszólagos háromfázisú teljesítmény és a névleges teljesítmény hányadosaként!
+\begin{abra}\includegraphics[width=.74\linewidth]{2020-jan-J12.png}\end{abra}
+\begin{tasks}(5)
+\task \qty{73}{\percent}\task \qty{95}{\percent}\task \qty{100}{\percent}\task \qty{110}{\percent}\task \qty{127}{\percent}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$U_{\mathrm{f}},\ I_{\mathrm{f}}$ & fázisfeszültség és fázisáram effektív értéke a kisfeszültségű oldalon & $[\unit{V}],\ [\unit{A}]$\\
+$S_{\mathrm{3f}},\ S_{\mathrm{n}}$ & a mért háromfázisú látszólagos és a névleges teljesítmény & $[\unit{VA}]$
+\end{jelolesek}
+\lepes{1. Leolvasás az ábráról.} A p index csúcsértéket jelöl, a teljesítményhez effektív érték kell, ezért $\sqrt2$-vel osztunk. Az áramváltó a valódi áram századrészét adja a műszernek, ezért a leolvasott áramot 100-zal szorozzuk:
+\[ U_{\mathrm{f}}=\frac{\qty{326,6}{V}}{\sqrt2}\approx\qty{231}{V},\qquad I_{\mathrm{f}}=100\cdot\frac{\qty{8,98}{A}}{\sqrt2}\approx\qty{635}{A}. \]
+\lepes{2. Látszólagos teljesítmény.} Szimmetrikus terhelésnél a három fázis egyforma, egy fázisét hárommal szorozzuk:
+\[ S_{\mathrm{3f}}=3\,U_{\mathrm{f}}I_{\mathrm{f}}=3\cdot\qty{231}{V}\cdot\qty{635}{A}\approx\qty{440}{kVA}. \]
+A fázisszögre, vagyis az ábrán jelölt $\Delta t$ időre nincs szükség. A transzformátor melegedését a feszültség és az áram nagysága szabja meg, nem a köztük lévő szög, ezért adják meg a névleges teljesítményét is \unit{kVA}-ben.
+
+\lepes{3. A terhelés mértéke.}
+\[ \frac{S_{\mathrm{3f}}}{S_{\mathrm{n}}}=\frac{\qty{440}{kVA}}{\qty{400}{kVA}}=1{,}10=\qty{110}{\percent}. \]
+A transzformátor \qty{10}{\percent}-kal túl van terhelve.
+\csapda{Az ábrából $\varphi=360^\circ\cdot\qty{1,67}{ms}/\qty{20}{ms}\approx30^\circ$. Aki a látszólagos helyett a hatásos teljesítménnyel számol ($\cos30^\circ$-kal szoroz), \qty{95}{\percent}-ot kap (b) válasz), aki pedig $\cos30^\circ$-kal oszt, \qty{127}{\percent}-ot (e) válasz).}
+\end{megoldas}
+\end{feladat}

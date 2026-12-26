@@ -1,0 +1,36 @@
+% META {"id":"2020-jan-J10","section":"haromfazis","answer":"b","key":"ok"}
+\begin{feladat}{2020-jan}{Jelek és rendszerek 10.}{1}
+Az alábbi ohmos-induktív, háromfázisú fogyasztót \qty{50}{Hz} frekvenciájú szinuszos, $U_{\mathrm{f}}=\qty{231}{V}_{\text{eff}}$ fázisfeszültségű, szimmetrikus háromfázisú feszültségről tápláljuk. A fogyasztó adatai minden fázisban: $R=\qty{100}{\ohm}$, $L=\qty{112,5}{mH}$. Mekkora legyen az Y kapcsolású kondenzátor értéke fázisonként, hogy a fogyasztó ne vegyen fel meddő teljesítményt a hálózatból, azaz $\cos\varphi$-je 1 legyen?
+\begin{abra}
+\begin{circuitikz}[scale=.8,transform shape]
+\foreach \x/\y in {0/4.6,.35/4.3,.7/4}{\draw[nyil] (\x,0) -- (\x,\y);}
+\node[left] at (0,1.7){$U_{\mathrm{f}}$};
+\draw (1.1,4.6) -- (7.7,4.6) (1.1,4.3) -- (6.9,4.3) (1.1,4) -- (6.1,4) (1.1,0) -- (7.7,0);
+\foreach \x/\y in {2.4/4.6,3.4/4.3,4.4/4}{\draw (\x,\y) -- (\x,3.1) to[R] (\x,1.6) to[L] (\x,.2) -- (\x,0);\pont{\x,\y}\pont{\x,0}}
+\foreach \x/\y in {6.1/4,6.9/4.3,7.7/4.6}{\draw (\x,\y) -- (\x,2.7) to[C] (\x,1.5) -- (\x,0);\pont{\x,0}}
+\foreach \y in {0,4,4.3,4.6}{\pont{1.1,\y}}
+\node[left] at (2.1,2.35){$R$};\node[left] at (2.1,.9){$L$};\node[left] at (5.8,2.1){$C$};
+\draw (3.4,0) node[ground]{};
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(5)
+\task \qty{4}{\micro F}\task \qty{10}{\micro F}\task \qty{20}{\micro F}\task \qty{50}{\micro F}\task \qty{112,5}{\micro F}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$\omega$ & körfrekvencia, $2\pi\cdot\qty{50}{Hz}=\qty{314,16}{rad/s}$ & $[\unit{rad/s}]$\\
+$I_{RL}$ & egy fázis soros $R$--$L$ ágának árama (effektív érték) & $[\unit{A}]$\\
+$Q_L,\ Q_C$ & egy fázisban a tekercs által felvett, ill. a kondenzátor által leadott meddő teljesítmény & $[\unit{\var}]$
+\end{jelolesek}
+\lepes{1. Elég egyetlen fázist nézni.} A fogyasztó szimmetrikus, és a kondenzátorok is Y kapcsolásúak. Minden $R$--$L$ ágra és minden kondenzátorra ugyanaz az $U_{\mathrm{f}}$ fázisfeszültség jut, a három fázis egyformán viselkedik. A meddő teljesítmény akkor nulla a hálózat felé, ha fázisonként $Q_C=Q_L$.
+
+\lepes{2. A tekercs meddő teljesítménye.} A reaktancia $\omega L=\qty{314,16}{rad/s}\cdot\qty{0,1125}{H}=\qty{35,34}{\ohm}$.
+\begin{align*}
+I_{RL}^2&=\frac{U_{\mathrm{f}}^2}{R^2+(\omega L)^2}=\frac{(\qty{231}{V})^2}{(\qty{100}{\ohm})^2+(\qty{35,34}{\ohm})^2}=\qty{4,74}{A^2},\\
+Q_L&=I_{RL}^2\,\omega L=\qty{4,74}{A^2}\cdot\qty{35,34}{\ohm}\approx\qty{167,6}{\var}.
+\end{align*}
+\lepes{3. A kondenzátor.} A kondenzátor meddő teljesítménye $Q_C=U_{\mathrm{f}}^2\,\omega C$, ezt tesszük egyenlővé $Q_L$-lel:
+\[ C=\frac{Q_L}{\omega U_{\mathrm{f}}^2}=\frac{\qty{167,6}{\var}}{\qty{314,16}{rad/s}\cdot(\qty{231}{V})^2}\approx\qty{10}{\micro F}. \]
+A feszültség kiesik, ezért rövidebben is számolhatunk: $C=\dfrac{L}{R^2+(\omega L)^2}=\dfrac{\qty{0,1125}{H}}{\qty{11249}{\ohm^2}}=\qty{10}{\micro F}$.
+\end{megoldas}
+\end{feladat}
