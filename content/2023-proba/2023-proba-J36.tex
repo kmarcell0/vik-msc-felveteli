@@ -1,0 +1,35 @@
+% META {"id":"2023-proba-J36","section":"dido","answer":"a","key":"ok"}
+\begin{feladat}{2023-proba}{Jelek és rendszerek, 36. kérdés}{1}
+Egy másodrendű, lineáris, diszkrét idejű rendszer állapotváltozós leírásában a rendszermátrix egyik sajátértéke $\lambda_1=2+j$. Melyik mondat igaz a rendszer stabilitására vonatkozóan?
+{\sloppy
+\begin{tasks}(1)
+\task A rendszer nem aszimptotikusan stabilis, mert a rendszermátrixnak van sajátértéke az egységkörön kívül.
+\task A rendszer nem aszimptotikusan stabilis, mert a rendszermátrixnak van pozitív valós részű sajátértéke.
+\task Nem dönthető el, hogy a rendszer aszimptotikusan stabilis-e, mert a rendszermátrix másik sajátértéke nem ismert.
+\task A rendszer aszimptotikusan stabilis, mert a rendszermátrix mindkét sajátértéke komplex.
+\end{tasks}
+}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\lambda_1,\ \lambda_2$ & a rendszermátrix két sajátértéke &
+\end{jelolesek}
+\lepes{1. A feltétel diszkrét időben.} Az aszimptotikus stabilitás azt jelenti, hogy gerjesztés nélkül az állapotváltozók bármilyen kezdeti értékről nullához tartanak. A gerjesztés nélküli megoldás $\lambda_1^k$ és $\lambda_2^k$ alakú tagokból áll. Egy $\lambda^k$ tag akkor cseng le, ha $|\lambda|<1$. Minden sajátértéknek az egységkörön belül kell lennie.
+
+\lepes{2. A megadott sajátérték.}
+\[ |\lambda_1|=|2+j|=\sqrt{2^2+1^2}=\sqrt5\approx2{,}24>1. \]
+A $\lambda_1$ az egységkörön kívül van, a hozzá tartozó tag ütemenként 2,24-szeresére nő. A rendszer tehát nem aszimptotikusan stabilis, az a) az indoklásával együtt helyes.
+\begin{center}
+\begin{tengely}[xmin=-1.5,xmax=3,ymin=-1.4,ymax=1.6,xt={2},yt={},egyseg=11mm,xcim=$\mathrm{Re}$,ycim=$\mathrm{Im}$]
+\draw[jo,line width=.9pt] (0,0) circle (1);\node[felirat,anchor=north west] at (.98,-.02){1};
+\draw[szurke,densely dashed] (0,0)--(2,1) node[pos=.72,above=1pt,felirat]{$\sqrt5$};
+\draw[baj,line width=1.2pt] (1.92,.92)--(2.08,1.08) (1.92,1.08)--(2.08,.92);\node[right,felirat] at (2.1,1){$\lambda_1=2+j$};
+\end{tengely}
+\end{center}
+\lepes{3. Miért rossz a többi?}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item b) A következtetés igaz, az indoklás nem. A valós rész előjele a \emph{folytonos idejű} rendszer feltétele, ott $e^{\lambda t}$ alakú tagok vannak. Diszkrét időben például a $\lambda=0{,}5$ pozitív valós részű, mégis lecsengő tagot ad.
+\item c) Egyetlen egységkörön kívüli sajátérték is elég ahhoz, hogy a rendszer ne legyen aszimptotikusan stabilis, a másik ezen nem változtat. Valós elemű rendszermátrixnál ráadásul a másik is ismert: a komplex sajátértékek konjugált párban fordulnak elő, így $\lambda_2=2-j$.
+\item d) A komplex sajátérték csak azt jelenti, hogy a megoldás leng. Azt, hogy a lengés lecseng-e, az abszolút érték dönti el.
+\end{itemize}
+\end{megoldas}
+\end{feladat}

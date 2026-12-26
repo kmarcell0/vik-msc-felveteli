@@ -1,0 +1,20 @@
+% META {"id":"2023-proba-J32","section":"dido","answer":"b","key":"ok"}
+\begin{feladat}{2023-proba}{Jelek és rendszerek, 32. kérdés}{1}
+Egy diszkrét idejű, lineáris, invariáns rendszer impulzusválasza belépő, és értéke az első néhány ütemben: $h[0]=2$, $h[1]=1$, $h[2]=0{,}5$. A rendszer gerjesztése szintén belépő, értéke $0\le k$-ra $u[k]=2$ (konstans). Határozza meg a válasz értékét a $k=2$ ütemben.
+\begin{tasks}(5)
+\task 12,5\task 7\task 5,5\task 10,5\task 3,5
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$y[k]$ & a rendszer válasza a $k$-adik ütemben & \\
+$n$ & összegző index &
+\end{jelolesek}
+\lepes{1. Konvolúció.} Lineáris, invariáns rendszer válasza a gerjesztés és az impulzusválasz konvolúciója. Mindkettő belépő (negatív $k$-ra nulla), ezért az összegben csak a $0\le n\le k$ tagok maradnak:
+\[ y[k]=\sum_{n=0}^{k}h[n]\,u[k-n]\;\Rightarrow\;y[2]=h[0]\,u[2]+h[1]\,u[1]+h[2]\,u[0]. \]
+Szemléletesen: a $k=2$ ütemben a mostani gerjesztés $h[0]$, az egy ütemmel korábbi $h[1]$, a két ütemmel korábbi $h[2]$ súllyal szól bele a válaszba.
+
+\lepes{2. Behelyettesítés.} A gerjesztés mindhárom ütemben 2:
+\[ y[2]=2\cdot2+1\cdot2+0{,}5\cdot2=4+2+1=7. \]
+\csapda{A 3,5 (e) csak az impulzusválasz értékeinek összege ($2+1+0{,}5$), vagyis az \emph{egységugrásra} adott válasz: kimaradt a gerjesztés 2-es értéke. Az 5,5 (c) akkor jön ki, ha csak a $h[0]$-t szorozzuk 2-vel: $2\cdot2+1+0{,}5$.}
+\end{megoldas}
+\end{feladat}

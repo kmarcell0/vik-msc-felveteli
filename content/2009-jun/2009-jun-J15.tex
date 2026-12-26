@@ -1,0 +1,18 @@
+% META {"id":"2009-jun-J15","section":"dfrek","answer":"c","key":"ok"}
+\begin{feladat}{2009-jun}{Jelek és rendszerek 15.}{2}
+Határozza meg a diszkrét idejű periodikus $f[k]=\{1,0,4,1\}$, $K=4$ periódusú jel komplex Fourier-sorának konstans tagját!
+\begin{tasks}(4)
+\task 6\task 1\task 1,5\task 4
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\overline F_p$ & a $p$-edik komplex Fourier-együttható & \\
+$F_0$ & a konstans tag, a $p=0$-hoz tartozó együttható &
+\end{jelolesek}
+\lepes{1. Az együtthatók képlete.} $K$ periódusú diszkrét idejű jelre
+\[ \overline F_p=\frac1K\sum_{k=0}^{K-1}f[k]\,e^{-jp\frac{2\pi}{K}k}. \]
+\lepes{2. A konstans tag.} Ha $p=0$, az exponenciális tényező minden ütemben 1. Ami marad, az a jel egy periódusra vett átlaga, vagyis a középértéke:
+\[ F_0=\frac1K\sum_{k=0}^{K-1}f[k]=\frac{1+0+4+1}{4}=\frac64=1{,}5. \]
+\csapda{A 6 (a) csak az összeg: kimaradt a periódus hosszával, 4-gyel való osztás. Az 1 (b) az $f[0]$ minta értéke, a 4 (d) pedig a jel legnagyobb mintája. A Fourier-sor konstans tagja nem egy kiválasztott minta, hanem az összes átlaga.}
+\end{megoldas}
+\end{feladat}

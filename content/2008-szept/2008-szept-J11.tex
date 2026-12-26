@@ -1,0 +1,22 @@
+% META {"id":"2008-szept-J11","section":"dfrek","answer":"a","key":"ok"}
+\begin{feladat}{2008-szept}{Jelek és rendszerek 11.}{2}
+Egy D.I. rendszer válasza: $y[k]=10\cos(\vartheta_0k-\pi/6)$, $u[k]=2\cos(\vartheta_0k)$ gerjesztés esetén. Adja meg a rendszer átviteli karakterisztikájának értékét a $\vartheta_0$ frekvencián!
+\begin{tasks}(5)
+\task $5e^{-j\pi/6}$\task $5$\task $5e^{+j\pi/6}$\task $\frac15\,e^{-j\pi/6}$\task $-\pi/6$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$H(e^{j\vartheta})$ & átviteli karakterisztika & \\
+$\overline U,\ \overline Y$ & a gerjesztés és a válasz komplex amplitúdója (fazora) &
+\end{jelolesek}
+\lepes{1. Mit mond meg az átviteli karakterisztika?} Lineáris, invariáns, stabilis rendszer állandósult válasza szinuszos gerjesztésre ugyanolyan frekvenciájú szinuszos jel. Csak az amplitúdó és a kezdőfázis változik meg. A változást egyetlen komplex szám írja le, a válasz és a gerjesztés komplex amplitúdójának hányadosa:
+\[ H(e^{j\vartheta_0})=\frac{\overline Y}{\overline U}. \]
+\lepes{2. Komplex amplitúdók.} Az $A\cos(\vartheta_0k+\varphi)$ jel komplex amplitúdója $Ae^{j\varphi}$:
+\[ \overline U=2e^{j0}=2,\qquad \overline Y=10e^{-j\pi/6}. \]
+\lepes{3. Hányados.}
+\[ H(e^{j\vartheta_0})=\frac{10e^{-j\pi/6}}{2}=5e^{-j\pi/6}. \]
+A rendszer tehát ezen a frekvencián ötszörösére erősít, és $\pi/6=30^\circ$-kal késlelteti a jel fázisát.
+
+\csapda{Az 5 (b) csak az abszolút érték (az amplitúdókarakterisztika), a $-\pi/6$ (e) csak a szög (a fáziskarakterisztika) értéke. A c)-ben a fázis előjele hibás: ott a válasz sietne. A d)-ben az amplitúdók aránya fordított, $2/10$.}
+\end{megoldas}
+\end{feladat}

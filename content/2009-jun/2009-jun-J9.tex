@@ -1,0 +1,23 @@
+% META {"id":"2009-jun-J9","section":"dfrek","answer":"c","key":"ok"}
+\begin{feladat}{2009-jun}{Jelek és rendszerek 9.}{2}
+Egy diszkrét idejű rendszer átviteli karakterisztikája $H(e^{j\vartheta})=\dfrac{1}{1+0{,}5e^{-j2\vartheta}}$. Írja fel a rendszeregyenletet!
+\begin{tasks}(2)
+\task $y[k]=-0{,}5u[k]$
+\task $y[k]=-0{,}5y[k]+u[k]$
+\task $y[k]=-0{,}5y[k-2]+u[k]$
+\task $y[k]=0{,}5y[k]+u[k]$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U(e^{j\vartheta}),\ Y(e^{j\vartheta})$ & a gerjesztés és a válasz spektruma & \\
+$u[k],\ y[k]$ & a gerjesztés és a válasz &
+\end{jelolesek}
+\lepes{1. A karakterisztika jelentése.} Az átviteli karakterisztika a válasz és a gerjesztés spektrumának hányadosa:
+\[ \frac{Y(e^{j\vartheta})}{U(e^{j\vartheta})}=\frac{1}{1+0{,}5e^{-j2\vartheta}}. \]
+\lepes{2. Átszorzás.} A törtet eltüntetjük, hogy csak összegek és szorzatok maradjanak:
+\[ Y(e^{j\vartheta})+0{,}5\,e^{-j2\vartheta}\,Y(e^{j\vartheta})=U(e^{j\vartheta}). \]
+\lepes{3. Vissza az időtartományba.} Az $e^{-j\vartheta K}$ szorzó $K$ ütemes késleltetést jelent. Itt $K=2$, ezért $e^{-j2\vartheta}\,Y(e^{j\vartheta})$ az $y[k-2]$ jel spektruma:
+\[ y[k]+0{,}5\,y[k-2]=u[k]\;\Rightarrow\;y[k]=-0{,}5\,y[k-2]+u[k]. \]
+\csapda{A b)-ben elveszett az $e^{-j2\vartheta}$ szorzó, vagyis a késleltetés, a d)-ben ezen felül az előjel is hibás. Az a), a b) és a d) egyenletben egyáltalán nincs korábbi ütem. Ezek csak egy állandóval szoroznak ($-0{,}5$; $1/1{,}5$; $1/0{,}5$), a karakterisztikájuk nem függne $\vartheta$-tól.}
+\end{megoldas}
+\end{feladat}

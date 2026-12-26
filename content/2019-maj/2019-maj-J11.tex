@@ -1,0 +1,29 @@
+% META {"id":"2019-maj-J11","section":"dido","answer":"a","key":"ok"}
+\begin{feladat}{2019-maj}{Jelek és rendszerek 11.}{1}
+Egy diszkrét idejű rendszer rendszeregyenlete $y[k]+2m\cdot y[k-1]+m^2\cdot y[k-2]=4u[k]-n\cdot u[k-2]$. Határozza meg az $m$, illetve $n$ valós paramétereknek azt a legbővebb tartományát, amelyekre a rendszer gerjesztés-válasz stabilis!
+\begin{tasks}(2)
+\task $-1<m<1$, és $-\infty<n<\infty$
+\task $0<m<1$, és $0<n$
+\task $-0{,}2<m<1$, és $0<n$
+\task $0<m$, és $0<n<1$
+\task soha nem GV stabilis
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$H(z)$ & átviteli függvény & \\
+$p_{1,2}$ & az átviteli függvény pólusai &
+\end{jelolesek}
+\lepes{1. Átviteli függvény.} Az egy ütemes késleltetés $z^{-1}$-gyel, a két ütemes $z^{-2}$-nel való szorzást jelent. A rendszeregyenletből
+\[ H(z)=\frac{4-nz^{-2}}{1+2mz^{-1}+m^2z^{-2}}=\frac{4z^2-n}{z^2+2mz+m^2}=\frac{4z^2-n}{(z+m)^2}. \]
+A nevező teljes négyzet, ezért kétszeres pólus van: $p_1=p_2=-m$.
+
+\lepes{2. A stabilitás feltétele.} Diszkrét idejű rendszer gerjesztés-válasz (GV) stabilis, ha az átviteli függvény minden pólusa az egységkörön belül van:
+\[ |p_{1,2}|=|-m|<1\;\Rightarrow\;-1<m<1. \]
+\begin{center}
+\polzer[kor,egyseg=13mm,xmin=-1.5,xmax=1.6,ymin=-1.3,ymax=1.4,xt={-1,1},yt={},rajz={\draw[jo,line width=2pt] (-1,0)--(1,0);\draw[jo,fill=white,line width=.8pt] (-1,0) circle (1.6pt) (1,0) circle (1.6pt);\draw[nyil] (1.75,.85) node[right,felirat]{a $-m$ kettős pólus itt mozoghat}--(.45,.08);}]{-0.5/0/{$-m$}}{}
+\end{center}
+\lepes{3. Mit befolyásol $n$?} Csak a számlálót, vagyis a zérusok helyét ($z^2=n/4$). A zérusok a stabilitást nem rontják el, ezért $n$ tetszőleges valós szám lehet. Fordítva, egy zérus legfeljebb az egyik $-m$ pólust ejthetné ki ($m\ne0$ esetén), a másik megmarad. Ezért $|m|\ge1$ mellett semmilyen $n$ nem teszi stabilissá a rendszert, az a) valóban a legbővebb tartomány.
+
+\csapda{A b) és a c) tartományon belül a rendszer mindenhol stabilis, de ezek az a) részei, a kérdés pedig a \emph{legbővebb} tartomány. A d) az $m\ge1$ értékeket is megengedi, pedig ott a pólus már nincs az egységkörön belül. Az e) sem igaz: például $m=0{,}5$-re a rendszer stabilis.}
+\end{megoldas}
+\end{feladat}

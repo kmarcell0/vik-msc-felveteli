@@ -1,0 +1,22 @@
+% META {"id":"2009-jun-J11","section":"dfrek","answer":"c","key":"ok"}
+\begin{feladat}{2009-jun}{Jelek és rendszerek 11.}{2}
+Adja meg azt a diszkrét idejű jelet, amelynek Fourier-transzformáltja $F(e^{j\vartheta})=2\cos\vartheta$.
+\begin{tasks}(4)
+\task $2k$\task $2\varepsilon[k]$\task $\delta[k+1]+\delta[k-1]$\task $2\delta[k]$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$f[k]$ & a keresett jel & \\
+$\vartheta$ & diszkrét idejű körfrekvencia & $[\unit{rad}]$
+\end{jelolesek}
+\lepes{1. A cél.} A transzformált definíciója
+\[ F(e^{j\vartheta})=\sum_{k=-\infty}^{\infty}f[k]\,e^{-j\vartheta k}. \]
+Ha a megadott függvényt $e^{-j\vartheta k}$ alakú tagok összegére bontjuk, akkor a tagok együtthatói éppen az $f[k]$ minták.
+
+\lepes{2. Felbontás az Euler-összefüggéssel.}
+\[ 2\cos\vartheta=e^{j\vartheta}+e^{-j\vartheta}=1\cdot e^{-j\vartheta\cdot(-1)}+1\cdot e^{-j\vartheta\cdot1}. \]
+\lepes{3. Leolvasás.} Az első tag a $k=-1$, a második a $k=1$ ütemhez tartozik, mindkettő együtthatója 1. Tehát $f[-1]=f[1]=1$, a többi minta nulla:
+\[ f[k]=\delta[k+1]+\delta[k-1]. \]
+\csapda{A $2\delta[k]$ (d) spektruma állandó, $F=2$: egyetlen, $k=0$-beli minta minden frekvenciát egyformán tartalmaz. A keresett jelnek párosnak kell lennie, mert a spektruma valós és páros. A $2\varepsilon[k]$ (b) és a $2k$ (a) nem páros. Ráadásul mindkettőnek végtelen sok nullától különböző mintája van, a $2\cos\vartheta$ felbontásában viszont csak két tag szerepel.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,31 @@
+% META {"id":"2009-jan-J15","section":"dfrek","answer":"c","key":"ok"}
+\begin{feladat}{2009-jan}{Jelek és rendszerek 15.}{2}
+A diszkrét idejű, $K=4$ periódusú $f[k]$ jel komplex Fourier-sorának együtthatói: $F_0=1$, $\overline F_1=1{,}5j$, $\overline F_2=-0{,}8$. Adja meg $f[1]$ értékét!
+\begin{tasks}(5)
+\task $1$\task $-0{,}8$\task $-1{,}2$\task $2$\task $1+3j$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\overline F_p$ & a $p$-edik komplex Fourier-együttható, $p=0,1,2,3$ & \\
+$\vartheta_0$ & alapkörfrekvencia, $2\pi/K$ & $[\unit{rad}]$\\
+$\overline F_1^{\,*}$ & $\overline F_1$ konjugáltja &
+\end{jelolesek}
+A feladat nem mondja ki, de a megoldáshoz fel kell tennünk, hogy a jel \emph{valós}. Enélkül $f[1]$ nem volna egyértelmű.
+
+\lepes{1. A jel felírása az együtthatókkal.} A $K$ periódusú diszkrét idejű jel Fourier-sora véges, $K$ tagú összeg:
+\[ f[k]=\sum_{p=0}^{K-1}\overline F_p\,e^{jp\vartheta_0k},\qquad \vartheta_0=\frac{2\pi}{4}=\frac{\pi}{2}. \]
+\lepes{2. A hiányzó együttható.} Négy tag van, de csak három együtthatót adtak meg. Valós jel együtthatói konjugált párokat alkotnak: $\overline F_{K-p}=\overline F_p^{\,*}$. Ezért
+\[ \overline F_3=\overline F_1^{\,*}=-1{,}5j. \]
+Az $\overline F_2$ önmagának a párja, ezért valós, és csak egyszer szerepel.
+
+\lepes{3. Helyettesítés $k=1$-re.} A tényezők $e^{jp\pi/2}$, azaz sorban $1$, $j$, $-1$, $-j$:
+\begin{align*}
+f[1]&=F_0\cdot1+\overline F_1\cdot j+\overline F_2\cdot(-1)+\overline F_3\cdot(-j)\\
+&=1+1{,}5j\cdot j+(-0{,}8)\cdot(-1)+(-1{,}5j)\cdot(-j)\\
+&=1-1{,}5+0{,}8-1{,}5=-1{,}2.
+\end{align*}
+Az $\overline F_1$ és az $\overline F_3$ tagja egyenlő ($-1{,}5$). Valós jelnél a konjugált pár mindig így áll össze valós számmá: $2\,\mathrm{Re}\{\overline F_1\,j\}=-3$.
+
+\csapda{Az $1+3j$ (e) az $F_0+2\overline F_1$ összeg: kimaradt az $e^{j\vartheta_0k}$ szorzó és az $\overline F_2$ is. Valós jel értéke amúgy sem lehet komplex. Az 1 (a) az $F_0$, vagyis a jel középértéke, a $-0{,}8$ (b) pedig maga az $\overline F_2$ együttható.}
+\end{megoldas}
+\end{feladat}

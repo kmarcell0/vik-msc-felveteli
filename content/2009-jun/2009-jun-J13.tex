@@ -1,0 +1,31 @@
+% META {"id":"2009-jun-J13","section":"dfrek","answer":"b","key":"ok"}
+\begin{feladat}{2009-jun}{Jelek és rendszerek 13.}{2}
+Egy diszkrét idejű rendszer átviteli karakterisztikája: $H(e^{j\vartheta})=\dfrac{1}{1-0{,}5e^{-j\vartheta}}$. Írja fel az amplitúdókarakterisztikát!
+\begin{tasks}(4)
+\task $\sqrt{1-0{,}5\cos\vartheta}$
+\task $\dfrac{1}{\sqrt{1{,}25-\cos\vartheta}}$
+\task $\sqrt{1{,}25-0{,}25\cos\vartheta}$
+\task $2\cos\vartheta$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$K(\vartheta)$ & amplitúdókarakterisztika: $H(e^{j\vartheta})$ abszolút értéke &
+\end{jelolesek}
+\lepes{1. Tört abszolút értéke.} Egy tört abszolút értéke a számláló és a nevező abszolút értékének hányadosa, ezért elég a nevezővel foglalkozni:
+\[ K(\vartheta)=|H(e^{j\vartheta})|=\frac{1}{|1-0{,}5e^{-j\vartheta}|}. \]
+\lepes{2. A nevező valós és képzetes része.} Az Euler-összefüggéssel $e^{-j\vartheta}=\cos\vartheta-j\sin\vartheta$, így
+\[ 1-0{,}5e^{-j\vartheta}=(1-0{,}5\cos\vartheta)+j\,0{,}5\sin\vartheta. \]
+\lepes{3. Abszolút érték.} A valós és a képzetes rész négyzetösszege, felhasználva, hogy $\cos^2\vartheta+\sin^2\vartheta=1$:
+\begin{align*}
+|1-0{,}5e^{-j\vartheta}|^2&=(1-0{,}5\cos\vartheta)^2+(0{,}5\sin\vartheta)^2\\
+&=1-\cos\vartheta+0{,}25\cos^2\vartheta+0{,}25\sin^2\vartheta=1{,}25-\cos\vartheta.
+\end{align*}
+Ebből
+\[ K(\vartheta)=\frac{1}{\sqrt{1{,}25-\cos\vartheta}}. \]
+\lepes{4. Gyors ellenőrzés két pontban.} Ezzel számolás nélkül is ki lehet választani a jó választ.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $\vartheta=0$: $e^{-j0}=1$, ezért $K(0)=1/(1-0{,}5)=2$. Az a) itt $\sqrt{0{,}5}\approx0{,}71$, a c) pedig 1, ezek kiesnek.
+\item $\vartheta=\pi$: $e^{-j\pi}=-1$, ezért $K(\pi)=1/(1+0{,}5)\approx0{,}67$. A d) itt $-2$, pedig abszolút érték nem lehet negatív. A b) mindkét pontban jó.
+\end{itemize}
+\end{megoldas}
+\end{feladat}

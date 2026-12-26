@@ -1,0 +1,22 @@
+% META {"id":"2009-jan-J11","section":"dfrek","answer":"c","key":"ok"}
+\begin{feladat}{2009-jan}{Jelek és rendszerek 11.}{2}
+Adja meg az $f[k]=\delta[k+1]+\delta[k-1]$ diszkrét idejű jel Fourier-transzformáltját!
+\begin{tasks}(5)
+\task $2e^{-j\vartheta}$\task $2$\task $2\cos\vartheta$\task $2\sin\vartheta$\task $2e^{-5\vartheta}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$F(e^{j\vartheta})$ & az $f[k]$ jel Fourier-transzformáltja (spektruma) & \\
+$\vartheta$ & diszkrét idejű körfrekvencia & $[\unit{rad}]$
+\end{jelolesek}
+\lepes{1. Definíció.} Diszkrét idejű jel Fourier-transzformáltja:
+\[ F(e^{j\vartheta})=\sum_{k=-\infty}^{\infty}f[k]\,e^{-j\vartheta k}. \]
+\lepes{2. Mely tagok maradnak?} A $\delta[k+1]$ csak $k=-1$-ben, a $\delta[k-1]$ csak $k=1$-ben 1. A jel tehát két mintából áll: $f[-1]=1$ és $f[1]=1$. Az összegnek is csak két tagja van:
+\[ F(e^{j\vartheta})=1\cdot e^{-j\vartheta(-1)}+1\cdot e^{-j\vartheta\cdot1}=e^{j\vartheta}+e^{-j\vartheta}. \]
+\lepes{3. Euler-összefüggés.} Mivel $e^{\pm j\vartheta}=\cos\vartheta\pm j\sin\vartheta$, a képzetes részek kiesnek:
+\[ F(e^{j\vartheta})=2\cos\vartheta. \]
+Ez összhangban van azzal, hogy a jel valós és páros: az ilyen jel spektruma is valós és páros.
+
+\csapda{A $2\sin\vartheta$ (d) páratlan függvény, páros jelhez nem tartozhat. A $\delta[k+1]-\delta[k-1]$ jel transzformáltja $2j\sin\vartheta$ lenne. Az a) a $2\delta[k-1]$ jelé, mintha mindkét minta $k=1$-ben volna. A 2 (b) a $2\delta[k]$ jelé, mintha az eltolás nem számítana. Az e) nem periodikus $2\pi$ szerint, pedig minden diszkrét idejű jel spektruma az.}
+\end{megoldas}
+\end{feladat}

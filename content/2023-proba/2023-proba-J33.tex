@@ -1,0 +1,26 @@
+% META {"id":"2023-proba-J33","section":"dido","answer":"c","key":"ok"}
+\begin{feladat}{2023-proba}{Jelek és rendszerek, 33. kérdés}{1}
+Egy diszkrét idejű rendszer rendszeregyenlete:
+\[ y[k]-0{,}8y[k-1]+0{,}15y[k-2]=u[k]-2u[k-1]+u[k-2] \]
+Határozza meg a rendszer ugrásválaszának (azaz az $\varepsilon[k]$ egységugrás gerjesztésre adott válaszának) állandósult értékét. ($\lim\limits_{k\to\infty}y[k]={?}$)
+\begin{tasks}(3)
+\task*(2) Nem áll be állandósult állapot.\task $-1$\task 0\task 1\task 2,86
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\lambda_{1,2}$ & a rendszer sajátértékei & \\
+$Y$ & a válasz állandósult értéke &
+\end{jelolesek}
+\lepes{1. Beáll-e az állandósult állapot?} Ez akkor biztos, ha a rendszer stabilis, vagyis minden sajátértékének abszolút értéke 1-nél kisebb. A karakterisztikus egyenlet:
+\[ \lambda^2-0{,}8\lambda+0{,}15=0\;\Rightarrow\;\lambda_{1,2}=\frac{0{,}8\pm\sqrt{0{,}64-0{,}6}}{2}=\begin{cases}0{,}5\\0{,}3\end{cases} \]
+Mindkettő az egységkörön belül van, tehát a szabad összetevők ($0{,}5^k$ és $0{,}3^k$) lecsengenek, és a válasz állandó értékre áll be.
+
+\lepes{2. Az állandósult érték.} Ekkor $y[k]=y[k-1]=y[k-2]=Y$, a gerjesztés minden tagja pedig 1:
+\[ Y\,(1-0{,}8+0{,}15)=1-2+1\;\Rightarrow\;0{,}35\,Y=0\;\Rightarrow\;Y=0. \]
+A rendszer az állandó jelet nem engedi át, mert a jobb oldal együtthatóinak összege nulla.
+
+\lepes{3. Ellenőrzés.} Lépésenként számolva a válasz 1; $-0{,}2$; $-0{,}31$; $-0{,}218$; $-0{,}128$; $-0{,}070$; \ldots, és ez valóban nullához tart.
+
+\csapda{Az 1 (d) az ugrásválasz \emph{kezdeti} értéke, $y[0]$. A 2,86 (e) az $1/0{,}35$: ez akkor jönne ki, ha a jobb oldalon csak $u[k]$ állna.}
+\end{megoldas}
+\end{feladat}

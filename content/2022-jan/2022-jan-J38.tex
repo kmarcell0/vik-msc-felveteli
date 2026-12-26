@@ -1,0 +1,23 @@
+% META {"id":"2022-jan-J38","section":"dido","answer":"c","key":"ok"}
+\begin{feladat}{2022-jan}{Jelek és rendszerek, 38. kérdés}{1}
+Egy diszkrét idejű rendszer rendszeregyenlete:
+\[ y[k]+0{,}2y[k-1]=2u[k]+3{,}2u[k-1] \]
+Határozza meg a válasz állandósult értékét $k\to\infty$ esetén akkor, ha a gerjesztés $u[k]=2{,}7\varepsilon[k]$.
+\begin{tasks}(5)
+\task 4,33\task nem létezik\task 11,70\task 14,04\task 17,55
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$Y$ & a válasz állandósult értéke & \\
+$H(z)$ & átviteli függvény & \\
+$\lambda$ & a rendszer sajátértéke &
+\end{jelolesek}
+\lepes{1. Létezik-e állandósult érték?} A válasz szabad összetevője a $\lambda+0{,}2=0$ karakterisztikus egyenletből $M\cdot(-0{,}2)^k$ alakú, ahol $M$ állandó. Mivel $|\lambda|=0{,}2<1$, ez az összetevő lecseng, a rendszer stabilis. A válasz tehát beáll egy állandó értékre.
+
+\lepes{2. Az állandósult érték.} Ha a válasz már nem változik, akkor $y[k]=y[k-1]=Y$, a gerjesztés pedig $u[k]=u[k-1]=2{,}7$. Ezt a rendszeregyenletbe írva:
+\[ Y+0{,}2\,Y=2\cdot2{,}7+3{,}2\cdot2{,}7\;\Rightarrow\;Y=\frac{5{,}2\cdot2{,}7}{1{,}2}=\frac{14{,}04}{1{,}2}=11{,}70. \]
+\lepes{3. Ellenőrzés.} Ugyanez az átviteli függvénnyel: az állandó jelhez $z=1$ tartozik, $H(1)=(2+3{,}2)/(1+0{,}2)\approx4{,}333$, és $4{,}333\cdot2{,}7\approx11{,}70$. Lépésenként számolva a válasz 5,4; 12,96; 11,45; 11,75; 11,69; \ldots, vagyis gyorsan beáll a 11,70-re.
+
+\csapda{A 4,33 (a) a $H(1)$, vagyis az \emph{egységugrásra} adott válasz állandósult értéke, itt kimaradt a 2,7-szeres szorzás. A 14,04 (d) csak a jobb oldal, az 1,2-del való osztás nélkül. A 17,55 (e) akkor jön ki, ha a 0,2 előjelét elrontjuk, és $1-0{,}2=0{,}8$-del osztunk.}
+\end{megoldas}
+\end{feladat}

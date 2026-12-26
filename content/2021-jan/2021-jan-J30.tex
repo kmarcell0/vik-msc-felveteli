@@ -1,0 +1,23 @@
+% META {"id":"2021-jan-J30","section":"dido","answer":"c","key":"ok"}
+\begin{feladat}{2021-jan}{Jelek és rendszerek, 30. kérdés}{1}
+Egy diszkrét idejű rendszer rendszeregyenlete:
+\[ y[k]+0{,}5y[k-1]=2u[k]+3{,}1u[k-1] \]
+Határozza meg a válasz állandósult értékét $k\to\infty$ esetén akkor, ha a gerjesztés $u[k]=4{,}1\varepsilon[k]$.
+\begin{tasks}(5)
+\task 20,91\task 3,40\task 13,94\task nem létezik\task 41,82
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$Y$ & a válasz állandósult értéke & \\
+$H(z)$ & átviteli függvény & \\
+$\lambda$ & a rendszer sajátértéke &
+\end{jelolesek}
+\lepes{1. Létezik-e állandósult érték?} A válasz szabad összetevője a $\lambda+0{,}5=0$ karakterisztikus egyenletből $M\cdot(-0{,}5)^k$ alakú, ahol $M$ állandó. Mivel $|\lambda|=0{,}5<1$, ez az összetevő lecseng, a rendszer stabilis. A válasz tehát beáll egy állandó értékre.
+
+\lepes{2. Az állandósult érték.} Ha a válasz már nem változik, akkor $y[k]=y[k-1]=Y$, a gerjesztés pedig $u[k]=u[k-1]=4{,}1$. Ezt a rendszeregyenletbe írva:
+\[ Y+0{,}5\,Y=2\cdot4{,}1+3{,}1\cdot4{,}1\;\Rightarrow\;Y=\frac{5{,}1\cdot4{,}1}{1{,}5}=\frac{20{,}91}{1{,}5}=13{,}94. \]
+\lepes{3. Ellenőrzés.} Ugyanez az átviteli függvénnyel: az állandó jelhez $z=1$ tartozik, $H(1)=(2+3{,}1)/(1+0{,}5)=3{,}4$, és $3{,}4\cdot4{,}1=13{,}94$. Lépésenként számolva a válasz 8,2; 16,81; 12,51; 14,66; 13,58; \ldots, vagyis a 13,94 körül lengve közelít hozzá.
+
+\csapda{A 3,40 (b) a $H(1)$, vagyis az \emph{egységugrásra} adott válasz állandósult értéke, itt kimaradt a 4,1-szeres szorzás. A 20,91 (a) csak a jobb oldal, az 1,5-del való osztás nélkül. A 41,82 (e) akkor jön ki, ha a 0,5 előjelét elrontjuk, és $1-0{,}5=0{,}5$-del osztunk.}
+\end{megoldas}
+\end{feladat}

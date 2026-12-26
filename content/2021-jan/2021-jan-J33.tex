@@ -1,0 +1,26 @@
+% META {"id":"2021-jan-J33","section":"dido","answer":"a","key":"ok"}
+\begin{feladat}{2021-jan}{Jelek és rendszerek, 33. kérdés}{1}
+Egy kauzális, diszkrét idejű, másodrendű rendszer állapotegyenletei:
+\begin{align*}
+x_1[k+1]&=0{,}8x_1[k]+0{,}6x_2[k]+1{,}1u[k]\\
+x_2[k+1]&=0{,}5x_1[k]
+\end{align*}
+Határozza meg az $x_2[2]$ értéket, ha a gerjesztés az egységimpulzus ($u[k]=\delta[k]$).
+\begin{tasks}(5)
+\task 0,55\task 1,50\task 1,10\task 3,40\task 2,10
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. Kezdeti értékek.} Az állapotegyenlet mindig a következő ütem állapotát adja meg a jelenlegiből. A rendszer kauzális, és a gerjesztés $k=0$ előtt nulla, ezért addig az állapotváltozók is nullák. A $k=0$ ütembeli állapotot a $k=-1$ ütem határozza meg, ott $u[-1]=0$, tehát
+\[ x_1[0]=0,\qquad x_2[0]=0. \]
+\lepes{2. Az első ütem.} Az egységimpulzus csak $k=0$-ban 1, ezért csak itt szól bele:
+\begin{align*}
+x_1[1]&=0{,}8\,x_1[0]+0{,}6\,x_2[0]+1{,}1\,u[0]=0+0+1{,}1\cdot1=1{,}1,\\
+x_2[1]&=0{,}5\,x_1[0]=0.
+\end{align*}
+\lepes{3. A második ütem.}
+\[ x_2[2]=0{,}5\,x_1[1]=0{,}5\cdot1{,}1=0{,}55. \]
+A gerjesztés hatása tehát két ütem alatt ér el $x_2$-ig: az első ütemben $x_1$-be, onnan a másodikban $x_2$-be jut. Az $x_1[2]=0{,}8\cdot1{,}1=0{,}88$ értékre itt nincs szükség.
+
+\csapda{Az 1,10 (c) nem $x_2[2]$, hanem $x_1[1]$ értéke.}
+\end{megoldas}
+\end{feladat}

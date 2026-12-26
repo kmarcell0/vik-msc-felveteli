@@ -1,0 +1,21 @@
+% META {"id":"2008-szept-J14","section":"dfrek","answer":"b","key":"ok"}
+\begin{feladat}{2008-szept}{Jelek és rendszerek 14.}{2}
+Egy D.I. rendszer átviteli függvénye $H(z)=\dfrac{1}{z^2}$. Adja meg a fáziskarakterisztikát!
+\begin{tasks}(5)
+\task $\cos(2\vartheta)$\task $-2\vartheta$\task $-j2\vartheta$\task $\mathrm{arctg}(2)$\task $2\vartheta$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$H(e^{j\vartheta})$ & átviteli karakterisztika, $\vartheta$ a diszkrét idejű körfrekvencia & \\
+$K(\vartheta)$ & amplitúdókarakterisztika: $H(e^{j\vartheta})$ abszolút értéke & \\
+$\varphi(\vartheta)$ & fáziskarakterisztika: $H(e^{j\vartheta})$ szöge & $[\unit{rad}]$
+\end{jelolesek}
+\lepes{1. Átviteli karakterisztika.} A rendszer stabilis (a két pólusa az origóban van), ezért a $H(z)$-ből a $z=e^{j\vartheta}$ helyettesítéssel kapjuk az átviteli karakterisztikát:
+\[ H(e^{j\vartheta})=\frac{1}{(e^{j\vartheta})^2}=e^{-j2\vartheta}. \]
+\lepes{2. Abszolút érték és szög.} Minden komplex szám $K e^{j\varphi}$ alakba írható. Itt ez már kész van, csak le kell olvasni:
+\[ e^{-j2\vartheta}=1\cdot e^{j(-2\vartheta)}\;\Rightarrow\;K(\vartheta)=1,\qquad \varphi(\vartheta)=-2\vartheta. \]
+\lepes{3. Szemléletesen.} A $z^{-2}$ két ütemes késleltetés: $y[k]=u[k-2]$. Ha $u[k]=\cos(\vartheta k)$, akkor $y[k]=\cos\bigl(\vartheta(k-2)\bigr)=\cos(\vartheta k-2\vartheta)$. Az amplitúdó marad, a fázis $2\vartheta$-val csökken.
+
+\csapda{A $2\vartheta$ (e) a $H(z)=z^2$ rendszeré volna, amely siettet. A $-j2\vartheta$ (c) a teljes kitevő, a fázis viszont valós szám, a $j$ nem tartozik bele. A $\cos(2\vartheta)$ (a) az átviteli karakterisztika valós része. Az $\mathrm{arctg}(2)$ (d) állandó, nem függ a frekvenciától.}
+\end{megoldas}
+\end{feladat}
