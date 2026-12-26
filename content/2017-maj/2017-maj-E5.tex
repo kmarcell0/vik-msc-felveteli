@@ -1,0 +1,48 @@
+% META {"id":"2017-maj-E5","section":"tranzisztor","answer":"c","key":"ok"}
+\begin{feladat}{2017-maj}{Elektronika 5.}{1}
+Adott az alábbi kapcsolás. Tápfeszültség: $U_{\mathrm{t}}=\qty{10}{V}$. Ellenállások: $R_1=R_2=\qty{10}{\kilo\ohm}$, $R_{\mathrm{D}}=\qty{7}{\kilo\ohm}$. Kondenzátor: $C_{\mathrm{S}}=\qty{2}{\micro F}$. A növekményes MOSFET transzfer karakterisztikája elzáródásos tartományban
+\[ i_{\mathrm{D}}=I_{\mathrm{D00}}\left(\frac{u_{\mathrm{GS}}-U_{\mathrm{p}}}{U_{\mathrm{p}}}\right)^{2},\qquad U_{\mathrm{p}}=\qty{2}{V},\quad I_{\mathrm{D00}}=\qty{4}{mA}. \]
+Munkaponti drain-árama: $I_{\mathrm{D0}}=\qty{1}{mA}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[nigfete](M) at (0,0){};
+\node[op amp,noinv input up,anchor=+](O) at (1.5,.95){$\infty$};
+\draw (M.D) -- (0,.95) coordinate(d) -- (O.+);
+\draw (d) to[R,l=$R_{\mathrm{D}}$,*-o] (0,2.7) node[right=2pt]{$+U_{\mathrm{t}}$};
+\draw (M.G) to[short,-o] (-1.8,0 |- M.G) node[left]{$u_{\mathrm{be}}$};
+\coordinate (o) at ($(O.out)+(.5,0)$);
+\draw (O.out) to[short,-*] (o) to[short,-o] ++(.7,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (O.-) -- (1.5,-.9) coordinate(m) to[R,l=$R_2$,*-] (o |- m) -- (o);
+\draw (m) to[R,l=$R_1$] ++(0,-1.7) node[ground]{};
+\draw (M.S) -- (0,-.9) coordinate(s) to[R,l=$R_{\mathrm{S}}$,*-o] (0,-2.7) node[right=2pt]{$-U_{\mathrm{t}}$};
+\draw (s) to[C,l=$C_{\mathrm{S}}$] (-1.6,-.9) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Milyen jellegű az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségátvitel amplitúdó-frekvencia karakterisztikájának töréspontos Bode-diagramja, ha csak a specifikált áramköri elemeket vesszük figyelembe?
+\begin{tasks}(5)
+\task \bode{(.3,.7)--(1.9,.7)--(3.5,-1)}{1.9}\task \bode{(0,-.9)--(1.2,.35)--(2.4,.35)--(3.6,-.9)}{1.3,2.4}\task \bode{(.2,-.4)--(1,-.4)--(2.2,.8)--(3.8,.8)}{1,2.2}\task \bode{(0,.8)--(.8,.8)--(2,-.4)--(3.6,-.4)}{.8,2}\task \bode{(.4,-1)--(2,.6)--(3.6,.6)}{2}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{GS0}}$ & gate--source feszültség a munkapontban & $[\unit{V}]$\\
+$g_{\mathrm{m}}$ & meredekség: a drain-áram változása egységnyi $u_{\mathrm{GS}}$ változásra & $[\unit{S}=\unit{A/V}]$\\
+$\omega_{\mathrm{z}},\ \omega_{\mathrm{p}}$ & az átvitel zérusának és pólusának töréspontja & $[\unit{rad/s}]$
+\end{jelolesek}
+Az egyetlen frekvenciafüggő elem $C_{\mathrm{S}}$. A két szélső esetet nézzük meg, majd összekötjük őket.
+
+\lepes{1. A szükséges adatok.} A munkapont a karakterisztikából:
+\[ \qty{1}{mA}=\qty{4}{mA}\left(\frac{U_{\mathrm{GS0}}-\qty{2}{V}}{\qty{2}{V}}\right)^2\;\Rightarrow\;\frac{U_{\mathrm{GS0}}-\qty{2}{V}}{\qty{2}{V}}=\frac12\;\Rightarrow\;U_{\mathrm{GS0}}=\qty{3}{V}. \]
+Ebből a meredekség és ($u_{\mathrm{be}}=0$ miatt $\qty{-3}{V}$-os source-szinttel) $R_{\mathrm{S}}$:
+\[ g_{\mathrm{m}}=\frac{2I_{\mathrm{D00}}}{U_{\mathrm{p}}}\cdot\frac{U_{\mathrm{GS0}}-U_{\mathrm{p}}}{U_{\mathrm{p}}}=\qty{2}{mS},\qquad R_{\mathrm{S}}=\frac{\qty{-3}{V}+\qty{10}{V}}{\qty{1}{mA}}=\qty{7}{\kilo\ohm}. \]
+\lepes{2. Nagyfrekvencia.} $C_{\mathrm{S}}$ rövidzár, a source a földön van. A tranzisztoros fokozatot az $1+R_2/R_1=2$ erősítésű műveleti erősítő követi:
+\[ \left|\frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}\right|=2\,g_{\mathrm{m}}R_{\mathrm{D}}=2\cdot\qty{2}{mS}\cdot\qty{7}{\kilo\ohm}=28. \]
+\lepes{3. Kisfrekvencia.} $C_{\mathrm{S}}$ szakadás, a jeláram $R_{\mathrm{S}}$-en folyik át. A rajta eső feszültség kivonódik a gate jeléből (visszacsatolás), az erősítés ezért kisebb, de nem nulla:
+\[ \left|\frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}\right|=\frac{2\,g_{\mathrm{m}}R_{\mathrm{D}}}{1+g_{\mathrm{m}}R_{\mathrm{S}}}=\frac{28}{1+\qty{2}{mS}\cdot\qty{7}{\kilo\ohm}}=\frac{28}{15}\approx 1{,}9. \]
+\lepes{4. A jelleg.} Vízszintes szakasz, emelkedés, majd egy magasabb vízszintes szakasz: \textbf{c)}. A két töréspont:
+\[ \omega_{\mathrm{z}}=\frac{1}{R_{\mathrm{S}}C_{\mathrm{S}}}=\frac{1}{\qty{7}{\kilo\ohm}\cdot\qty{2}{\micro F}}\approx\qty{71}{rad/s},\qquad \omega_{\mathrm{p}}=(1+g_{\mathrm{m}}R_{\mathrm{S}})\,\omega_{\mathrm{z}}=15\,\omega_{\mathrm{z}}\approx\qty{1070}{rad/s}. \]
+Az a) és a b) nagyfrekvencián csökken, ehhez a kimenetet terhelő kapacitás vagy a műveleti erősítő véges sávszélessége kellene, ilyet a feladat nem adott meg. A d) fordított irányú.
+\csapda{Az e) a sorba kötött csatolókondenzátor ábrája: ott kisfrekvencián az erősítés nullára csökken. Itt a jel egyenáramon is átjut.}
+
+\textbf{Hiba a feladatlapon.} A kiadott lapokon (májusban és decemberben is) a karakterisztika képletéből hiányzik a négyzetre emelés. A diagram jellegét ez nem befolyásolja, itt a helyes, négyzetes képletet írtuk ki.
+\end{megoldas}
+\end{feladat}

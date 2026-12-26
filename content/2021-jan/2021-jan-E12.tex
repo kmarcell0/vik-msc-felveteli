@@ -1,0 +1,31 @@
+% META {"id":"2021-jan-E12","section":"tranzisztor","answer":"c","key":"ok"}
+\begin{feladat}{2021-jan}{Elektronika, 12. kérdés}{1}
+Tekintse az alábbi ábrán látható bipoláris tranzisztoros kapcsolást. Adatok: $U_{\mathrm{t1}}=\qty{10}{V}$, $U_{\mathrm{t2}}=\qty{-5}{V}$, $R_{\mathrm{t}}=\qty{10}{\kilo\ohm}$, $B=\beta=199$, $U_{\mathrm{BE0}}=\qty{0,6}{V}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\draw (T.C) to[short,-o] (0,1.2) node[right=2pt]{$U_{\mathrm{t1}}$};
+\draw (T.B) to[short,-o] (-1.3,0) node[left]{$u_{\mathrm{be}}$};
+\draw (T.E) -- (0,-.8) coordinate(e) to[R,l_=$R_{\mathrm{E}}$,*-o] (0,-2.7) node[right=2pt]{$U_{\mathrm{t2}}$};
+\draw (e) to[C,l=$\infty$] (2,-.8) coordinate(k) to[R,l=$R_{\mathrm{t}}$,*-] (2,-2.5) node[ground]{};
+\draw (k) to[short,-o] (2.8,-.8) node[right]{$u_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{abra}
+$I_{\mathrm{E0}}=\qty{2,5}{mA}$ munkaponti áramhoz mekkora $R_{\mathrm{E}}$ ellenállás szükséges?
+\begin{tasks}(5)
+\task \qty{2,16}{\kilo\ohm}\task \qty{2,00}{\kilo\ohm}\task \qty{1,76}{\kilo\ohm}\task \qty{3,76}{\kilo\ohm}\task \qty{4,00}{\kilo\ohm}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{E0}}$ & az emitter egyenszintje a földhöz képest & $[\unit{V}]$
+\end{jelolesek}
+A munkapontban nincs jel, $u_{\mathrm{be}}=0$, a bázis tehát \qty{0}{V}-on van. A csatolókondenzátor egyenáramon szakadás, ezért $R_{\mathrm{t}}$-n nem folyik egyenáram: a teljes munkaponti emitteráram $R_{\mathrm{E}}$-n megy át.
+
+\lepes{1. Az emitter szintje.} A nyitott tranzisztor emittere $U_{\mathrm{BE0}}$-val van a bázis alatt:
+\[ U_{\mathrm{E0}}=\qty{0}{V}-U_{\mathrm{BE0}}=\qty{-0,6}{V}. \]
+\lepes{2. Az ellenállás.} $R_{\mathrm{E}}$ az emitter és a $\qty{-5}{V}$-os táp között van:
+\[ R_{\mathrm{E}}=\frac{U_{\mathrm{E0}}-U_{\mathrm{t2}}}{I_{\mathrm{E0}}}=\frac{\qty{-0,6}{V}-(\qty{-5}{V})}{\qty{2,5}{mA}}=\frac{\qty{4,4}{V}}{\qty{2,5}{mA}}=\qty{1,76}{\kilo\ohm}. \]
+$B$ értékére nincs szükség, mert a feladat közvetlenül az emitteráramot adja meg. A bázisáram ebből $\qty{2,5}{mA}/200=\qty{12,5}{\micro A}$.
+\csapda{A \qty{2,00}{\kilo\ohm} (b) kihagyja $U_{\mathrm{BE0}}$-t. A \qty{3,76}{\kilo\ohm} (d) az $R_{\mathrm{E}}$-hez csatlakozó $U_{\mathrm{t2}}$ helyett a \qty{10}{V}-os $U_{\mathrm{t1}}$-gyel számol, a \qty{4,00}{\kilo\ohm} (e) ezen felül $U_{\mathrm{BE0}}$-t is kihagyja.}
+\end{megoldas}
+\end{feladat}

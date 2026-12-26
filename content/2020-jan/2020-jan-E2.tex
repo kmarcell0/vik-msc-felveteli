@@ -1,0 +1,65 @@
+% META {"id":"2020-jan-E2","section":"tranzisztor","answer":"(i) c, (ii) b, (iii) a","key":"ok"}
+\begin{feladat}{2020-jan}{Elektronika 2. (i)--(iii)}{3}
+Tekintsük az alábbi kapcsolást. Tápfeszültség: $U_{\mathrm{t}}=\qty{10}{V}$. Ellenállások: $R_{\mathrm{E}}=R_{\mathrm{C}}=R_{\mathrm{f}}=\qty{5}{\kilo\ohm}$, $R_1=\qty{10,6}{\kilo\ohm}$, $R_2={?}$ Kondenzátorok: $C_1\to\infty$, $C_2\to\infty$.
+
+A tranzisztor adatai: áramerősítés $A=1$ $(B=\infty)$, bázis--emitter nyitófeszültség $U_{\mathrm{BE0}}=\qty{0,6}{V}$, kollektor--emitter maradékfeszültség $U_{\mathrm{m}}=\qty{1}{V}$, az emitteráram munkaponti értéke $I_{\mathrm{E0}}=\qty{2}{mA}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\coordinate (t) at (0,3.1);\coordinate (b) at (0,-3.1);\coordinate (n) at (-1.5,0);
+\draw (T.C) -- (0,.95) coordinate(c) to[R,l=$R_{\mathrm{C}}$,*-*] (t);
+\draw (T.E) -- (0,-.95) coordinate(e) to[R,l_=$R_{\mathrm{E}}$,*-*] (b);
+\draw (T.B) -- (n) to[short,*-o] (-2.5,0) node[left]{$u_{\mathrm{be}}$};
+\draw (n) to[R,l=$R_2$] (n |- t) to[short,-o] (1.3,3.1) node[right]{$+U_{\mathrm{t}}$};
+\draw (n) to[R,l_=$R_1$] (n |- b) to[short,-o] (1.3,-3.1) node[right]{$-U_{\mathrm{t}}$};
+\draw (e) -- (1.3,-.95) to[C,l=$C_1$] (1.3,-2.1) node[ground]{};
+\draw (c) to[C,l=$C_2$] (2.4,.95) to[R,l=$R_{\mathrm{f}}$] (2.4,-.75) node[ground]{};
+\draw[nyil] (3.4,.7) -- (3.4,-.5) node[midway,right]{$u_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{abra}
+\resz{i} Hogyan függ $R_2$ értékétől az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségerősítés középfrekvenciás értékének abszolút értéke?
+\begin{tasks}(1)
+\task Nem függ.
+\task Ha $R_2$ nő, akkor nő a munkaponti áram, és ezért csökken az erősítés.
+\task Ha $R_2$ nő, akkor csökken a munkaponti áram, és ezért csökken az erősítés.
+\task Ha $R_2$ nő, akkor nő a munkaponti áram, és ezért nő az erősítés.
+\task Ha $R_2$ nő, akkor csökken a munkaponti áram, és ezért nő az erősítés.
+\end{tasks}
+\resz{ii} Ha $C_2=\qty{20}{\micro F}$, akkor mennyi a feszültségerősítés \qty{3}{dB}-es alsó határfrekvenciája?
+\begin{tasks}(5)
+\task \qty{5}{Hz}\task \qty{5}{rad/s}\task \qty{0,7962}{rad/s}\task \qty{10}{rad/s}\task \qty{10}{Hz}
+\end{tasks}
+\resz{iii} A kimeneti, párhuzamos $C_{\mathrm{f}}$ terhelő kapacitást figyelembe véve hogyan függ $R_{\mathrm{C}}$ értékétől a feszültségerősítés abszolút értéke és felső határfrekvenciája?
+\begin{tasks}(1)
+\task Ha $R_{\mathrm{C}}$ nő, akkor nő az erősítés, és csökken a felső határfrekvencia.
+\task Ha $R_{\mathrm{C}}$ nő, akkor nő az erősítés, és nő a felső határfrekvencia.
+\task Ha $R_{\mathrm{C}}$ nő, akkor nő az erősítés, és nem változik a felső határfrekvencia.
+\task Ha $R_{\mathrm{C}}$ nő, akkor csökken az erősítés, és nem változik a felső határfrekvencia.
+\end{tasks}
+\begin{megoldas}{(i) c), (ii) b), (iii) a)}
+\begin{jelolesek}
+$U_{\mathrm{B0}}$ & a bázis egyenszintje a földhöz képest & $[\unit{V}]$\\
+$U_{\mathrm{T}}$ & termikus feszültség, kb. \qty{26}{mV} & $[\unit{V}]$\\
+$g_{\mathrm{m}}=I_{\mathrm{E0}}/U_{\mathrm{T}}$ & meredekség: a kollektoráram változása egységnyi bázis--emitter feszültségváltozásra & $[\unit{S}]$\\
+$\omega_{\mathrm{a}},\ \omega_{\mathrm{f}}$ & alsó és felső határ-körfrekvencia & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{(i) Két lépés: $R_2\to I_{\mathrm{E0}}\to$ erősítés.} $R_2$ a bázis és a pozitív táp között van, $R_1$ a bázis és a negatív táp között. $B=\infty$, tehát az osztót nem terheli bázisáram:
+\[ U_{\mathrm{B0}}=-U_{\mathrm{t}}+2U_{\mathrm{t}}\,\frac{R_1}{R_1+R_2},\qquad I_{\mathrm{E0}}=\frac{U_{\mathrm{B0}}-U_{\mathrm{BE0}}+U_{\mathrm{t}}}{R_{\mathrm{E}}}. \]
+Ha $R_2$ nő, a bázis lejjebb kerül, és vele az emitter is, így $R_{\mathrm{E}}$-n kisebb feszültség esik: a munkaponti áram \emph{csökken}.
+
+Az emittert $C_1$ váltakozó áramon a földre köti, ezért a teljes $u_{\mathrm{be}}$ a bázis és az emitter közé jut. Az erősítés nagyságát a meredekség szabja meg:
+\[ \left|\frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}\right|=g_{\mathrm{m}}\,(R_{\mathrm{C}}\parallel R_{\mathrm{f}})=\frac{I_{\mathrm{E0}}}{U_{\mathrm{T}}}\,(R_{\mathrm{C}}\parallel R_{\mathrm{f}}). \]
+Ez a munkaponti árammal arányos, tehát kisebb áramnál az erősítés is \emph{kisebb}: c) válasz. Az a) azért csábító, mert $R_2$ az erősítés képletében nem szerepel, de az áramon keresztül mégis hat. A b) és a d) az áram változásának irányát, az e) az áram és az erősítés kapcsolatát téveszti el.
+
+\lepes{(ii) Alsó határfrekvencia.} $C_2$ sorosan van a jel útjában, kisfrekvencián nem engedi át a jelet. A két oldalán látott ellenállás a mérvadó: balra $R_{\mathrm{C}}$ (a tranzisztor kollektora áramgenerátor, nem terhel), jobbra $R_{\mathrm{f}}$. A kondenzátor árama mindkettőn átfolyik, ezért a két ellenállás összeadódik:
+\[ \omega_{\mathrm{a}}=\frac{1}{(R_{\mathrm{C}}+R_{\mathrm{f}})\,C_2}=\frac{1}{(\qty{5}{\kilo\ohm}+\qty{5}{\kilo\ohm})\cdot\qty{20}{\micro F}}=\frac{1}{\qty{0,2}{s}}=\qty{5}{rad/s}. \]
+Frekvenciában ez $5/(2\pi)\approx\qty{0,8}{Hz}$.
+\csapda{A \qty{10}{rad/s} (d) akkor jön ki, ha csak az egyik ellenállást vesszük. A c) a \unit{Hz}-ben kapott számot írja \unit{rad/s}-ban, az a) pedig a \unit{rad/s}-ban kapottat \unit{Hz}-ben. Az e)-ben mindkét hiba benne van: egyetlen ellenállás és rossz mértékegység.}
+
+\lepes{(iii) Felső határfrekvencia.} $C_{\mathrm{f}}$ a kimenet és a föld között van, nagyfrekvencián söntöli a kimenetet. Vele párhuzamosan $R_{\mathrm{C}}$ és $R_{\mathrm{f}}$ látszik (nagyfrekvencián $C_2$ rövidzár):
+\[ \left|\frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}\right|=g_{\mathrm{m}}\,(R_{\mathrm{C}}\parallel R_{\mathrm{f}}),\qquad \omega_{\mathrm{f}}=\frac{1}{(R_{\mathrm{C}}\parallel R_{\mathrm{f}})\,C_{\mathrm{f}}}. \]
+Ha $R_{\mathrm{C}}$ nő, a párhuzamos eredő is nő. Ettől az erősítés nő, a határfrekvencia csökken: a) válasz. A meredekség közben nem változik, mert a munkaponti áram nem függ $R_{\mathrm{C}}$-től. A kettő szorzata, $g_{\mathrm{m}}/C_{\mathrm{f}}$ tehát állandó: az erősítés növelésének ára a sávszélesség.
+
+\textbf{Megjegyzés a megadott számokhoz.} \qty{2}{mA}-nél a kollektor egyenszintje $\qty{10}{V}-\qty{2}{mA}\cdot\qty{5}{\kilo\ohm}=\qty{0}{V}$, az emitteré $\qty{-10}{V}+\qty{2}{mA}\cdot\qty{5}{\kilo\ohm}=\qty{0}{V}$ lenne, tehát a tranzisztor ezekkel az értékekkel a valóságban telítésbe kerülne. A kérdések a normál aktív működésre vonatkoznak, a válaszok ezzel a feltételezéssel érvényesek.
+\end{megoldas}
+\end{feladat}

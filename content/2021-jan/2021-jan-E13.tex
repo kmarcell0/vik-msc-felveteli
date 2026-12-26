@@ -1,0 +1,40 @@
+% META {"id":"2021-jan-E13","section":"tranzisztor","answer":"c","key":"ok"}
+\begin{feladat}{2021-jan}{Elektronika, 13. kérdés}{1}
+Tekintse az alábbi ábrán látható bipoláris tranzisztoros kapcsolást. Adatok: $U_{\mathrm{t1}}=\qty{10}{V}$, $U_{\mathrm{t2}}=\qty{-5}{V}$, $R_{\mathrm{t}}=\qty{10}{\kilo\ohm}$, $B=\beta=199$, $U_{\mathrm{BE0}}=\qty{0,6}{V}$. A munkaponti emitteráram $I_{\mathrm{E0}}=\qty{2,5}{mA}$, ezt $R_{\mathrm{E}}$ állítja be.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\draw (T.C) to[short,-o] (0,1.2) node[right=2pt]{$U_{\mathrm{t1}}$};
+\draw (T.B) to[short,-o] (-1.3,0) node[left]{$u_{\mathrm{be}}$};
+\draw (T.E) -- (0,-.8) coordinate(e) to[R,l_=$R_{\mathrm{E}}$,*-o] (0,-2.7) node[right=2pt]{$U_{\mathrm{t2}}$};
+\draw (e) to[C,l=$\infty$] (2,-.8) coordinate(k) to[R,l=$R_{\mathrm{t}}$,*-] (2,-2.5) node[ground]{};
+\draw (k) to[short,-o] (2.8,-.8) node[right]{$u_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{abra}
+Az ohmos $R_{\mathrm{t}}$ terhelő ellenálláson fellépő szinuszos feszültség $U_{\mathrm{m}}$ amplitúdójától hogyan függ a telepből felvett teljesítmény?
+\begin{tasks}(1)
+\task $U_{\mathrm{m}}$ négyzetével arányosan csökken a telepteljesítmény.
+\task $U_{\mathrm{m}}$-mel arányosan nő a telepteljesítmény.
+\task $U_{\mathrm{m}}$-től nem függ a telepteljesítmény.
+\task $U_{\mathrm{m}}$ négyzetével arányosan nő a telepteljesítmény.
+\task $U_{\mathrm{m}}$-mel arányosan csökken a telepteljesítmény.
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$P_{\mathrm{t}}$ & a két tápfeszültségből felvett átlagos teljesítmény & $[\unit{W}]$\\
+$i_{\mathrm{E}}$ & az emitteráram pillanatértéke & $[\unit{A}]$\\
+$\overline{i}$ & az $i$ áram időbeli átlaga & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. Mitől függ a telepteljesítmény?} A tápfeszültség állandó, ezért a telepből felvett átlagos teljesítmény a feszültség és az \emph{átlagos} áram szorzata. Azt kell megnézni, hogy a szinuszos jel megváltoztatja-e az áramok átlagát.
+
+\lepes{2. Az áramok átlaga.} A kapcsolás emitterkövető, az emitteren az egyenszintre ráül az $U_{\mathrm{m}}\sin\omega t$ jel (a végtelen kondenzátor a teljes jelet átviszi $R_{\mathrm{t}}$-re). Az emitteráram ezért
+\[ i_{\mathrm{E}}=I_{\mathrm{E0}}+\left(\frac{1}{R_{\mathrm{E}}}+\frac{1}{R_{\mathrm{t}}}\right)U_{\mathrm{m}}\sin\omega t . \]
+A szinusz átlaga egy periódusra nulla: amennyivel nagyobb az áram az egyik félperiódusban, annyival kisebb a másikban. Így $\overline{i_{\mathrm{E}}}=I_{\mathrm{E0}}$, függetlenül $U_{\mathrm{m}}$-től, amíg a tranzisztor végig nyitva van (itt kb. $U_{\mathrm{m}}<\qty{3,7}{V}$). Ugyanez igaz az $R_{\mathrm{E}}$-n folyó, $U_{\mathrm{t2}}$ felé menő áramra.
+
+\lepes{3. A teljesítmény.} A kollektor- és az emitteráram közel egyenlő ($B=199$), ezért
+\[ P_{\mathrm{t}}\approx\bigl(U_{\mathrm{t1}}-U_{\mathrm{t2}}\bigr)\,I_{\mathrm{E0}}=\qty{15}{V}\cdot\qty{2,5}{mA}=\qty{37,5}{mW}. \]
+Ebben $U_{\mathrm{m}}$ nem szerepel: \textbf{c)}. Ez az A osztályú, vagyis a teljes periódusban vezető fokozatok jellemzője, ha a jel torzítatlan szinusz.
+
+\csapda{Az $R_{\mathrm{t}}$-re jutó hasznos teljesítmény, $U_{\mathrm{m}}^2/(2R_{\mathrm{t}})$ valóban négyzetesen nő (d). Ehhez azonban nem kell több telepteljesítmény: a jel az ellenállásokon növeli, a tranzisztoron ugyanannyival csökkenti a hővé alakuló teljesítményt. B osztályú végfokozatnál a telepáram átlaga az amplitúdóval arányos, ott lenne igaz a b).}
+\end{megoldas}
+\end{feladat}

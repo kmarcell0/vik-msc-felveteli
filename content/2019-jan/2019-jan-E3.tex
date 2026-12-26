@@ -1,0 +1,42 @@
+% META {"id":"2019-jan-E3","section":"tranzisztor","answer":"b","key":"ok"}
+\begin{feladat}{2019-jan}{Elektronika (E1) 3.}{1}
+Adott az alábbi kapcsolás. Tápfeszültség: $U_{\mathrm{t}}=\qty{10}{V}$. Ellenállások: $R_{\mathrm{S}}={?}$, $R_{\mathrm{D}}=R_{\mathrm{f}}=\qty{2}{\kilo\ohm}$, $R_1=\qty{100}{\kilo\ohm}$, $R_2=\qty{100}{\kilo\ohm}$. Kondenzátorok: $C_1\to\infty$, $C_2\to\infty$, $C_3\to\infty$. A növekményes MOSFET transzfer karakterisztikája elzáródásos tartományban
+\[ i_{\mathrm{D}}=I_{\mathrm{D00}}\left(\frac{u_{\mathrm{GS}}-U_{\mathrm{p}}}{U_{\mathrm{p}}}\right)^{2},\qquad U_{\mathrm{p}}=\qty{2}{V},\quad I_{\mathrm{D00}}=\qty{4}{mA}. \]
+Munkaponti árama: $I_{\mathrm{D0}}=\qty{1}{mA}$. A további, nem specifikált paraméterek alapértelmezés szerinti (extrém) értékűek.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[nigfete](T) at (0,0){};
+\coordinate (t) at (0,3.1);\coordinate (n) at (-1.5,0 |- T.G);
+\draw (T.D) -- (0,.95) coordinate(c) to[R,l=$R_{\mathrm{D}}$,*-*] (t);
+\draw (T.S) -- (0,-.95) coordinate(e) to[R,l_=$R_{\mathrm{S}}$,*-] (0,-2.7) node[ground]{};
+\draw (T.G) -- (n) to[C,l_=$C_1$,*-o] (-3.3,0 |- n) node[left]{$u_{\mathrm{be}}$};
+\draw (n) to[R,l=$R_2$] (n |- t) to[short,-o] (1.3,3.1) node[right]{$U_{\mathrm{t}}$};
+\draw (n) to[R,l_=$R_1$] (-1.5,-2.7) node[ground]{};
+\draw (e) -- (1.2,-.95) to[C,l=$C_3$] (1.2,-2.4) node[ground]{};
+\draw (c) to[C,l=$C_2$] (2.6,.95) coordinate(f) to[R,l=$R_{\mathrm{f}}$,*-] (2.6,-.85) node[ground]{};
+\draw (f) to[short,-o] (3.5,.95) node[right]{$u_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{abra}
+Mekkora legyen $R_{\mathrm{S}}$ értéke ahhoz, hogy a tranzisztor munkaponti árama \qty{1}{mA} legyen?
+\begin{tasks}(6)
+\task \qty{1}{\kilo\ohm}\task \qty{2}{\kilo\ohm}\task \qty{3}{\kilo\ohm}\task \qty{4}{\kilo\ohm}\task \qty{5}{\kilo\ohm}\task \qty{8}{\kilo\ohm}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_{\mathrm{GS0}}$ & gate--source feszültség a munkapontban & $[\unit{V}]$\\
+$U_{\mathrm{G0}},U_{\mathrm{S0}}$ & a gate és a source egyenszintje a földhöz képest & $[\unit{V}]$
+\end{jelolesek}
+Az áramból haladunk visszafelé: áram $\to U_{\mathrm{GS0}}\to$ a source szintje $\to R_{\mathrm{S}}$.
+
+\lepes{1. Mekkora $U_{\mathrm{GS0}}$ kell \qty{1}{mA}-hez?}
+\[ \qty{1}{mA}=\qty{4}{mA}\left(\frac{U_{\mathrm{GS0}}-\qty{2}{V}}{\qty{2}{V}}\right)^2\;\Rightarrow\;\frac{U_{\mathrm{GS0}}-\qty{2}{V}}{\qty{2}{V}}=\frac12\;\Rightarrow\;U_{\mathrm{GS0}}=\qty{3}{V}. \]
+(A $-\tfrac12$ gyök \qty{1}{V}-ot adna, ez kisebb $U_{\mathrm{p}}$-nél, ott a tranzisztor zárva van.)
+
+\lepes{2. A gate és a source szintje.} A gate-en nem folyik egyenáram, és $C_1$ sem vezet egyenáramot, ezért $R_1$ és $R_2$ terheletlen osztó:
+\[ U_{\mathrm{G0}}=U_{\mathrm{t}}\frac{R_1}{R_1+R_2}=\qty{10}{V}\cdot\frac{100}{100+100}=\qty{5}{V},\qquad U_{\mathrm{S0}}=U_{\mathrm{G0}}-U_{\mathrm{GS0}}=\qty{5}{V}-\qty{3}{V}=\qty{2}{V}. \]
+\lepes{3. Az ellenállás.} $R_{\mathrm{S}}$ a source és a föld között van, és a teljes drain-áram átfolyik rajta ($C_3$ egyenáramon szakadás):
+\[ R_{\mathrm{S}}=\frac{U_{\mathrm{S0}}}{I_{\mathrm{D0}}}=\frac{\qty{2}{V}}{\qty{1}{mA}}=\qty{2}{\kilo\ohm}. \]
+Ellenőrzés: a drain--source feszültség $U_{\mathrm{DS0}}=\qty{10}{V}-\qty{1}{mA}\cdot(\qty{2}{\kilo\ohm}+\qty{2}{\kilo\ohm})=\qty{6}{V}$, ez nagyobb, mint $U_{\mathrm{GS0}}-U_{\mathrm{p}}=\qty{1}{V}$. A tranzisztor elzáródásos tartományban van, a képlet használható.
+\csapda{A \qty{3}{\kilo\ohm} (c) akkor jön ki, ha $U_{\mathrm{GS0}}$ helyett az $U_{\mathrm{p}}=\qty{2}{V}$ küszöböt vonjuk le: ott a tranzisztor éppen csak nyitna, áram még nem folyna. A \qty{4}{\kilo\ohm} (d) a négyzetgyök rossz előjeléből kapott \qty{1}{V}-tal számol, az \qty{5}{\kilo\ohm} (e) pedig a teljes gate-feszültséget $R_{\mathrm{S}}$-re teszi.}
+\end{megoldas}
+\end{feladat}

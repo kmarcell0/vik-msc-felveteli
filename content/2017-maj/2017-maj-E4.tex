@@ -1,0 +1,47 @@
+% META {"id":"2017-maj-E4","section":"tranzisztor","answer":"e","key":"ok"}
+\begin{feladat}{2017-maj}{Elektronika 4.}{1}
+Adott az alábbi kapcsolás. Tápfeszültség: $U_{\mathrm{t}}=\qty{10}{V}$. Ellenállások: $R_1=R_2=\qty{10}{\kilo\ohm}$, $R_{\mathrm{D}}=\qty{7}{\kilo\ohm}$. Kondenzátor: $C_{\mathrm{S}}=\qty{2}{\micro F}$. A növekményes MOSFET transzfer karakterisztikája elzáródásos tartományban
+\[ i_{\mathrm{D}}=I_{\mathrm{D00}}\left(\frac{u_{\mathrm{GS}}-U_{\mathrm{p}}}{U_{\mathrm{p}}}\right)^{2},\qquad U_{\mathrm{p}}=\qty{2}{V},\quad I_{\mathrm{D00}}=\qty{4}{mA}. \]
+Munkaponti drain-árama: $I_{\mathrm{D0}}=\qty{1}{mA}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[nigfete](M) at (0,0){};
+\node[op amp,noinv input up,anchor=+](O) at (1.5,.95){$\infty$};
+\draw (M.D) -- (0,.95) coordinate(d) -- (O.+);
+\draw (d) to[R,l=$R_{\mathrm{D}}$,*-o] (0,2.7) node[right=2pt]{$+U_{\mathrm{t}}$};
+\draw (M.G) to[short,-o] (-1.8,0 |- M.G) node[left]{$u_{\mathrm{be}}$};
+\coordinate (o) at ($(O.out)+(.5,0)$);
+\draw (O.out) to[short,-*] (o) to[short,-o] ++(.7,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (O.-) -- (1.5,-.9) coordinate(m) to[R,l=$R_2$,*-] (o |- m) -- (o);
+\draw (m) to[R,l=$R_1$] ++(0,-1.7) node[ground]{};
+\draw (M.S) -- (0,-.9) coordinate(s) to[R,l=$R_{\mathrm{S}}$,*-o] (0,-2.7) node[right=2pt]{$-U_{\mathrm{t}}$};
+\draw (s) to[C,l=$C_{\mathrm{S}}$] (-1.6,-.9) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ váltóáramú feszültségerősítés középfrekvenciás értéke?
+\begin{tasks}(5)
+\task $-14$\task $-2$\task $-1$\task $14$\task $-28$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$U_{\mathrm{GS0}}$ & gate--source feszültség a munkapontban & $[\unit{V}]$\\
+$u_{\mathrm{d}}$ & jelfeszültség a tranzisztor drainjén & $[\unit{V}]$\\
+$g_{\mathrm{m}}$ & meredekség: a drain-áram változása egységnyi $u_{\mathrm{GS}}$ változásra & $[\unit{S}=\unit{A/V}]$
+\end{jelolesek}
+Két fokozat van egymás után, az erősítéseik összeszorzódnak.
+
+\lepes{1. A munkapont.}
+\[ \qty{1}{mA}=\qty{4}{mA}\left(\frac{U_{\mathrm{GS0}}-\qty{2}{V}}{\qty{2}{V}}\right)^2\;\Rightarrow\;\frac{U_{\mathrm{GS0}}-\qty{2}{V}}{\qty{2}{V}}=\frac12\;\Rightarrow\;U_{\mathrm{GS0}}=\qty{3}{V}. \]
+\lepes{2. A meredekség.} A karakterisztika deriváltja a munkapontban:
+\[ g_{\mathrm{m}}=\frac{\mathrm{d}i_{\mathrm{D}}}{\mathrm{d}u_{\mathrm{GS}}}=\frac{2I_{\mathrm{D00}}}{U_{\mathrm{p}}}\cdot\frac{U_{\mathrm{GS0}}-U_{\mathrm{p}}}{U_{\mathrm{p}}}=\frac{2\cdot\qty{4}{mA}}{\qty{2}{V}}\cdot\frac12=\qty{2}{mS}. \]
+\lepes{3. A tranzisztoros fokozat.} Középfrekvencián $C_{\mathrm{S}}$ rövidzár, a source a földön van, így a teljes $u_{\mathrm{be}}$ a gate és a source közé jut. A $g_{\mathrm{m}}u_{\mathrm{be}}$ jeláram $R_{\mathrm{D}}$-n folyik, a műveleti erősítő bemenete nem terhel:
+\[ \frac{u_{\mathrm{d}}}{u_{\mathrm{be}}}=-g_{\mathrm{m}}R_{\mathrm{D}}=-\qty{2}{mS}\cdot\qty{7}{\kilo\ohm}=-14. \]
+Az előjel negatív: nagyobb gate-feszültség $\to$ nagyobb áram $\to$ nagyobb esés $R_{\mathrm{D}}$-n $\to$ alacsonyabb drain-szint.
+
+\lepes{4. A műveleti erősítős fokozat.} A drain jele a $+$ bemenetre jut, ez nem invertáló erősítő, erősítése $1+R_2/R_1=1+\qty{10}{\kilo\ohm}/\qty{10}{\kilo\ohm}=2$. Összesen:
+\[ \frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}=-14\cdot 2=-28. \]
+\csapda{A $-14$ (a) csak a tranzisztoros fokozat. Ugyanez jön ki akkor is, ha a műveleti erősítő megvan, de a négyzet deriválásakor kimarad a 2-es szorzó. A $14$ (d) ezen felül előjelhibás.}
+
+\textbf{Hiba a feladatlapon.} A kiadott lapokon (májusban és decemberben is) a karakterisztika képletéből hiányzik a négyzetre emelés. Ez a válasz véletlenül négyzet nélkül is ugyanaz: az egyenes meredeksége $I_{\mathrm{D00}}/U_{\mathrm{p}}=\qty{2}{mS}$.
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,43 @@
+% META {"id":"2022-jan-E11","section":"tranzisztor","answer":"b","key":"ok"}
+\begin{feladat}{2022-jan}{Elektronika, 11. kérdés}{1}
+Adott az alábbi kapcsolás: $U_{\mathrm{DD}}=\qty{16}{V}$, $I_{\mathrm{D0}}=\qty{1}{mA}$, $R_1=R_2=\qty{200}{\kilo\ohm}$, $R_3=\qty{4,1}{\kilo\ohm}$, $R_4=\qty{2}{\kilo\ohm}$, $C_1\to\infty$, $C_2=0$ ($C_2$ szakadás). A növekményes MOSFET adatai: $U_{\mathrm{th}}=\qty{4}{V}$, $I_{\mathrm{D00}}=\qty{4}{mA}$, transzfer karakterisztikája
+\[ I_{\mathrm{D}}=I_{\mathrm{D00}}\left(\frac{U_{\mathrm{GS}}-U_{\mathrm{th}}}{U_{\mathrm{th}}}\right)^{2},\qquad U_{\mathrm{GS}}\ge U_{\mathrm{th}}, \]
+munkaponti árama $I_{\mathrm{D0}}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[nigfete](M) at (0,0){};
+\coordinate (n) at (-1.4,0 |- M.G);
+\draw (M.D) -- (0,.9) coordinate(d) to[R,l=$R_3$,*-*] (0,2.7) coordinate(t) to[short,-o] (.9,2.7) node[right]{$+U_{\mathrm{DD}}$};
+\draw (d) to[short,-o] (.9,.9) node[right]{$u_{\mathrm{out}}$};
+\draw (M.G) -- (n) to[R,l=$R_1$,*-] (n |- t) -- (t);
+\draw (n) to[R,l_=$R_2$] (-1.4,-2.6) node[ground]{};
+\draw (n) to[C,l_=$C_1$,-o] (-3.1,0 |- n) node[left]{$u_{\mathrm{in}}$};
+\draw (M.S) -- (0,-.9) coordinate(s) to[R,l_=$R_4$,*-] (0,-2.6) node[ground]{};
+\draw (s) -- (1.2,-.9) to[C,l=$C_2$] (1.2,-2.6) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Határozza meg a feszültségerősítés középfrekvenciás értékét! $u_{\mathrm{out}}/u_{\mathrm{in}}={?}$
+\begin{tasks}(6)
+\task $-4{,}10$\task $-1{,}37$\task $4{,}10$\task $1{,}37$\task $-2{,}05$\task $2{,}05$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_{\mathrm{GS0}}$ & gate--source feszültség a munkapontban & $[\unit{V}]$\\
+$u_{\mathrm{gs}}$ & a gate és a source közé jutó jelfeszültség & $[\unit{V}]$\\
+$g_{\mathrm{m}}$ & meredekség: a drain-áram változása egységnyi $U_{\mathrm{GS}}$ változásra & $[\unit{S}=\unit{A/V}]$
+\end{jelolesek}
+A kulcs a $C_2=0$ adat: a source nincs a földre kötve, $R_4$ a jelre is hat, és csökkenti az erősítést.
+
+\lepes{1. A munkapont.} A karakterisztikából \qty{1}{mA}-nél
+\[ \frac{U_{\mathrm{GS0}}-U_{\mathrm{th}}}{U_{\mathrm{th}}}=\sqrt{\frac{I_{\mathrm{D0}}}{I_{\mathrm{D00}}}}=\sqrt{\frac{\qty{1}{mA}}{\qty{4}{mA}}}=\frac12\qquad(U_{\mathrm{GS0}}=\qty{6}{V}). \]
+Ez összhangban van a kapcsolással: az osztó $\qty{8}{V}$-ot ad a gate-re, a source $\qty{1}{mA}\cdot\qty{2}{\kilo\ohm}=\qty{2}{V}$-on van, a különbség \qty{6}{V}.
+
+\lepes{2. A meredekség.} A karakterisztika deriváltja a munkapontban:
+\[ g_{\mathrm{m}}=\frac{\mathrm{d}I_{\mathrm{D}}}{\mathrm{d}U_{\mathrm{GS}}}=\frac{2I_{\mathrm{D00}}}{U_{\mathrm{th}}}\cdot\frac{U_{\mathrm{GS0}}-U_{\mathrm{th}}}{U_{\mathrm{th}}}=\frac{2\cdot\qty{4}{mA}}{\qty{4}{V}}\cdot\frac12=\qty{1}{mS}. \]
+\lepes{3. Mekkora jel jut a gate és a source közé?} $C_1$ rövidzár, a gate-en a teljes $u_{\mathrm{in}}$ van. A $g_{\mathrm{m}}u_{\mathrm{gs}}$ jeláram azonban $R_4$-en is átfolyik, és megemeli a source-ot:
+\[ u_{\mathrm{in}}=u_{\mathrm{gs}}+g_{\mathrm{m}}u_{\mathrm{gs}}R_4\;\Rightarrow\;u_{\mathrm{gs}}=\frac{u_{\mathrm{in}}}{1+g_{\mathrm{m}}R_4}=\frac{u_{\mathrm{in}}}{1+\qty{1}{mS}\cdot\qty{2}{\kilo\ohm}}=\frac{u_{\mathrm{in}}}{3}. \]
+\lepes{4. Az erősítés.} Ugyanez a jeláram folyik $R_3$-on. Az előjel negatív, mert nagyobb áramnál $R_3$-on több feszültség esik, és a drain szintje csökken:
+\[ \frac{u_{\mathrm{out}}}{u_{\mathrm{in}}}=-\frac{g_{\mathrm{m}}R_3}{1+g_{\mathrm{m}}R_4}=-\frac{\qty{1}{mS}\cdot\qty{4,1}{\kilo\ohm}}{3}=-\frac{4{,}1}{3}\approx-1{,}37. \]
+\csapda{A $-4{,}10$ (a) a szokásos $-g_{\mathrm{m}}R_3$, ez csak nagy $C_2$ mellett lenne igaz. A $-2{,}05$ (e) a $-R_3/R_4$ közelítés, ez csak $g_{\mathrm{m}}R_4\gg1$ esetén használható, itt $g_{\mathrm{m}}R_4=2$. A c), d) és f) ugyanezek pozitív előjellel, pedig a kapcsolás fázist fordít.}
+\end{megoldas}
+\end{feladat}
