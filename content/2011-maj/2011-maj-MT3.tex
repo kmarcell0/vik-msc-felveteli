@@ -10,13 +10,13 @@ $P_x$ & a hasznos jel teljesítménye, vagyis az effektív értékének négyzet
 $P_{\mathrm n}$ & a zavarjel teljesítménye, vagyis az effektív értékének négyzete & $[\unit{V^2}]$\\
 $\mathrm{SNR}$ & jel-zaj viszony (signal-to-noise ratio), a két teljesítmény aránya & $[\unit{dB}]$
 \end{jelolesek}
-\lepes{1. A négyszögjel teljesítménye.} A szimmetrikus négyszögjel mindig $+\qty{3}{V}$ vagy $-\qty{3}{V}$, a négyzete tehát állandó. Emiatt az effektív értéke egyenlő a csúcsértékével:
+\lepes{1. A négyszögjel teljesítménye.} A \qty{3}{V} csúcsértékű négyszögjelet a szokás szerint szimmetrikusnak vesszük, mert a feladat egyenszintet nem említ. Az ilyen jel értéke mindig $+\qty{3}{V}$ vagy $-\qty{3}{V}$, a négyzete tehát állandó. Emiatt az effektív értéke egyenlő a csúcsértékével:
 \[ P_x=(\qty{3}{V})^2=\qty{9}{V^2}. \]
 \lepes{2. A zavarjel teljesítménye.} Szinusznál az effektív érték a csúcsérték $\sqrt2$-ed része:
 \[ P_{\mathrm n}=\frac{(\qty{30}{mV})^2}{2}=\qty{4,5e-4}{V^2}. \]
 \lepes{3. Jel-zaj viszony.}
 \[ \mathrm{SNR}=10\lg\frac{\qty{9}{V^2}}{\qty{4,5e-4}{V^2}}=10\lg20000\approx\qty{43}{dB}. \]
-\csapda{A \qty{40}{dB} (a) a két csúcsérték aránya: $20\lg\frac{\qty{3}{V}}{\qty{30}{mV}}$. Ez csak azonos jelalakoknál lenne jó, ott ugyanis a csúcstényező kiesik. Itt a négyszögjel csúcstényezője 1, a szinuszé $\sqrt2$, ez adja a hiányzó \qty{3}{dB}-t. A \qty{80}{dB} (c) a csúcsértékek arányának négyzetét még egyszer $20\lg$-vel számolja.}
-\kulcshiba{A közzétett megoldókulcs a)-t jelöl. A számítás b)-t ad, és a VIK Wiki hibalistája is b)-re (\qty{43}{dB}) javítja.}
+\csapda{A \qty{40}{dB} (a) a két csúcsérték aránya: $20\lg\frac{\qty{3}{V}}{\qty{30}{mV}}$. Ez csak azonos jelalakoknál lenne jó, ott ugyanis a csúcstényező kiesik. Itt a négyszögjel csúcstényezője 1, a szinuszé $\sqrt2$, ez adja a hiányzó \qty{3}{dB}-t. A \qty{80}{dB} (c) a csúcsértékek arányának négyzetére, ami már teljesítményarány, $20\lg$-t használ ($20\lg100^2$). A \qty{83}{dB} (d) ugyanez, hozzáadva a \qty{3}{dB}-t.}
+\kulcshiba{A közzétett megoldókulcs a)-t jelöl. A számítás b)-t ad, és a VIK Wiki hibalistája is b)-re (\qty{43}{dB}) javítja. Pontosan \qty{40}{dB} csak akkor lenne, ha a négyszögjel \qty{0}{V} és \qty{3}{V} között váltakozna, és az egyenszintjét is a jelhez számítanánk: ekkor $P_x=\qty{9}{V^2}/2=\qty{4,5}{V^2}$. Erre a szöveg nem utal.}
 \end{megoldas}
 \end{feladat}

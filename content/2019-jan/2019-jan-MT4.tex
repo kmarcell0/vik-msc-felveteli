@@ -9,7 +9,7 @@ Egy lineáris hálózat bemenetére \qty{50}{Hz} frekvenciájú szinuszos jelet 
 $P_x$ & az összegzett szinuszjel teljesítménye, vagyis az effektív értékének négyzete & $[\unit{V^2}]$\\
 $P_{\mathrm n}$ & az összegzett zaj teljesítménye, vagyis az effektív értékének négyzete & $[\unit{V^2}]$
 \end{jelolesek}
-\lepes{1. A szinuszjelek összege.} A két szinusz azonos frekvenciájú és fázisban van, ezért a pillanatértékük minden időpontban azonos irányba mutat: az \emph{amplitúdók} adódnak össze. Az összeg csúcsértéke $2U_p=\qty{2}{V}$, a teljesítménye
+\lepes{1. A szinuszjelek összege.} A két szinusz azonos frekvenciájú és fázisban van, ezért a pillanatértékük minden időpontban megegyezik: az \emph{amplitúdók} adódnak össze. Az összeg csúcsértéke $2U_p=\qty{2}{V}$, a teljesítménye
 \[ P_x=\frac{(2U_p)^2}{2}=\frac{(\qty{2}{V})^2}{2}=\qty{2}{V^2}, \]
 vagyis négyszerese egyetlen jel teljesítményének.
 
@@ -18,6 +18,6 @@ vagyis négyszerese egyetlen jel teljesítményének.
 \lepes{3. Jel-zaj viszony.}
 \[ \mathrm{SNR}=10\lg\frac{\qty{2}{V^2}}{\qty{2e-4}{V^2}}=10\lg10^4=\qty{40}{dB}. \]
 Összegzés előtt egy jelre $10\lg\bigl(0{,}5/10^{-4}\bigr)\approx\qty{37}{dB}$ volt. Az összegzés tehát \qty{3}{dB}-t javított: a jel teljesítménye négyszeres, a zajé csak kétszeres lett. Ezen az elven javít a jel-zaj viszonyon az átlagolás is.
-\csapda{A \qty{37}{dB} (a) akkor jön ki, ha a szinuszok teljesítményét is egyszerűen összeadjuk, pedig ezek nem függetlenek. A \qty{74}{dB} (c) és a \qty{80}{dB} (d) teljesítményarányra $20\lg$-t használ.}
+\csapda{A \qty{37}{dB} (a) akkor jön ki, ha a szinuszok teljesítményét is egyszerűen összeadjuk, pedig ezek nem függetlenek. A \qty{80}{dB} (d) a jó teljesítményarányra $20\lg$-t használ, a \qty{74}{dB} (c) pedig mindkét hibát elköveti.}
 \end{megoldas}
 \end{feladat}
