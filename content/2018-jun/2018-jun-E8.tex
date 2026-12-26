@@ -1,0 +1,33 @@
+% META {"id":"2018-jun-E8","section":"termikus","answer":"c","key":"ok"}
+\begin{feladat}{2018-jun}{Elektronika 8.}{1}
+Folyamatos üzemben működő tranzisztor kollektorárama \qty{20}{A}, kollektor-emitter feszültségesése \qty{2}{V}. A tranzisztor belső hőellenállása $R_{\mathrm{thb}}=\qty{0,1}{\celsius/W}$, a hőátadási ellenállás a hűtőborda felé $R_{\mathrm{tha}}=\qty{0,3}{\celsius/W}$, a maximális környezeti hőmérséklet $\Theta_{\mathrm{a}}=\qty{40}{\celsius}$, a tranzisztor szilíciumlapkájának megengedett maximális hőmérséklete $\Theta_{\mathrm{jmeg}}=\qty{140}{\celsius}$. Legfeljebb mekkora lehet az ehhez szükséges hűtőborda hőátadási ellenállása?
+\begin{tasks}(4)
+\task \qty{0,4}{\celsius/W}\task \qty{1,6}{\celsius/W}\task \qty{2,1}{\celsius/W}\task \qty{3,2}{\celsius/W}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$P$ & a tranzisztor disszipációja & $[\unit{W}]$\\
+$U_{\mathrm{CE}},I_{\mathrm{C}}$ & kollektor-emitter feszültség és kollektoráram & $[\unit{V}],\ [\unit{A}]$\\
+$R_{\mathrm{thh}}$ & a hűtőborda hőellenállása a környezet felé & $[\unit{\celsius/W}]$\\
+$R_{\mathrm{th}}$ & a teljes hőellenállás a lapkától a környezetig & $[\unit{\celsius/W}]$
+\end{jelolesek}
+A hőáram úgy viselkedik, mint az elektromos áram: a teljesítmény az áramnak, a hőmérséklet-különbség a feszültségnek, a hőellenállás az ellenállásnak felel meg. A lapkában keletkező hő sorban halad át a három hőellenálláson:
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) to[R,l={$R_{\mathrm{thb}}=\qty{0,1}{\celsius/W}$},*-*] (3,0) to[R,l={$R_{\mathrm{tha}}=\qty{0,3}{\celsius/W}$},-*] (6,0) to[R,l={$R_{\mathrm{thh}}={?}$},-*] (9,0);
+\draw[nyil] (-2.4,0) -- (-.15,0) node[pos=.4,above]{$P=\qty{40}{W}$};
+\foreach \x/\n/\t in {0/lapka/{\qty{140}{\celsius}},3/tok/{\qty{136}{\celsius}},6/hűtőborda/{\qty{124}{\celsius}},9/környezet/{\qty{40}{\celsius}}}{\node[below,align=center] at (\x,-.12){\n\\\t};}
+\end{circuitikz}
+\end{center}
+(A képen a határesethez tartozó, a végeredménnyel visszaszámolt hőmérsékletek állnak.)
+
+\lepes{1. Mennyi hő keletkezik?} Folyamatos üzemben a disszipáció állandó:
+\[ P=U_{\mathrm{CE}}I_{\mathrm{C}}=\qty{2}{V}\cdot\qty{20}{A}=\qty{40}{W}. \]
+\lepes{2. A megengedett teljes hőellenállás.} A lapka és a környezet között a legmelegebb környezetben is legfeljebb $\qty{140}{\celsius}-\qty{40}{\celsius}=\qty{100}{\celsius}$ különbség lehet, miközben \qty{40}{W} halad át:
+\[ R_{\mathrm{th,max}}=\frac{\Theta_{\mathrm{jmeg}}-\Theta_{\mathrm{a}}}{P}=\frac{\qty{100}{\celsius}}{\qty{40}{W}}=\qty{2,5}{\celsius/W}. \]
+\lepes{3. Mennyi jut ebből a hűtőbordára?} A három hőellenállás sorban van, a belső és a hőátadási ellenállás adott, a maradék a hűtőbordáé:
+\[ R_{\mathrm{thh,max}}=R_{\mathrm{th,max}}-R_{\mathrm{thb}}-R_{\mathrm{tha}}=(2{,}5-0{,}1-0{,}3)\,\unit{\celsius/W}=\qty{2,1}{\celsius/W}. \]
+Ennél kisebb hőellenállású (nagyobb) hűtőborda is jó, nagyobb hőellenállású nem.
+\csapda{A \qty{0,4}{\celsius/W} (a) a két adott hőellenállás összege, nem a hűtőbordáé. A \qty{3,2}{\celsius/W} (d) két hibából áll össze: a \qty{140}{\celsius}-ot osztja \qty{40}{W}-tal a környezeti hőmérséklet levonása nélkül ($3{,}5$), és ebből csak $R_{\mathrm{tha}}$-t vonja le.}
+\end{megoldas}
+\end{feladat}

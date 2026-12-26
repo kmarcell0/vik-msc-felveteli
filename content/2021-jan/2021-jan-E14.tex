@@ -1,0 +1,28 @@
+% META {"id":"2021-jan-E14","section":"stabilizator","answer":"d","key":"ok"}
+\begin{feladat}{2021-jan}{Elektronika, 14. kérdés}{1}
+Zener-diódás stabilizátor áramkör Zener-diódájának feszültsége \qty{15}{V}. A bemenő feszültség a $+\qty{25}{V}$\,\dots{}\hspace{.17em plus .1em}$+\qty{35}{V}$ tartományban változik. A kapcsolás kimenő teljesítménye \qty{15}{W}. A kapcsolás soros ellenállása \qty{4,5}{\ohm}. Mennyi az ellenálláson disszipálódó maximális teljesítmény?
+\begin{tasks}(5)
+\task \qty{222,78}{W}\task \qty{177,78}{W}\task \qty{11,11}{W}\task \qty{88,89}{W}\task \qty{22,22}{W}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$U_{\mathrm{be}},U_{\mathrm{ki}}$ & bemenő és kimenő feszültség & $[\unit{V}]$\\
+$U_{\mathrm{Z}}$ & a Zener-dióda feszültsége & $[\unit{V}]$\\
+$R$ & soros ellenállás & $[\unit{\ohm}]$\\
+$P_R$ & az ellenállás disszipációja & $[\unit{W}]$
+\end{jelolesek}
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) node[left]{$U_{\mathrm{be}}$} to[R,l=$R$,o-*] (2.8,0) coordinate(k) to[short,-o] (4.4,0) node[right]{$U_{\mathrm{ki}}$};
+\draw (2.8,-1.7) node[ground]{} to[zD] (k);
+\node[right] at (3.1,-.95) {$U_{\mathrm{Z}}=\qty{15}{V}$};
+\end{circuitikz}
+\end{center}
+\lepes{1. Mennyi feszültség jut az ellenállásra?} A dióda párhuzamos a kimenettel, ezért $U_{\mathrm{ki}}=U_{\mathrm{Z}}=\qty{15}{V}$ állandó. Ami a bemenő feszültségből marad, az az ellenálláson esik. Ez a legnagyobb bemenő feszültségnél a legtöbb:
+\[ U_{R,\mathrm{max}}=U_{\mathrm{be,max}}-U_{\mathrm{Z}}=\qty{35}{V}-\qty{15}{V}=\qty{20}{V}. \]
+\lepes{2. A teljesítmény.}
+\[ P_{R,\mathrm{max}}=\frac{U_{R,\mathrm{max}}^2}{R}=\frac{(\qty{20}{V})^2}{\qty{4,5}{\ohm}}\approx\qty{88,89}{W}. \]
+\lepes{3. Mire kell a \qty{15}{W}?} Csak annak ellenőrzésére, hogy a dióda mindig vezet. A terhelés árama $\qty{15}{W}/\qty{15}{V}=\qty{1}{A}$. Az ellenálláson a legkisebb bemenő feszültségnél is $\qty{10}{V}/\qty{4,5}{\ohm}\approx\qty{2,22}{A}$ folyik, tehát a diódára legalább \qty{1,22}{A} jut. A kimenő feszültség valóban \qty{15}{V}, és az ellenállás árama nem függ a terheléstől: ha a terhelés kevesebbet vesz fel, a dióda veszi át a többit.
+\csapda{A \qty{22,22}{W} (e) a legkisebb bemenő feszültséghez (\qty{25}{V}, az ellenálláson \qty{10}{V}) tartozik, ez a disszipáció minimuma.}
+\end{megoldas}
+\end{feladat}

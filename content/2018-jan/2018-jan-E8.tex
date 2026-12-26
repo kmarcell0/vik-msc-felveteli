@@ -1,0 +1,42 @@
+% META {"id":"2018-jan-E8","section":"termikus","answer":"a","key":"ok"}
+\begin{feladat}{2018-jan}{Elektronika 8.}{1}
+Kapcsolóüzemben működő tranzisztor \qty{0,1}{ms}-ig van bekapcsolva. A \emph{bekapcsolási időre} átlagolt disszipációs teljesítménye \qty{80}{W}. Az „A” esetben a \emph{teljes működési periódusidőre} átlagolt disszipációs teljesítmény \qty{8}{W}, a „B” esetben pedig \qty{80}{W}. Melyik esetben kell a termikus számításoknál mindenképpen a $Z_{\mathrm{thb}}$ tranziens termikus impedanciát használni?
+\begin{tasks}(4)
+\task csak az „A” esetben\task csak a „B” esetben\task mindkettőben\task egyikben sem
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$P_{\mathrm{be}}$ & a bekapcsolási időre átlagolt disszipáció & $[\unit{W}]$\\
+$P_{\mathrm{átl}}$ & a teljes periódusra átlagolt disszipáció & $[\unit{W}]$\\
+$D$ & kitöltési tényező: a bekapcsolási idő és a periódusidő aránya & $[-]$\\
+$t_{\mathrm{be}},T$ & bekapcsolási idő és periódusidő & $[\unit{s}]$\\
+$\Theta_{\mathrm{j}}$ & a szilíciumlapka hőmérséklete & $[\unit{\celsius}]$\\
+$R_{\mathrm{thb}}$ & a tranzisztor belső (állandósult állapotra érvényes) hőellenállása & $[\unit{\celsius/W}]$
+\end{jelolesek}
+\lepes{1. A kitöltési tényező a két átlagból.} Kikapcsolt állapotban a tranzisztor nem disszipál, ezért $P_{\mathrm{átl}}=D\,P_{\mathrm{be}}$:
+\[ D_{\mathrm{A}}=\frac{\qty{8}{W}}{\qty{80}{W}}=0{,}1,\qquad D_{\mathrm{B}}=\frac{\qty{80}{W}}{\qty{80}{W}}=1. \]
+Az „A” esetben a periódusidő $T=t_{\mathrm{be}}/D_{\mathrm{A}}=\qty{0,1}{ms}/0{,}1=\qty{1}{ms}$. A „B” esetben a két átlag egyenlő, vagyis nincs kikapcsolt szakasz: a tranzisztor folyamatosan disszipál.
+\begin{center}
+\begin{tikzpicture}[x=9mm,y=9mm,font=\footnotesize]
+\foreach \o/\c in {0/{„A” eset: $D=0{,}1$},7.5/{„B” eset: $D=1$}}{\begin{scope}[shift={(\o,0)}]
+\node at (2.4,1.75){\c};
+\draw[nyil] (0,0)--(5,0) node[below]{$t$};\draw[nyil] (0,0)--(0,1.4) node[left]{$P$};
+\draw[nyil] (0,-2)--(5,-2) node[below]{$t$};\draw[nyil] (0,-2)--(0,-.6) node[left]{$\Theta_{\mathrm{j}}$};
+\draw (0,1)--(-.08,1) node[left]{\qty{80}{W}};
+\end{scope}}
+\foreach \k in {0,2,4}{\fill[fo!30] (\k,0) rectangle +(.2,1);\draw[fo,line width=1pt] (\k,0)--(\k,1)--(\k+.2,1)--(\k+.2,0);}
+\draw[fo,line width=1pt] (.2,0)--(2,0) (2.2,0)--(4,0) (4.2,0)--(4.8,0);
+\draw[jo,line width=1pt] plot[domain=0:.2,samples=8] (\x,{-1.8+.75*(1-exp(-6*\x))/(1-exp(-1.2))})
+ \foreach \k in {0,2}{plot[domain=0:1.8,samples=30] ({\k+.2+\x},{-1.8+.75*exp(-2.6*\x)}) plot[domain=0:.2,samples=8] ({\k+2+\x},{-1.8+.75*(1-exp(-6*\x))/(1-exp(-1.2))})}
+ plot[domain=0:.6,samples=15] ({4.2+\x},{-1.8+.75*exp(-2.6*\x)});
+\begin{scope}[shift={(7.5,0)}]
+\fill[fo!30] (0,0) rectangle (4.8,1);\draw[fo,line width=1pt] (0,1)--(4.8,1);
+\draw[jo,line width=1pt] (0,-.85)--(4.8,-.85);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\lepes{2. „A” eset.} A lapka a rövid impulzus alatt felmelegszik, a hosszú szünetben visszahűl, tehát a hőmérséklete hullámzik (az ábra csak a jelleget mutatja). A veszélyes érték az impulzus végi csúcs. Ezt $R_{\mathrm{thb}}$-vel nem lehet eltalálni: $P_{\mathrm{átl}}R_{\mathrm{thb}}$ csak az átlagos melegedést adja, tehát túl kevés, $P_{\mathrm{be}}R_{\mathrm{thb}}$ pedig a tartós \qty{80}{W} melegítése, tehát túl sok. A csúcsot $P_{\mathrm{be}}Z_{\mathrm{thb}}$ adja meg, ahol $Z_{\mathrm{thb}}$ az impulzus hosszától és $D$-től függ.
+
+\lepes{3. „B” eset.} A disszipáció állandó, a hőmérséklet beáll, nincs tranziens. Itt elég a szokásos $R_{\mathrm{thb}}$ hőellenállás, ezért $Z_{\mathrm{thb}}$ „mindenképpen” csak az „A” esetben kell. Ezzel a b), a c) és a d) is kiesik.
+\end{megoldas}
+\end{feladat}

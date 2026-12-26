@@ -1,0 +1,30 @@
+% META {"id":"2023-proba-E17","section":"stabilizator","answer":"b","key":"ok"}
+\begin{feladat}{2023-proba}{Elektronika, 17. kérdés}{1}
+Egy Zener-diódás stabilizátor diódáján a feszültségesés \qty{10}{mA} áram esetén \qty{5,1}{V}, míg \qty{110}{mA} áram esetén \qty{5,2}{V}. A stabilizátor soros ellenállásának névleges teljesítménye \qty{5}{W}, névleges árama \qty{0,5}{A}. Mekkora a kapcsolás simítási tényezője?
+\begin{tasks}(4)
+\task $0{,}048$\task $21$\task $20$\task $0{,}05$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$S$ & simítási tényező: hányszor kisebb a kimenő feszültség változása, mint a bemenőé, $S=\Delta U_{\mathrm{be}}/\Delta U_{\mathrm{ki}}$ & $[-]$\\
+$r_{\mathrm{Z}}$ & a Zener-dióda dinamikus (differenciális) ellenállása & $[\unit{\ohm}]$\\
+$R$ & a stabilizátor soros ellenállása & $[\unit{\ohm}]$\\
+$P_{\mathrm{n}},I_{\mathrm{n}}$ & a soros ellenállás névleges teljesítménye és árama & $[\unit{W}],\ [\unit{A}]$
+\end{jelolesek}
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) node[left]{$U_{\mathrm{be}}$} to[R,l=$R$,o-*] (2.8,0) coordinate(k) to[short,-o] (4.4,0) node[right]{$U_{\mathrm{ki}}$};
+\draw (2.8,-1.7) node[ground]{} to[zD] (k);
+\node[right] at (3.1,-.95) {$r_{\mathrm{Z}}$};
+\end{circuitikz}
+\end{center}
+\lepes{1. A dióda dinamikus ellenállása.} A két megadott pontból:
+\[ r_{\mathrm{Z}}=\frac{\Delta U_{\mathrm{Z}}}{\Delta I_{\mathrm{Z}}}=\frac{\qty{5,2}{V}-\qty{5,1}{V}}{\qty{110}{mA}-\qty{10}{mA}}=\frac{\qty{0,1}{V}}{\qty{0,1}{A}}=\qty{1}{\ohm}. \]
+\lepes{2. A soros ellenállás.} A névleges adatokból $P_{\mathrm{n}}=I_{\mathrm{n}}^2R$ alapján:
+\[ R=\frac{P_{\mathrm{n}}}{I_{\mathrm{n}}^2}=\frac{\qty{5}{W}}{(\qty{0,5}{A})^2}=\qty{20}{\ohm}. \]
+\lepes{3. A simítási tényező.} A változások szempontjából a dióda egy \qty{1}{\ohm}-os ellenállás. $R$ és $r_{\mathrm{Z}}$ feszültségosztót alkot, a bemenet ingadozásából csak az $r_{\mathrm{Z}}$-re jutó rész jelenik meg a kimeneten:
+\[ \Delta U_{\mathrm{ki}}=\Delta U_{\mathrm{be}}\,\frac{r_{\mathrm{Z}}}{R+r_{\mathrm{Z}}}\;\Rightarrow\; S=\frac{R+r_{\mathrm{Z}}}{r_{\mathrm{Z}}}=\frac{\qty{20}{\ohm}+\qty{1}{\ohm}}{\qty{1}{\ohm}}=21. \]
+A terhelés nincs megadva, ezért terheletlen kimenettel számoltunk.
+\csapda{A $20$ (c) az $R/r_{\mathrm{Z}}$ arány, ebből kimarad az osztó alsó tagja. A $0{,}048\approx 1/21$ (a) a jó eredmény reciproka, vagyis $\Delta U_{\mathrm{ki}}/\Delta U_{\mathrm{be}}$. A $0{,}05=1/20$ (d) mindkét hibát tartalmazza.}
+\end{megoldas}
+\end{feladat}

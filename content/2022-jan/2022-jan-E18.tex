@@ -1,0 +1,36 @@
+% META {"id":"2022-jan-E18","section":"dcdc","answer":"d","key":"ok"}
+\begin{feladat}{2022-jan}{Elektronika, 18. kérdés}{1}
+Kapcsolóüzemű feszültségcsökkentő (Buck) kapcsolás induktivitásának értékét változatlanul hagyjuk, viszont a kapacitás értékét a felére csökkentjük. A kapcsolás kimenő feszültségének a hullámossága eredetileg \qty{6}{V} volt. Mennyi lesz a hullámosság a módosítások után?
+\begin{tasks}(4)
+\task \qty{3}{V}\task \qty{6}{V}\task \qty{9}{V}\task \qty{12}{V}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$\Delta U_{\mathrm{ki}}$ & a kimenő feszültség hullámossága (csúcstól csúcsig) & $[\unit{V}]$\\
+$i_L,\ \Delta I_L$ & a tekercs árama és annak hullámossága (csúcstól csúcsig) & $[\unit{A}]$\\
+$U_{\mathrm{be}},U_{\mathrm{ki}}$ & bemenő és kimenő feszültség & $[\unit{V}]$\\
+$L,\ C$ & a kapcsolás induktivitása és kapacitása & $[\unit{H}],\ [\unit{F}]$\\
+$f$ & kapcsolási frekvencia & $[\unit{Hz}]$\\
+$D$ & kitöltési tényező: a periódus mekkora részében zárt a K kapcsoló & $[-]$
+\end{jelolesek}
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) node[left]{$U_{\mathrm{be}}$} to[nos,l=K,o-*] (2.2,0) coordinate(a) to[L,l=$L$,-*] (4.6,0) coordinate(b) to[short,-*] (6,0) coordinate(c) to[short,-o] (7,0) node[right]{$U_{\mathrm{ki}}$};
+\draw (2.2,-1.7) node[ground]{} to[D] (a);
+\draw (b) to[C,l=$C$] (4.6,-1.7) node[ground]{};
+\draw (c) to[R] (6,-1.7) node[ground]{};
+\node[right] at (6.2,-.85) {terhelés};
+\draw[nyil] (2.5,-.35) -- (3.2,-.35) node[midway,below]{$i_L$};
+\end{circuitikz}
+\end{center}
+\lepes{1. A tekercsáram hullámossága.} Amíg a kapcsoló nyitott, a tekercs árama a diódán folyik, és a tekercsre $U_{\mathrm{ki}}$ jut. Ez $(1-D)/f$ ideig tart, közben az áram ennyit csökken:
+\[ \Delta I_L=\frac{U_{\mathrm{ki}}(1-D)}{f\,L}. \]
+\lepes{2. A kimenő feszültség hullámossága.} A tekercsáram egyenáramú része a terhelésé, a háromszög alakú váltakozó része a kondenzátort tölti és kisüti. A töltő félperiódus (hossza $1/(2f)$) háromszögének magassága $\Delta I_L/2$, a területe a töltésváltozás, ebből
+\[ \Delta U_{\mathrm{ki}}=\frac{1}{C}\cdot\frac12\cdot\frac{1}{2f}\cdot\frac{\Delta I_L}{2}=\frac{\Delta I_L}{8fC}=\frac{U_{\mathrm{ki}}(1-D)}{8f^2LC}. \]
+A hullámosság tehát $L$-lel és $C$-vel is \emph{fordítottan} arányos, a többi mennyiség nem változik. (A képlet folyamatos tekercsáramra és ideális kondenzátorra érvényes.)
+
+\lepes{3. Az új érték.} $L$ nem változik, ezért a tekercsáram hullámossága, és vele a kondenzátorba be- és kiáramló töltés is ugyanakkora marad. Ez a töltés most feleakkora kapacitáson kétszer akkora feszültségváltozást okoz:
+\[ \Delta U_{\mathrm{ki}}'=\frac{\qty{6}{V}}{1/2}=\qty{12}{V}. \]
+\csapda{A \qty{3}{V} (a) egyenes arányosságot tételez fel a kapacitással. A \qty{6}{V} (b) akkor lenne igaz, ha a kapacitás nem számítana, pedig csak a tekercs\emph{áram} hullámossága független tőle.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,35 @@
+% META {"id":"2019-maj-E5","section":"termikus","answer":"b","key":"ok"}
+\begin{feladat}{2019-maj}{Elektronika 5.}{1}
+{\emergencystretch=2em Folyamatos üzemben működő tranzisztor kollektorárama \qty{20}{A}, kollektor-emitter feszültségesése \qty{2,5}{V}. A tranzisztor belső hőellenállása $R_{\mathrm{thb}}=\qty{0,1}{\celsius/W}$, a hőátadási ellenállás a hűtőborda felé $R_{\mathrm{tha}}=\qty{0,4}{\celsius/W}$. A tranzisztor szilíciumlapkájának megengedett maximális hőmérséklete $\Theta_{\mathrm{jmeg}}=\qty{160}{\celsius}$. Az alkalmazott hűtőborda termikus ellenállása $R_{\mathrm{thh}}=\qty{2}{\celsius/W}$. Legfeljebb mekkora környezeti hőmérsékletig használható a kapcsolás?\par}
+\begin{tasks}(4)
+\task \qty{25}{\celsius}\task \qty{35}{\celsius}\task \qty{40}{\celsius}\task \qty{60}{\celsius}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$P$ & a tranzisztor disszipációja & $[\unit{W}]$\\
+$U_{\mathrm{CE}},I_{\mathrm{C}}$ & kollektor-emitter feszültség és kollektoráram & $[\unit{V}],\ [\unit{A}]$\\
+$\Theta_{\mathrm{a}}$ & a környezet (levegő) hőmérséklete & $[\unit{\celsius}]$\\
+$\Delta \Theta$ & a lapka és a környezet hőmérséklet-különbsége & $[\unit{\celsius}]$
+\end{jelolesek}
+A hőáram úgy viselkedik, mint az elektromos áram: a teljesítmény az áramnak, a hőmérséklet-különbség a feszültségnek, a hőellenállás az ellenállásnak felel meg. A lapkában keletkező hő sorban halad át a három hőellenálláson:
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) to[R,l={$R_{\mathrm{thb}}=\qty{0,1}{\celsius/W}$},*-*] (3,0) to[R,l={$R_{\mathrm{tha}}=\qty{0,4}{\celsius/W}$},-*] (6,0) to[R,l={$R_{\mathrm{thh}}=\qty{2}{\celsius/W}$},-*] (9,0);
+\draw[nyil] (-2.4,0) -- (-.15,0) node[pos=.4,above]{$P=\qty{50}{W}$};
+\foreach \x/\n/\t in {0/lapka/{\qty{160}{\celsius}},3/tok/{\qty{155}{\celsius}},6/hűtőborda/{\qty{135}{\celsius}},9/környezet/{\qty{35}{\celsius}}}{\node[below,align=center] at (\x,-.12){\n\\\t};}
+\end{circuitikz}
+\end{center}
+(A képen a határesethez tartozó hőmérsékletek állnak.)
+
+\lepes{1. Mennyi hő keletkezik?} Folyamatos üzemben a disszipáció állandó:
+\[ P=U_{\mathrm{CE}}I_{\mathrm{C}}=\qty{2,5}{V}\cdot\qty{20}{A}=\qty{50}{W}. \]
+\lepes{2. Mennyivel melegebb a lapka a környezetnél?} Mindhárom hőellenálláson ugyanaz az \qty{50}{W} halad át, ezért a soros ellenállások összeadódnak:
+\begin{align*}
+\Delta \Theta&=P\,(R_{\mathrm{thb}}+R_{\mathrm{tha}}+R_{\mathrm{thh}})\\
+&=\qty{50}{W}\cdot(0{,}1+0{,}4+2)\,\unit{\celsius/W}=\qty{125}{\celsius}.
+\end{align*}
+\lepes{3. A megengedett környezeti hőmérséklet.} Állandósult állapotban a lapka ennyivel melegebb a környezeténél, és legfeljebb $\Theta_{\mathrm{jmeg}}$ lehet:
+\[ \Theta_{\mathrm{a,max}}=\Theta_{\mathrm{jmeg}}-\Delta \Theta=\qty{160}{\celsius}-\qty{125}{\celsius}=\qty{35}{\celsius}. \]
+\csapda{A \qty{60}{\celsius} (d) csak a hűtőborda ellenállásával számol: $\qty{160}{\celsius}-\qty{50}{W}\cdot\qty{2}{\celsius/W}$. A \qty{40}{\celsius} (c) a tranzisztor belső hőellenállását ($R_{\mathrm{thb}}$) hagyja ki.}
+\end{megoldas}
+\end{feladat}

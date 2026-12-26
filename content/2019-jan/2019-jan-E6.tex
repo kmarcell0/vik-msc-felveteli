@@ -1,0 +1,33 @@
+% META {"id":"2019-jan-E6","section":"dcdc","answer":"c","key":"ok"}
+\begin{feladat}{2019-jan}{Elektronika (E2) 1.}{1}
+Kapcsolóüzemű feszültségnövelő egyenfeszültség-egyenfeszültség átalakító kapcsolás (Boost) $+\qty{25}{V}$ bemenő feszültségből $+\qty{50}{V}$ kimenő feszültséget állít elő. A kimenő teljesítmény \qty{50}{W}. Mennyi a fojtó áramának középértéke?
+\begin{tasks}(4)
+\task \qty{0,5}{A}\task \qty{1}{A}\task \qty{2}{A}\task \qty{50}{A}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{be}},U_{\mathrm{ki}}$ & bemenő és kimenő feszültség & $[\unit{V}]$\\
+$i_L,I_L$ & a fojtó (tekercs) árama és annak középértéke & $[\unit{A}]$\\
+$I_{\mathrm{be}},I_{\mathrm{ki}}$ & a bemenő és a kimenő áram középértéke & $[\unit{A}]$\\
+$P_{\mathrm{be}},P_{\mathrm{ki}}$ & bemenő és kimenő teljesítmény & $[\unit{W}]$\\
+$D$ & kitöltési tényező: a periódus mekkora részében zárt a K kapcsoló & $[-]$
+\end{jelolesek}
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) node[left]{$U_{\mathrm{be}}=\qty{25}{V}$} to[L,l=$L$,o-*] (2.4,0) coordinate(a) to[D,-*] (4.6,0) coordinate(b) to[short,-*] (6,0) coordinate(c) to[short,-o] (7,0) node[right]{$U_{\mathrm{ki}}=\qty{50}{V}$};
+\draw (a) to[nos,l=K] (2.4,-1.7) node[ground]{};
+\draw (b) to[C,l=$C$] (4.6,-1.7) node[ground]{};
+\draw (c) to[R] (6,-1.7) node[ground]{};
+\node[right] at (6.2,-.85) {terhelés};
+\draw[nyil] (.4,-.35) -- (1.1,-.35) node[midway,below]{$i_L$};
+\end{circuitikz}
+\end{center}
+\lepes{1. Hol folyik a fojtó árama?} A Boost kapcsolásban a fojtó a bemenettel sorban van, tehát az árama maga a bemenő áram: $I_L=I_{\mathrm{be}}$.
+
+\lepes{2. A bemenő áram.} Az átalakítót veszteségmentesnek vesszük, ezért ugyanannyi teljesítményt vesz fel, amennyit lead:
+\[ P_{\mathrm{be}}=P_{\mathrm{ki}}=\qty{50}{W}\;\Rightarrow\; I_L=I_{\mathrm{be}}=\frac{P_{\mathrm{be}}}{U_{\mathrm{be}}}=\frac{\qty{50}{W}}{\qty{25}{V}}=\qty{2}{A}. \]
+\lepes{3. Ellenőrzés a kitöltési tényezővel.} Boost átalakítónál $U_{\mathrm{ki}}=U_{\mathrm{be}}/(1-D)$, így $D=0{,}5$. A kimenet csak a kikapcsolt időben, $1-D$ arányban kapja meg a fojtó áramát:
+\[ I_{\mathrm{ki}}=(1-D)\,I_L=0{,}5\cdot\qty{2}{A}=\qty{1}{A}=\frac{\qty{50}{W}}{\qty{50}{V}}. \]
+\csapda{Az \qty{1}{A} (b) a kimenő áram, amely a feszültségcsökkentő (Buck) kapcsolásban volna egyenlő a fojtó áramának középértékével. A \qty{0,5}{A} (a) akkor jön ki, ha a kimenő áramot $1-D$-vel osztás helyett szorozzuk.}
+\end{megoldas}
+\end{feladat}

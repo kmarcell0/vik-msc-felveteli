@@ -1,0 +1,35 @@
+% META {"id":"2020-jan-E4","section":"stabilizator","answer":"c","key":"ok"}
+\begin{feladat}{2020-jan}{Elektronika 4.}{1}
+Soros áteresztőtranzisztoros stabilizátor kimenő feszültsége $+\qty{12}{V}$. A kimenő teljesítmény \qty{24}{W} és \qty{36}{W} között változik. A bemenő feszültség a $+\qty{24}{V}$\,\dots{}\hspace{.17em plus .1em}$+\qty{36}{V}$ tartományban változik. Mennyi az áteresztőtranzisztor minimális disszipációs teljesítménye?
+\begin{tasks}(4)
+\task \qty{72}{W}\task \qty{36}{W}\task \qty{24}{W}\task \qty{48}{W}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{be}},U_{\mathrm{ki}}$ & bemenő és kimenő feszültség & $[\unit{V}]$\\
+$I_{\mathrm{ki}}$ & a terhelés árama & $[\unit{A}]$\\
+$P_{\mathrm{ki}}$ & kimenő teljesítmény & $[\unit{W}]$\\
+$P_{\mathrm{T}}$ & az áteresztőtranzisztor disszipációja & $[\unit{W}]$
+\end{jelolesek}
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn,rotate=90](T) at (0,0){};
+\coordinate (h) at (0,0 |- T.C);
+\draw (T.C) to[short,-o] (-2.2,0 |- h) node[left]{$U_{\mathrm{be}}$};
+\draw (T.E) -- (1.6,0 |- h) coordinate(k) to[short,*-o] (3.2,0 |- h) node[right]{$U_{\mathrm{ki}}=\qty{12}{V}$};
+\draw (k) to[R] ++(0,-1.9) node[ground]{};
+\node[right] at ($(k)+(.25,-.95)$) {terhelés};
+\draw (T.B) -- ++(0,-.3) node[below]{szabályozó};
+\draw[nyil] ($(T.C)+(-.2,.45)$) -- ($(T.E)+(.2,.45)$) node[midway,above]{$U_{\mathrm{be}}-U_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{center}
+\lepes{1. Mitől függ a disszipáció?} Az áteresztőtranzisztor sorba van kötve a terheléssel. Rajta esik a bemenő és a kimenő feszültség különbsége, és rajta folyik át a teljes terhelőáram (a bázisáramot és a szabályozó fogyasztását elhanyagoljuk):
+\[ P_{\mathrm{T}}=(U_{\mathrm{be}}-U_{\mathrm{ki}})\,I_{\mathrm{ki}},\qquad I_{\mathrm{ki}}=\frac{P_{\mathrm{ki}}}{U_{\mathrm{ki}}}. \]
+\lepes{2. Mikor a legkisebb?} Mindkét tényező akkor a legkisebb, ha a bemenő feszültség és a kimenő teljesítmény is a legkisebb. A kettő egymástól függetlenül változik, tehát ez az eset előfordulhat:
+\begin{align*}
+I_{\mathrm{ki,min}}&=\frac{\qty{24}{W}}{\qty{12}{V}}=\qty{2}{A},\\
+P_{\mathrm{T,min}}&=(\qty{24}{V}-\qty{12}{V})\cdot\qty{2}{A}=\qty{24}{W}.
+\end{align*}
+\csapda{A többi válasz más sarokpontokhoz tartozik. A legnagyobb áram $\qty{36}{W}/\qty{12}{V}=\qty{3}{A}$, így $\qty{24}{V}\cdot\qty{3}{A}=\qty{72}{W}$ (a) a legnagyobb disszipáció. A \qty{36}{W} (b) a legkisebb bemenő feszültség és a legnagyobb áram, a \qty{48}{W} (d) a legnagyobb bemenő feszültség és a legkisebb áram esete.}
+\end{megoldas}
+\end{feladat}

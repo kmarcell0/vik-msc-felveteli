@@ -1,0 +1,33 @@
+% META {"id":"2022-jan-E19","section":"stabilizator","answer":"b","key":"ok"}
+\begin{feladat}{2022-jan}{Elektronika, 19. kérdés}{1}
+Pozitív feszültséget előállító, műveleti erősítős, Zener-diódás referenciaforrás áramkörben a műveleti erősítő bemenetein a Zener-dióda feszültségének a kétszeresét, azaz $+2U_{\mathrm{Z}}$ feszültségeket mérünk. Mennyi a kapcsolás kimenő feszültsége?
+\begin{tasks}(4)
+\task $4U_{\mathrm{Z}}$\task $3U_{\mathrm{Z}}$\task $2U_{\mathrm{Z}}$\task $U_{\mathrm{Z}}/2$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_{\mathrm{ki}}$ & a kimenő feszültség & $[\unit{V}]$\\
+$U_-,U_+$ & az invertáló és a nem invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$
+\end{jelolesek}
+A feladat nem ad ábrát, ezért a kapcsolást kell felidézni. A Zener-dióda itt a kimenet és az invertáló bemenet között van, $R_3$ ad neki áramot. A nem invertáló bemenet az $R_1$--$R_2$ osztón át kapja vissza a kimenőfeszültség egy részét. A dióda a kimenet változását szinte teljes egészében visszavezeti az invertáló bemenetre, az osztó csak egy részét a másikra, ezért az eredő visszacsatolás negatív.
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){};
+\draw (O.-) -- ++(-.4,0) coordinate(m) -- ++(0,1.1) coordinate(f) to[zD,l=$U_{\mathrm{Z}}$] (f -| O.out) -- (O.out) to[short,*-o] ++(.9,0) node[right]{$U_{\mathrm{ki}}$};
+\draw (m) to[short,*-] ++(-1.5,0) to[R,l_=$R_3$] ++(0,-2.6) node[ground]{};
+\draw (O.+) -- ++(-.4,0) -- ++(0,-.9) coordinate(p) to[R,l=$R_1$] (p -| O.out) -- (O.out);
+\draw (p) to[R,l=$R_2$] ++(0,-1.7) node[ground]{};
+\pont{p}
+\node[above left] at (m) {$2U_{\mathrm{Z}}$};\node[left=2pt] at (p) {$2U_{\mathrm{Z}}$};
+\end{circuitikz}
+\end{center}
+\lepes{1. Miért ez a kapcsolás?} A másik ismert változatban a dióda a nem invertáló bemenet és a föld között van. Ott a bemeneteken $U_{\mathrm{Z}}$ mérhető, nem $2U_{\mathrm{Z}}$, tehát itt nem arról van szó.
+
+\lepes{2. A két bemenet azonos feszültségű.} A műveleti erősítő negatív visszacsatolásban addig állítja a kimenetét, amíg a bemenetei közötti különbség nulla nem lesz: $U_-=U_+=2U_{\mathrm{Z}}$.
+
+\lepes{3. A kimenet.} A dióda katódja a kimeneten, anódja az invertáló bemeneten van, letörésben $U_{\mathrm{Z}}$ esik rajta. A kimenet ennyivel van a bemenet fölött:
+\[ U_{\mathrm{ki}}=U_-+U_{\mathrm{Z}}=2U_{\mathrm{Z}}+U_{\mathrm{Z}}=3U_{\mathrm{Z}}. \]
+Ellenőrzés az osztóval: $U_+=U_{\mathrm{ki}}R_2/(R_1+R_2)=2U_{\mathrm{Z}}$, ha $R_2=2R_1$. Ez megvalósítható, a kapcsolás tehát ellentmondásmentes.
+\csapda{A $4U_{\mathrm{Z}}$ (a) akkor jönne ki, ha az osztó felezné a kimenetet. Ekkor azonban a diódára is $2U_{\mathrm{Z}}$ jutna, ami lehetetlen. A $2U_{\mathrm{Z}}$ (c) a bemenetek feszültsége, abból kimarad a diódán eső rész.}
+\end{megoldas}
+\end{feladat}

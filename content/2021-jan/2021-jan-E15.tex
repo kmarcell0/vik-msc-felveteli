@@ -1,0 +1,37 @@
+% META {"id":"2021-jan-E15","section":"dcdc","answer":"c","key":"ok"}
+\begin{feladat}{2021-jan}{Elektronika, 15. kérdés}{1}
+Kapcsolóüzemű polaritásfordító kapcsolás (Buck-Boost) $+\qty{25}{V}$ bemenő feszültségből $\qty{-50}{V}$ kimenő feszültséget állít elő. A kimenő teljesítmény \qty{260}{W}. Mennyi az induktivitás áramának a középértéke?
+\begin{tasks}(5)
+\task \qty{17,33}{A}\task \qty{10,40}{A}\task \qty{15,60}{A}\task \qty{5,20}{A}\task \qty{22,53}{A}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{be}},U_{\mathrm{ki}}$ & bemenő és kimenő feszültség & $[\unit{V}]$\\
+$i_L,I_L$ & az induktivitás árama és annak középértéke & $[\unit{A}]$\\
+$I_{\mathrm{be}},I_{\mathrm{ki}}$ & a bemenő és a kimenő áram középértékének nagysága & $[\unit{A}]$\\
+$P_{\mathrm{be}},P_{\mathrm{ki}}$ & bemenő és kimenő teljesítmény & $[\unit{W}]$\\
+$D$ & kitöltési tényező: a periódus mekkora részében zárt a K kapcsoló & $[-]$
+\end{jelolesek}
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) node[left]{$U_{\mathrm{be}}=\qty{25}{V}$} to[nos,l=K,o-*] (2.4,0) coordinate(a);
+\draw (4.6,0) coordinate(b) to[D,*-] (a);
+\draw (b) to[short,-*] (6,0) coordinate(c) to[short,-o] (7,0) node[right]{$U_{\mathrm{ki}}=\qty{-50}{V}$};
+\draw (a) to[L,l=$L$] (2.4,-1.7) node[ground]{};
+\draw (b) to[C,l=$C$] (4.6,-1.7) node[ground]{};
+\draw (c) to[R] (6,-1.7) node[ground]{};
+\node[right] at (6.2,-.85) {terhelés};
+\draw[nyil] (2.05,-.45) -- (2.05,-1.25) node[midway,left]{$i_L$};
+\end{circuitikz}
+\end{center}
+\lepes{1. Hol folyik a tekercs árama?} Zárt kapcsolónál a tekercs árama a bemenetről folyik. Nyitott kapcsolónál ugyanez az áram a diódán át a kimeneti körben folyik tovább. A tekercsáram tehát felváltva a két oldalé, ezért a középértéke a két középérték összege:
+\[ I_L=I_{\mathrm{be}}+I_{\mathrm{ki}}. \]
+\lepes{2. A két áram.} Veszteségmentes átalakítónál $P_{\mathrm{be}}=P_{\mathrm{ki}}=\qty{260}{W}$:
+\begin{align*}
+I_{\mathrm{be}}&=\frac{\qty{260}{W}}{\qty{25}{V}}=\qty{10,4}{A},\qquad I_{\mathrm{ki}}=\frac{\qty{260}{W}}{\qty{50}{V}}=\qty{5,2}{A},\\
+I_L&=\qty{10,4}{A}+\qty{5,2}{A}=\qty{15,6}{A}.
+\end{align*}
+\lepes{3. Ellenőrzés a kitöltési tényezővel.} A Buck-Boost kapcsolásnál $|U_{\mathrm{ki}}|=U_{\mathrm{be}}\,{D/(1-D)}$. Itt ${D/(1-D)}=2$, tehát $D=2/3$. A kimenet a periódus $1-D=1/3$ részében kapja a tekercsáramot, ezért $I_L=I_{\mathrm{ki}}/(1-D)=3\cdot\qty{5,2}{A}=\qty{15,6}{A}$.
+\csapda{A \qty{10,40}{A} (b) csak a bemenő, az \qty{5,20}{A} (d) csak a kimenő áram. A \qty{17,33}{A} (a) akkor jön ki, ha $D$-t \num{0,7}-re kerekítjük: $\qty{5,2}{A}/0{,}3$.}
+\end{megoldas}
+\end{feladat}

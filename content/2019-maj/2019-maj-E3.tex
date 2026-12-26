@@ -1,0 +1,30 @@
+% META {"id":"2019-maj-E3","section":"stabilizator","answer":"c","key":"ok"}
+\begin{feladat}{2019-maj}{Elektronika 3.}{1}
+Zener-diódás stabilizátor diódáján \qty{10}{mA} áram esetén a feszültségesés \qty{5,1}{V}, míg \qty{110}{mA} áram esetén \qty{5,2}{V}. A stabilizátor soros ellenállásának névleges teljesítménye \qty{5}{W}, névleges árama \qty{0,5}{A}. Mennyi a kapcsolás kimenő ellenállása?
+\begin{tasks}(4)
+\task \qty{1,1}{\ohm}\task \qty{9}{\ohm}\task \qty{0,95}{\ohm}\task \qty{11}{\ohm}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$r_{\mathrm{Z}}$ & a Zener-dióda dinamikus (differenciális) ellenállása & $[\unit{\ohm}]$\\
+$R$ & a stabilizátor soros ellenállása & $[\unit{\ohm}]$\\
+$P_{\mathrm{n}},I_{\mathrm{n}}$ & a soros ellenállás névleges teljesítménye és árama & $[\unit{W}],\ [\unit{A}]$\\
+$R_{\mathrm{ki}}$ & kimenő ellenállás: a kimenőfeszültség esése egységnyi terhelőáram-növekedésre & $[\unit{\ohm}]$
+\end{jelolesek}
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) node[left]{$U_{\mathrm{be}}$} to[R,l=$R$,o-*] (2.8,0) coordinate(k) to[short,-o] (4.4,0) node[right]{$U_{\mathrm{ki}}$};
+\draw (2.8,-1.7) node[ground]{} to[zD] (k);
+\node[right] at (3.1,-.95) {$r_{\mathrm{Z}}$};
+\end{circuitikz}
+\end{center}
+\lepes{1. A dióda dinamikus ellenállása.} Letörési tartományban a karakterisztika közel egyenes, ezért a két megadott pontból számolható, mennyit változik a feszültség az áram változására:
+\[ r_{\mathrm{Z}}=\frac{\Delta U_{\mathrm{Z}}}{\Delta I_{\mathrm{Z}}}=\frac{\qty{5,2}{V}-\qty{5,1}{V}}{\qty{110}{mA}-\qty{10}{mA}}=\frac{\qty{0,1}{V}}{\qty{0,1}{A}}=\qty{1}{\ohm}. \]
+\lepes{2. A soros ellenállás.} A névleges adatokból $P_{\mathrm{n}}=I_{\mathrm{n}}^2R$ alapján:
+\[ R=\frac{P_{\mathrm{n}}}{I_{\mathrm{n}}^2}=\frac{\qty{5}{W}}{(\qty{0,5}{A})^2}=\qty{20}{\ohm}. \]
+\lepes{3. A kimenő ellenállás.} A változásokra nézve az állandó bemenőfeszültség rövidzár, így $R$ bemenet felőli vége is a földön van. A kimenet felől ezért $R$ és $r_{\mathrm{Z}}$ párhuzamosan látszik ($\times$ a párhuzamos eredő jele):
+\[ R_{\mathrm{ki}}=R\times r_{\mathrm{Z}}=\frac{\qty{20}{\ohm}\cdot\qty{1}{\ohm}}{\qty{20}{\ohm}+\qty{1}{\ohm}}\approx\qty{0,95}{\ohm}. \]
+A kimenő ellenállást tehát szinte teljesen a dióda szabja meg, és a párhuzamos eredő $r_{\mathrm{Z}}$-nél is kisebb.
+\csapda{A $P_{\mathrm{n}}/I_{\mathrm{n}}=10$ hányados nem ellenállás, hanem feszültség (\qty{10}{V}). Aki ezt veszi \qty{10}{\ohm}-nak, és a párhuzamos eredő helyett összeadja a két értéket, \qty{11}{\ohm}-ot (d) kap.}
+\end{megoldas}
+\end{feladat}

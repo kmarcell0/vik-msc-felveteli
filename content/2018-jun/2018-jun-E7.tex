@@ -1,0 +1,32 @@
+% META {"id":"2018-jun-E7","section":"dcdc","answer":"b","key":"ok"}
+\begin{feladat}{2018-jun}{Elektronika 7.}{1}
+Kapcsolóüzemű feszültségcsökkentő (Buck) kapcsolás $+\qty{24}{V}$-ból $+\qty{12}{V}$-ot állít elő. A kapcsolási frekvencia \qty{10}{kHz}. Az induktivitás áramának hullámossága $\Delta I_L=\qty{1}{A}$. Mekkora induktivitásérték szükséges ehhez?
+\begin{tasks}(4)
+\task \qty{0,5}{mH}\task \qty{0,6}{mH}\task \qty{0,6}{\micro H}\task \qty{1,2}{mH}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_{\mathrm{be}},U_{\mathrm{ki}}$ & bemenő és kimenő feszültség & $[\unit{V}]$\\
+$f$ & kapcsolási frekvencia & $[\unit{Hz}]$\\
+$D$ & kitöltési tényező: a periódus mekkora részében zárt a K kapcsoló & $[-]$\\
+$t_{\mathrm{be}}$ & a kapcsoló bekapcsolási ideje egy periódusban & $[\unit{s}]$\\
+$L,\ i_L$ & a tekercs induktivitása és árama & $[\unit{H}],\ [\unit{A}]$
+\end{jelolesek}
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) node[left]{$U_{\mathrm{be}}$} to[nos,l=K,o-*] (2.2,0) coordinate(a) to[L,l=$L$,-*] (4.6,0) coordinate(b) to[short,-*] (6,0) coordinate(c) to[short,-o] (7,0) node[right]{$U_{\mathrm{ki}}$};
+\draw (2.2,-1.7) node[ground]{} to[D] (a);
+\draw (b) to[C,l=$C$] (4.6,-1.7) node[ground]{};
+\draw (c) to[R] (6,-1.7) node[ground]{};
+\node[right] at (6.2,-.85) {terhelés};
+\draw[nyil] (2.5,-.35) -- (3.2,-.35) node[midway,below]{$i_L$};
+\end{circuitikz}
+\end{center}
+\lepes{1. Kitöltési tényező.} Zárt kapcsolónál a kapcsoló és a tekercs közös pontján $U_{\mathrm{be}}$ van, nyitottnál a vezető dióda miatt nulla. A tekercs az átlagot engedi át, ezért $U_{\mathrm{ki}}=D\,U_{\mathrm{be}}$, és
+\[ D=\frac{U_{\mathrm{ki}}}{U_{\mathrm{be}}}=\frac{\qty{12}{V}}{\qty{24}{V}}=0{,}5,\qquad t_{\mathrm{be}}=\frac{D}{f}=\frac{0{,}5}{\qty{10}{kHz}}=\qty{50}{\micro s}. \]
+\lepes{2. Az induktivitás.} Bekapcsolt állapotban a tekercs egyik végén \qty{24}{V}, a másikon \qty{12}{V} van, a különbség állandó. Emiatt az áram egyenletesen nő, a teljes növekedés maga a hullámosság:
+\[ U_{\mathrm{be}}-U_{\mathrm{ki}}=L\,\frac{\Delta I_L}{t_{\mathrm{be}}}\;\Rightarrow\; L=\frac{(U_{\mathrm{be}}-U_{\mathrm{ki}})\,t_{\mathrm{be}}}{\Delta I_L}=\frac{\qty{12}{V}\cdot\qty{50}{\micro s}}{\qty{1}{A}}=\qty{0,6}{mH}. \]
+Ellenőrzés a kikapcsolt állapottal: ekkor $-U_{\mathrm{ki}}=\qty{-12}{V}$ jut a tekercsre, szintén \qty{50}{\micro s}-ig, tehát az áram ugyanúgy \qty{1}{A}-t csökken.
+\csapda{Az \qty{1,2}{mH} (d) akkor jön ki, ha a \qty{12}{V}-ot a teljes, \qty{100}{\micro s}-os periódussal szorozzuk, vagyis kimarad a $D$. A \qty{0,6}{\micro H} (c) három nagyságrendnyi elírás: $\unit{V}\cdot\unit{\micro s}/\unit{A}=\unit{\micro H}$, és $12\cdot 50=600$, tehát \qty{600}{\micro H}.}
+\end{megoldas}
+\end{feladat}
