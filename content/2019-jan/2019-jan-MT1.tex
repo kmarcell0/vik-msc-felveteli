@@ -6,18 +6,16 @@ Párhuzamos ohmmérővel ellenállást mérünk. A mért ellenállás kifejezés
 \end{tasks}
 \begin{megoldas}{d)}
 \begin{jelolesek}
-$R_{\mathrm s}$ & a műszer soros ellenállása & $[\unit{\ohm}]$\\
-$U_{\max},\ U_x$ & a méréshatár és a mért feszültség & $[\unit{V}]$\\
 $\delta_x$ & az $R_x$ relatív hibája & $[\%]$
 \end{jelolesek}
 \lepes{1. $R_{\mathrm s}$ hatása.} $R_x$ arányos $R_{\mathrm s}$-sel: a relatív hiba változatlanul átmegy, $0{,}5\%$.
 
-\lepes{2. $U_x$ hatása.} $U_x$ a számlálóban és a nevezőben is szerepel. A logaritmikus derivált:
+\lepes{2. $U_x$ hatása.} $U_x$ a számlálóban és a nevezőben is szerepel. A relatív hibához a deriváltat elosztjuk magával $R_x$-szel (logaritmikus derivált):
 \[ \frac{1}{R_x}\frac{\partial R_x}{\partial U_x}=\frac{1}{U_x}+\frac{1}{U_{\max}-U_x}=\frac{U_{\max}}{U_x\,(U_{\max}-U_x)}. \]
 Szorozva $\Delta U_x=0{,}01\,U_x$-szel:
 \[ \frac{U_{\max}}{U_{\max}-U_x}\cdot1\%=\frac{\qty{1}{V}}{\qty{0,25}{V}}\cdot1\%=4\cdot1\%=4\%. \]
 \lepes{3. Legrosszabb eset.} Az abszolút értékek összeadódnak:
-\[ \frac{\Delta R_x}{R_x}=0{,}5\%+4\%=4{,}5\%. \]
-\csapda{A $1{,}5\%$ (b) az $U_x$ hibájának $1\%$-kal való figyelembevételéből adódik ($0{,}5+1$), a nevezőbeli $U_{\max}-U_x$ tag elhagyásával. A nevezőben lévő különbség kicsi (\qty{0,25}{V}), ezért felerősíti a hibát.}
+\[ \delta_x=0{,}5\%+4\%=4{,}5\%. \]
+\csapda{Az $1{,}5\%$ (b) akkor jön ki, ha $U_x$ hibáját változatlanul, $1\%$-kal vesszük figyelembe ($0{,}5+1$), és elfelejtjük, hogy $U_x$ a nevezőben is szerepel. A $3{,}5\%$ (c) a két hatás \emph{különbsége} ($4-0{,}5$), legrosszabb esetben azonban összeadni kell. A nevezőben lévő különbség kicsi (\qty{0,25}{V}), ezért felerősíti a hibát.}
 \end{megoldas}
 \end{feladat}

@@ -10,8 +10,10 @@ Az alábbi esetek közül mikor \emph{helytelen} alkalmazni a valószínűségi 
 \begin{megoldas}{b)}
 \lepes{1. Mire jó a valószínűségi összegzés?} Azt a feltevést használja, hogy a hibák \emph{véletlenek és függetlenek}: előjelük ismeretlen, ezért részben kiejtik egymást, és a négyzetes összeg a legvalószínűbb eredő hibát adja.
 
-\lepes{2. Rendszeres hiba esetén miért nem?} A rendszeres hiba iránya állandó, ismert vagy legalább nem véletlen, a mérések során nem átlagolódik ki. Négyzetes összegzésbe tenni ezért hibás: alulbecsülné az eredő hibát. Rendszeres hibát előjelesen összegzünk (vagy kijavítjuk), vagy a legrosszabb esetben abszolút értékben adjuk hozzá.
+\lepes{2. Rendszeres hiba esetén miért nem?} A rendszeres hiba nem véletlen: minden mérésnél ugyanakkora és ugyanolyan irányú, ezért nem érvényes rá, hogy a többi hibával valószínűleg részben kiejtik egymást. A négyzetes összeg így hamis, általában túl kicsi eredő hibát adna. A rendszeres hibákat külön, előjelesen összegezzük (ismert hibával a mérés ki is javítható), és csak a véletlen hibákra használjuk a valószínűségi összegzést.
 
-\lepes{3. A többi válasz.} Sok kis komponensnél (a) a kiejtés erős, itt a módszer éppen indokolt. Kevés komponensnél (c) a közelítés kevésbé pontos, de a módszer nem hibás. Eltérő nagyságrendnél (d) a négyzetes összeg lényegében a legnagyobb tagot adja, ez is helyes eredmény.
+\lepes{3. A többi válasz.} Sok kis komponensnél (a) a kiejtés erős, itt a módszer éppen indokolt. Kevés komponensnél (c) és eltérő nagyságrendnél (d) a módszer kevesebb előnnyel jár, de ha a hibák véletlenek és függetlenek, nem helytelen: a (d) esetben például a négyzetes összeg lényegében a legnagyobb tagot adja, és valóban az határozza meg az eredő hibát.
+
+\csapda{A „nem célszerű” és a „helytelen” nem ugyanaz. A módszer akkor a leghasznosabb, ha sok, hasonló súlyú véletlen komponens van, de \emph{helytelenné} csak az teszi, ha a hibák nem véletlenek vagy nem függetlenek.}
 \end{megoldas}
 \end{feladat}

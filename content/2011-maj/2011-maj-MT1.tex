@@ -7,15 +7,14 @@ Egy derékszögű háromszög átfogóját határozzuk meg a $c=a/\cos\alpha$ k�
 \begin{megoldas}{c)}
 \begin{jelolesek}
 $\delta_a$ & a befogó relatív hibája & $[\%]$\\
-$\Delta\alpha$ & a szög abszolút hibája & $[\unit{rad}]$\\
 $\delta_c$ & az átfogó relatív hibája & $[\%]$
 \end{jelolesek}
-\lepes{1. A szög hatása.} A szög a koszinuszon belül van, ezért deriválni kell. A relatív hatás a logaritmikus derivált:
+\lepes{1. A szög hatása.} A szög a koszinuszon belül van, ezért deriválni kell. A relatív hatás a derivált osztva magával $c$-vel (logaritmikus derivált), szorozva a szög hibájával:
 \[ \frac{1}{c}\frac{\partial c}{\partial\alpha}\,\Delta\alpha=\frac{\sin\alpha}{\cos\alpha}\,\Delta\alpha=\tan\alpha\,\Delta\alpha=\tan45^\circ\cdot\qty{0,01}{rad}=1\cdot0{,}01=1\%. \]
 Itt a szög hibáját radiánban kell megadni, mert a derivált is radiánra vonatkozik.
 
 \lepes{2. Összegzés.} Az $a$ első hatványon szerepel, ezért relatív hibája $1\%$-kal jelenik meg. Legrosszabb esetben a két hiba abszolút értéke összeadódik:
 \[ \delta_c=1\%+1\%=2\%. \]
-\csapda{Az $1\%$ (a) csak az $a$ hibáját veszi figyelembe, és elfelejti a szög hatását. A szög hibáját radiánban kell használni: ha fokban írnánk be, teljesen hibás eredmény jönne ki.}
+\csapda{Az $1\%$ (a) csak az $a$ hibáját veszi figyelembe, és elfelejti a szög hatását. Az $1{,}71\%$ (b) akkor jön ki, ha a szög hatását $\tan\alpha$ helyett $\sin\alpha$-val számoljuk ($1\%+0{,}71\%$). A szög hibáját radiánban kell használni: ha fokban írnánk be, teljesen hibás eredmény jönne ki.}
 \end{megoldas}
 \end{feladat}
