@@ -15,7 +15,7 @@ Adott az alábbi elvi logikai rajz.
 Válassza ki, hogy az alábbi bemeneti kombinációk közül melyikre ad $F=0$ értéket!
 
 \medskip
-$ABCD=\underline{\hspace{1.5cm}}$\quad (legördülő lista, a többi választható érték a forrásban nem látható)
+$ABCD=\underline{\hspace{1.5cm}}$\quad (Az eredetiben legördülő listából kellett választani, a lista elemei a forrásban nem láthatók.)
 \begin{megoldas}{$ABCD=1001$}
 \lepes{1. A függvény kiolvasása a rajzról.} Az „1” jelű, körrel lezárt kapu inverter, az „\&” jelű, körrel lezárt kapu NAND. A bal oldali NAND bemenetei $\overline{A}$, $C$ és $\overline{D}$, a kimeneti NAND bemenetei $\overline{B}$ és az előző kapu jele:
 \[ F=\overline{\,\overline{B}\cdot\overline{\overline{A}\,C\,\overline{D}}\,}=B+\overline{A}\,C\,\overline{D}. \]
@@ -23,8 +23,8 @@ Az átírás a De~Morgan-szabály: a szorzat negáltja a negáltak összege.
 
 \lepes{2. Mikor 0 a kimenet?} Egy összeg csak akkor 0, ha minden tagja 0. Kell tehát, hogy $B=0$ legyen, és $\overline{A}C\overline{D}=0$ is teljesüljön, azaz a maradék három bemenet ne $A=0,\ C=1,\ D=0$ legyen. A $B=0$ melletti nyolc kombinációból így csak a $0010$ esik ki, $F=0$ az alábbiaknál:
 \[ ABCD=0000,\ 0001,\ 0011,\ 1000,\ \mathbf{1001},\ 1010,\ 1011. \]
-\lepes{3. A lista eleme.} Ezek közül a felkínált válaszok között az \textbf{1001} szerepelt. Ellenőrzés: $B=0$, és $A=1$ miatt $\overline{A}C\overline{D}=0$, tehát $F=0+0=0$.
-\csapda{A bemenetek a rajzon $B,\ A,\ C,\ D$ sorrendben követik egymást, a választ viszont $ABCD$ sorrendben kell megadni.}
+\lepes{3. Melyik volt a listában?} A függvény szerint mind a hét kombináció jó. A forrásban a listának csak egy eleme látszik, az \textbf{1001}, és a vizsgarendszer ezt helyes válasznak jelölte. Ellenőrzés: $B=0$, és $A=1$ miatt $\overline{A}C\overline{D}=0$, tehát $F=0+0=0$.
+\csapda{A bemenetek a rajzon $B,\ A,\ C,\ D$ sorrendben követik egymást, a választ viszont $ABCD$ sorrendben kell megadni. Aki az 1001-et a rajz sorrendjében olvassa, $B=1$-et helyettesít be, és tévesen $F=1$-et kap.}
 
 \emph{Megjegyzés az ábrához.} Az eredeti képernyőn a $C$ felirat elcsúszott: a harmadik, inverter nélküli vezeték fölött, $B$ és $A$ között állt. A négy felirat és a négy vezeték párosításából ez a vezeték csak a $C$ lehet, az ábra már így készült.
 \end{megoldas}

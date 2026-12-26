@@ -13,7 +13,8 @@ Karnaugh-táblájával adott a mellékelt logikai függvény. Grafikus minimaliz
 \begin{itemize}[nosep,leftmargin=1.4em]
 \item Négy sarok, $(B+D)$: csak két változó, de a 0000 és a 0010 cella is 0 lesz. Ezek szomszédosak a 0001 és a 0011 nullájával, az új párokat egy harmadik hurok, $(A+B)$ fedné le.
 \item Az utolsó sor két széle, $(\overline{A}+B+D)$: az 1000 és a közömbös 1010. Az első hurokkal nincs szomszédos cellájuk, új pár nem keletkezik.
-\item Az első oszlop két széle, $(B+C+D)$: a 0000 is 0 lesz, és ez szomszédos a 0001-gyel, vagyis hazárdos.
+\item Az első oszlop két széle, $(B+C+D)$: a 0000 is 0 lesz, és ez szomszédos a 0001-gyel, tehát ehhez is kellene egy harmadik hurok.
+\item Egyedül hagyva, $(\overline{A}+B+C+D)$: hazárdmentes, de eggyel több bemenet, mint a közömbös 1010-val bővített $(\overline{A}+B+D)$.
 \end{itemize}
 Kapubemenetekben számolva (a zárójelek változói, plusz zárójelenként egy bemenet az ÉS kapun):
 \[ (A+\overline{D})(B+D)(A+B):\ 2+2+2+3=9,\qquad (A+\overline{D})(\overline{A}+B+D):\ 2+3+2=7. \]

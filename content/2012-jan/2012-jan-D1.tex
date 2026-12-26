@@ -13,12 +13,12 @@ Karnaugh-táblájával adott az $F(A,B,C,D)$ logikai függvény. Adja meg a lege
 \item $ABC$: a harmadik sor két jobb oldali 1-ese (1111 és 1110).
 \item $BCD$: a 0111 és az 1111 szomszédos, de az előző két hurok közül egyik sem tartalmazza mindkettőt. A hurok a függvényértékhez fölösleges, a hazárdmentességhez viszont kell.
 \end{itemize}
-\lepes{4. A magányos 1-es ($ABCD=1000$).} Ennek minden szomszédja 0 vagy közömbös. Két lehetőség van:
+\lepes{4. A magányos 1-es ($ABCD=1000$).} Ennek minden szomszédja 0 vagy közömbös. A két szélső lehetőség:
 \begin{itemize}[nosep,leftmargin=1.4em]
 \item A négy sarok, $\overline{B}\,\overline{D}$: csak két változó, de a 0000, 0010 és 1010 cella is 1 lesz. Ezek szomszédosak a 0001, 0011 és 1110 cellák 1-eseivel, ezért még két hurok kellene: $\overline{A}\,\overline{B}$ és $AC\overline{D}$.
 \item Egyedül hagyjuk: $A\overline{B}\,\overline{C}\,\overline{D}$. Négy változó, de nem keletkezik új szomszédos pár.
 \end{itemize}
-Kapubemenetekben számolva (a tagok változói, plusz tagonként egy bemenet a VAGY kapun) az első változat $2+3+3+2+2+3+6=21$, a második $2+3+3+4+4=16$ bemenet. A második az egyszerűbb:
+Kapubemenetekben számolva (a tagok változói, plusz tagonként egy bemenet a VAGY kapun) az első változat $2+3+3+2+2+3+6=21$, a második $2+3+3+4+4=16$ bemenet. A kettes hurkok köztes megoldások: $A\overline{B}\,\overline{D}$ mellé $AC\overline{D}$, $\overline{B}\,\overline{C}\,\overline{D}$ mellé $\overline{A}\,\overline{B}\,\overline{C}$ kellene, mindkettő $2+3+3+3+3+5=19$ bemenet. A magányosan hagyott 1-es adja a legegyszerűbb alakot:
 \begin{center}
 \kmap[\hurok{1-2}{2-3}\hurok[baj]{2-3}{3}\hurok[jo]{3}{3-4}\hurok[szurke]{4}{1}]{F}{--,1,1,--,0,1,1,0,0,0,1,1,1,0,0,--}
 \end{center}
