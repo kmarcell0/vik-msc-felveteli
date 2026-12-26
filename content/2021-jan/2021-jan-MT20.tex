@@ -1,0 +1,17 @@
+% META {"id":"2021-jan-MT20","section":"hibaszamitas","answer":"c","key":"ok"}
+\begin{feladat}{2021-jan}{Méréstechnika 20.}{1}
+Egy erősítő áramkör erősítését két ellenállás értékének hányadosa határozza meg. Az ellenállások értéke és a tűrése is eltérő. Milyen hibaösszegzési módot használhatunk az erősítés hibaszámítása során, ha az erősítés tűrését szeretnénk meghatározni?
+\begin{tasks}(1)
+\task Csak előjeles összegzést.
+\task A megadott feltételek alapján nem dönthető el.
+\task „Worst case” vagy valószínűségi összegzést.
+\task Csak valószínűségi összegzést.
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. Mi a tűrés?} A tűrés az alkatrész megengedett eltérése a névleges értéktől. A tényleges eltérés előjele és nagysága egy-egy példányra ismeretlen, tehát a hibák véletlenszerűek (nem ismert irányú rendszeres hibák). Ezért az előjeles összegzés nem használható (a), de a feltételek elegendők a döntéshez (b).
+
+\lepes{2. Két használható módszer.} Az erősítés $A=R_2/R_1$ tűrését a két ellenállás tűréséből kell összegezni. A \emph{worst case} összegzés a legnagyobb lehetséges eltérést adja, a \emph{valószínűségi} összegzés a legvalószínűbbet. Mindkettő alkalmas a tűrés megadására, a választás attól függ, hogy garantált határt vagy tipikus értéket akarunk. A „csak valószínűségi” (d) tehát szűkebb a szükségesnél.
+
+\csapda{Ha a tűrést feltétlen garanciának tekintenénk, a worst case összegzés volna az egyetlen biztonságos választás. A kérdés azonban csak a tűrés meghatározásának módját kérdezi, és ehhez mindkét módszer megfelel.}
+\end{megoldas}
+\end{feladat}

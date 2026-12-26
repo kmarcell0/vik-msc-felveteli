@@ -1,0 +1,23 @@
+% META {"id":"2018-jun-MT1","section":"hibaszamitas","answer":"a","key":"ok"}
+\begin{feladat}{2018-jun}{Méréstechnika 1.}{1}
+Soros ohmmérővel ellenállást mérünk. A mért ellenállás kifejezése: $R_x=R_{\mathrm s}\left(\dfrac{I_{\max}}{I_x}-1\right)$, ahol $R_{\mathrm s}$ a soros ellenállás, $I_{\max}$ az árammérő méréshatára és $I_x$ a mért áram. Egy adott mérés során $I_{\max}=\qty{100}{mA}$, $I_x=\qty{20}{mA}$. $R_{\mathrm s}$ tűrése $\dfrac{\Delta R_{\mathrm s}}{R_{\mathrm s}}=0{,}1\,\%$, $I_{\max}$ pontos, $I_x$ mérésének relatív hibája $\dfrac{\Delta I_x}{I_x}=0{,}5\,\%$. Legrosszabb esetben mekkora hibával mérhető $R_x$?
+\begin{tasks}(4)
+\task $0{,}725\,\%$\task $0{,}525\,\%$\task $0{,}6\,\%$\task $0{,}4\,\%$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$R_{\mathrm s}$ & a soros ellenállás & $[\unit{\ohm}]$\\
+$I_{\max},\ I_x$ & az árammérő méréshatára, illetve a mért áram & $[\unit{mA}]$\\
+$\delta_x$ & az $R_x$ relatív hibája & $[\%]$
+\end{jelolesek}
+\lepes{1. $R_{\mathrm s}$ hatása.} $R_x$ arányos $R_{\mathrm s}$-sel, ezért a relatív hibája változatlanul átmegy: $0{,}1\,\%$.
+
+\lepes{2. $I_x$ hatása.} A zárójelben $I_{\max}/I_x-1$ áll. Ennek $I_x$ szerinti deriváltja $-I_{\max}/I_x^2$, így a relatív hatás
+\[ \frac{I_{\max}/I_x}{I_{\max}/I_x-1}\cdot\frac{\Delta I_x}{I_x}=\frac{5}{5-1}\cdot0{,}5\,\%=\frac54\cdot0{,}5\,\%=0{,}625\,\%. \]
+Itt $I_{\max}/I_x=\qty{100}{mA}/\qty{20}{mA}=5$.
+
+\lepes{3. Legrosszabb eset.} Az abszolút értékek összeadódnak:
+\[ \delta_x=0{,}1\,\%+0{,}625\,\%=0{,}725\,\%. \]
+\csapda{A $0{,}6\,\%$ (c) akkor jön ki, ha az $I_x$ hibáját simán $0{,}5\,\%$-nak vesszük, a $-1$ miatti felerősödést ($\frac54$) elhagyva.}
+\end{megoldas}
+\end{feladat}

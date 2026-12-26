@@ -1,0 +1,21 @@
+% META {"id":"2018-jun-MT2","section":"hibaszamitas","answer":"c","key":"ok"}
+\begin{feladat}{2018-jun}{Méréstechnika 2.}{1}
+Az alábbi esetek közül mikor célszerű alkalmazni a valószínűségi hibaösszegzést?
+\begin{tasks}(1)
+\task Ha a hibakomponensek nagyságrendje eltérő.
+\task Ha a hibakomponensek nagyságrendileg megegyeznek.
+\task Ha sok, nagyjából azonos súlyú hibakomponens van jelen.
+\task Ha kevés, nagyjából azonos súlyú hibakomponens van jelen.
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. Mikor ad jó becslést?} A valószínűségi összegzés azt használja ki, hogy független véletlen hibák ritkán esnek mind a legrosszabb irányba: egy részük pozitív, más részük negatív, így részben kiejtik egymást. Ez annál jobban érvényesül, minél \emph{több} komponens van, és minél kevésbé uralja egy közülük az eredményt.
+
+\lepes{2. Az egyes válaszok.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Eltérő nagyságrendnél (a) a legnagyobb komponens dominál, a többi alig számít. A négyzetes összegzés itt gyakorlatilag a legnagyobbat adja, nincs értelme bonyolítani.
+\item Kevés azonos súlyú komponensnél (d) a kiejtés kevéssé működik, a worst case és a valószínűségi érték közel áll egymáshoz.
+\item Sok, nagyjából azonos súlyú komponensnél (c) a kiejtés erős, és itt a valószínűségi összegzés lényegesen kisebb, de reális értéket ad a worst case-nél.
+\end{itemize}
+A b) válasz önmagában nem elég jellemző: a nagyságrend egyezése még nem jelent sok komponenst.
+\end{megoldas}
+\end{feladat}

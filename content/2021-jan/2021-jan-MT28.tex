@@ -1,0 +1,20 @@
+% META {"id":"2021-jan-MT28","section":"hibaszamitas","answer":"4,952 %","key":"ok"}
+\begin{feladat}{2021-jan}{Méréstechnika 28.}{1}
+Egy hengerkondenzátor kapacitása a következőképpen számítható ki: $C=2\pi\,l\,\varepsilon_0\varepsilon_{\mathrm r}\,\dfrac{1}{\ln\!\left(\dfrac{r_2}{r_1}\right)}$, ahol $\varepsilon_0=\qty{8,85e-12}{F/m}$, $\varepsilon_{\mathrm r}=3$, $l=\qty{1}{cm}$, $r_1=\qty{4,96}{mm}$, $r_2=\qty{6,07}{mm}$. $r_1$ és $r_2$ $0{,}5\,\%$ véletlen hibával ismert. Adja meg $C$ kapacitás relatív hibáját \% egységben, worst case hibaösszegzés alkalmazásával!
+\begin{megoldas}{$4{,}952\,\%$}
+\begin{jelolesek}
+$r_1,\ r_2$ & a belső és a külső sugár & $[\unit{mm}]$\\
+$h$ & a sugarak relatív hibája, $0{,}5\,\%$ & $[-]$\\
+$\delta_C$ & a kapacitás relatív hibája & $[\%]$
+\end{jelolesek}
+\lepes{1. Mi számít hibaforrásnak?} Csak $r_1$ és $r_2$. Az $l$, $\varepsilon_0$, $\varepsilon_{\mathrm r}$ és a $2\pi$ nem szerepel a hibában. A kapacitás $C\propto 1/L$, ahol $L=\ln\dfrac{r_2}{r_1}$, ezért a relatív hibája megegyezik az $L$ relatív hibájával.
+
+\lepes{2. A logaritmus hibája.} $L=\ln r_2-\ln r_1$, a deriváltak $\dfrac{1}{r_2}$ és $-\dfrac{1}{r_1}$, így
+\[ \Delta L=\frac{\Delta r_2}{r_2}+\frac{\Delta r_1}{r_1}=0{,}005+0{,}005=0{,}01 \]
+(worst case, az abszolút értékek összeadódnak). A logaritmus értéke
+\[ L=\ln\frac{\qty{6,07}{mm}}{\qty{4,96}{mm}}=\ln1{,}2238\approx0{,}20195. \]
+\lepes{3. Relatív hiba.}
+\[ \delta_C=\frac{\Delta L}{L}=\frac{0{,}01}{0{,}20195}\approx0{,}04952=4{,}952\,\%. \]
+Az $r_2$ és $r_1$ aránya közel $1$, ezért a logaritmus értéke kicsi, és a $0{,}5\,\%$-os hibák kb. tízszeresére nőnek.
+\end{megoldas}
+\end{feladat}

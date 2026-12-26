@@ -1,0 +1,23 @@
+% META {"id":"2017-maj-MT1","section":"hibaszamitas","answer":"c","key":"ok"}
+\begin{feladat}{2017-maj}{Méréstechnika 1.}{1}
+Egy gömbkondenzátor kapacitása $C=4\pi\varepsilon_0\varepsilon_{\mathrm r}\,\dfrac{r_1r_2}{r_2-r_1}$, ahol $\varepsilon_0=\qty{8,85e-12}{F/m}$, $\varepsilon_{\mathrm r}=4{,}2$, továbbá a két gömb sugara $r_1=\qty{50}{cm}$ és $r_2=\qty{51}{cm}$. A kapacitás meghatározásában hibát okoz $r_1$ és $r_2$ pontatlansága, mindkettő mérésének relatív véletlen hibája $h=0{,}1\,\%$. Adja meg a kapacitás relatív véletlen hibáját a komponensek valószínűségi összegzésével!
+\begin{tasks}(4)
+\task $\dfrac{\Delta C}{C}=0{,}1\,\%$\task $\dfrac{\Delta C}{C}=0{,}2\,\%$\task $\dfrac{\Delta C}{C}=7{,}1\,\%$\task $\dfrac{\Delta C}{C}=10{,}1\,\%$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$r_1,\ r_2$ & a belső és a külső gömb sugara & $[\unit{cm}]$\\
+$h$ & a sugarak mérésének relatív hibája & $[-]$
+\end{jelolesek}
+\lepes{1. Érzékenységek.} A nevezőben a két sugár \emph{különbsége} áll, ez csak \qty{1}{cm}, ezért kis hiba is nagy relatív változást okoz. A logaritmikus deriváltak:
+\[ \frac{1}{C}\frac{\partial C}{\partial r_1}=\frac{1}{r_1}+\frac{1}{r_2-r_1},\qquad \frac{1}{C}\frac{\partial C}{\partial r_2}=\frac{1}{r_2}-\frac{1}{r_2-r_1}. \]
+\lepes{2. Relatív hatások.} $\Delta r_1=h\,r_1=\qty{0,05}{cm}$ és $\Delta r_2=h\,r_2=\qty{0,051}{cm}$:
+\begin{align*}
+\delta_1&=\qty{0,05}{cm}\cdot\left(\frac{1}{\qty{50}{cm}}+\frac{1}{\qty{1}{cm}}\right)=0{,}051=5{,}1\,\%,\\
+|\delta_2|&=\qty{0,051}{cm}\cdot\left|\frac{1}{\qty{51}{cm}}-\frac{1}{\qty{1}{cm}}\right|=0{,}050=5{,}0\,\%.
+\end{align*}
+\lepes{3. Valószínűségi összegzés.}
+\[ \frac{\Delta C}{C}=\sqrt{5{,}1^2+5{,}0^2}\,\%\approx7{,}1\,\%. \]
+\csapda{A $0{,}1\,\%$ és $0{,}2\,\%$ (a, b) akkor jönne ki, ha minden mennyiség hibája változatlanul átmenne a végeredménybe. Itt a kivonás ($r_2-r_1$) miatt a hiba kb. $50$-szeresére nő. A $10{,}1\,\%$ (d) a két hatás egyszerű összege ($5{,}1+5{,}0$), vagyis a legrosszabb eset.}
+\end{megoldas}
+\end{feladat}

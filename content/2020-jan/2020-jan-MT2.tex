@@ -1,0 +1,17 @@
+% META {"id":"2020-jan-MT2","section":"hibaszamitas","answer":"b","key":"ok"}
+\begin{feladat}{2020-jan}{Méréstechnika 2.}{1}
+Egy erősítő feszültségerősítését néhány alkatrész értéke határozza meg, az erősítés hibája az alkatrészek tűréséből és az erősítésre vonatkozó összefüggésből számítható. Milyen hibaösszegzést alkalmazzunk, ha garantálni szeretnénk, hogy az erősítés hibája a kiszámított értéket ne haladja meg?
+\begin{tasks}(1)
+\task Előjeles összegzést.
+\task Worst case összegzést.
+\task Valószínűségi összegzést.
+\task Worst case vagy valószínűségi összegzést.
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Mit jelent a „garantálni”?} Olyan határt kell adni, amit \emph{semmilyen} körülmények között nem lép túl a hiba, még akkor sem, ha az összes alkatrész hibája éppen a legrosszabb irányba mutat.
+
+\lepes{2. Melyik összegzés ilyen?} A worst case összegzés az abszolút értékeket adja össze, így a lehetséges legnagyobb hibát adja: ezt a hiba nem haladhatja meg. A valószínűségi (négyzetes) összeg kisebb ennél, azt a hiba néha túllépheti, ezért garanciát nem ad. Az előjeles összegzés az előjelek ismeretét igényelné, itt az alkatrészek tűrésének előjele ismeretlen.
+
+\csapda{A d) tévesen mindkettőt elfogadja, pedig a valószínűségi összegzés a garantált határhoz nem alkalmas.}
+\end{megoldas}
+\end{feladat}

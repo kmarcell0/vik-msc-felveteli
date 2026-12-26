@@ -1,0 +1,20 @@
+% META {"id":"2020-jan-MT1","section":"hibaszamitas","answer":"d","key":"ok"}
+\begin{feladat}{2020-jan}{Méréstechnika 1.}{1}
+Egy fizikai mennyiség kifejezése a következő: $S=\dfrac{1}{2\pi}\left[\dfrac{1}{r_1^2}-\dfrac{1}{r_2^2}\right]$, ahol $r_1=0{,}20$ és $r_2=0{,}25$. Adja meg az $S$ mennyiség relatív hibáját legrosszabb esetben, ha $r_1$-et és $r_2$-t $0{,}5\,\%$ hibával ismerjük!
+\begin{tasks}(4)
+\task $\dfrac{\Delta S}{S}=0{,}50\,\%$\task $\dfrac{\Delta S}{S}=1{,}00\,\%$\task $\dfrac{\Delta S}{S}=3{,}23\,\%$\task $\dfrac{\Delta S}{S}=4{,}56\,\%$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$r_1,\ r_2$ & a két mért mennyiség & $[-]$\\
+$h$ & a relatív hiba, $0{,}5\,\%$ & $[-]$
+\end{jelolesek}
+\lepes{1. A két tag.} A $\frac{1}{2\pi}$ állandó, kiesik a relatív hibából. A zárójelben két tag különbsége áll, ezért az $S$ relatív hibájához a tagok \emph{abszolút} hibáit kell összeadni, és az összeget a \emph{különbséghez} viszonyítani:
+\[ \frac{1}{r_1^2}=25,\qquad \frac{1}{r_2^2}=16,\qquad \frac{1}{r_1^2}-\frac{1}{r_2^2}=9. \]
+\lepes{2. Abszolút hibák.} Egy $r^{-2}$ tag relatív hibája $2h$, ezért legrosszabb esetben
+\[ \Delta\!\left(\frac{1}{r_1^2}\right)=2h\cdot25=0{,}25,\qquad \Delta\!\left(\frac{1}{r_2^2}\right)=2h\cdot16=0{,}16. \]
+\lepes{3. Relatív hiba.} A legrosszabb esetben az abszolút hibák összeadódnak (a kivonás ellenére):
+\[ \frac{\Delta S}{S}=\frac{0{,}25+0{,}16}{9}=\frac{0{,}41}{9}\approx0{,}0456=4{,}56\,\%. \]
+\csapda{A tagok relatív hibája külön-külön $1\%$ ($2h$), de a \emph{különbségüké} ennél jóval nagyobb, mert az abszolút hibák összege ($0{,}41$) egy kis számhoz ($9$) viszonyul. Kivonásnál a relatív hiba mindig megnő.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,17 @@
+% META {"id":"2017-proba-MT2","section":"hibaszamitas","answer":"a","key":"ok"}
+\begin{feladat}{2017-proba}{Méréstechnika 2.}{1}
+Egy műveleti erősítővel felépített kapcsolás feszültségerősítését két ellenállás hányadosa határozza meg. Az ellenállások tűrése a gyártói adatlap szerint $\pm5\%$. Egy megépített kapcsolás erősítését megmérve azt tapasztaljuk, hogy az pontosan megegyezik az erősítés névleges értékével, azaz hibája zérus. Lehetséges ez?
+\begin{tasks}(1)
+\task Igen, ez elvileg lehetséges.
+\task Nem, az erősítés relatív hibája legalább $5\%$.
+\task Igen, ha az erősítés mérésének hibája éppen ellentétes előjelű.
+\task Igen, mert a tűrésből származó hiba mindig kiesik.
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. Mit jelent a tűrés?} A tűrés \emph{felső korlát}: azt garantálja a gyártó, hogy az ellenállás értéke a névleges érték $\pm5\%$-án belül van. Nem azt mondja, hogy minden példány pontosan $5\%$-kal tér el, hanem hogy legfeljebb ennyivel.
+
+\lepes{2. A tényleges hiba lehet nulla.} Az erősítés két ellenállás hányadosa. Ha mindkét ellenállás értéke éppen névleges, vagy mindkettő ugyanannyival (azonos arányban) tér el, a hányados pontosan a névleges érték. A tűrés tehát megengedett eltérést ad, a megépített áramkör hibája ettől kisebb, akár nulla is lehet. Ezért a válasz: \textbf{igen, elvileg lehetséges}.
+
+\csapda{A b) a tűrést a hiba alsó korlátjának tekinti, pedig felső korlát. A c) a mérési hibával magyaráz, de a mérés eredménye nulla hibát jelez, ehhez nem kell semmilyen kiegyenlítő mérési hiba. A d) nem igaz: a tűrésből származó hiba nem esik ki, csak az adott példányon történetesen kicsi.}
+\end{megoldas}
+\end{feladat}

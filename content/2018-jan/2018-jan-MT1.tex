@@ -1,0 +1,18 @@
+% META {"id":"2018-jan-MT1","section":"hibaszamitas","answer":"a","key":"ok"}
+\begin{feladat}{2018-jan}{Méréstechnika 1.}{1}
+Nagy sebességű haladásnál, sík úton, egy jármű sebességét döntően a közegellenállás határozza meg. Konstans motorteljesítmény mellett $v=\sqrt[3]{\dfrac{P}{kA\varrho}}$ állandó sebesség alakul ki, ahol $P$ a motor teljesítménye, $A$ a jármű sebességre merőleges felülete, $\varrho$ a levegő sűrűsége és $k$ az alaktényező. Egy kísérlet során $P=\qty{25}{kW}$, $A=\qty{4}{m^2}$, $\varrho=\qty{1,29}{kg/m^3}$ és $k=0{,}1$. A motor teljesítményét $3\,\%$, az alaktényezőt $5\,\%$ relatív hibával ismerjük. Adja meg a kialakuló sebesség relatív hibáját, a hibakomponensek valószínűségi összegzésével!
+\begin{tasks}(4)
+\task $\dfrac{\Delta v}{v}=1{,}94\,\%$\task $\dfrac{\Delta v}{v}=2{,}67\,\%$\task $\dfrac{\Delta v}{v}=5{,}83\,\%$\task $\dfrac{\Delta v}{v}=8{,}00\,\%$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\delta_P,\ \delta_k$ & a teljesítmény és az alaktényező relatív hibája & $[\%]$\\
+$\delta_v$ & a sebesség relatív hibája & $[\%]$
+\end{jelolesek}
+\lepes{1. Kitevők.} A köbgyök $\frac13$-os hatvány: $v=\left(\dfrac{P}{kA\varrho}\right)^{1/3}$. Ezért $P$ és $k$ relatív hibája egyaránt $\frac13$ súllyal jelenik meg. Az $A$ és $\varrho$ hibáját nem adták meg, ezeket pontosnak vesszük, a számértékek a relatív hibához nem kellenek.
+
+\lepes{2. Valószínűségi összegzés.}
+\[ \delta_v=\sqrt{\left(\tfrac13\cdot3\,\%\right)^2+\left(\tfrac13\cdot5\,\%\right)^2}=\tfrac13\sqrt{9+25}\,\%=\frac{5{,}83}{3}\,\%\approx1{,}94\,\%. \]
+\csapda{Az $5{,}83\,\%$ (c) a $\sqrt{3^2+5^2}$ a $\frac13$ kitevő nélkül. A $2{,}67\,\%$ (b) a legrosszabb eset: $\frac13(3+5)$, az $8{,}00\,\%$ (d) pedig a kitevő nélküli egyszerű összeg.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,18 @@
+% META {"id":"2019-maj-MT1","section":"hibaszamitas","answer":"a","key":"ok"}
+\begin{feladat}{2019-maj}{Méréstechnika 1.}{1}
+Egy fizikai inga lengésidejének kifejezése a következő: $T=2\pi\sqrt{\dfrac{\Theta}{mgs}}$, ahol $\Theta$ az inga tehetetlenségi nyomatéka, $m$ a tömege, $g$ a nehézségi gyorsulás, $s$ pedig a felfüggesztés tömegközépponttól mért távolsága. Adja meg a lengésidő relatív hibájának legvalószínűbb értékét, ha $g$ pontosnak tekinthető, $m$-et $0{,}5\%$, $\Theta$-t $1\%$ és $s$-et is $1\%$ hibával ismerjük!
+\begin{tasks}(4)
+\task $\dfrac{\Delta T}{T}=0{,}75\,\%$\task $\dfrac{\Delta T}{T}=1{,}25\,\%$\task $\dfrac{\Delta T}{T}=1{,}5\,\%$\task $\dfrac{\Delta T}{T}=2{,}5\,\%$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\delta_m,\ \delta_\Theta,\ \delta_s$ & a tömeg, a tehetetlenségi nyomaték és a távolság relatív hibája & $[\%]$\\
+$\delta_T$ & a lengésidő relatív hibája & $[\%]$
+\end{jelolesek}
+\lepes{1. Kitevők.} A gyökjel $\frac12$-es hatvány: $T=2\pi\,\Theta^{1/2}m^{-1/2}g^{-1/2}s^{-1/2}$. Minden relatív hiba $\frac12$ súllyal jelenik meg. $g$ pontos, a $2\pi$ állandó.
+
+\lepes{2. Valószínűségi összegzés.}
+\[ \delta_T=\tfrac12\sqrt{\delta_m^2+\delta_\Theta^2+\delta_s^2}=\tfrac12\sqrt{0{,}5^2+1^2+1^2}\,\%=\tfrac12\cdot1{,}5\,\%=0{,}75\,\%. \]
+\csapda{Az $1{,}5\,\%$ (c) a gyökvonás $\frac12$ kitevőjének elhagyása. Az $1{,}25\,\%$ (b) a legrosszabb eset: $\frac12(0{,}5+1+1)$, az $2{,}5\,\%$ (d) pedig a kitevő nélküli egyszerű összeg.}
+\end{megoldas}
+\end{feladat}

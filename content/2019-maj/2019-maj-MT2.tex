@@ -1,0 +1,17 @@
+% META {"id":"2019-maj-MT2","section":"hibaszamitas","answer":"b","key":"ok"}
+\begin{feladat}{2019-maj}{Méréstechnika 2.}{1}
+Az alábbi esetek közül mikor \emph{helytelen} alkalmazni a valószínűségi hibaösszegzést?
+\begin{tasks}(1)
+\task Ha sok, egyenként kismértékű hibakomponens terheli a mérést.
+\task Ha a hibakomponensek között rendszeres hiba is van.
+\task Ha kevés hibakomponens terheli a mérést.
+\task Ha a hibakomponensek nagyságrendje eltérő.
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Mire jó a valószínűségi összegzés?} Azt a feltevést használja, hogy a hibák \emph{véletlenek és függetlenek}: előjelük ismeretlen, ezért részben kiejtik egymást, és a négyzetes összeg a legvalószínűbb eredő hibát adja.
+
+\lepes{2. Rendszeres hiba esetén miért nem?} A rendszeres hiba iránya állandó, ismert vagy legalább nem véletlen, a mérések során nem átlagolódik ki. Négyzetes összegzésbe tenni ezért hibás: alulbecsülné az eredő hibát. Rendszeres hibát előjelesen összegzünk (vagy kijavítjuk), vagy a legrosszabb esetben abszolút értékben adjuk hozzá.
+
+\lepes{3. A többi válasz.} Sok kis komponensnél (a) a kiejtés erős, itt a módszer éppen indokolt. Kevés komponensnél (c) a közelítés kevésbé pontos, de a módszer nem hibás. Eltérő nagyságrendnél (d) a négyzetes összeg lényegében a legnagyobb tagot adja, ez is helyes eredmény.
+\end{megoldas}
+\end{feladat}

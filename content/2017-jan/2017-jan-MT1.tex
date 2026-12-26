@@ -1,0 +1,18 @@
+% META {"id":"2017-jan-MT1","section":"hibaszamitas","answer":"a","key":"ok"}
+\begin{feladat}{2017-jan}{Méréstechnika 1.}{1}
+Egy $LC$-tag rezonanciafrekvenciája $f_0=\dfrac{1}{2\pi\sqrt{LC}}$. Az induktivitás relatív véletlen hibája $\dfrac{\Delta L}{L}=3\,\%$, a kapacitás relatív véletlen hibája $\dfrac{\Delta C}{C}=4\,\%$. Adja meg a rezonanciafrekvencia relatív véletlen hibáját a komponensek valószínűségi összegzésével!
+\begin{tasks}(4)
+\task $\dfrac{\Delta f_0}{f_0}=2{,}5\,\%$\task $\dfrac{\Delta f_0}{f_0}=3{,}5\,\%$\task $\dfrac{\Delta f_0}{f_0}=5\,\%$\task $\dfrac{\Delta f_0}{f_0}=7\,\%$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\delta_L,\ \delta_C$ & az induktivitás és a kapacitás relatív hibája & $[\%]$\\
+$\delta_f$ & a rezonanciafrekvencia relatív hibája & $[\%]$
+\end{jelolesek}
+\lepes{1. Kitevők.} $f_0=\dfrac{1}{2\pi}\,L^{-1/2}\,C^{-1/2}$. A $2\pi$ állandó, a két mennyiség kitevője $-\frac12$, ezért mindkét relatív hiba $\frac12$ súllyal jelenik meg (az előjel a négyzetes összegzésben nem számít).
+
+\lepes{2. Valószínűségi összegzés.}
+\[ \delta_f=\sqrt{\left(\tfrac12\cdot3\,\%\right)^2+\left(\tfrac12\cdot4\,\%\right)^2}=\tfrac12\sqrt{9+16}\,\%=\tfrac12\cdot5\,\%=2{,}5\,\%. \]
+\csapda{Az $5\,\%$ (c) a kitevők figyelmen kívül hagyásával jön ki ($\sqrt{3^2+4^2}$). A $3{,}5\,\%$ (b) a $\frac12(3+4)$, vagyis a legrosszabb eset, a $7\,\%$ (d) pedig a kitevők nélküli egyszerű összeg.}
+\end{megoldas}
+\end{feladat}

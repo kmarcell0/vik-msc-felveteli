@@ -1,0 +1,17 @@
+% META {"id":"2018-jan-MT2","section":"hibaszamitas","answer":"c","key":"ok"}
+\begin{feladat}{2018-jan}{Méréstechnika 2.}{1}
+Milyen hibaösszegzési módot alkalmazhatunk \emph{véletlen} hibakomponensek összegzésére?
+\begin{tasks}(1)
+\task Csak „worst case” hibaösszegzést.
+\task Csak valószínűségi hibaösszegzést.
+\task Mindkettő alkalmazható.
+\task Egyik sem alkalmazható, előjeles összegzésre van szükség.
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. A két módszer.} A \emph{worst case} összegzés a hibák abszolút értékét adja össze: azt a legnagyobb eltérést adja, amely a komponensek legrosszabb együttállása esetén létrejöhet. A \emph{valószínűségi} összegzés a hibákat négyzetesen összegzi: a legvalószínűbb eltérést adja, mert független hibák ritkán esnek egybe a legrosszabb módon.
+
+\lepes{2. Véletlen hibára mindkettő jó.} Az előjel ismeretlen, ezért a két módszer más-más kérdésre felel: a worst case \emph{garantált} (legnagyobb lehetséges) határt ad, a valószínűségi \emph{legvalószínűbb} értéket. Mindkettő használható, a feladattól függ, melyiket választjuk.
+
+\csapda{Az előjeles összegzés (d) csak \emph{rendszeres} hibára való: ott a hiba iránya ismert, ezért az előjeles összeg pontos, és ki is lehet javítani. Véletlen hibánál az előjel ismeretlen.}
+\end{megoldas}
+\end{feladat}
