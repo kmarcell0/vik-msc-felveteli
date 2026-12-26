@@ -45,3 +45,5 @@ missing macros. Nothing else.
 - State waveform assumptions (symmetric square wave, sine calibration). No label in a figure that the original does not have.
 - Compare the wording with the page once more, word by word, after writing: words were dropped in earlier batches.
 - `\qty` drops leading zeros of a display reading (035,24): type such readings as text.
+- In `\hurok`, `4-1` wraps over columns 4 and 1; for a single column write `{1}`. Check every loop against its product term.
+- When a "nem" rests only on a definition, say whether a glitch is still physically possible.
