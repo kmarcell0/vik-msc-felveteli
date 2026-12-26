@@ -1,0 +1,63 @@
+% META {"id":"2018-jun-E10","section":"pll","answer":"c","key":"ok"}
+\begin{feladat}{2018-jun}{Elektronika 10.}{1}
+Az alábbi kapcsolással PLL-t valósítunk meg. Adatok: PD egy $+2$ és 0 közé korlátozott számláló és DA váltó ($U_{\mathrm{LSB}}=\qty{5}{V}$); $R_1=\qty{20}{\kilo\ohm}$, $R_2=\qty{2}{\kilo\ohm}$, $C_1=\qty{1}{\micro F}$, $R_3=\qty{20}{\kilo\ohm}$, $R_4=\qty{10}{\kilo\ohm}$, $C_2=\qty{1}{nF}$, $t_{\mathrm{MS}}=\qty{5}{\micro s}$, $U_{\mathrm{ref}}=\qty{10}{V}$. Mekkora a szabályozó DC erősítése a megadott kapcsolásban?
+\begin{abra}
+\begin{circuitikz}[scale=.78,transform shape]
+\draw[thick] (0,0) rectangle (1.6,2.4);
+\foreach \y in {1.8,.6}{\draw (0,\y+.17) -- (.3,\y) -- (0,\y-.17);\draw[-{Stealth}] (.5,\y-.25) -- (.5,\y+.25);}
+\node at (1.1,1.2) {PD};
+\draw[-{Stealth}] (.8,3) node[above]{Max} -- (.8,2.4);\draw[-{Stealth}] (.8,-.6) node[below]{Min} -- (.8,0);
+\draw (-.9,1.8) node[left]{$U_1$} -- (0,1.8);
+\node[op amp,anchor=+](A) at (4.1,1.2){};
+\draw (1.6,1.2) to[R,l=$R_1$] (3.8,1.2) coordinate(p) -- (A.+);
+\draw (p) to[R,l=$R_2$] (3.8,-.5) to[C,l=$C_1$] (3.8,-1.7) node[ground]{};
+\draw (A.-) -- ++(0,.75) coordinate(f) -- (6.95,0 |- f) -- (6.95,0 |- A.out) coordinate(o) -- (A.out);
+\pont{p}\pont{o}
+\draw (o) to[R,l=$R_3$] ++(2.1,0) coordinate(s);
+\node[op amp,anchor=-](B) at ($(s)+(1.1,0)$){};
+\coordinate (c) at ($(s)+(.75,0)$);
+\draw (s) -- (B.-);\draw (B.+) -- ++(-.15,0) node[ground]{};
+\draw (c) -- ++(0,1.1) coordinate(g) to[C,l=$C_2$] ($(B.out |- g)+(.25,0)$) coordinate(h) -- (h |- B.out) coordinate(k);
+\node[op amp,anchor=-](K) at ($(k)+(.45,0)$){};
+\draw (B.out) -- (K.-);\draw (K.+) -- ++(-.15,0) node[ground]{};
+\pont{s}\pont{c}\pont{k}
+\coordinate (m) at ($(K.out)+(.45,0)$);
+\draw (K.out) -- (m);
+\draw[thick] ($(m)+(0,.45)$) rectangle ($(m)+(1.5,-1.35)$);
+\draw ($(m)+(0,.17)$) -- ($(m)+(.3,0)$) -- ($(m)+(0,-.17)$);
+\node at ($(m)+(.75,-.95)$) {MS};\node[left] at ($(m)+(1.5,-.45)$) {$Q$};
+\draw ($(m)+(.15,.7)$) -- ++(.35,0) -- ++(0,.4) -- ++(.5,0) node[midway,above]{$t_{\mathrm{MS}}$} -- ++(0,-.4) -- ++(.35,0);
+\coordinate (w) at ($(s)+(-.55,-1.75)$);
+\draw (s) -- ($(s)+(0,-.9)$) -- ++(-.15,0) node[ocirc](jo1){};
+\draw ($(s)+(-1.1,-.9)$) node[ocirc]{} -- ++(-.45,0) node[ground]{};
+\draw[thick] (w) -- ($(s)+(-1,-.72)$);
+\draw (w) to[R,l_=$R_4$] ++(0,-1.5) node[ocirc]{} node[below left]{$-U_{\mathrm{ref}}$};
+\coordinate (z) at (0,-3.4);
+\draw ($(m)+(1.5,-.45)$) -- ++(.4,0) coordinate(v) -- (v |- z) -- (-.5,-3.4) |- (0,.6);
+\node[left] at (-.5,.6) {$U_2$};
+\draw[-{Stealth}] (s |- z) -- ($(s)+(0,-1.35)$) -- ($(s)+(-.72,-1.35)$);
+\pont{s |- z}
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(4)
+\task $0$\task $2/22$\task $1$\task $\infty$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$H(\mathrm{j}\omega)$ & a szabályozó átviteli karakterisztikája: a feszültségkövető kimenete osztva a PD kimenetével & $[-]$
+\end{jelolesek}
+\lepes{1. Melyik rész a szabályozó?} A PD után álló $R_1$, $R_2$, $C_1$ tag és az utána kötött műveleti erősítő. Az erősítő kimenete közvetlenül az invertáló bemenetre van visszakötve, ezért feszültségkövető: az erősítése 1, és nem terheli az $RC$-tagot. A többi elem $R_3$-tól a VCO része.
+
+\lepes{2. Egyenáramú erősítés.} DC-n a $C_1$ kondenzátor szakadás. Az $R_2$--$C_1$ ágban nem folyik áram, a követő bemenete sem vesz fel áramot, így $R_1$-en sincs áram és nincs feszültségesés. A PD feszültsége változatlanul jut a kimenetre:
+\[ H(0)=1. \]
+\lepes{3. Ellenőrzés a teljes átvitellel.} $R_1$ és az $R_2$--$C_1$ ág feszültségosztó:
+\[ H(\mathrm{j}\omega)=\frac{R_2+\dfrac{1}{\mathrm{j}\omega C_1}}{R_1+R_2+\dfrac{1}{\mathrm{j}\omega C_1}}=\frac{1+\mathrm{j}\omega R_2C_1}{1+\mathrm{j}\omega(R_1+R_2)C_1}. \]
+$\omega=0$-nál ez 1. Nagyfrekvencián $C_1$ rövidzár, és csak az ellenállásosztó marad: $R_2/(R_1+R_2)=2/22\approx 0{,}091$, azaz \qty{-20,8}{dB}. A két töréspont $1/\bigl((R_1+R_2)C_1\bigr)\approx\qty{45}{rad/s}$ és $1/(R_2C_1)=\qty{500}{rad/s}$.
+\begin{center}
+\begin{bodeabra}[dekad=16mm]{0}{4}{-40}{20}
+\draw[asz] (0,0) -- (1.658,0) -- (2.699,-20.83) -- (4,-20.83);
+\end{bodeabra}
+\end{center}
+\csapda{A $2/22$ (b) a \emph{nagyfrekvenciás} erősítés. A $\infty$ (d) az aktív PI szabályozóra igaz, ahol a kondenzátor a műveleti erősítő visszacsatoló ágában van. A $0$ (a) akkor volna jó, ha a kondenzátor sorosan állna a jel útjában.}
+\end{megoldas}
+\end{feladat}

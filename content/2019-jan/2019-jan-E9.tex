@@ -1,0 +1,25 @@
+% META {"id":"2019-jan-E9","section":"pll","answer":"d","key":"ok"}
+\begin{feladat}{2019-jan}{Elektronika (E2) 4.}{1}
+PLL-ben aktív szabályozót használunk (PI jellegű tag és $A_{\mathrm{p}}=0{,}1$, $T_{\mathrm{i}}=\qty{1}{ms}$). Mekkora frekvencián lesz az erősítés abszolút értéke 0,141?
+\begin{tasks}(4)
+\task \qty{1,41}{kHz}\task \qty{1}{kHz}\task \qty{0,1}{kHz}\task \qty{159}{Hz}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$A(\mathrm{j}\omega)$ & a szabályozó erősítése & $[-]$\\
+$A_{\mathrm{p}}$ & az arányos (P) tag erősítése & $[-]$\\
+$T_{\mathrm{i}}$ & integrálási idő: az integráló (I) tag időállandója & $[\unit{s}]$
+\end{jelolesek}
+\lepes{1. A PI szabályozó átvitele.} Az arányos és az integráló tag összege (az előjel az abszolút értéket nem érinti):
+\[ A(\mathrm{j}\omega)=A_{\mathrm{p}}\left(1+\frac{1}{\mathrm{j}\omega T_{\mathrm{i}}}\right),\qquad |A|=A_{\mathrm{p}}\sqrt{1+\frac{1}{(\omega T_{\mathrm{i}})^2}}. \]
+Nagyfrekvencián az integráló tag eltűnik, és $|A|=A_{\mathrm{p}}=0{,}1$ marad. Kisfrekvencián az erősítés minden határon túl nő.
+
+\lepes{2. Hányszorosa a keresett érték $A_{\mathrm{p}}$-nek?} $0{,}141/0{,}1=1{,}41\approx\sqrt2$. A gyök alatt tehát 2 áll, vagyis
+\[ \frac{1}{(\omega T_{\mathrm{i}})^2}=1\;\Rightarrow\;\omega=\frac{1}{T_{\mathrm{i}}}=\frac{1}{\qty{1}{ms}}=\qty{1000}{rad/s}. \]
+Ez a PI tag töréspontja: itt a P és az I rész egyforma nagyságú, és $90^\circ$-ot zárnak be, ezért az összegük $\sqrt2$-szeres.
+
+\lepes{3. Átváltás frekvenciára.}
+\[ f=\frac{\omega}{2\pi}=\frac{\qty{1000}{rad/s}}{2\pi}\approx\qty{159}{Hz}. \]
+\csapda{Az \qty{1}{kHz} (b) a körfrekvencia számértéke $2\pi$-vel való osztás nélkül. Ugyanez a hiba van a másik kettőben is: az \qty{1,41}{kHz} (a) ennek a $\sqrt2$-szöröse, a \qty{0,1}{kHz} (c) pedig az $A_{\mathrm{p}}=0{,}1$-szerese.}
+\end{megoldas}
+\end{feladat}

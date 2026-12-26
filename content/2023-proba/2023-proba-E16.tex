@@ -1,0 +1,32 @@
+% META {"id":"2023-proba-E16","section":"termikus","answer":"a","key":"ok"}
+\begin{feladat}{2023-proba}{Elektronika, 16. kérdés}{1}
+Kapcsolóüzemben működő tranzisztor bekapcsolt állapotra átlagolt disszipációs teljesítménye \qty{100}{W}. A bekapcsolási időarány $D=0{,}25$; a kapcsolási frekvencia \qty{15}{kHz}. A tranzisztor belső hőellenállása $R_{\mathrm{thb}}=\qty{0,2}{\celsius/W}$, a tranziens termikus impedancia az adott üzemállapotra $Z_{\mathrm{thb}}=\qty{0,05}{\celsius/W}$, a hőátadási ellenállás a hűtőborda felé $R_{\mathrm{tha}}=\qty{0,4}{\celsius/W}$, az alkalmazott hűtőborda termikus ellenállása $R_{\mathrm{thh}}=\qty{2}{\celsius/W}$, a környezeti hőmérséklet $\Theta_{\mathrm{a}}=\qty{40}{\celsius}$. Mekkora a tranzisztort alkotó szilíciumlap hőmérséklete?
+\begin{tasks}(4)
+\task \qty{105}{\celsius}\task \qty{100}{\celsius}\task \qty{102,5}{\celsius}\task \qty{107,5}{\celsius}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$P_{\mathrm{be}}$ & a disszipáció bekapcsolt állapotban & $[\unit{W}]$\\
+$P_{\mathrm{átl}}$ & a teljes periódusra átlagolt disszipáció & $[\unit{W}]$\\
+$\Theta_{\mathrm{c}}$ & a tranzisztor tokjának hőmérséklete & $[\unit{\celsius}]$\\
+$\Theta_{\mathrm{j}}$ & a szilíciumlap legnagyobb hőmérséklete & $[\unit{\celsius}]$
+\end{jelolesek}
+\lepes{1. Két teljesítmény.} A tranzisztor csak a periódus $D$ részében disszipál \qty{100}{W}-ot, az átlag
+\[ P_{\mathrm{átl}}=D\,P_{\mathrm{be}}=0{,}25\cdot\qty{100}{W}=\qty{25}{W}. \]
+A tok és a hűtőborda nagy hőkapacitású, a \qty{67}{\micro s}-os periódusidő alatt nem követik az impulzusokat: a hőmérsékletük gyakorlatilag állandó, és csak az átlagtól függ. A vékony szilíciumlapka kis hőkapacitású, ezért az impulzus alatt kissé felmelegszik. Ezt a tranziens termikus impedancia írja le: az \emph{impulzus} teljesítményével szorozva megadja, hogy a lapka az impulzus végén mennyivel melegebb a toknál.
+\begin{center}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) to[R,l={$Z_{\mathrm{thb}}=\qty{0,05}{\celsius/W}$},*-*] (3,0) to[R,l={$R_{\mathrm{tha}}=\qty{0,4}{\celsius/W}$},-*] (6,0) to[R,l={$R_{\mathrm{thh}}=\qty{2}{\celsius/W}$},-*] (9,0);
+\draw[nyil] (-2.4,0) -- (-.15,0) node[pos=.4,above]{$P_{\mathrm{be}}=\qty{100}{W}$};
+\foreach \x/\n/\t in {0/lapka/{\qty{105}{\celsius}},3/tok/{\qty{100}{\celsius}},6/hűtőborda/{\qty{90}{\celsius}},9/környezet/{\qty{40}{\celsius}}}{\node[below,align=center] at (\x,-.12){\n\\\t};}
+\draw[nyil] (3.9,-1.15) -- (8.1,-1.15) node[midway,below]{átlagosan $P_{\mathrm{átl}}=\qty{25}{W}$};
+\end{circuitikz}
+\end{center}
+\lepes{2. A tok hőmérséklete, az átlagteljesítménnyel.} A környezettől visszafelé haladva:
+\[ \Theta_{\mathrm{c}}=\Theta_{\mathrm{a}}+P_{\mathrm{átl}}(R_{\mathrm{tha}}+R_{\mathrm{thh}})=\qty{40}{\celsius}+\qty{25}{W}\cdot\qty{2,4}{\celsius/W}=\qty{100}{\celsius}. \]
+\lepes{3. A lapka hőmérséklete, az impulzus teljesítményével.}
+\[ \Theta_{\mathrm{j}}=\Theta_{\mathrm{c}}+P_{\mathrm{be}}Z_{\mathrm{thb}}=\qty{100}{\celsius}+\qty{100}{W}\cdot\qty{0,05}{\celsius/W}=\qty{105}{\celsius}. \]
+\lepes{Ellenőrzés.} Itt $Z_{\mathrm{thb}}=D\,R_{\mathrm{thb}}=0{,}25\cdot\qty{0,2}{\celsius/W}$. Ez a nagyfrekvenciás határeset: ilyen gyors kapcsolásnál már a lapka hőmérséklete is alig hullámzik, ezért az átlagteljesítmény és $R_{\mathrm{thb}}$ szorzata is ugyanazt az \qty{5}{\celsius}-ot adja ($\qty{25}{W}\cdot\qty{0,2}{\celsius/W}$).
+\csapda{A \qty{100}{\celsius} (b) csak a tok hőmérséklete, kimarad belőle a lapka és a tok közötti hőmérséklet-különbség.}
+\end{megoldas}
+\end{feladat}

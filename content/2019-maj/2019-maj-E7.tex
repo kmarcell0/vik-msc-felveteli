@@ -1,0 +1,17 @@
+% META {"id":"2019-maj-E7","section":"pll","answer":"c","key":"ok"}
+\begin{feladat}{2019-maj}{Elektronika 7.}{1}
+Egy PLL-ben alkalmazott VCO által előállított frekvencia \qty{0}{V}-os bemenetnél \qty{90}{kHz}, \qty{10}{V}-os bemenetnél \qty{100}{kHz}. Mennyi a VCO átviteli tényezője?
+\begin{tasks}(4)
+\task \qty{1000}{rad/s}\task $\qty{1}{(Vs)^{-1}}$\task \qty{1}{kHz/V}\task \qty{1}{mV/Hz}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$K_{\mathrm{VCO}}$ & a VCO átviteli tényezője: a kimenő frekvencia változása egységnyi bemenő feszültségváltozásra & $[\unit{Hz/V}]$\\
+$\Delta f,\ \Delta U$ & a két megadott pont frekvencia- és feszültségkülönbsége & $[\unit{Hz}],\ [\unit{V}]$
+\end{jelolesek}
+A VCO feszültségvezérelt oszcillátor: a bemenete feszültség, a kimenete frekvencia. Az átviteli tényező ezért a frekvencia--feszültség egyenes meredeksége, a két megadott pontból:
+\[ K_{\mathrm{VCO}}=\frac{\Delta f}{\Delta U}=\frac{\qty{100}{kHz}-\qty{90}{kHz}}{\qty{10}{V}-\qty{0}{V}}=\frac{\qty{10}{kHz}}{\qty{10}{V}}=\qty{1}{kHz/V}. \]
+A \qty{90}{kHz} csak a nulla bemenethez tartozó alapfrekvencia, a meredekségbe nem számít bele.
+\csapda{Az \qty{1}{mV/Hz} (d) a jó eredmény reciproka ($\qty{1}{V}/\qty{1}{kHz}$). Az $\qty{1}{(Vs)^{-1}}$ (b) ugyanaz, mint \qty{1}{Hz/V}: a mértékegység fajtája jó, de az érték ezerszer kisebb. Az \qty{1000}{rad/s} (a) körfrekvencia, hiányzik belőle az \unit{1/V}. Körfrekvenciával kifejezve a helyes érték $2\pi\cdot1000\approx\qty{6283}{rad/(Vs)}$ volna.}
+\end{megoldas}
+\end{feladat}

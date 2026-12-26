@@ -1,0 +1,40 @@
+% META {"id":"2022-jan-E17","section":"pll","answer":"d","key":"ok"}
+\begin{feladat}{2022-jan}{Elektronika, 17. kérdés}{1}
+Mennyi az alábbi ábrán látható PI szabályzó átvitelének abszolút értéke \qty{0}{Hz} frekvencián? (a lehetőségek közül a legközelebbi értéket válassza)
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](A) at (0,0){};
+\draw (A.-) -- ++(-.3,0) coordinate(a) to[R,l_=\qty{10}{\kilo\ohm},-o] ++(-2,0) coordinate(i);
+\draw (a) -- ++(0,1.1) to[R,l=\qty{10}{\kilo\ohm}] ++(1.6,0) to[C,l=\qty{100}{nF}] ++(1.35,0) coordinate(h) -- (h |- A.out) coordinate(o);
+\draw (A.out) -- (o) to[R,l=\qty{100}{\kilo\ohm}] ++(2.2,0) coordinate(b);
+\draw (A.+) -- ++(-.1,0) node[ground]{};
+\node[op amp,anchor=-](B) at ($(b)+(.3,0)$){};
+\draw (b) -- (B.-);\draw (B.+) -- ++(-.1,0) node[ground]{};
+\draw (b) -- ++(0,1.1) coordinate(f) to[R,l=\qty{10}{\kilo\ohm}] ($(B.out |- f)+(.25,0)$) coordinate(g) -- (g |- B.out) coordinate(k);
+\draw (B.out) -- (k) to[short,-o] ++(.7,0) coordinate(u);
+\pont{a}\pont{o}\pont{b}\pont{k}
+\draw ($(i)+(0,-1.2)$) node[ocirc]{} -- ++(0,-.1) node[ground]{};
+\draw[nyil] ($(i)+(0,-.2)$) -- ($(i)+(0,-1)$) node[midway,left]{$u_{\mathrm{be}}$};
+\draw ($(u)+(0,-1.2)$) node[ocirc]{} -- ++(0,-.1) node[ground]{};
+\draw[nyil] ($(u)+(0,-.2)$) -- ($(u)+(0,-1)$) node[midway,right]{$u_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(4)
+\task $0{,}14$\task $0{,}1$\task $-0{,}1$\task $\infty$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$A(\mathrm{j}\omega)$ & a teljes kapcsolás átvitele, $u_{\mathrm{ki}}/u_{\mathrm{be}}$ & $[-]$\\
+$A_{\mathrm{p}}$ & az arányos (P) tag erősítése & $[-]$\\
+$T_{\mathrm{i}}$ & integrálási idő: az integráló (I) tag időállandója & $[\unit{s}]$
+\end{jelolesek}
+\lepes{1. Gyors válasz a kondenzátorból.} \qty{0}{Hz}-en a kondenzátor szakadás. Az első műveleti erősítő visszacsatoló ága ezzel megszakad, így ideális erősítőnél az erősítés végtelen. A második fokozat ezt $1/10$-szeresére csökkenti, de az eredmény így is végtelen marad.
+
+\lepes{2. Ellenőrzés az átviteli karakterisztikával.} Mindkét fokozat invertáló erősítő, az átvitelük a visszacsatoló és a bemenő impedancia aránya, negatív előjellel:
+\[ A(\mathrm{j}\omega)=\left(-\frac{\qty{10}{\kilo\ohm}+\dfrac{1}{\mathrm{j}\omega\cdot\qty{100}{nF}}}{\qty{10}{\kilo\ohm}}\right)\cdot\left(-\frac{\qty{10}{\kilo\ohm}}{\qty{100}{\kilo\ohm}}\right)=0{,}1\left(1+\frac{1}{\mathrm{j}\omega\cdot\qty{1}{ms}}\right). \]
+Ez valóban PI szabályozó $A_{\mathrm{p}}=0{,}1$ és $T_{\mathrm{i}}=\qty{10}{\kilo\ohm}\cdot\qty{100}{nF}=\qty{1}{ms}$ adatokkal. Az abszolút értéke
+\[ |A|=0{,}1\sqrt{1+\frac{1}{(\omega T_{\mathrm{i}})^2}}\;\longrightarrow\;\infty,\qquad\text{ha }\omega\to 0. \]
+Valódi műveleti erősítőnek véges a nyílt hurkú erősítése, ezért a mért érték sem végtelen, csak nagyon nagy. A „legközelebbi érték” így is a $\infty$.
+\csapda{A $0{,}1$ (b) a \emph{nagyfrekvenciás} erősítés, ott a kondenzátor rövidzár. A $0{,}14\approx0{,}1\cdot\sqrt2$ (a) az $\omega=1/T_{\mathrm{i}}=\qty{1000}{rad/s}$-os törésponthoz tartozik, ez \qty{159}{Hz}. A $-0{,}1$ (c) abszolút értékként eleve kizárt.}
+\end{megoldas}
+\end{feladat}

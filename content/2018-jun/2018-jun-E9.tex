@@ -1,0 +1,56 @@
+% META {"id":"2018-jun-E9","section":"pll","answer":"b","key":"ok"}
+\begin{feladat}{2018-jun}{Elektronika 9.}{1}
+Az alábbi kapcsolással PLL-t valósítunk meg. Adatok: PD egy $+2$ és 0 közé korlátozott számláló és DA váltó ($U_{\mathrm{LSB}}=\qty{5}{V}$); $R_1=\qty{20}{\kilo\ohm}$, $R_2=\qty{2}{\kilo\ohm}$, $C_1=\qty{1}{\micro F}$, $R_3=\qty{20}{\kilo\ohm}$, $R_4=\qty{10}{\kilo\ohm}$, $C_2=\qty{1}{nF}$, $t_{\mathrm{MS}}=\qty{5}{\micro s}$, $U_{\mathrm{ref}}=\qty{10}{V}$. A jelhordozó típusa szerinti csoportosításban hova sorolható a kapcsolás?
+\begin{abra}
+\begin{circuitikz}[scale=.78,transform shape]
+\draw[thick] (0,0) rectangle (1.6,2.4);
+\foreach \y in {1.8,.6}{\draw (0,\y+.17) -- (.3,\y) -- (0,\y-.17);\draw[-{Stealth}] (.5,\y-.25) -- (.5,\y+.25);}
+\node at (1.1,1.2) {PD};
+\draw[-{Stealth}] (.8,3) node[above]{Max} -- (.8,2.4);\draw[-{Stealth}] (.8,-.6) node[below]{Min} -- (.8,0);
+\draw (-.9,1.8) node[left]{$U_1$} -- (0,1.8);
+\node[op amp,anchor=+](A) at (4.1,1.2){};
+\draw (1.6,1.2) to[R,l=$R_1$] (3.8,1.2) coordinate(p) -- (A.+);
+\draw (p) to[R,l=$R_2$] (3.8,-.5) to[C,l=$C_1$] (3.8,-1.7) node[ground]{};
+\draw (A.-) -- ++(0,.75) coordinate(f) -- (6.95,0 |- f) -- (6.95,0 |- A.out) coordinate(o) -- (A.out);
+\pont{p}\pont{o}
+\draw (o) to[R,l=$R_3$] ++(2.1,0) coordinate(s);
+\node[op amp,anchor=-](B) at ($(s)+(1.1,0)$){};
+\coordinate (c) at ($(s)+(.75,0)$);
+\draw (s) -- (B.-);\draw (B.+) -- ++(-.15,0) node[ground]{};
+\draw (c) -- ++(0,1.1) coordinate(g) to[C,l=$C_2$] ($(B.out |- g)+(.25,0)$) coordinate(h) -- (h |- B.out) coordinate(k);
+\node[op amp,anchor=-](K) at ($(k)+(.45,0)$){};
+\draw (B.out) -- (K.-);\draw (K.+) -- ++(-.15,0) node[ground]{};
+\pont{s}\pont{c}\pont{k}
+\coordinate (m) at ($(K.out)+(.45,0)$);
+\draw (K.out) -- (m);
+\draw[thick] ($(m)+(0,.45)$) rectangle ($(m)+(1.5,-1.35)$);
+\draw ($(m)+(0,.17)$) -- ($(m)+(.3,0)$) -- ($(m)+(0,-.17)$);
+\node at ($(m)+(.75,-.95)$) {MS};\node[left] at ($(m)+(1.5,-.45)$) {$Q$};
+\draw ($(m)+(.15,.7)$) -- ++(.35,0) -- ++(0,.4) -- ++(.5,0) node[midway,above]{$t_{\mathrm{MS}}$} -- ++(0,-.4) -- ++(.35,0);
+\coordinate (w) at ($(s)+(-.55,-1.75)$);
+\draw (s) -- ($(s)+(0,-.9)$) -- ++(-.15,0) node[ocirc](jo1){};
+\draw ($(s)+(-1.1,-.9)$) node[ocirc]{} -- ++(-.45,0) node[ground]{};
+\draw[thick] (w) -- ($(s)+(-1,-.72)$);
+\draw (w) to[R,l_=$R_4$] ++(0,-1.5) node[ocirc]{} node[below left]{$-U_{\mathrm{ref}}$};
+\coordinate (z) at (0,-3.4);
+\draw ($(m)+(1.5,-.45)$) -- ++(.4,0) coordinate(v) -- (v |- z) -- (-.5,-3.4) |- (0,.6);
+\node[left] at (-.5,.6) {$U_2$};
+\draw[-{Stealth}] (s |- z) -- ($(s)+(0,-1.35)$) -- ($(s)+(-.72,-1.35)$);
+\pont{s |- z}
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(4)
+\task skalár\task élvezérelt\task szintvezérelt\task vektoros
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Mit jelent a „jelhordozó”?} Azt, hogy a jel melyik tulajdonsága viszi a fázisra vonatkozó információt a fázisdetektorba. Két eset van:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{szintvezérelt} PLL: a detektor a jelek pillanatnyi szintjét dolgozza fel (például analóg szorzó vagy XOR kapu);
+\item \textbf{élvezérelt} PLL: a detektor csak azt nézi, mikor érkezik a jelek éle, a két él közötti szint közömbös.
+\end{itemize}
+\lepes{2. Melyik van a rajzon?} A PD számláló: mindkét bemenetén az órajelbemenet háromszöge és a felfutó él nyila látható. Az $U_1$ felfutó éle felfelé, az $U_2$ felfutó éle lefelé lépteti, a D/A átalakító pedig a számláló állását alakítja feszültséggé. A fázisinformációt tehát a két él időbeli távolsága hordozza, ezért a kapcsolás \textbf{élvezérelt}.
+
+Ennek gyakorlati következménye is van: a jelek kitöltési tényezője nem befolyásolja a fázisdetektort. Itt $U_2$ úgyis csak rövid, \qty{5}{\micro s}-os impulzusokból áll.
+\csapda{A skalár (a) és a vektoros (d) más szempont szerinti csoportosítás: azt mondja meg, hogy a kör egyetlen jel vagy egy jelpár (vektor, például egy szinusz--koszinusz pár) fázisát követi. A feladat adatai a válaszhoz nem kellenek, elég a rajz.}
+\end{megoldas}
+\end{feladat}

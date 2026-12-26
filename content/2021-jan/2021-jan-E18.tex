@@ -1,0 +1,71 @@
+% META {"id":"2021-jan-E18","section":"pll","answer":"d","key":"ok"}
+\begin{feladat}{2021-jan}{Elektronika, 18. kérdés}{1}
+Az alábbi kapcsolási rajzon látható PLL kapcsolás nem működik. Az alábbi négy lehetséges módosítás közül melyik \textbf{NEM} alkalmas arra, hogy az áramkört üzemképessé tegye? IC1 felfutó élvezérelt fel-le számlálós fázisdetektor, ami Up bemenetén érkező élre felfelé, Dn bemenetén érkező élre lefelé számlál, IC2 és IC3 műveleti erősítők, IC4 komparátor, IC5 monostabil flip-flop, $U_{\mathrm{ref}}$ referenciafeszültség.
+\begin{abra}
+\begin{circuitikz}[scale=.78,transform shape]
+\draw[thick] (0,0) rectangle (1.6,2.4);
+\foreach \y in {1.8,.6}{\draw (0,\y+.17) -- (.3,\y) -- (0,\y-.17);}
+\foreach \y/\n in {1.8/Up,.6/Dn}{\draw[-{Stealth}] (.45,\y-.25) -- (.45,\y+.25);\node[right] at (.5,\y) {\n};}
+\node at (.95,1.2) {PD};\node at (1.6,-.35) {IC1};
+\draw[-{Stealth}] (.8,3) node[above]{Max} -- (.8,2.4);\draw[-{Stealth}] (.8,-.6) node[below]{Min} -- (.8,0);
+\draw (-.9,1.8) node[left]{$U_1$} -- (0,1.8);
+\node[op amp,anchor=-](A) at (4.1,1.2){};
+\draw (1.6,1.2) to[R,l=$R_1$] (3.8,1.2) coordinate(p) -- (A.-);
+\draw (A.+) -- ++(-.2,0) node[ground]{};
+\draw (p) -- (3.8,2.45) to[R,l=$R_2$] (5.45,2.45) to[C,l=$C_1$] (6.95,2.45) coordinate(q) -- (q |- A.out) coordinate(o);
+\draw (A.out) -- (o);
+\node at ($(A.center)+(.3,-1)$) {IC2};
+\pont{p}\pont{o}
+\draw (o) to[R,l=$R_3$] ++(2.1,0) coordinate(s);
+\node[op amp,anchor=-](B) at ($(s)+(1.1,0)$){};
+\coordinate (c) at ($(s)+(.75,0)$);
+\draw (s) -- (B.-);\draw (B.+) -- ++(-.15,0) node[ground]{};
+\draw (c) -- ++(0,1.1) coordinate(g) to[C,l=$C_2$] ($(B.out |- g)+(.25,0)$) coordinate(h) -- (h |- B.out) coordinate(k);
+\node[op amp,anchor=-](K) at ($(k)+(.45,0)$){};
+\draw (B.out) -- (K.-);\draw (K.+) -- ++(-.15,0) node[ground]{};
+\pont{s}\pont{c}\pont{k}
+\coordinate (m) at ($(K.out)+(.45,0)$);
+\draw (K.out) -- (m);
+\draw[thick] ($(m)+(0,.45)$) rectangle ($(m)+(1.5,-1.35)$);
+\draw ($(m)+(0,.17)$) -- ($(m)+(.3,0)$) -- ($(m)+(0,-.17)$);
+\node at ($(m)+(.75,-.95)$) {MS};\node[left] at ($(m)+(1.5,-.45)$) {$Q$};
+\draw ($(m)+(.15,.7)$) -- ++(.35,0) -- ++(0,.4) -- ++(.5,0) node[midway,above]{$t_{\mathrm{MS}}$} -- ++(0,-.4) -- ++(.35,0);
+\node at ($(B.center)+(.3,-1)$) {IC3};\node at ($(K.center)+(.3,-1)$) {IC4};\node at ($(m)+(.75,-1.65)$) {IC5};
+\coordinate (w) at ($(s)+(-.55,-1.75)$);
+\draw (s) -- ($(s)+(0,-.9)$) -- ++(-.15,0) node[ocirc](jo1){};
+\draw ($(s)+(-1.1,-.9)$) node[ocirc]{} -- ++(-.45,0) node[ground]{};
+\draw[thick] (w) -- ($(s)+(-1,-.72)$);
+\draw (w) to[R,l_=$R_4$] ++(0,-1.5) node[ocirc]{} node[below left]{$-U_{\mathrm{ref}}$};
+\coordinate (z) at (0,-3.4);
+\draw ($(m)+(1.5,-.45)$) -- ++(.4,0) coordinate(v) -- (v |- z) -- (-.5,-3.4) |- (0,.6);
+\node[left] at (-.5,.6) {$U_2$};
+\draw[-{Stealth}] (s |- z) -- ($(s)+(0,-1.35)$) -- ($(s)+(-.72,-1.35)$);
+\pont{s |- z}
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(1)
+\task Az $R_1$--$R_2$--$C_1$--IC2 PI szabályzót kicseréljük egy passzív szabályzóra.
+\task Az IC1 fázisdetektoron megcseréljük az Up és Dn bemenetekre kötött jeleket.
+\task Az IC2 kimenete és $R_3$ közé beteszünk egy invertáló műveleti erősítős kapcsolást.
+\task Az IC4 invertáló és nem invertáló bemeneteit felcseréljük.
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$U_{\mathrm{v}}$ & a VCO vezérlőfeszültsége, IC2 kimenete & $[\unit{V}]$\\
+$u_{\mathrm{int}}$ & az IC3 integrátor kimenő feszültsége & $[\unit{V}]$\\
+$f_1,\ f_2$ & az $U_1$ és az $U_2$ jel frekvenciája & $[\unit{Hz}]$
+\end{jelolesek}
+\lepes{1. Hogyan működik a VCO ($R_3$-tól IC5-ig)?} Pozitív $U_{\mathrm{v}}$ hatására $u_{\mathrm{int}}$ csökken, mert az integrátor invertál. Amikor nulla alá ér, IC4 kimenete felfut, és IC5 egy $t_{\mathrm{MS}}$ hosszú impulzust indít. Az impulzus alatt a kapcsoló $R_4$-en át $-U_{\mathrm{ref}}$-re köti az integrátor bemenetét, ettől $u_{\mathrm{int}}$ visszanő, majd minden kezdődik elölről. Nagyobb $U_{\mathrm{v}}$ gyorsabb csökkenést, tehát nagyobb $f_2$-t ad. Az átalakító csak \emph{pozitív} vezérlőfeszültséggel működik, mert a bemenő áramot csak ellentétes előjelű referencia tudja kiegyenlíteni.
+
+\lepes{2. Mi a hiba?} Tegyük fel, hogy $U_2$ lassabb a kelleténél: $f_2<f_1$. Több él jön az Up bemenetre, a PD kimenete nő. IC2 azonban \emph{invertáló} PI szabályozó, ezért $U_{\mathrm{v}}$ csökken, és $f_2$ még kisebb lesz. A körben eggyel több az előjelfordítás, mint kellene: a visszacsatolás negatív helyett pozitív.
+
+\lepes{3. A négy módosítás.} A javításhoz az előjelet meg kell fordítani úgy, hogy a VCO közben működőképes maradjon.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{a) Passzív szabályozó:} az $RC$-tag nem fordít előjelet, így a visszacsatolás negatív lesz. Jó. (Hogy $R_3$ ne terhelje a tagot, feszültségkövetőt szokás utána tenni.)
+\item \textbf{b) Az Up és a Dn cseréje:} a fázisdetektor előjele fordul meg. Jó.
+\item \textbf{c) Invertáló erősítő IC2 után:} a két előjelfordítás kioltja egymást. Jó.
+\item \textbf{d) IC4 bemeneteinek cseréje:} ez nem a szabályozási kör előjelét fordítja meg, hanem a \mbox{VCO-t} teszi tönkre. IC4 ekkor akkor adna felfutó élt, amikor $u_{\mathrm{int}}$ \emph{fölfelé} lépi át a nullát. Pozitív $U_{\mathrm{v}}$ mellett $u_{\mathrm{int}}$ csökken, tehát ez nem következik be, és nem indul impulzus. Negatív $U_{\mathrm{v}}$ mellett legfeljebb egyszer következik be, de akkor $-U_{\mathrm{ref}}$ ugyanabba az irányba hajtja tovább az integrátort, amely telítésbe megy. Rezgés egyik esetben sincs. \textbf{Nem alkalmas.}
+\end{itemize}
+\csapda{A kérdés azt a módosítást keresi, amelyik \emph{nem} segít. Csábító azt gondolni, hogy a komparátor cseréje is csak egy előjelfordítás. A komparátor azonban nem a szabályozási kör lineáris eleme: kijelöli, melyik irányú nullaátmenetnél induljon az impulzus.}
+\end{megoldas}
+\end{feladat}

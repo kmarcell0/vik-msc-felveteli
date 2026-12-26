@@ -1,0 +1,28 @@
+% META {"id":"2017-proba-E8","section":"pll","answer":"c","key":"ok"}
+\begin{feladat}{2017-proba}{Elektronika 8.}{1}
+FM jelet PLL-lel demodulálunk. Mire állítsuk a PLL $\omega_{\mathrm{c}}$ vágási körfrekvenciáját, ha a moduláló jel frekvenciája \qty{100}{Hz} és \qty{10}{kHz} között van?
+\begin{tasks}(4)
+\task \qty{100}{rad/s}\task \qty{1}{kHz}\task \qty{100000}{1/s}\task \qty{100}{Hz}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\omega_{\mathrm{m}}$ & a moduláló jel körfrekvenciája & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. Hol jelenik meg az FM jel tartalma?} A PLL szabályozási kör: a VCO (feszültségvezérelt oszcillátor) fázisát és ezzel a frekvenciáját a bemenő jeléhez igazítja.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[doboz](PD) at (0,0){fázisdetektor};\node[doboz](C) at (3.6,0){szabályozó};\node[doboz](V) at (6.9,0){VCO};
+\draw[jelnyil] (-2.4,0) node[left]{bemenő jel} -- (PD);\draw[jelnyil] (PD) -- (C);\draw[jelnyil] (C) -- (V);
+\draw[jelnyil] (V) -- (8.5,0) -- (8.5,-1.05) -| (PD);
+\draw[jelnyil] (1.75,0) -- (1.75,.75) node[above]{PM-kimenet};\pont{1.75,0}
+\draw[jelnyil] (5.45,0) -- (5.45,.75) node[above]{FM-kimenet};\pont{5.45,0}
+\end{tikzpicture}
+\end{center}
+FM jelnél a moduláló jel a bemenő \emph{frekvenciát} változtatja. Ha a VCO ezt a változást követi, akkor a vezérlőfeszültsége arányos a pillanatnyi frekvenciával, vagyis éppen a demodulált jel. Ehhez az kell, hogy a PLL \textbf{kövesse a modulációt}.
+
+\lepes{2. Mit jelent ez $\omega_{\mathrm{c}}$-re?} A PLL a vágási körfrekvenciájánál lassabb változásokat követi, a gyorsabbakat nem. A teljes moduláló sávnak ezért $\omega_{\mathrm{c}}$ alatt kell lennie. A sáv felső széle a mértékadó:
+\[ \omega_{\mathrm{c}}>\omega_{\mathrm{m,max}}=2\pi\cdot\qty{10}{kHz}\approx\qty{62800}{rad/s}. \]
+A válaszok közül egyedül a \qty{100000}{1/s} ilyen (ez $10^5/(2\pi)\approx\qty{15,9}{kHz}$-nek felel meg).
+\csapda{A \qty{100}{rad/s} (a) a \emph{fázismodulált} (PM) jelhez való választás: ott a PLL nem követheti a modulációt, ezért $\omega_{\mathrm{c}}$ a sáv alsó széle, $2\pi\cdot\qty{100}{Hz}\approx\qty{628}{rad/s}$ alatt van. A \qty{100}{Hz} (d) a sáv alsó széle, az \qty{1}{kHz} (b) a sáv belsejébe esik (\qty{6280}{rad/s}): e fölött a kör már nem követné a gyorsabb moduláló összetevőket.}
+\end{megoldas}
+\end{feladat}

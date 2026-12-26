@@ -1,0 +1,28 @@
+% META {"id":"2020-jan-E6","section":"pll","answer":"b","key":"ok"}
+\begin{feladat}{2020-jan}{Elektronika 6.}{1}
+PLL-t FM demodulátorként alkalmazunk. Az alábbiak közül melyik az az áramkör, amelynek kimenete az FM demodulált jel?
+\begin{tasks}(4)
+\task fázisdetektor\task PI szabályozó\task VCO\task egyik sem
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[doboz](PD) at (0,0){fázisdetektor};\node[doboz](C) at (3.6,0){szabályozó};\node[doboz](V) at (6.9,0){VCO};
+\draw[jelnyil] (-2.4,0) node[left]{bemenő jel} -- (PD);\draw[jelnyil] (PD) -- (C);\draw[jelnyil] (C) -- (V);
+\draw[jelnyil] (V) -- (8.5,0) -- (8.5,-1.05) -| (PD);
+\draw[jelnyil] (1.75,0) -- (1.75,.75) node[above]{PM-kimenet};\pont{1.75,0}
+\draw[jelnyil] (5.45,0) -- (5.45,.75) node[above]{FM-kimenet};\pont{5.45,0}
+\end{tikzpicture}
+\end{center}
+\lepes{1. Mit csinál a PLL FM jellel?} A PLL a VCO (feszültségvezérelt oszcillátor) frekvenciáját a bemenő jel frekvenciájához igazítja. FM jelnél a bemenő frekvencia a moduláló jellel arányosan ingadozik, és ha a kör elég gyors, a VCO frekvenciája pontosan követi.
+
+\lepes{2. Hol olvasható le a frekvencia?} A VCO frekvenciája a bemenő feszültségével egyenesen arányosan változik. Ha a VCO frekvenciája a moduláló jel szerint ingadozik, akkor a bemenő feszültségének is a moduláló jel szerint kell változnia. A VCO bemenete pedig a \textbf{PI szabályozó kimenete}, ezért ott jelenik meg a demodulált jel.
+
+\lepes{3. A többi miért nem?}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{a) Fázisdetektor:} a \emph{fázismodulált} (PM) jel demodulált jele jelenik meg itt, olyan PLL-nél, amely a modulációt nem követi. Ha a kör követi az FM jelet, a fáziskülönbség kicsi, és PI szabályozó mellett nem a frekvenciával arányos.
+\item \textbf{c) VCO:} a kimenete maga is frekvenciamodulált jel, a bemenő jel másolata.
+\item \textbf{d) Egyik sem:} a fentiek miatt nem igaz.
+\end{itemize}
+\end{megoldas}
+\end{feladat}

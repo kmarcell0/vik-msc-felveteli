@@ -1,0 +1,27 @@
+% META {"id":"2018-jan-E9","section":"pll","answer":"d","key":"ok"}
+\begin{feladat}{2018-jan}{Elektronika 9.}{1}
+Az alábbiak közül melyik alkalmazható önmagában fázisdetektorként?
+\begin{tasks}(2)
+\task kétirányú számláló\task monostabil multivibrátor\task D tároló\task analóg szorzó
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$\varphi$ & a két jel közötti fáziskülönbség & $[\unit{rad}]$\\
+$\hat U_1,\ \hat U_2$ & a két jel csúcsértéke & $[\unit{V}]$\\
+$K_{\mathrm{M}}$ & a szorzó átviteli tényezője & $[\unit{1/V}]$
+\end{jelolesek}
+\lepes{1. Mit várunk egy fázisdetektortól?} Két bemenete van, és olyan feszültséget ad, amelynek a középértéke megmutatja a két jel fáziskülönbségét: az előjelét és a nagyságát is.
+
+\lepes{2. Az analóg szorzó ezt tudja.} Két azonos frekvenciájú szinuszos jel szorzata:
+\[ K_{\mathrm{M}}\,\hat U_1\sin(\omega t+\varphi)\cdot\hat U_2\cos\omega t=\frac{K_{\mathrm{M}}\hat U_1\hat U_2}{2}\bigl[\sin\varphi+\sin(2\omega t+\varphi)\bigr]. \]
+A második tag kétszeres frekvenciájú, a középértéke nulla. A középérték tehát $\sin\varphi$-vel arányos, ami kis fáziskülönbségnél közel $\varphi$. Ehhez semmilyen további áramkör nem kell. (A kétszeres frekvenciájú tagot a PLL szabályozója szűri ki.)
+
+\lepes{3. A többi miért nem?}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{a) Kétirányú számláló:} az egyik jel élére fel-, a másikéra lefelé számlálva alkalmas az összehasonlításra, de a kimenete kódolt szám, nem feszültség. Csak D/A átalakítóval együtt lesz belőle fázisdetektor.
+\item \textbf{b) Monostabil multivibrátor:} egyetlen jel élére indul, és mindig ugyanolyan hosszú impulzust ad. Két jelet nem hasonlít össze.
+\item \textbf{c) D tároló:} az órajel élénél megjegyzi a másik jel pillanatnyi szintjét. A kimenete 0 vagy 1, ez legfeljebb azt mutatja meg, melyik jel siet, a fáziskülönbség nagyságát nem.
+\end{itemize}
+\csapda{A számláló azért csábító, mert az élvezérelt PLL-ek fázisdetektora valóban sokszor arra épül. A kérdésben az „önmagában” szó dönt.}
+\end{megoldas}
+\end{feladat}

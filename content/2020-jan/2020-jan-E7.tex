@@ -1,0 +1,32 @@
+% META {"id":"2020-jan-E7","section":"pll","answer":"b","key":"ok"}
+\begin{feladat}{2020-jan}{Elektronika 7.}{1}
+Egy PLL-ben a fázisdetektor átviteli tényezője $K_{\mathrm{PD}}=\qty{2}{V/rad}$, a VCO átviteli tényezője \qty{100}{kHz/V}, és passzív szabályozót alkalmazunk. Állandósult állapotban mennyivel változik meg a fázisdetektor $U_{\mathrm{PD}}$ feszültsége, ha a bemeneti frekvenciát \qty{200}{kHz}-ről \qty{250}{kHz}-re növeljük?
+\begin{tasks}(4)
+\task \qty{0}{V}\task \qty{0,5}{V}\task \qty{2}{V}\task $\infty$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$K_{\mathrm{VCO}}$ & a VCO átviteli tényezője, \qty{100}{kHz/V} & $[\unit{Hz/V}]$\\
+$U_{\mathrm{v}}$ & a VCO vezérlőfeszültsége & $[\unit{V}]$\\
+$\Delta f$ & a bemenő frekvencia megváltozása & $[\unit{Hz}]$\\
+$\Delta\varphi$ & a fáziskülönbség megváltozása & $[\unit{rad}]$
+\end{jelolesek}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[doboz](PD) at (0,0){fázisdetektor};\node[doboz](C) at (3.6,0){szabályozó};\node[doboz](V) at (6.9,0){VCO};
+\draw[jelnyil] (-2.4,0) node[left]{bemenő jel} -- (PD);\draw[jelnyil] (PD) -- (C);\draw[jelnyil] (C) -- (V);
+\draw[jelnyil] (V) -- (8.5,0) -- (8.5,-1.05) -| (PD);
+\node[above] at (1.8,0) {$U_{\mathrm{PD}}$};\node[above] at (5.1,0) {$U_{\mathrm{v}}$};\node[below] at (3.6,-.4) {DC erősítése 1};
+\node[above] at (0,.38) {$K_{\mathrm{PD}}=\qty{2}{V/rad}$};\node[above] at (6.9,.38) {$K_{\mathrm{VCO}}=\qty{100}{kHz/V}$};
+\end{tikzpicture}
+\end{center}
+A körben visszafelé haladunk: a frekvenciából a VCO bemenete, abból a fázisdetektor kimenete.
+
+\lepes{1. Mennyivel kell változnia a VCO bemenetének?} Állandósult állapotban a VCO frekvenciája egyenlő a bemenő frekvenciával, tehát ennek is \qty{50}{kHz}-cel kell nőnie:
+\[ \Delta U_{\mathrm{v}}=\frac{\Delta f}{K_{\mathrm{VCO}}}=\frac{\qty{250}{kHz}-\qty{200}{kHz}}{\qty{100}{kHz/V}}=\qty{0,5}{V}. \]
+\lepes{2. Mennyit ad ehhez a fázisdetektor?} A passzív szabályozó ellenállásokból és kondenzátorból álló aluláteresztő tag. Egyenáramon a kondenzátor szakadás, és ha a kimenetét nem terheljük, az erősítése 1. Az állandósult feszültségváltozást tehát teljes egészében a fázisdetektornak kell adnia:
+\[ \Delta U_{\mathrm{PD}}=\frac{\Delta U_{\mathrm{v}}}{1}=\qty{0,5}{V}. \]
+\lepes{3. Mire jó $K_{\mathrm{PD}}$?} Ebből a fáziskülönbség változása számolható: $\Delta\varphi=\Delta U_{\mathrm{PD}}/K_{\mathrm{PD}}=\qty{0,5}{V}/\qty{2}{V/rad}=\qty{0,25}{rad}$. A kérdéshez nem kellett.
+\csapda{A \qty{0}{V} (a) az aktív PI szabályozóra igaz: annak az egyenáramú erősítése végtelen, ezért nulla bemenő feszültség mellett is bármekkora kimenetet tart. A $\infty$ (d) ennek az erősítésnek az értéke, nem a feszültségé. A \qty{2}{V} (c) akkor jön ki, ha a \qty{200}{kHz}-et osztjuk $K_{\mathrm{VCO}}$-val a változás helyett.}
+\end{megoldas}
+\end{feladat}

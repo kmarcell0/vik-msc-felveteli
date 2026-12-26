@@ -1,0 +1,28 @@
+% META {"id":"2021-jan-E17","section":"pll","answer":"a","key":"ok"}
+\begin{feladat}{2021-jan}{Elektronika, 17. kérdés}{1}
+Az alábbi modulált jelek közül melyiket \textbf{NEM} lehet PLL-lel demodulálni?
+\begin{tasks}(4)
+\task AM-DSB\task szélessávú FM\task PM\task keskenysávú FM
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[doboz](PD) at (0,0){fázisdetektor};\node[doboz](C) at (3.6,0){szabályozó};\node[doboz](V) at (6.9,0){VCO};
+\draw[jelnyil] (-2.4,0) node[left]{bemenő jel} -- (PD);\draw[jelnyil] (PD) -- (C);\draw[jelnyil] (C) -- (V);
+\draw[jelnyil] (V) -- (8.5,0) -- (8.5,-1.05) -| (PD);
+\draw[jelnyil] (1.75,0) -- (1.75,.75) node[above]{PM-kimenet};\pont{1.75,0}
+\draw[jelnyil] (5.45,0) -- (5.45,.75) node[above]{FM-kimenet};\pont{5.45,0}
+\end{tikzpicture}
+\end{center}
+\lepes{1. Mit érzékel a PLL?} A fázisdetektor a bemenő jel és a VCO (feszültségvezérelt oszcillátor) \emph{fázisát} hasonlítja össze, a kör pedig a fázist, és vele a frekvenciát egyezteti. A PLL belső feszültségei ezért a bemenő jel fázisáról és frekvenciájáról adnak hírt.
+
+\lepes{2. Melyik jel mit hordoz?}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{FM (b, d):} az információ a pillanatnyi frekvencia. Ha a PLL követi, a VCO vezérlőfeszültsége a demodulált jel. A széles- és a keskenysávú FM csak a frekvencialöket nagyságában tér el, az elv ugyanaz.
+\item \textbf{PM (c):} az információ a fázis. Ha a PLL a modulációt nem követi, a fázisdetektor kimenete a demodulált jel.
+\item \textbf{AM-DSB (a):} kétoldalsávos amplitúdómoduláció. Az információ a jel burkolójában (amplitúdójában) van, a vivő fázisa és frekvenciája állandó. A PLL rááll a vivőre, és ettől kezdve a belső feszültségei nem követik a moduláló jelet.
+\end{itemize}
+Az AM-DSB jelet tehát PLL önmagában nem demodulálja.
+\csapda{Az AM vevőkben is használnak PLL-t, de ott csak a vivőt állítja elő. A demodulálást egy külön szorzó végzi, amely a bemenő jelet ezzel a vivővel szorozza (szinkron demodulátor).}
+\end{megoldas}
+\end{feladat}

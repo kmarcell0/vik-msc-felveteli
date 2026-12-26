@@ -1,0 +1,27 @@
+% META {"id":"2018-jan-E10","section":"pll","answer":"c","key":"ok"}
+\begin{feladat}{2018-jan}{Elektronika 10.}{1}
+Egy 16 bites DDS (közvetlen digitális szintetizátor) bemeneti frekvenciája \qty{65,536}{MHz}. Mekkora lesz a kimeneti frekvenciája $D=1$ vezérlő adatnál?
+\begin{tasks}(4)
+\task \qty{0}{Hz}\task \qty{65,535}{MHz}\task \qty{1}{kHz}\task \qty{32768}{kHz}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$f_{\mathrm{be}}$ & a DDS bemeneti frekvenciája (órajele) & $[\unit{Hz}]$\\
+$f_{\mathrm{ki}}$ & a kimenő jel frekvenciája & $[\unit{Hz}]$\\
+$N$ & a fázisakkumulátor bitszáma, itt 16 & $[-]$
+\end{jelolesek}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[doboz,align=center](A) at (0,0){fázisakkumulátor\\16 bit};\node[doboz](T) at (4,0){szinusztábla};\node[doboz](D) at (7.2,0){D/A átalakító};
+\draw[jelnyil] (-2.7,0) node[left]{$D$} -- (A);\draw[jelnyil] (A) -- (T);\draw[jelnyil] (T) -- (D);\draw[jelnyil] (D) -- (9.4,0) node[right]{$f_{\mathrm{ki}}$};
+\draw[jelnyil] (0,-1.2) node[below]{$f_{\mathrm{be}}$} -- (A);
+\end{tikzpicture}
+\end{center}
+\lepes{1. Hogyan működik?} A fázisakkumulátor egy 16 bites összeadó-regiszter: minden órajelütemre $D$-vel nő az értéke. Ez az érték a kimenő szinuszjel pillanatnyi fázisa. Amikor az akkumulátor körbeér (túlcsordul), a kimenő jel egy teljes periódust tett meg.
+
+\lepes{2. Hány ütem egy periódus?} Egy kör $2^{16}=65536$ lépés. Ha ütemenként $D$-t lépünk, egy kör átlagosan $2^{N}/D$ ütemig tart, ezért
+\[ f_{\mathrm{ki}}=\frac{D}{2^{N}}\,f_{\mathrm{be}}=\frac{1}{65536}\cdot\qty{65,536}{MHz}=\qty{1}{kHz}. \]
+A $D=1$-hez tartozó érték egyben a DDS frekvenciafelbontása: a kimenő frekvencia \qty{1}{kHz}-es lépésekben állítható.
+\csapda{A \qty{0}{Hz} (a) $D=0$-hoz tartozna, ilyenkor a fázis áll. A \qty{32768}{kHz} (d) az órajel fele, vagyis $D=2^{15}$ esete, ez az elvi felső határ. A \qty{65,535}{MHz} (b) a képletből $D=65535$-re jönne ki, de ez már az elvi határ fölött van.}
+\end{megoldas}
+\end{feladat}

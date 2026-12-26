@@ -1,0 +1,75 @@
+% META {"id":"2017-proba-E10","section":"pll","answer":"d","key":"ok"}
+\begin{feladat}{2017-proba}{Elektronika 10.}{1}
+Az alábbi kapcsolásban az $U_1$ jel frekvenciája \qty{50}{kHz}, kitöltési tényezője \qty{50}{\percent}. Mi lesz az $U_2$ jel kitöltési tényezője? Adatok: PD: $+2$ és 0 közé korlátozott számláló és DA váltó ($U_{\mathrm{LSB}}=\qty{5}{V}$), $R_1=\qty{20}{\kilo\ohm}$, $R_2=\qty{2}{\kilo\ohm}$, $C_1=\qty{1}{\micro F}$, $R_3=\qty{20}{\kilo\ohm}$, $R_4=\qty{10}{\kilo\ohm}$, $C_2=\qty{1}{nF}$, $t_{\mathrm{MS}}=\qty{5}{\micro s}$, $U_{\mathrm{ref}}=\qty{10}{V}$.
+\begin{abra}
+\begin{circuitikz}[scale=.78,transform shape]
+\draw[thick] (0,0) rectangle (1.6,2.4);
+\foreach \y in {1.8,.6}{\draw (0,\y+.17) -- (.3,\y) -- (0,\y-.17);\draw[-{Stealth}] (.5,\y-.25) -- (.5,\y+.25);}
+\node at (1.1,1.2) {PD};
+\draw[-{Stealth}] (.8,3) node[above]{Max} -- (.8,2.4);\draw[-{Stealth}] (.8,-.6) node[below]{Min} -- (.8,0);
+\draw (-.9,1.8) node[left]{$U_1$} -- (0,1.8);
+\node[op amp,anchor=+](A) at (4.1,1.2){};
+\draw (1.6,1.2) to[R,l=$R_1$] (3.8,1.2) coordinate(p) -- (A.+);
+\draw (p) to[R,l=$R_2$] (3.8,-.5) to[C,l=$C_1$] (3.8,-1.7) node[ground]{};
+\draw (A.-) -- ++(0,.75) coordinate(f) -- (6.95,0 |- f) -- (6.95,0 |- A.out) coordinate(o) -- (A.out);
+\pont{p}\pont{o}
+\draw (o) to[R,l=$R_3$] ++(2.1,0) coordinate(s);
+\node[op amp,anchor=-](B) at ($(s)+(1.1,0)$){};
+\coordinate (c) at ($(s)+(.75,0)$);
+\draw (s) -- (B.-);\draw (B.+) -- ++(-.15,0) node[ground]{};
+\draw (c) -- ++(0,1.1) coordinate(g) to[C,l=$C_2$] ($(B.out |- g)+(.25,0)$) coordinate(h) -- (h |- B.out) coordinate(k);
+\node[op amp,anchor=-](K) at ($(k)+(.45,0)$){};
+\draw (B.out) -- (K.-);\draw (K.+) -- ++(-.15,0) node[ground]{};
+\pont{s}\pont{c}\pont{k}
+\coordinate (m) at ($(K.out)+(.45,0)$);
+\draw (K.out) -- (m);
+\draw[thick] ($(m)+(0,.45)$) rectangle ($(m)+(1.5,-1.35)$);
+\draw ($(m)+(0,.17)$) -- ($(m)+(.3,0)$) -- ($(m)+(0,-.17)$);
+\node at ($(m)+(.75,-.95)$) {MS};\node[left] at ($(m)+(1.5,-.45)$) {$Q$};
+\draw ($(m)+(.15,.7)$) -- ++(.35,0) -- ++(0,.4) -- ++(.5,0) node[midway,above]{$t_{\mathrm{MS}}$} -- ++(0,-.4) -- ++(.35,0);
+\coordinate (w) at ($(s)+(-.55,-1.75)$);
+\draw (s) -- ($(s)+(0,-.9)$) -- ++(-.15,0) node[ocirc](jo1){};
+\draw ($(s)+(-1.1,-.9)$) node[ocirc]{} -- ++(-.45,0) node[ground]{};
+\draw[thick] (w) -- ($(s)+(-1,-.72)$);
+\draw (w) to[R,l_=$R_4$] ++(0,-1.5) node[ocirc]{} node[below left]{$-U_{\mathrm{ref}}$};
+\coordinate (z) at (0,-3.4);
+\draw ($(m)+(1.5,-.45)$) -- ++(.4,0) coordinate(v) -- (v |- z) -- (-.5,-3.4) |- (0,.6);
+\node[left] at (-.5,.6) {$U_2$};
+\draw[-{Stealth}] (s |- z) -- ($(s)+(0,-1.35)$) -- ($(s)+(-.72,-1.35)$);
+\pont{s |- z}
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(4)
+\task $0{,}2$\task $0{,}5$\task $0{,}4$\task $0{,}25$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$f_1,\ f_2$ & az $U_1$ és az $U_2$ jel frekvenciája & $[\unit{Hz}]$\\
+$T$ & az $U_2$ jel periódusideje & $[\unit{s}]$\\
+$D_2$ & az $U_2$ jel kitöltési tényezője & $[-]$\\
+$U_{\mathrm{v}}$ & a VCO vezérlőfeszültsége ($R_3$ bal oldalán) & $[\unit{V}]$\\
+$u_{\mathrm{int}}$ & az integrátor ($C_2$-es erősítő) kimenő feszültsége & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Mi micsoda a rajzon?} PD a fázisdetektor, $R_1$, $R_2$, $C_1$ és a feszültségkövető a szabályozó. A maradék ($R_3$-tól az MS monostabil multivibrátorig) töltésegyensúlyos feszültség--frekvencia átalakító, ez a kör VCO-ja. Az egész kapcsolás PLL.
+
+\lepes{2. Mennyi az $U_2$ frekvenciája?} A PLL bezárt (szinkronizált) állapotban a két bemenet frekvenciáját egyenlővé teszi:
+\[ f_2=f_1=\qty{50}{kHz}\;\Rightarrow\;T=\frac{1}{\qty{50}{kHz}}=\qty{20}{\micro s}. \]
+\lepes{3. Mennyi ideig magas $U_2$?} A monostabil minden indításkor ugyanolyan hosszú, $t_{\mathrm{MS}}=\qty{5}{\micro s}$-os impulzust ad. Így
+\[ D_2=\frac{t_{\mathrm{MS}}}{T}=\frac{\qty{5}{\micro s}}{\qty{20}{\micro s}}=0{,}25. \]
+\begin{center}
+\begin{tikzpicture}[x=2.4mm,y=6mm,font=\small]
+\draw[-{Stealth}] (0,0) -- (44,0) node[right]{$t$};\draw[-{Stealth}] (0,-.2) -- (0,2.1) node[left]{$u_{\mathrm{int}}$};
+\draw[fo,line width=1.1pt] (0,0) -- (5,1.5) -- (20,0) -- (25,1.5) -- (40,0) -- (43,.9);
+\draw[-{Stealth}] (0,-2.2) -- (44,-2.2) node[right]{$t$};\draw[-{Stealth}] (0,-2.4) -- (0,-.7) node[left]{$U_2$};
+\draw[jo,line width=1.1pt] (0,-1.2) -- (5,-1.2) -- (5,-2.2) -- (20,-2.2) -- (20,-1.2) -- (25,-1.2) -- (25,-2.2) -- (40,-2.2) -- (40,-1.2) -- (43,-1.2);
+\foreach \x in {5,20,25,40}{\draw[densely dashed,szurke] (\x,1.6) -- (\x,-3.1);}
+\draw[{Stealth}-{Stealth}] (20,-2.65) -- (25,-2.65) node[midway,below]{$t_{\mathrm{MS}}$};
+\draw[{Stealth}-{Stealth}] (0,-3.1) -- (20,-3.1) node[midway,below]{$T$};
+\end{tikzpicture}
+\end{center}
+\lepes{4. Elérhető-e ez az állapot?} Az impulzusok alatt $-U_{\mathrm{ref}}$ az $R_4$ ellenálláson át pontosan annyi töltést visz el az integrátorból, amennyi egy teljes periódus alatt $R_3$-on érkezik:
+\[ \frac{U_{\mathrm{v}}}{R_3}\,T=\frac{U_{\mathrm{ref}}}{R_4}\,t_{\mathrm{MS}}\;\Rightarrow\;U_{\mathrm{v}}=\qty{10}{V}\cdot\frac{\qty{20}{\kilo\ohm}}{\qty{10}{\kilo\ohm}}\cdot\frac{\qty{5}{\micro s}}{\qty{20}{\micro s}}=\qty{5}{V}. \]
+A fázisdetektor $0\ldots 2\cdot\qty{5}{V}=\qty{10}{V}$-ot tud adni, a szabályozó egyenáramú erősítése 1, tehát az \qty{5}{V} kiadható, és a kör valóban be tud állni.
+\csapda{A $0{,}5$ (b) az $U_1$ kitöltési tényezője. Ezt a PLL nem másolja át: a PD csak a felfutó éleket figyeli, a kör a frekvenciát és a fázist egyezteti, az impulzus hosszát a monostabil szabja meg. A $0{,}2$ (a) akkor jön ki, ha a \qty{20}{\micro s}-ot nem a teljes periódusnak, hanem a szünetnek vesszük: $5/(20+5)$.}
+\end{megoldas}
+\end{feladat}

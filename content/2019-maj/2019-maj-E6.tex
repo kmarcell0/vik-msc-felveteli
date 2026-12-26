@@ -1,0 +1,23 @@
+% META {"id":"2019-maj-E6","section":"pll","answer":"c","key":"ok"}
+\begin{feladat}{2019-maj}{Elektronika 6.}{1}
+Analóg szorzót PLL-ben fázisdetektorként alkalmazunk. A szorzó átviteli tényezője $K_{\mathrm{M}}=\qty{0,2}{V^{-1}}$. A szinuszos bemeneti és a kimeneti jel amplitúdója egyaránt \qty{2}{V}. Mekkora lesz a fázisdetektor kimeneti feszültsége középértékének maximuma?
+\begin{tasks}(4)
+\task \qty{0,2}{V^{-1}}\task $0{,}4$\task \qty{0,4}{V}\task \qty{0,8}{V}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\hat U_1,\ \hat U_2$ & a PLL bemenő és kimenő jelének amplitúdója, mindkettő \qty{2}{V} & $[\unit{V}]$\\
+$\varphi$ & a két jel közötti fáziskülönbség & $[\unit{rad}]$\\
+$\overline{u_{\mathrm{PD}}}$ & a fázisdetektor kimenő feszültségének középértéke & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Mit szoroz a szorzó?} A fázisdetektor két bemenetére a PLL bemenő jele és a PLL kimenő jele (a VCO jele) jut. A feladat ennek a két jelnek az amplitúdóját adja meg. Bezárt állapotban a frekvenciájuk azonos.
+
+\lepes{2. A szorzat középértéke.} A két szinusz szorzata egy állandó és egy kétszeres frekvenciájú tagra bontható:
+\[ u_{\mathrm{PD}}=K_{\mathrm{M}}\,\hat U_1\sin\omega t\cdot\hat U_2\sin(\omega t+\varphi)=\frac{K_{\mathrm{M}}\hat U_1\hat U_2}{2}\bigl[\cos\varphi-\cos(2\omega t+\varphi)\bigr]. \]
+A kétszeres frekvenciájú tag középértéke nulla, ezért
+\[ \overline{u_{\mathrm{PD}}}=\frac{K_{\mathrm{M}}\hat U_1\hat U_2}{2}\cos\varphi. \]
+\lepes{3. A maximum.} $\cos\varphi$ legnagyobb értéke 1, amikor a két jel azonos fázisú:
+\[ \max\overline{u_{\mathrm{PD}}}=\frac{\qty{0,2}{V^{-1}}\cdot\qty{2}{V}\cdot\qty{2}{V}}{2}=\qty{0,4}{V}. \]
+\csapda{A \qty{0,8}{V} (d) a szorzat \emph{pillanatnyi} csúcsértéke, ebből kimaradt a középérték $1/2$-es szorzója. A $0{,}4$ (b) száma jó, de a feszültségnek van mértékegysége. A \qty{0,2}{V^{-1}} (a) maga a megadott $K_{\mathrm{M}}$, és a mértékegysége sem feszültségé.}
+\end{megoldas}
+\end{feladat}
