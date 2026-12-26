@@ -1,0 +1,213 @@
+\NeedsTeXFormat{LaTeX2e}\ProvidesPackage{felveteli-abrak}
+% Drawing macros. Loaded by felveteli.sty. Every macro has a copyable example in MACROS.md; keep the two in step.
+\usetikzlibrary{shapes.geometric,shapes.misc,backgrounds,patterns}
+\RequirePackage{array}
+\tikzset{
+ csomo/.style={circle,fill,inner sep=0pt,minimum size=1.1mm},           % junction dot
+ nyil/.style={-{Stealth[length=2mm]}},
+ felirat/.style={font=\footnotesize,inner sep=2pt}}
+\newcommand{\pont}[1]{\node[csomo] at (#1){};}
+%
+% ============ Karnaugh maps
+% \kmapx[keys]{F}{values row by row}; edge bars are name/first/last (counted from 1)
+\def\kmR{4}\def\kmC{4}% size of the current map, used by \hurok
+\pgfkeys{/kmap/.cd,sor/.store in=\kmR,oszlop/.store in=\kmC,fent/.store in=\km@f,lent/.store in=\km@l,bal/.store in=\km@b,jobb/.store in=\km@j,
+ cella/.store in=\km@c,rajz/.store in=\km@r}
+\NewDocumentCommand{\kmapx}{O{}mm}{\begingroup
+ \def\km@f{C/3/4}\def\km@l{D/2/3}\def\km@b{A/3/4}\def\km@j{B/2/3}\def\km@c{5.5mm}\def\km@r{}\pgfkeys{/kmap/.cd,#1}%
+ \begin{tikzpicture}[x=\km@c,y=\km@c,baseline=(current bounding box.center),font=\small]
+ \draw[step=1] (0,0) grid (\kmC,-\kmR);
+ \foreach \v [count=\i from 0] in {#3} {\node at ({mod(\i,\kmC)+.5},{-floor(\i/\kmC)-.5}) {\v};}
+ \foreach \n/\a/\b in \km@f {\ifx\n\@empty\else\draw[line width=1pt] (\a-1,.18)--(\b,.18);\node[above] at ({(\a+\b-1)/2},.12){$\n$};\fi}
+ \foreach \n/\a/\b in \km@l {\ifx\n\@empty\else\draw[line width=1pt] (\a-1,-\kmR-.18)--(\b,-\kmR-.18);\node[below] at ({(\a+\b-1)/2},-\kmR-.12){$\n$};\fi}
+ \foreach \n/\a/\b in \km@b {\ifx\n\@empty\else\draw[line width=1pt] (-.18,1-\a)--(-.18,-\b);\node[left,inner sep=1.2pt] at (-.24,{(1-\a-\b)/2}){$\n$};\fi}
+ \foreach \n/\a/\b in \km@j {\ifx\n\@empty\else\draw[line width=1pt] (\kmC+.18,1-\a)--(\kmC+.18,-\b);\node[right,inner sep=1.2pt] at (\kmC+.24,{(1-\a-\b)/2}){$\n$};\fi}
+ \node[above left,inner sep=1pt] at (-.05,.1){$\mathbf{#2}$};\km@r\end{tikzpicture}\endgroup}
+% three variables: row A, columns BC = 00 01 11 10
+\NewDocumentCommand{\kmaph}{O{}mm}{\kmapx[sor=2,fent={B/3/4},lent={C/2/3},bal={A/2/2},jobb={},rajz={#1}]{#2}{#3}}
+% loop: \hurok[style]{rows}{columns}, e.g. {1-2}{3-4}; {4-1} wraps around the edge
+\newcommand{\hurok}[3][fo]{\km@range#2-#2-\relax\let\km@ra\km@x\let\km@rb\km@y\km@range#3-#3-\relax
+ \begin{scope}\clip (-.13,.13) rectangle (\kmC+.13,-\kmR-.13);
+ \ifnum\km@ra>\km@rb\relax\edef\km@rl{\km@ra/\the\numexpr\kmR+2\relax,-1/\km@rb}\else\edef\km@rl{\km@ra/\km@rb}\fi
+ \ifnum\km@x>\km@y\relax\edef\km@cl{\km@x/\the\numexpr\kmC+2\relax,-1/\km@y}\else\edef\km@cl{\km@x/\km@y}\fi
+ \begin{scope}[#1]
+ \foreach \a/\b in \km@rl {\foreach \c/\d in \km@cl {%
+  \draw[line width=1pt,rounded corners=1.6mm,fill=.,fill opacity=.1] (\c-.9,.9-\a) rectangle (\d-.1,.1-\b);}}
+ \end{scope}\end{scope}}
+\def\km@range#1-#2-#3\relax{\def\km@x{#1}\def\km@y{#2}}
+%
+% ============ tables
+% state table: \begin{allapottabla}{number of input columns} corner & 00 & 01 \\\hline ... \end{allapottabla}
+\newenvironment{allapottabla}[1]{\begingroup\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\begin{tabular}{|c|*{#1}{c|}}\hline}{\\\hline\end{tabular}\endgroup}
+\newcommand{\stabil}[1]{\textbf{#1}}% stable state in an asynchronous table
+\newcommand{\cella}[2]{\tikz[remember picture,baseline=(#1.base)]\node[inner sep=1.5pt,outer sep=0pt](#1){#2};}% named cell, so that arrows can start there
+\newcommand{\nyilcella}[3][baj]{\tikz[remember picture,overlay]\draw[nyil,line width=1pt,#1](#2)--(#3);}
+% truth tables and flip-flop tables: \begin{igazsagtabla}{ccc|c}
+\newenvironment{igazsagtabla}[1]{\begingroup\renewcommand{\arraystretch}{1.12}\begin{tabular}{#1}\hline}{\\\hline\end{tabular}\endgroup}
+% yes/no tick tables; the option of \sor marks the answer (solutions only)
+\newcommand{\negyzet}{\ensuremath{\mdlgwhtsquare}}
+\newcommand{\negyzetx}{\ensuremath{\boxtimes}}
+\newenvironment{igennem}[1][igen/nem]{\igennem@#1\relax}{\end{tabular}\endgroup}
+\def\igennem@#1/#2\relax{\begingroup\newcommand{\sor}[2][]{##2 & \igennem@k{i}{##1} & \igennem@k{n}{##1}\\}%
+ \begin{tabular}{l@{\qquad}c@{\quad}c} & \textbf{#1} & \textbf{#2}\\}
+\newcommand{\igennem@k}[2]{\def\igennem@a{#1}\def\igennem@b{#2}\ifx\igennem@a\igennem@b\negyzetx\else\negyzet\fi}
+% 8085 listing: \begin{asm} \utas[label]{MVI A, 55h}{comment} \end{asm}
+\newenvironment{asm}{\par\vspace{2pt}\begingroup\newcommand{\utas}[3][]{\texttt{##1} & \texttt{##2} & \asm@m{##3}\\}%
+ \begin{tabular}{@{\quad}l@{\enspace}l@{\qquad}l@{}}}{\end{tabular}\endgroup\par\vspace{2pt}}
+\newcommand{\asm@m}[1]{\def\asm@a{#1}\ifx\asm@a\@empty\else{\small; #1}\fi}
+%
+% ============ logic gates (European boxes): \kapu[keys]{type}{name}{x,y}{number of inputs}
+% pins: (name-1) ... (name-n), output (name-o)
+\pgfkeys{/kapu/.cd,jel/.store in=\kp@s,negbe/.store in=\kp@nb,szel/.store in=\kp@w,osztas/.store in=\kp@p,csonk/.store in=\kp@c,stilus/.store in=\kp@st}
+\def\kp@and{\&}\def\kp@or{$\ge\!1$}\def\kp@xor{$=\!1$}\def\kp@buf{1}
+\newif\ifkp@neg
+\@namedef{kp@t@and}{\kp@negfalse\let\kp@s\kp@and}\@namedef{kp@t@nand}{\kp@negtrue\let\kp@s\kp@and}
+\@namedef{kp@t@or}{\kp@negfalse\let\kp@s\kp@or}\@namedef{kp@t@nor}{\kp@negtrue\let\kp@s\kp@or}
+\@namedef{kp@t@xor}{\kp@negfalse\let\kp@s\kp@xor}\@namedef{kp@t@xnor}{\kp@negtrue\let\kp@s\kp@xor}
+\@namedef{kp@t@buf}{\kp@negfalse\let\kp@s\kp@buf}\@namedef{kp@t@not}{\kp@negtrue\let\kp@s\kp@buf}
+\newcommand{\kapu}[5][]{\@ifundefined{kp@t@#2}{\PackageError{felveteli-abrak}{Unknown gate type '#2': use and nand or nor xor xnor not buf}{}\kp@negfalse\def\kp@s{?}}{\@nameuse{kp@t@#2}}%
+ \def\kp@nb{}\def\kp@w{.7}\def\kp@p{.4}\def\kp@c{.2}\def\kp@st{}\pgfkeys{/kapu/.cd,#1}%
+ \begin{scope}[shift={(#4)}]
+ \pgfmathsetmacro\kp@h{max(#5==1?.6:.8,#5*\kp@p+.1)}
+ \expandafter\node\expandafter[\kp@st,draw,minimum width=\kp@w cm,minimum height=\kp@h cm,inner sep=0pt,font=\small](#3) at (0,0){\raisebox{0pt}[1.2ex][0pt]{\kp@s}};
+ \foreach \kpi in {1,...,#5}{\pgfmathsetmacro\kp@y{((#5+1)/2-\kpi)*\kp@p}\def\kp@x{0}%
+  \foreach \kpk in \kp@nb {\ifx\kpk\@empty\else\ifnum\kpk=\kpi\relax\gdef\kp@g{1}\draw (-\kp@w/2-.07,\kp@y) circle[radius=.07];\draw (-\kp@w/2-.14,\kp@y)--(-\kp@w/2-.14-\kp@c,\kp@y);\coordinate(#3-\kpi) at (-\kp@w/2-.14-\kp@c,\kp@y);\fi\fi}%
+  \ifx\kp@g\relax\draw (-\kp@w/2,\kp@y)--(-\kp@w/2-\kp@c,\kp@y);\coordinate(#3-\kpi) at (-\kp@w/2-\kp@c,\kp@y);\fi\global\let\kp@g\relax}
+ \ifkp@neg\draw (\kp@w/2+.07,0) circle[radius=.07];\draw (\kp@w/2+.14,0)--(\kp@w/2+.14+\kp@c,0);\coordinate(#3-o) at (\kp@w/2+.14+\kp@c,0);
+ \else\draw (\kp@w/2,0)--(\kp@w/2+\kp@c,0);\coordinate(#3-o) at (\kp@w/2+\kp@c,0);\fi
+ \end{scope}}
+\global\let\kp@g\relax
+%
+% ============ blocks with named pins (flip-flops, counters, multiplexers, memories)
+% \blokk[keys]{name}{x,y of the centre}{left pins}{right pins}. A pin is  id  or  id=label ; a leading ! draws an inversion
+% bubble, a leading > a clock wedge, a lone - leaves a gap. Wires connect to (name-id).
+\pgfkeys{/blokk/.cd,cim/.store in=\bl@t,szel/.store in=\bl@w,osztas/.store in=\bl@p,csonk/.store in=\bl@c,fent/.store in=\bl@f,lent/.store in=\bl@l,stilus/.store in=\bl@st,mag/.store in=\bl@h}
+\ExplSyntaxOn
+\tl_new:N \l__bl_id_tl \tl_new:N \l__bl_lab_tl \bool_new:N \l__bl_neg_bool \bool_new:N \l__bl_clk_bool
+\seq_new:N \l__bl_a_seq \int_new:N \l__bl_i_int
+\cs_new_protected:Npn \__bl_flag:
+ { \str_if_eq:eeTF { \tl_head:N \l__bl_id_tl } { ! } { \bool_set_true:N \l__bl_neg_bool \__bl_drop: }
+   { \str_if_eq:eeT { \tl_head:N \l__bl_id_tl } { > } { \bool_set_true:N \l__bl_clk_bool \__bl_drop: } } }
+\cs_new_protected:Npn \__bl_drop: { \tl_set:Nx \l__bl_id_tl { \tl_tail:N \l__bl_id_tl } \tl_trim_spaces:N \l__bl_id_tl \__bl_flag: }
+\cs_new_protected:Npn \__bl_parse:n #1
+ { \bool_set_false:N \l__bl_neg_bool \bool_set_false:N \l__bl_clk_bool
+   \seq_set_split:Nnn \l__bl_a_seq { = } {#1}
+   \seq_pop_left:NN \l__bl_a_seq \l__bl_id_tl
+   \tl_set:Nx \l__bl_lab_tl { \seq_use:Nn \l__bl_a_seq { = } }
+   \str_if_eq:eeF { \l__bl_id_tl } { - } { \__bl_flag: \tl_if_empty:NT \l__bl_lab_tl { \bool_lazy_and:nnF {\l__bl_clk_bool} { \str_if_eq_p:ee {\l__bl_id_tl}{} } { \tl_set_eq:NN \l__bl_lab_tl \l__bl_id_tl } } } }
+% #1 pin list #2 name #3 x0 #4 y0 #5 step x #6 step y #7 outward x #8 outward y #9 anchor
+\cs_new_protected:Npn \__bl_side:nnnnnnnnn #1#2#3#4#5#6#7#8#9
+ { \int_zero:N \l__bl_i_int
+   \clist_map_inline:nn {#1}
+   { \__bl_parse:n {##1}
+     \str_if_eq:eeF { \l__bl_id_tl } { - }
+     { \__bl_draw:eennnnn { \fp_eval:n { #3 + \l__bl_i_int * (#5) } } { \fp_eval:n { #4 + \l__bl_i_int * (#6) } } {#2}{#7}{#8}{#9}{} }
+     \int_incr:N \l__bl_i_int } }
+\cs_new_protected:Npn \__bl_draw:nnnnnnn #1#2#3#4#5#6#7
+ { \tl_set:Nx \l_tmpa_tl { \bool_if:NTF \l__bl_neg_bool { .14 } { 0 } }
+   \bool_if:NT \l__bl_neg_bool { \draw (#1+#4*.07,#2+#5*.07)~circle[radius=.07]; }
+   \draw (#1+#4*\l_tmpa_tl,#2+#5*\l_tmpa_tl)--(#1+#4*\l_tmpa_tl+#4*\bl@c,#2+#5*\l_tmpa_tl+#5*\bl@c)~coordinate(#3-\l__bl_id_tl);
+   \bool_if:NTF \l__bl_clk_bool
+    { \draw (#1-#5*.11,#2+#4*.11)--(#1-#4*.2,#2-#5*.2)--(#1+#5*.11,#2-#4*.11);
+      \node[anchor=#6,inner~sep=2pt,font=\footnotesize]~at~(#1-#4*.2,#2-#5*.2){\l__bl_lab_tl}; }
+    { \node[anchor=#6,inner~sep=2.5pt,font=\footnotesize]~at~(#1,#2){\l__bl_lab_tl}; } }
+\cs_generate_variant:Nn \__bl_draw:nnnnnnn { ee }
+\NewDocumentCommand{\blokk}{O{}mmmm}
+ { \def\bl@t{}\def\bl@w{1.8}\def\bl@p{.45}\def\bl@c{.3}\def\bl@f{}\def\bl@l{}\def\bl@st{}\def\bl@h{0}\pgfkeys{/blokk/.cd,#1}
+   \begin{scope}[shift={(#3)}]
+   \hbox_set:Nn \l__bl_t_box { \pgfinterruptpicture\footnotesize\bfseries\begin{tabular}{@{}c@{}}\bl@t\end{tabular}\endpgfinterruptpicture }
+   \tl_set:Nx \l__bl_tt_tl { \fp_eval:n { \tl_if_empty:NTF \bl@t {0}{\dim_to_decimal_in_unit:nn{\box_ht:N\l__bl_t_box+\box_dp:N\l__bl_t_box}{1cm}+.12} + \tl_if_empty:NTF \bl@f {0}{.35} } }
+   \tl_set:Nx \l__bl_hh_tl { \fp_eval:n { max(\bl@h, max(\clist_count:n{#4},\clist_count:n{#5})*\bl@p + .1 + \l__bl_tt_tl + \tl_if_empty:NTF \bl@l {0}{.35}) } }
+   \tl_set:Nx \l__bl_ty_tl { \fp_eval:n { \l__bl_hh_tl/2 - \l__bl_tt_tl - .05 - \bl@p/2 } }
+   \use:e { \exp_not:N \node[\exp_not:V\bl@st,draw,minimum~width=\bl@w cm,minimum~height=\l__bl_hh_tl cm,inner~sep=0pt] } (#2)~at~(0,0){};
+   \tl_if_empty:NF \bl@t { \node[anchor=north,inner~sep=2pt]~at~(0,{\l__bl_hh_tl/2-\tl_if_empty:NTF \bl@f {0}{.35}}){\box_use:N\l__bl_t_box}; }
+   \__bl_side:nnnnnnnnn {#4}{#2}{-\bl@w/2}{\l__bl_ty_tl}{0}{-\bl@p}{-1}{0}{west}
+   \__bl_side:nnnnnnnnn {#5}{#2}{\bl@w/2}{\l__bl_ty_tl}{0}{-\bl@p}{1}{0}{east}
+   \tl_if_empty:NF \bl@f { \exp_args:NV \__bl_side:nnnnnnnnn \bl@f {#2}{-(\clist_count:N\bl@f-1)*\bl@p/2}{\l__bl_hh_tl/2}{\bl@p}{0}{0}{1}{north} }
+   \tl_if_empty:NF \bl@l { \exp_args:NV \__bl_side:nnnnnnnnn \bl@l {#2}{-(\clist_count:N\bl@l-1)*\bl@p/2}{-\l__bl_hh_tl/2}{\bl@p}{0}{0}{-1}{south} }
+   \end{scope} }
+\box_new:N \l__bl_t_box \tl_new:N \l__bl_tt_tl \tl_new:N \l__bl_hh_tl \tl_new:N \l__bl_ty_tl
+%
+% ============ timing diagrams
+\int_new:N \g__ido_row_int \int_new:N \g__ido_max_int \int_new:N \l__ido_i_int \tl_new:N \l__ido_p_tl \tl_new:N \l__ido_v_tl \tl_new:N \l__ido_path_tl \tl_new:N \l__ido_c_tl
+% \jelalak[style]{label}{characters}: 0 1 levels, . keeps the previous level, x unknown (hatched), z high impedance, - nothing drawn
+\NewDocumentCommand{\jelalak}{O{}mm}
+ { \ido@label{#2} \int_zero:N \l__ido_i_int \tl_clear:N \l__ido_p_tl \tl_clear:N \l__ido_path_tl
+   \str_map_inline:nn {#3}
+   { \str_case:nnF {##1} { {0}{\tl_set:Nn \l__ido_v_tl {0}} {1}{\tl_set:Nn \l__ido_v_tl {.7}} {z}{\tl_set:Nn \l__ido_v_tl {.35}} {.}{\tl_set_eq:NN \l__ido_v_tl \l__ido_p_tl} {-}{\tl_clear:N \l__ido_v_tl}
+      {x}{\tl_clear:N \l__ido_v_tl \use:e{\exp_not:N\fill[pattern=north~east~lines,pattern~color=szurke](\int_use:N\l__ido_i_int,0)~rectangle~+(1,.7);}} }
+     { \PackageError{felveteli-abrak}{Unknown~character~'##1'~in~\string\jelalak}{} }
+     \tl_if_empty:NF \l__ido_v_tl
+      { \tl_if_empty:NTF \l__ido_p_tl { \tl_put_right:Nx \l__ido_path_tl { (\int_use:N\l__ido_i_int,\l__ido_v_tl) } }
+         { \tl_if_eq:NNF \l__ido_p_tl \l__ido_v_tl { \tl_put_right:Nx \l__ido_path_tl { --(\int_use:N\l__ido_i_int,\l__ido_v_tl) } } }
+        \tl_put_right:Nx \l__ido_path_tl { --(\int_eval:n{\l__ido_i_int+1},\l__ido_v_tl) } }
+     \tl_set_eq:NN \l__ido_p_tl \l__ido_v_tl \int_incr:N \l__ido_i_int }
+   \use:e { \exp_not:N\draw[line~width=1pt,\exp_not:n{#1}] \l__ido_path_tl ; } \ido@next }
+% an empty row to be filled in by the reader: \jelures{label}{length}
+\NewDocumentCommand{\jelures}{mm}{ \ido@label{#1} \draw[densely~dotted,szurke](0,0)--(#2,0)(0,.7)--(#2,.7); \int_set:Nn \l__ido_i_int {#2} \ido@next }
+% bus: \busz{label}{length/value, ...}
+\NewDocumentCommand{\busz}{mm}{ \ido@label{#1} \int_zero:N \l__ido_i_int
+   \clist_map_inline:nn {#2} { \__ido_bus:w ##1 \q_stop } \ido@next }
+\cs_new_protected:Npn \__ido_bus:w #1/#2\q_stop
+ { \use:e{\exp_not:N\draw[line~width=.8pt](\int_use:N\l__ido_i_int,.35)--+(.25,.35)--(\int_eval:n{\l__ido_i_int+#1}-.25,.7)--(\int_eval:n{\l__ido_i_int+#1},.35)--+(-.25,-.35)--(\int_use:N\l__ido_i_int+.25,0)--cycle;
+   \exp_not:N\node[font=\exp_not:N\footnotesize,inner~sep=0pt]~at~(\int_use:N\l__ido_i_int+#1/2,.35)}{#2}; \int_add:Nn \l__ido_i_int {#1} }
+\cs_new_protected:Npn \ido@label #1 { \begin{scope}[shift={(0,-1.35*\int_use:N\g__ido_row_int)}] \node[anchor=east,font=\ido@font,inner~sep=3pt]~at~(0,.35){#1}; }
+\cs_new_protected:Npn \ido@next { \end{scope} \int_gincr:N \g__ido_row_int \int_gset:Nn \g__ido_max_int { \int_max:nn {\g__ido_max_int}{\l__ido_i_int} } }
+\cs_new_protected:Npn \ido@start { \int_gzero:N \g__ido_row_int \int_gzero:N \g__ido_max_int }
+\cs_new:Npn \ido@rows { \int_use:N \g__ido_row_int }
+\ExplSyntaxOff
+\pgfkeys{/ido/.cd,racs/.store in=\ido@g,egyseg/.store in=\ido@x,sormag/.store in=\ido@y,betu/.store in=\ido@font}
+\newenvironment{idodiagram}[1][]{\begingroup\def\ido@g{}\def\ido@x{5mm}\def\ido@y{5mm}\def\ido@font{\footnotesize}\pgfkeys{/ido/.cd,#1}%
+ \begin{tikzpicture}[x=\ido@x,y=\ido@y,baseline=(current bounding box.center)]\ido@start}
+ {\ifx\ido@g\@empty\else\begin{pgfonlayer}{background}\foreach \idox in \ido@g {\draw[thin,black!30](\idox,1)--(\idox,{-1.35*(\ido@rows-1)-.3});}\end{pgfonlayer}\fi\end{tikzpicture}\endgroup}
+%
+% ============ state graphs
+\tikzset{allapot/.style={circle,draw,minimum size=6.5mm,inner sep=1pt,font=\small},
+ atmenet/.style={-{Stealth[length=1.8mm]},font=\footnotesize,inner sep=2pt},
+ hurokbal/.style={loop,out=155,in=205,looseness=6,min distance=6mm},hurokjobb/.style={loop,out=25,in=-25,looseness=6,min distance=6mm}}
+%
+% ============ signal-flow networks and block diagrams (node styles)
+\tikzset{
+ jelnyil/.style={-{Stealth[length=1.8mm]}},
+ doboz/.style={draw,minimum height=8mm,minimum width=10mm,inner sep=3pt},
+ osszegzo/.style={circle,draw,minimum size=4.6mm,inner sep=0pt,label={[inner sep=0pt]center:\footnotesize$+$}},
+ forrasjel/.style={draw,semicircle,shape border rotate=270,minimum size=2.4mm,inner sep=1pt},
+ nyelojel/.style={draw,semicircle,shape border rotate=90,minimum size=2.4mm,inner sep=1pt},
+ erosito/.style={draw,isosceles triangle,isosceles triangle apex angle=60,shape border rotate=#1,minimum size=4.2mm,inner sep=0pt},erosito/.default=0,
+ kesleltet/.style={draw,minimum size=6mm,inner sep=0pt,label={[inner sep=0pt]center:\rotatebox{#1}{$>$}}},kesleltet/.default=0,
+ integrator/.style={draw,minimum size=6mm,inner sep=0pt,label={[inner sep=0pt]center:$\int$}}}
+%
+% ============ axes, pole-zero maps, stem plots, Bode diagrams with scales
+\pgfkeys{/polzer/.cd,xmin/.store in=\pz@xa,xmax/.store in=\pz@xb,ymin/.store in=\pz@ya,ymax/.store in=\pz@yb,egyseg/.store in=\pz@u,
+ xt/.store in=\pz@xt,yt/.store in=\pz@yt,xcim/.store in=\pz@xl,ycim/.store in=\pz@yl,rajz/.store in=\pz@r,kor/.code={\def\pz@k{\draw[szurke,densely dashed](0,0) circle[radius=1];}}}
+\newcommand{\tizedes}[1]{$\pgfmathprintnumber[fixed,precision=3,use comma]{#1}$}
+\newcommand{\tengely@}{% axes with ticks, from the \pz@ macros
+ \draw[nyil](\pz@xa,0)--(\pz@xb,0);\draw[nyil](0,\pz@ya)--(0,\pz@yb);
+ \node[felirat,anchor=north west] at (\pz@xb,0){\pz@xl};\node[felirat,anchor=south west] at (0,\pz@yb){\pz@yl};
+ \foreach \t in \pz@xt {\ifx\t\@empty\else\draw(\t,0)++(0,.7mm)--++(0,-1.4mm);\node[felirat,font=\scriptsize,anchor=north] at (\t,-.02){\tizedes{\t}};\fi}
+ \foreach \t in \pz@yt {\ifx\t\@empty\else\draw(0,\t)++(.7mm,0)--++(-1.4mm,0);\node[felirat,font=\scriptsize,anchor=east] at (-.02,\t){\tizedes{\t}};\fi}}
+% \polzer[keys]{poles re/im,...}{zeros re/im,...}; an optional third item is a label (e.g. multiplicity)
+\NewDocumentCommand{\polzer}{O{}mm}{\begingroup\def\pz@xa{-3}\def\pz@xb{1.5}\def\pz@ya{-2.2}\def\pz@yb{2.4}\def\pz@u{7mm}\def\pz@xt{}\def\pz@yt{}\def\pz@xl{$\mathrm{Re}$}\def\pz@yl{$\mathrm{Im}$}\def\pz@k{}\def\pz@r{}%
+ \pgfkeys{/polzer/.cd,#1}\begin{tikzpicture}[x=\pz@u,y=\pz@u,baseline=(current bounding box.center)]\pz@k\tengely@
+ \foreach \a/\b/\c in {#2}{\ifx\a\@empty\else\draw[line width=1.1pt,fo](\a,\b)++(-1mm,-1mm)--++(2mm,2mm)++(-2mm,0)--++(2mm,-2mm);\ifx\b\c\else\node[felirat,anchor=south west] at (\a,\b){\c};\fi\fi}
+ \foreach \a/\b/\c in {#3}{\ifx\a\@empty\else\draw[line width=1.1pt,fo,fill=white](\a,\b) circle[radius=1mm];\ifx\b\c\else\node[felirat,anchor=south west] at (\a,\b){\c};\fi\fi}
+ \pz@r\end{tikzpicture}\endgroup}
+% \begin{tengely}[keys] \draw ...; \end{tengely}: plain axes, unit lengths egyseg (x) and yegyseg (y)
+\pgfkeys{/polzer/yegyseg/.store in=\pz@v}
+\newenvironment{tengely}[1][]{\begingroup\def\pz@xa{-.5}\def\pz@xb{5}\def\pz@ya{-.5}\def\pz@yb{2}\def\pz@u{8mm}\def\pz@v{}\def\pz@xt{}\def\pz@yt{}\def\pz@xl{$t$}\def\pz@yl{}\def\pz@r{}\pgfkeys{/polzer/.cd,#1}%
+ \ifx\pz@v\@empty\let\pz@v\pz@u\fi\begin{tikzpicture}[x=\pz@u,y=\pz@v,baseline=(current bounding box.center)]\tengely@}{\pz@r\end{tikzpicture}\endgroup}
+% stem plot of a discrete-time signal inside tengely: \utem[style]{k/value, ...}
+\newcommand{\utem}[2][fo]{\foreach \k/\v in {#2}{\draw[line width=1pt,#1](\k,0)--(\k,\v);\fill[#1](\k,\v) circle[radius=.8mm];}}
+% Bode diagram with a grid: \begin{bodeabra}[keys]{first decade}{last decade}{lowest dB}{highest dB}; coordinates are (decade, dB)
+\pgfkeys{/bode/.cd,dekad/.store in=\bd@x,lepes/.store in=\bd@s,mag/.store in=\bd@h,xcim/.store in=\bd@xl,ycim/.store in=\bd@yl}
+\newenvironment{bodeabra}[5][]{\begingroup\def\bd@x{18mm}\def\bd@s{20}\def\bd@h{6mm}\def\bd@xl{$\omega\ [\unit{rad/s}]$}\def\bd@yl{$|H|\ [\unit{dB}]$}\pgfkeys{/bode/.cd,#1}%
+ \pgfmathsetlengthmacro\bd@u{\bd@h/\bd@s}\begin{tikzpicture}[x=\bd@x,y=\bd@u,baseline=(current bounding box.center)]
+ \foreach \d in {#2,...,#3}{\draw[black!25](\d,#4)--(\d,#5);\node[felirat,anchor=north] at ($(\d,#4)+(0,-.6mm)$){$10^{\d}$};}
+ \pgfmathsetmacro\bd@n{#4+\bd@s}\pgfmathtruncatemacro\bd@k{(#5-#4)/\bd@s}
+ \foreach \i in {0,...,\bd@k}{\pgfmathtruncatemacro\l{#4+\i*\bd@s}\draw[black!25](#2,\l)--(#3,\l);\node[felirat,anchor=east] at (#2,\l){$\l$};}
+ \ifdim#4pt<0pt\ifdim#5pt>0pt\draw[black!60](#2,0)--(#3,0);\fi\fi
+ \node[felirat,anchor=north west,xshift=2.5mm] at (#3,#4){\bd@xl};\node[felirat,anchor=south west,xshift=-6mm] at ($(#2,#5)+(0,1.2mm)$){\bd@yl};
+ \tikzset{asz/.style={line width=1.3pt,fo}}}{\end{tikzpicture}\endgroup}
+%
+% ============ circuitikz defaults for the parts drawn with european symbols
+\ctikzset{tripoles/op amp/width=1.5,tripoles/op amp/height=1.25,tripoles/op amp/font=\small,diodes/scale=.7,inductors/scale=.85,inductor=american}

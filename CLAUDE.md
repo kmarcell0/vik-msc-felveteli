@@ -27,7 +27,8 @@ option, and record anything the owner should know in your final report.
 | `content/sections.json` | ordered chapters and sections (fixed keys) |
 | `content/<exam>/<id>.tex` | one file per exercise |
 | `content/review/` | review notes, one file per batch |
-| `tex/felveteli.sty` | style and macros; `tex/figs/` kept original pictures |
+| `tex/felveteli.sty` | style; drawing macros in `tex/felveteli-abrak.sty`; dates and links in `tex/forrasok.tex`; `tex/figs/` kept original pictures |
+| `tex/MACROS.md` | **read before drawing**: copyable examples of Karnaugh maps, state tables, gates, MSI blocks, timing, assembly, circuits, block diagrams, plots |
 | `template/body.tex` | approved examples: **copy their tone, depth and markup** |
 | `scripts/` | tools; run from the project root after `. scripts/env.sh` |
 
@@ -77,7 +78,7 @@ Python. If they differ, look for your own mistake, re-read the page image, then 
 
 ## Checking
 `scripts/check.sh content/<exam>/<id>.tex ...` compiles only those exercises, solved and unsolved, and writes page images
-to `build/check/`. **Look at every image** before you call an exercise done.
+to `build/check/<first id>/feladatok-N.png` and `megoldasok-N.png`. Exit code 1 means a real error. **Look at every image** before you call an exercise done.
 `scripts/build.py` builds both books; `scripts/status.py` compares files with the catalogue.
 
 ## Workflow

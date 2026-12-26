@@ -1,0 +1,65 @@
+\NeedsTeXFormat{LaTeX2e}\ProvidesPackage{felveteli}
+% One source, two documents: \megoldastrue shows the solutions.
+\newif\ifmegoldas \megoldasfalse
+\RequirePackage[a4paper,top=24mm,bottom=22mm,left=22mm,right=22mm,headheight=15pt]{geometry}
+\RequirePackage{amsmath}
+\RequirePackage{fontspec,unicode-math}
+\setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setmathfont{STIXTwoMath-Regular.otf}
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\def\magyarOptions{defaults=hu-min}
+\RequirePackage[hungarian]{babel}
+\RequirePackage{microtype,graphicx,xcolor,booktabs,tabularx,enumitem,tasks,needspace}
+\RequirePackage{siunitx}
+\sisetup{output-decimal-marker={,},group-minimum-digits=5,per-mode=symbol,inter-unit-product=\ensuremath{\cdot}}
+\DeclareSIUnit\Ft{Ft}\DeclareSIUnit\var{var}\DeclareSIUnit\ev{év}\DeclareSIUnit\ppm{ppm}
+\RequirePackage[european,straightvoltages]{circuitikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\ctikzset{transistors/scale=1.35,bipoles/length=9mm,resistors/scale=.85,capacitors/scale=.8,sources/scale=.8}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{titlesec,fancyhdr}
+\definecolor{fo}{HTML}{1F3A5F}\definecolor{jo}{HTML}{2E6B4F}\definecolor{baj}{HTML}{A4461F}\definecolor{szurke}{HTML}{5F6770}
+\RequirePackage[colorlinks,linkcolor=fo,urlcolor=fo]{hyperref}
+% --- headings
+% babel-hungarian redefines the chapter head at \begin{document}, so ours is set after it
+\makeatletter
+\AddToHook{begindocument/end}{%
+ \renewcommand{\@makechapterhead}[1]{{\parindent0pt\raggedright\sffamily\bfseries\color{fo}%
+  {\large\color{szurke}\thechapter. fejezet\par}\vspace{2pt}{\Huge #1\par}\vspace{6pt}\hrule height 1.2pt\vspace{14pt}}}
+ \renewcommand{\chaptermark}[1]{\markboth{\thechapter. #1}{}}}
+\makeatother
+\titleformat{\section}{\sffamily\bfseries\Large\color{fo}}{\thesection}{.6em}{}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{.4pt}
+\fancyhead[L]{\small\sffamily\color{szurke}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\sffamily\color{szurke}\ifmegoldas Megoldásokkal\else Feladatok\fi}
+\fancyfoot[C]{\small\sffamily\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\sffamily\thepage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+% --- exercise: \begin{feladat}{exam}{subject + number}{points}{url}
+\newcounter{feladat}[chapter]\renewcommand{\thefeladat}{\thechapter.\arabic{feladat}}
+\newenvironment{feladat}[4]{\par\needspace{7\baselineskip}\vspace{10pt}\refstepcounter{feladat}%
+ {\color{fo}\hrule height .6pt}\vspace{5pt}%
+ {\sffamily\bfseries\color{fo}\thefeladat. feladat}\hfill
+ {\small\sffamily\color{szurke}Forrás: \href{#4}{#1, #2} · #3 pont}\par\vspace{3pt}}{\par\vspace{6pt}}
+\newenvironment{abra}{\par\vspace{2pt}\begin{center}}{\end{center}\vspace{-4pt}}
+\newcommand{\resz}[1]{\par\vspace{4pt}\needspace{4\baselineskip}\textbf{(#1)}\enspace}
+\settasks{label=\textbf{\alph*)},label-width=1.4em,item-indent=1.9em,column-sep=.6em,after-item-skip=3pt}
+% --- solution (dropped entirely in the unsolved version)
+\NewDocumentEnvironment{megoldas}{m +b}{\ifmegoldas
+ \begin{tcolorbox}[enhanced,breakable,colback=jo!4,colframe=jo!4,boxrule=0pt,arc=0pt,left=10pt,right=8pt,top=5pt,bottom=6pt,borderline west={2.5pt}{0pt}{jo}]
+ \setlength{\parskip}{5pt plus 1pt}{\sffamily\bfseries\color{jo}Megoldás: #1}\par #2\end{tcolorbox}\fi}{}
+\newcommand{\lepes}[1]{\par\vspace{2pt}{\sffamily\bfseries\small #1}\enspace}
+\newenvironment{jelolesek}{\par{\sffamily\bfseries\small Jelölések}\par\vspace{-2pt}\small\begin{tabular}{@{\quad}l@{\enspace--\enspace}l@{\qquad}l}}{\end{tabular}\par\vspace{2pt}}
+\newcommand{\kulcshiba}[1]{\par\vspace{3pt}{\color{baj}{\sffamily\bfseries\small Hibás hivatalos kulcs.}\enspace #1}}
+\newcommand{\csapda}[1]{\par\vspace{2pt}{\sffamily\bfseries\small Tipikus csapda.}\enspace #1}
+% --- Karnaugh map: \kmap[highlight tikz]{F}{16 values, row by row}
+\newcommand{\kmap}[3][]{\begin{tikzpicture}[x=5.5mm,y=5.5mm,baseline=(current bounding box.center),font=\small]
+ \draw[step=1] (0,0) grid (4,-4);
+ \foreach \v [count=\i from 0] in {#3} {\node at ({mod(\i,4)+.5},{-floor(\i/4)-.5}) {\v};}
+ \draw[line width=1pt] (2,.18)--(4,.18) (1,-4.18)--(3,-4.18) (-.18,-2)--(-.18,-4) (4.18,-1)--(4.18,-3);
+ \node[above] at (3,.12){$C$};\node[below] at (2,-4.12){$D$};\node[left] at (-.12,-3){$A$};\node[right] at (4.12,-2){$B$};
+ \node[above left,inner sep=1pt] at (-.05,.1){$\mathbf{#2}$};#1\end{tikzpicture}}
+% --- break-point Bode sketch: \bode{path in x,y}{tick xs}
+\newcommand{\bode}[2]{\begin{tikzpicture}[x=5mm,y=5mm,baseline=(current bounding box.center)]
+ \draw[-{Stealth[length=2mm]}] (0,0)--(4.2,0) node[below]{\small$\omega$};
+ \foreach \x in {#2}{\draw (\x,.18)--(\x,-.18);}\draw[line width=1.5pt] #1;\end{tikzpicture}}
