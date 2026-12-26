@@ -1,0 +1,14 @@
+% META {"id":"2018-jan-MT3","section":"feszultseg","answer":"c","key":"ok"}
+\begin{feladat}{2018-jan}{Méréstechnika 3.}{1}
+Áramot mérünk digitális multiméterrel. A műszer specifikációja szerint a mért értékre vonatkozó (of value) hiba $h_1=0{,}2\,\%$, a végértékre vonatkozó (of range) hiba pedig $h_2=0{,}05\,\%$. Az utóbbi a kvantálási hibát is tartalmazza. Adja meg az árammérés $\Delta I$ abszolút hibáját, ha a mért érték $I_m=\qty{1,234}{mA}$, a méréshatár pedig $I_{\mathrm{max}}=\qty{2}{mA}$!
+\begin{tasks}(4)
+\task $\Delta I=\qty{2,500}{\micro A}$\task $\Delta I=\qty{3,085}{\micro A}$\task $\Delta I=\qty{3,468}{\micro A}$\task $\Delta I=\qty{5,000}{\micro A}$
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. Két hibaösszetevő.} A mért értékre vonatkozó hiba az értékkel arányos, a végértékre vonatkozó a méréshatárral:
+\[ \Delta I_1=h_1I_m=0{,}002\cdot\qty{1,234}{mA}=\qty{2,468}{\micro A},\qquad \Delta I_2=h_2I_{\mathrm{max}}=0{,}0005\cdot\qty{2}{mA}=\qty{1,000}{\micro A}. \]
+\lepes{2. Összegzés.} A specifikáció hibái összeadódnak (garantált felső határ), a kvantálás a $h_2$-ben már benne van, külön nem adjuk hozzá:
+\[ \Delta I=\qty{2,468}{\micro A}+\qty{1,000}{\micro A}=\qty{3,468}{\micro A}. \]
+\csapda{A \qty{3,085}{\micro A} (b) mindkét százalékot a mért értékre alkalmazza: $(0{,}2+0{,}05)\,\%\cdot\qty{1,234}{mA}$. Az \qty{5,000}{\micro A} (d) mindkettőt a végértékre: $(0{,}2+0{,}05)\,\%\cdot\qty{2}{mA}$.}
+\end{megoldas}
+\end{feladat}

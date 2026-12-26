@@ -1,0 +1,21 @@
+% META {"id":"2019-jan-MT3","section":"feszultseg","answer":"b","key":"ok"}
+\begin{feladat}{2019-jan}{Méréstechnika 3.}{1}
+Egy $R_t$ ellenálláson folyó áramot kell megmérnünk, amelynek névleges értéke $I_{\mathrm{névl}}=\qty{18}{A}$, de csak $I_{\mathrm{max}}=\qty{15}{A}$ méréshatárú műszer áll rendelkezésünkre, amelynek belső ellenállása $R_A=\qty{0,1}{\ohm}$. Felhasználhatunk még egy $R_s=\qty{50}{m\ohm}$ értékű söntellenállást. Hogyan kell az áramkörbe kötni, és mekkora áramot mérünk az árammérővel, ha az $R_t$ ellenálláson a névleges áram halad át?
+\begin{tasks}(1)
+\task Az ampermérővel párhuzamosan, $I_m=\qty{12}{A}$.
+\task Az ampermérővel párhuzamosan, $I_m=\qty{6}{A}$.
+\task Az ampermérővel sorosan, $I_m=\qty{12}{A}$.
+\task Az ampermérővel sorosan, $I_m=\qty{6}{A}$.
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$I_s$ & a söntön folyó áram & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. Bekötés.} A méréshatár (\qty{15}{A}) kisebb a névleges áramnál (\qty{18}{A}), ezért az áram egy részét el kell vezetni a műszer mellől: a söntet az ampermérővel \emph{párhuzamosan} kötjük, és ezt a párt sorosítjuk $R_t$-vel. Soros sönttel a műszeren továbbra is a teljes \qty{18}{A} folyna, ez meghaladná a méréshatárt (c, d kiesik).
+
+\lepes{2. Áramosztás.} Párhuzamos ágakban az áram az ellenállásokkal fordítva arányos oszlik meg, a műszerre jutó rész:
+\[ I_m=I_{\mathrm{névl}}\frac{R_s}{R_A+R_s}=\qty{18}{A}\cdot\frac{\qty{50}{m\ohm}}{\qty{100}{m\ohm}+\qty{50}{m\ohm}}=\qty{6}{A},\qquad I_s=\qty{18}{A}-\qty{6}{A}=\qty{12}{A}. \]
+A műszeren \qty{6}{A} folyik, ez méréshatáron belül van.
+\csapda{A \qty{12}{A} (a) a söntön folyó áram: a nagyobb áram a kisebb ellenállású ágon, a söntön folyik, nem a műszeren.}
+\end{megoldas}
+\end{feladat}
