@@ -1,0 +1,19 @@
+% META {"id":"2015-jan-MT2","section":"feszultseg","answer":"c","key":"ok"}
+\begin{feladat}{2015-jan}{Méréstechnika 2.}{1}
+Egy állandó mágnesű (Deprez-) műszer méréshatárát söntellenállásokkal változtathatjuk. $I_{\mathrm{max}}=\qty{10}{mA}$ méréshatárban a műszer belső ellenállása $R_A=\qty{10}{\ohm}$. Adja meg a belső ellenállás értékét $I'_{\mathrm{max}}=\qty{10}{A}$ esetén!
+\begin{tasks}(4)
+\task $R'_A=\qty{10}{\kilo\ohm}$\task $R'_A=\qty{10}{\ohm}$\task $R'_A=\qty{10}{m\ohm}$\task $R'_A=\qty{10}{\micro\ohm}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{fs}}$ & a műszer feszültsége teljes kitérésnél & $[\unit{V}]$\\
+$R_{\mathrm s}$ & a söntellenállás & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{1. Mi állandó?} Teljes kitérésnél a mérőműszer áramán kívül a rajta eső feszültség is mindig ugyanakkora: $U_{\mathrm{fs}}=I_{\mathrm{max}}R_A=\qty{10}{mA}\cdot\qty{10}{\ohm}=\qty{0,1}{V}$. A sönt a műszerrel párhuzamos, ezért rajta ugyanez a feszültség esik.
+
+\lepes{2. Az eredő ellenállás.} Az ampermérő kivezetései között a teljes \qty{10}{A} áram mellett ugyanez a \qty{0,1}{V} esik, tehát az eredő ellenállás:
+\[ R'_A=\frac{U_{\mathrm{fs}}}{I'_{\mathrm{max}}}=\frac{\qty{0,1}{V}}{\qty{10}{A}}=\qty{10}{m\ohm}. \]
+(A söntre külön: $R_{\mathrm s}=U_{\mathrm{fs}}/(I'_{\mathrm{max}}-I_{\mathrm{max}})\approx\qty{10,01}{m\ohm}$; ezzel párhuzamosan a \qty{10}{\ohm} eredője pontosan \qty{10}{m\ohm}.) Az ampermérő belső ellenállása annál kisebb, minél nagyobb a méréshatár: ez azért kell, hogy a mérés ne zavarja az áramkört.
+\csapda{Az a) ($\qty{10}{\kilo\ohm}$) a méréshatár növelésénél ellenkező irányba számol, ezer-szeresére növeli az ellenállást. A b) a változatlan \qty{10}{\ohm}: a sönt ezt csökkenti.}
+\end{megoldas}
+\end{feladat}
