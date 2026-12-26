@@ -1,0 +1,42 @@
+% META {"id":"2022-jan-E13","section":"tranzisztor","answer":"e","key":"ok"}
+\begin{feladat}{2022-jan}{Elektronika, 13. kérdés}{1}
+Adott az alábbi kapcsolás: $U_{\mathrm{EE}}=\qty{3}{V}$, $U_{\mathrm{CC}}=\qty{-3}{V}$, $R_{\mathrm{g}}=\qty{50}{\ohm}$, $R_1=\qty{9,83}{\kilo\ohm}$, $R_2=\qty{0,25}{\kilo\ohm}$, $C=\qty{100}{nF}$, $U_{\mathrm{T}}=kT/q=\qty{26}{mV}$. A tranzisztor adatai: $U_{\mathrm{EB0}}=\qty{0,6}{V}$, $B\to\infty$, $\beta\to\infty$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[pnp,rotate=90](T) at (0,0){};
+\coordinate (h) at (0,0 |- T.E);
+\draw (T.E) -- (-1.1,0 |- h) coordinate(e) to[R,l_=$R_1$,*-o] ++(0,1.9) node[right=2pt]{$U_{\mathrm{EE}}$};
+\draw (e) -- (-1.7,0 |- h) to[C,l_=$C$] (-3.1,0 |- h) to[R,l_=$R_{\mathrm{g}}$] (-4.9,0 |- h) coordinate(g);
+\draw (g) to[sV] ++(0,-1.9) node[ground]{};
+\draw[nyil] ($(g)+(-.65,-.4)$) -- ++(0,-1.1) node[midway,left]{$u_{\mathrm{in}}$};
+\draw (T.B) -- ++(0,-.2) node[ground]{};
+\draw (T.C) -- (1.3,0 |- h) coordinate(c) to[R,l=$R_2$,*-o] ++(0,-1.9) node[right=2pt]{$U_{\mathrm{CC}}$};
+\draw (c) to[short,-o] (2.3,0 |- h) node[right]{$u_{\mathrm{out}}$};
+\draw[densely dashed] ($(-1.6,0 |- h)+(0,1.3)$) -- ++(0,-2.1);
+\draw ($(-2.7,0 |- h)+(0,-.55)$) -- ++(.5,0) -- ++(0,.1) -- ++(.25,-.2) -- ++(-.25,-.2) -- ++(0,.1) -- ++(-.5,0) -- cycle;
+\node at ($(-2.35,0 |- h)+(0,-1.15)$) {$R_{\mathrm{in}}$};
+\end{circuitikz}
+\end{abra}
+Határozza meg a feszültségerősítés \qty{3}{dB}-es alsó határfrekvenciáját! ($\omega_{\mathrm{low}}={?}$)
+\begin{tasks}(3)
+\task \qty{200,00}{krad/s}\task \qty{31,83}{krad/s}\task \qty{94,92}{krad/s}\task \qty{294,92}{krad/s}\task \qty{64,37}{krad/s}\task \qty{10,24}{krad/s}
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$I_{\mathrm{E0}}$ & munkaponti emitteráram & $[\unit{A}]$\\
+$r_{\mathrm{e}}$ & a tranzisztor kisjelű ellenállása az emitter felől nézve & $[\unit{\ohm}]$
+\end{jelolesek}
+Egyetlen kondenzátor van, a jel útjában sorba kötve. Kisfrekvencián szakadás, ezért nem jut át a jel, nagyfrekvencián rövidzár. Az átmenet határfrekvenciája $1/(RC)$, ahol $R$ az az ellenállás, amelyet $C$ a két kivezetése között lát.
+
+\lepes{1. Az emitteráram.} A bázis a földön van, a pnp tranzisztor emittere ennél $U_{\mathrm{EB0}}$-val magasabban, \qty{0,6}{V}-on:
+\[ I_{\mathrm{E0}}=\frac{U_{\mathrm{EE}}-U_{\mathrm{EB0}}}{R_1}=\frac{\qty{3}{V}-\qty{0,6}{V}}{\qty{9,83}{\kilo\ohm}}\approx\qty{0,2442}{mA}. \]
+\lepes{2. Mekkora $R_{\mathrm{in}}$?} A földelt bázisú tranzisztor az emitterén kis ellenállást mutat a jelnek:
+\[ r_{\mathrm{e}}=\frac{U_{\mathrm{T}}}{I_{\mathrm{E0}}}=\frac{\qty{26}{mV}}{\qty{0,2442}{mA}}\approx\qty{106,5}{\ohm}. \]
+Az $U_{\mathrm{EE}}$ táp a jel szempontjából föld, ezért $R_1$ ezzel párhuzamos:
+\[ R_{\mathrm{in}}=r_{\mathrm{e}}\parallel R_1=\frac{\qty{106,5}{\ohm}\cdot\qty{9830}{\ohm}}{\qty{106,5}{\ohm}+\qty{9830}{\ohm}}\approx\qty{105,35}{\ohm}. \]
+\lepes{3. A határfrekvencia.} A generátort nullára állítva $C$ egyik oldalán $R_{\mathrm{g}}$, a másikon $R_{\mathrm{in}}$ van a föld felé. A két ellenállás tehát \emph{sorosan} zárja az áramkört:
+\[ \omega_{\mathrm{low}}=\frac{1}{(R_{\mathrm{g}}+R_{\mathrm{in}})\,C}=\frac{1}{(50+105{,}35)\,\unit{\ohm}\cdot\qty{100}{nF}}\approx\qty{64,37}{krad/s}. \]
+$R_2$ a kollektoroldalon van, a kondenzátor nem látja.
+\csapda{A \qty{200}{krad/s} (a) csak $R_{\mathrm{g}}$-vel, a \qty{94,92}{krad/s} (c) csak $R_{\mathrm{in}}$-nel számol. A \qty{294,92}{krad/s} (d) ennek a kettőnek az összege, vagyis $R_{\mathrm{g}}$-t és $R_{\mathrm{in}}$-t párhuzamosnak veszi. A b) és az f) az a), illetve az e) érték $2\pi$-vel osztva: ezek \unit{kHz}-ben lennének értelmesek, de itt körfrekvencia a kérdés.}
+\end{megoldas}
+\end{feladat}

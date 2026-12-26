@@ -1,0 +1,42 @@
+% META {"id":"2023-proba-E14","section":"tranzisztor","answer":"c","key":"ok"}
+\begin{feladat}{2023-proba}{Elektronika, 14. kérdés}{1}
+Adva van az alábbi tranzisztoros kapcsolás.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\draw (T.C) -- (0,.9) coordinate(c) to[R,l=$R_{\mathrm{C}}$,*-o] (0,2.7) node[right=2pt]{$U_{\mathrm{t1}}$};
+\draw (c) to[short,-o] (.9,.9) node[right]{$u_{\mathrm{ki}}$};
+\draw (T.B) to[short,-o] (-1.4,0 |- T.B) node[left]{$u_{\mathrm{be}}$};
+\draw (T.E) -- (0,-.9) coordinate(e) to[R,l_=$R_{\mathrm{E}}$,*-o] (0,-2.7) node[right=2pt]{$U_{\mathrm{t2}}$};
+\draw (e) -- (1.3,-.9) to[C,l=$\infty$] (1.3,-2.4) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Hogyan függ $R_{\mathrm{C}}$ értékétől a $P_{\mathrm{t}}$ munkaponti ($u_{\mathrm{be}}=0$) telepteljesítmény, valamint a tranzisztor $P_{\mathrm{tr}}$ disszipációs teljesítménye, ha a tranzisztor normál aktív üzemmódban van?
+\begin{tasks}(1)
+\task Ha $R_{\mathrm{C}}$ értéke nő, akkor $P_{\mathrm{t}}$ nem változik, és $P_{\mathrm{tr}}$ értéke nő.
+\task Ha $R_{\mathrm{C}}$ értéke nő, akkor $P_{\mathrm{t}}$ nő, és $P_{\mathrm{tr}}$ értéke nem változik.
+\task Ha $R_{\mathrm{C}}$ értéke nő, akkor $P_{\mathrm{t}}$ nem változik, és $P_{\mathrm{tr}}$ csökken.
+\task Ha $R_{\mathrm{C}}$ értéke nő, akkor $P_{\mathrm{t}}$ csökken, és $P_{\mathrm{tr}}$ nem változik.
+\task Ha $R_{\mathrm{C}}$ értéke nő, akkor $P_{\mathrm{t}}$ csökken, és $P_{\mathrm{tr}}$ csökken.
+\task Egyéb válasz a helyes.
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{BE0}}$ & bázis--emitter nyitófeszültség, kb. \qty{0,6}{V} & $[\unit{V}]$\\
+$I_{\mathrm{E0}},I_{\mathrm{C0}}$ & munkaponti emitter- és kollektoráram & $[\unit{A}]$\\
+$U_{\mathrm{C0}},U_{\mathrm{E0}}$ & a kollektor és az emitter egyenszintje a földhöz képest & $[\unit{V}]$
+\end{jelolesek}
+A kérdés lényege: mi állítja be az áramot? Az $U_{\mathrm{t2}}$ táp negatív, különben $u_{\mathrm{be}}=0$ mellett a tranzisztor nem nyitna ki.
+
+\lepes{1. Az áram nem függ $R_{\mathrm{C}}$-től.} A bázis $\qty{0}{V}$-on van, az emitter ennél a nyitófeszültséggel lejjebb, $U_{\mathrm{E0}}=-U_{\mathrm{BE0}}$. A kondenzátor egyenáramon szakadás, ezért az emitteráramot $R_{\mathrm{E}}$ határozza meg:
+\[ I_{\mathrm{E0}}=\frac{-U_{\mathrm{BE0}}-U_{\mathrm{t2}}}{R_{\mathrm{E}}}. \]
+Ebben $R_{\mathrm{C}}$ nem szerepel. Normál aktív üzemben a kollektoráram ennek állandó, 1-hez közeli hányada, $I_{\mathrm{C0}}\approx I_{\mathrm{E0}}$, tehát az sem változik.
+
+\lepes{2. Telepteljesítmény.} A tápfeszültségek adottak, a belőlük kivett áramok nem változnak:
+\[ P_{\mathrm{t}}\approx U_{\mathrm{t1}}I_{\mathrm{C0}}+|U_{\mathrm{t2}}|\,I_{\mathrm{E0}}=\text{állandó}. \]
+\lepes{3. A tranzisztor disszipációja.} A kollektor szintje a tápnál $R_{\mathrm{C}}$ feszültségével kisebb. Ha $R_{\mathrm{C}}$ nő, ugyanaz az áram nagyobb feszültséget ejt rajta, így a tranzisztorra kevesebb marad:
+\[ P_{\mathrm{tr}}\approx(U_{\mathrm{C0}}-U_{\mathrm{E0}})\,I_{\mathrm{C0}}=\bigl(U_{\mathrm{t1}}-I_{\mathrm{C0}}R_{\mathrm{C}}+U_{\mathrm{BE0}}\bigr)I_{\mathrm{C0}}\quad\text{csökken}. \]
+Energiamérleggel is ez adódik: a telepből ugyanannyi teljesítmény jön, $R_{\mathrm{C}}$-n $I_{\mathrm{C0}}^2R_{\mathrm{C}}$, vagyis egyre több alakul hővé, $R_{\mathrm{E}}$-n ugyanannyi, tehát a tranzisztorra kevesebb jut.
+\csapda{A d) és az e) abból indul ki, hogy nagyobb ellenálláson kisebb áram folyik. Itt ez nem igaz, mert a normál aktív tranzisztor áramgenerátorként viselkedik: a kollektoráramát az emitterkör szabja meg. Csak akkor csökkenne az áram, ha $R_{\mathrm{C}}$ olyan nagy lenne, hogy a tranzisztor telítésbe megy, ezt a feladat kizárja.}
+\end{megoldas}
+\end{feladat}

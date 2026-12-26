@@ -1,0 +1,41 @@
+% META {"id":"2022-jan-E12","section":"tranzisztor","answer":"a","key":"ok"}
+\begin{feladat}{2022-jan}{Elektronika, 12. kérdés}{1}
+Adott az alábbi kapcsolás: $U_{\mathrm{DD}}=\qty{16}{V}$, $I_{\mathrm{D0}}=\qty{1}{mA}$, $R_1=R_2=\qty{200}{\kilo\ohm}$, $R_3=\qty{6,8}{\kilo\ohm}$, $R_4=\qty{2}{\kilo\ohm}$, $C_1\to\infty$, $C_2\to\infty$. A növekményes MOSFET adatai: $U_{\mathrm{th}}=\qty{4}{V}$, $I_{\mathrm{D00}}=\qty{4}{mA}$, transzfer karakterisztikája
+\[ I_{\mathrm{D}}=I_{\mathrm{D00}}\left(\frac{U_{\mathrm{GS}}-U_{\mathrm{th}}}{U_{\mathrm{th}}}\right)^{2},\qquad U_{\mathrm{GS}}\ge U_{\mathrm{th}}, \]
+munkaponti árama $I_{\mathrm{D0}}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[nigfete](M) at (0,0){};
+\coordinate (n) at (-1.4,0 |- M.G);
+\draw (M.D) -- (0,.9) coordinate(d) to[R,l=$R_3$,*-*] (0,2.7) coordinate(t) to[short,-o] (.9,2.7) node[right]{$+U_{\mathrm{DD}}$};
+\draw (d) to[short,-o] (.9,.9) node[right]{$u_{\mathrm{out}}$};
+\draw (M.G) -- (n) to[R,l=$R_1$,*-] (n |- t) -- (t);
+\draw (n) to[R,l_=$R_2$] (-1.4,-2.6) node[ground]{};
+\draw (n) to[C,l_=$C_1$,-o] (-3.1,0 |- n) node[left]{$u_{\mathrm{in}}$};
+\draw (M.S) -- (0,-.9) coordinate(s) to[R,l_=$R_4$,*-] (0,-2.6) node[ground]{};
+\draw (s) -- (1.2,-.9) to[C,l=$C_2$] (1.2,-2.6) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Határozza meg a munkaponti drain--source feszültséget! ($U_{\mathrm{DS0}}={?}$, $u_{\mathrm{in}}=0$)
+\begin{tasks}(5)
+\task \qty{7,20}{V}\task \qty{9,20}{V}\task \qty{14,00}{V}\task \qty{6,00}{V}\task \qty{1,20}{V}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$U_{\mathrm{G0}},U_{\mathrm{S0}},U_{\mathrm{D0}}$ & a gate, a source és a drain egyenszintje a földhöz képest & $[\unit{V}]$\\
+$U_{\mathrm{GS0}}$ & gate--source feszültség a munkapontban & $[\unit{V}]$
+\end{jelolesek}
+A munkapont egyenáramú kérdés, ezért $C_1$ és $C_2$ szakadás. A gate-en nem folyik áram, így a tranzisztoron, $R_3$-on és $R_4$-en ugyanaz az $I_{\mathrm{D0}}=\qty{1}{mA}$ folyik.
+
+\lepes{1. A source szintje.} $R_4$ a source és a föld között van:
+\[ U_{\mathrm{S0}}=I_{\mathrm{D0}}R_4=\qty{1}{mA}\cdot\qty{2}{\kilo\ohm}=\qty{2}{V}. \]
+\lepes{2. A drain szintje.} A drain a tápnál $R_3$ feszültségével van lejjebb:
+\[ U_{\mathrm{D0}}=U_{\mathrm{DD}}-I_{\mathrm{D0}}R_3=\qty{16}{V}-\qty{1}{mA}\cdot\qty{6,8}{\kilo\ohm}=\qty{9,2}{V}. \]
+\lepes{3. A kettő különbsége.}
+\[ U_{\mathrm{DS0}}=U_{\mathrm{D0}}-U_{\mathrm{S0}}=\qty{9,2}{V}-\qty{2}{V}=\qty{7,2}{V}. \]
+\lepes{Ellenőrzés.} A megadott áram összhangban van a karakterisztikával. Az osztó miatt $U_{\mathrm{G0}}=\qty{8}{V}$, tehát $U_{\mathrm{GS0}}=\qty{8}{V}-\qty{2}{V}=\qty{6}{V}$, és ebből
+\[ I_{\mathrm{D0}}=\qty{4}{mA}\left(\frac{\qty{6}{V}-\qty{4}{V}}{\qty{4}{V}}\right)^2=\qty{1}{mA}. \]
+Mivel $U_{\mathrm{DS0}}=\qty{7,2}{V}>U_{\mathrm{GS0}}-U_{\mathrm{th}}=\qty{2}{V}$, a tranzisztor elzáródásos tartományban van, ahol ez a karakterisztika érvényes.
+\csapda{A \qty{9,20}{V} (b) a drain feszültsége a \emph{földhöz} képest, nem a source-hoz. A \qty{14,00}{V} (c) akkor jön ki, ha $R_3$ feszültségét kihagyjuk ($16-2$). A \qty{6,00}{V} (d) a gate--source, az \qty{1,20}{V} (e) a drain--gate feszültség.}
+\end{megoldas}
+\end{feladat}

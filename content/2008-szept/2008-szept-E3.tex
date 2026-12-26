@@ -1,0 +1,34 @@
+% META {"id":"2008-szept-E3","section":"muverosito","answer":"d","key":"ok"}
+\begin{feladat}{2008-szept}{Elektronika 3.}{2}
+A műveleti erősítő bemeneti ofszetfeszültsége \qty{1}{mV}, egyéb paraméterei ideálisak. $R=\qty{1}{\kilo\ohm}$. Mekkora az ábrán látható kapcsolás bemenetre redukált ofszetfeszültségének abszolút értéke? \emph{(Mekkora feszültséget kell kapcsolni a bemenetre ahhoz, hogy $U_{\mathrm{ki}}=0$ legyen?)}
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){};
+\draw (O.-) -- ++(-.3,0) coordinate(m) to[R,l_=$R$,-o] ++(-2,0) node[left]{$U_{\mathrm{be}}$};
+\draw (m) -- ++(0,1.1) coordinate(f) to[R,l=$R$] (f -| O.out) -- (O.out) to[short,*-o] ++(.8,0) node[right]{$U_{\mathrm{ki}}$};
+\pont{m}
+\draw (O.+) -- ++(-.3,0) node[ground]{};
+\end{circuitikz}
+\end{abra}
+$|U_{\mathrm{beo}}|={?}$
+\begin{tasks}(5)
+\task $0$\task \qty{0,5}{mV}\task \qty{1}{mV}\task \qty{2}{mV}\task \qty{3}{mV}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$U_{\mathrm{o}}$ & a műveleti erősítő saját bemeneti ofszetfeszültsége, \qty{1}{mV} & $[\unit{V}]$\\
+$U_-$ & az invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$\\
+$I$ & a két ellenálláson átfolyó áram & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. Mit csinál az ofszet?} Az ofszetes műveleti erősítő olyan, mintha az ideális erősítő egyik bemenetével sorba egy $U_{\mathrm{o}}$ feszültségű generátort kötnénk. A visszacsatolás ezért nem nullára, hanem $U_{\mathrm{o}}$-ra állítja be a két bemenet közti feszültséget. A nem invertáló bemenet a földön van, így
+\[ |U_-|=U_{\mathrm{o}}=\qty{1}{mV}. \]
+Az előjel nem ismert, a kérdés is csak az abszolút értékre vonatkozik. Számoljunk pozitív értékkel.
+
+\lepes{2. Legyen $U_{\mathrm{ki}}=0$.} Ekkor a visszacsatoló ellenállás a \qty{1}{mV}-os $U_-$ pont és a \qty{0}{V}-os kimenet között van:
+\[ I=\frac{U_--U_{\mathrm{ki}}}{R}=\frac{\qty{1}{mV}-0}{\qty{1}{\kilo\ohm}}=\qty{1}{\micro A}. \]
+\lepes{3. Honnan jön ez az áram?} Az erősítő bemenetén nem folyik áram, tehát ugyanez az $I$ a bemenőkapocs felől, a másik $R$-en át érkezik:
+\[ |U_{\mathrm{beo}}|=U_-+I\,R=\qty{1}{mV}+\qty{1}{\micro A}\cdot\qty{1}{\kilo\ohm}=\qty{2}{mV}. \]
+\lepes{Ellenőrzés a kimenet felől.} Földelt bemenettel az ofszet a nem invertáló erősítéssel ($1+R/R=2$) jut a kimenetre, ez \qty{2}{mV}. A bemenőjel erősítése $-R/R=-1$, ezért a \qty{2}{mV}-os kimeneti hibát \qty{2}{mV} bemenőfeszültség tünteti el.
+\csapda{Az \qty{1}{mV} (c) a műveleti erősítő saját adata. A kérdés viszont a \emph{kapcsolás} bemenetére vonatkozik, és onnan az invertáló bemenetig a két egyforma ellenállás felére osztja a feszültséget.}
+\end{megoldas}
+\end{feladat}
