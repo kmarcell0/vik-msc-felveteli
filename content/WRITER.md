@@ -34,3 +34,6 @@ missing macros. Nothing else.
 - Keep the original picture only if the question calls it an instrument reading. Redraw computed or spreadsheet curves in TikZ, and
   say which curve is which if there is no legend.
 - Carry enough digits that the printed steps reproduce the option. Check that reused phrases fit this exercise's numbers.
+- "1/x-ed része" would mean multiplying by x: write "x-ed része" or "1/x-szerese".
+- No `\dfrac` in running text on neighbouring lines; use a slash.
+- Looking for the cause of a wrong option: try a factor of √2 or 2π, squaring, and a missing or wrong (10 or 20) dB conversion.
