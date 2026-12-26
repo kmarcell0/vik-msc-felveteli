@@ -1,0 +1,23 @@
+% META {"id":"2011-jan-MT1","section":"hibaszamitas","answer":"d","key":"ok"}
+\begin{feladat}{2011-jan}{Méréstechnika 1.}{2}
+Egy derékszögű háromszög átfogóját határozzuk meg a $c=\sqrt{a^2+b^2}$ képlet segítségével, ahol $a$ és $b$ jelöli a két befogót. Egy adott esetben $a=\qty{3}{cm}$, $b=\qty{4}{cm}$, és mindkettőt $h=2\%$ hibával mérjük. Adja meg $c$ meghatározása relatív hibájának legvalószínűbb értékét!
+\begin{tasks}(4)
+\task $2\%$\task $4\%$\task $2{,}83\%$\task $1{,}47\%$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$a,\ b,\ c$ & a két befogó és az átfogó & $[\unit{cm}]$\\
+$h$ & a befogók relatív hibája & $[\%]$\\
+$\delta_c$ & az átfogó relatív hibája & $[\%]$
+\end{jelolesek}
+\lepes{1. Érzékenységek.} Az $a^2+b^2$ összeg nem szorzat, ezért a hibákat parciális deriválttal kell átvinni. Az átfogó $c=\sqrt{a^2+b^2}=\qty{5}{cm}$.
+\[ \frac{\partial c}{\partial a}=\frac{a}{c},\qquad \frac{\partial c}{\partial b}=\frac{b}{c}. \]
+Az abszolút hibák $\Delta a=h\,a$ és $\Delta b=h\,b$, így az átfogó abszolút hibájának két összetevője
+\[ \frac{a}{c}\,\Delta a=\frac{a^2}{c}\,h,\qquad \frac{b}{c}\,\Delta b=\frac{b^2}{c}\,h. \]
+Osztva $c$-vel, a relatív hibához a két összetevő $\dfrac{a^2}{c^2}h=0{,}36\cdot2\%=0{,}72\%$ és $\dfrac{b^2}{c^2}h=0{,}64\cdot2\%=1{,}28\%$.
+
+\lepes{2. Valószínűségi összegzés.} Független véletlen hibákat négyzetesen összegzünk:
+\[ \delta_c=\sqrt{(0{,}72\%)^2+(1{,}28\%)^2}\approx\qty{1,47}{\percent}. \]
+\csapda{A $4\%$ (b) a két $2\%$ egyszerű összege, a $2{,}83\%$ (c) pedig $2\%\cdot\sqrt2$: mindkettő elfelejti, hogy a két befogó nem egyforma súllyal szerepel ($0{,}36$ és $0{,}64$), mert a $c$ nem szorzat, hanem négyzetösszeg gyöke.}
+\end{megoldas}
+\end{feladat}

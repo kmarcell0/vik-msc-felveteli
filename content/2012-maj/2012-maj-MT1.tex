@@ -1,0 +1,23 @@
+% META {"id":"2012-maj-MT1","section":"hibaszamitas","answer":"a","key":"ok"}
+\begin{feladat}{2012-maj}{Méréstechnika 1.}{1}
+Egy acélanyag rugalmassági modulusát szeretnénk meghatározni. E célból lemezt készítünk az acélból, és egy konzolba vízszintesen befogva lehajlítjuk. A lemez szélessége $a=\qty{20}{mm}$, vastagsága $b=\qty{0,2}{mm}$, hossza $\ell=\qty{0,1}{m}$. A hajlítóerő $F=\qty{0,1}{N}$, ennek hatására a lemez $d=\qty{10}{mm}$-t hajlik le. $a$, $b$ és $\ell$ értékét $1\%$ hibával ismerjük, $d$-t $2\%$ hibával mérjük. Az erő nagyságát pontosan ismerjük. Adja meg az $E$ rugalmassági modulus meghatározása relatív hibájának legvalószínűbb értékét, ha $E$-t a fenti adatokból a következő képlettel számíthatjuk ki: $E=\dfrac{4\,\ell^{3}F}{a\,b^{3}d}$.
+\begin{tasks}(4)
+\task $4{,}8\%$\task $21\%$\task $2{,}65\%$\task $3{,}32\%$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\delta_a,\delta_b,\delta_\ell,\delta_d$ & a megfelelő mennyiség relatív hibája & $[\%]$\\
+$\delta_E$ & a rugalmassági modulus relatív hibája & $[\%]$
+\end{jelolesek}
+\lepes{1. Egyes tagok súlya.} A képlet tiszta szorzat és hányados, így minden tényező relatív hibáját a kitevőjével szorozzuk (az előjel a négyzetes összegzésben nem számít). $F$ pontos, a $4$ állandó.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $\ell^3$: $3\cdot1\%=3\%$
+\item $b^3$: $3\cdot1\%=3\%$
+\item $a$: $1\cdot1\%=1\%$
+\item $d$: $1\cdot2\%=2\%$
+\end{itemize}
+\lepes{2. Valószínűségi összegzés.} Független véletlen hibák, ezért négyzetes összegzés:
+\[ \delta_E=\sqrt{3^2+3^2+1^2+2^2}\,\%=\sqrt{23}\,\%\approx4{,}8\%. \]
+\csapda{Ha a kitevőket elfelejtjük, $\sqrt{1^2+1^2+1^2+2^2}=\sqrt7\approx2{,}65\%$ adódik (c). A $21\%$ (b) nem jöhet szóba: még a legrosszabb eset, a hibák egyszerű összege is csak $3+3+1+2=9\%$ volna.}
+\end{megoldas}
+\end{feladat}

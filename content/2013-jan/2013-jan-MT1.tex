@@ -1,0 +1,19 @@
+% META {"id":"2013-jan-MT1","section":"hibaszamitas","answer":"c","key":"ok"}
+\begin{feladat}{2013-jan}{Méréstechnika 1.}{1}
+Egy impedanciamérés során a keresett induktivitás értéke így fejezhető ki: $L=\dfrac{|Z|}{\omega\sin\varphi}$. Az impedancia abszolút értéke mérésének relatív hibája $\dfrac{\Delta|Z|}{|Z|}=0{,}1\%$, a fázismérés abszolút hibája $\Delta\varphi=\qty{0,01}{rad}$, a frekvenciát pontosan ismerjük. Az impedancia fázisa $\varphi=\qty{1,44}{rad}$. Adja meg az induktivitás mérésének relatív hibáját, a legrosszabb esetben!
+\begin{tasks}(4)
+\task $0{,}1\,\%$\task $0{,}2\,\%$\task $0{,}23\,\%$\task $0{,}11\,\%$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\Delta|Z|/|Z|$ & az impedancia abszolút értékének relatív hibája & $[\%]$\\
+$\Delta\varphi$ & a fázismérés abszolút hibája & $[\unit{rad}]$\\
+$\Delta L/L$ & az induktivitás relatív hibája & $[\%]$
+\end{jelolesek}
+\lepes{1. A fázis hatása.} A fázis a szinuszon belül van, ezért deriválni kell. A relatív hatás:
+\[ \frac{1}{L}\left|\frac{\partial L}{\partial\varphi}\right|\Delta\varphi=\frac{\cos\varphi}{\sin\varphi}\,\Delta\varphi=\cot(\qty{1,44}{rad})\cdot\qty{0,01}{rad}\approx0{,}1316\cdot0{,}01=0{,}00132\approx0{,}13\%. \]
+\lepes{2. Legrosszabb eset.} Az $|Z|$ hibája első hatványon jelenik meg ($0{,}1\%$), a frekvencia pontos. A legrosszabb esetben az abszolút értékek összeadódnak:
+\[ \frac{\Delta L}{L}=0{,}1\%+0{,}13\%\approx0{,}23\%. \]
+\csapda{A $0{,}1\%$ (a) azt feltételezi, hogy csak az impedancia hibája számít, és a fázishibát elfelejti. A fázis közel van $\pi/2$-höz, ezért a hatása kicsi, de nem nulla: a szinusz deriváltja ($\cos\varphi$) itt kicsi, mégis hozzáad $0{,}13\%$-ot.}
+\end{megoldas}
+\end{feladat}
