@@ -8,6 +8,7 @@ wanted = [a for a in args if not a.startswith("--")]
 catalog, sections = load_catalog(), load_sections()
 if catalog is None:
     sys.exit("content/catalog.json is missing")
+catalog = {i: x for i, x in catalog.items() if x["subject"] != "M"}  # maths is out of scope
 files, notes = {}, []
 for f in content_files():
     e = Exercise(f, sections)

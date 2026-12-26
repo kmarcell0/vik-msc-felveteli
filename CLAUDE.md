@@ -38,8 +38,8 @@ Exam keys: 2008-szept 2009-jan 2009-jun 2010-jan 2010-jun 2011-jan 2011-maj 2012
 Exercise id = `<exam>-<subject><number>`, subject D (digital), E (electronics), MT (metrology), J (signals,
 including power questions printed there), V (power, if separate), M (maths). Example `2019-maj-E1`.
 
-Chapters: `digit`, `elektronika`, `merestechnika`, `jelek`, `energetika`, and `matek` as an appendix (dropped from
-the exam). A power question printed under Signals goes in `energetika`, but its source line keeps the printed name.
+Chapters: `digit`, `elektronika`, `merestechnika`, `jelek`, `energetika`. **Maths (`matek`, M ids) is out of scope**: the
+owner decided against it, although the catalogue lists those questions. Do not write them. A power question printed under Signals goes in `energetika`, but its source line keeps the printed name.
 
 ## Exercise file
 First line is one-line JSON metadata, then the exercise:
