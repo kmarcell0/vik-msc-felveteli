@@ -1,0 +1,23 @@
+% META {"id":"2013-maj-MT4","section":"idofrek","answer":"d","key":"ok"}
+\begin{feladat}{2013-maj}{Méréstechnika 4.}{1}
+Egy $n=30000\ \frac{1}{\min}$ névleges fordulatszámú motor tényleges fordulatszámát mérjük. Ebből a célból a motor tengelyére szerelt keréken egy jeladót helyezünk el, amely fordulatonként egy impulzust ad. A műszer a $t_m=\qty{1}{sec}$ alatt érkezett impulzusokat számlálja. A számláló órajele $f_0=\qty{10}{kHz}$ frekvenciájú, hibája $h_0=\qty{100}{\ppm}$. Adja meg a fordulatszámmérés relatív hibáját legrosszabb esetben!
+\begin{tasks}(4)
+\task \qty{33,33}{\ppm}\task \qty{33,33}{\ppm}\task \qty{0,2}{\percent}\task \qty{0,21}{\percent}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$N$ & a $t_m$ alatt beérkezett impulzusok száma & $[-]$\\
+$h$ & a fordulatszámmérés relatív hibája & $[-]$
+\end{jelolesek}
+\lepes{1. A számolt impulzusok.} A fordulatszámot percről másodpercre váltjuk, mert a mérési idő másodpercben van:
+\[ n=\frac{30000}{\qty{60}{s}}=500\ \unit{1/s},\qquad N=n\,t_m=500\ \unit{1/s}\cdot\qty{1}{s}=500. \]
+\lepes{2. A két hibaforrás.} A fordulatszám $n=N/t_m$, tehát $N$ és $t_m$ hibája is számít.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{Számlálás.} A mérési idő kezdete és vége nem a jeladó impulzusaihoz igazodik, ezért $N$ legfeljebb $\pm1$-gyel téved: $1/N=1/500=\qty{0,2}{\percent}$.
+\item \emph{Mérési idő.} Az \qty{1}{s}-ot a műszer az órajeléből állítja elő ($10^4$ órajel-periódus). Ha az órajel \qty{100}{\ppm}-mel pontatlan, a mérési idő is ennyivel az: $h_0=100\cdot10^{-6}=\qty{0,01}{\percent}$.
+\end{itemize}
+\lepes{3. Legrosszabb eset.} Ekkor a két hiba azonos irányba hat, összeadjuk őket:
+\[ h=\frac{1}{N}+h_0=\qty{0,2}{\percent}+\qty{0,01}{\percent}=\qty{0,21}{\percent}. \]
+\csapda{A \qty{0,2}{\percent} (c) kihagyja az órajel hibáját. A \qty{33,33}{\ppm} úgy jön ki, ha nem váltunk percről másodpercre: $1/30000=\qty{33,33}{\ppm}$. (Az a) és a b) válasz az eredeti feladatsorban is azonos.)}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,25 @@
+% META {"id":"2012-maj-MT4","section":"idofrek","answer":"c","key":"ok"}
+\begin{feladat}{2012-maj}{Méréstechnika 4.}{1}
+Egy hangszer hangmagasságát ellenőrizzük úgy, hogy \qty{440}{Hz} névleges frekvenciájú \emph{A} hangot szólaltatunk meg, a hangot egy számítógép hangkártyájával felvesszük, és a mintavételezett jelet feldolgozzuk. A mérés során megszámoljuk, hogy a felvett jel két pozitív nullátmenete között hány mintát vettünk a jelből, és ebből számítjuk ki a kérdéses frekvenciát. Adja meg a mérés abszolút hibáját, ha a mintavételi frekvencia \qty{48}{kHz}, és feltételezhetjük, hogy a felvétel zajmentes periodikus jel!
+\begin{tasks}(4)
+\task \qty{0,0092}{Hz}\task \qty{0,0576}{Hz}\task \qty{4,033}{Hz}\task \qty{25,34}{Hz}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$f_x$ & a hang frekvenciája, névlegesen \qty{440}{Hz} & $[\unit{Hz}]$\\
+$f_{\mathrm s}$ & a mintavételi frekvencia, \qty{48}{kHz} & $[\unit{Hz}]$\\
+$N$ & az egy periódusra eső minták száma & $[-]$\\
+$h$ & a mérés relatív hibája & $[-]$
+\end{jelolesek}
+\lepes{1. Milyen mérés ez?} Két szomszédos pozitív nullátmenet között egy periódus telik el. Ezalatt a mintákat számoljuk, vagyis ez egyetlen periódusra végzett periódusidő-mérés, amelyben az órajel szerepét a mintavételezés játssza. Egy periódusra
+\[ N=\frac{f_{\mathrm s}}{f_x}=\frac{\qty{48}{kHz}}{\qty{440}{Hz}}\approx109{,}1 \]
+minta jut.
+
+\lepes{2. Relatív hiba.} A minták száma csak egész lehet, és a nullátmenetek nem esnek egybe a mintavétellel, ezért a számlálás $\pm1$ mintát tévedhet:
+\[ h=\frac{1}{N}=\frac{1}{109{,}1}\approx0{,}00917\approx\qty{0,92}{\percent}. \]
+\lepes{3. Abszolút hiba.} A frekvencia a periódusidő reciproka, a relatív hibája ugyanekkora. Hertzben:
+\[ \Delta f_x=h\,f_x=\frac{f_x^2}{f_{\mathrm s}}=\frac{(\qty{440}{Hz})^2}{\qty{48000}{Hz}}\approx\qty{4,033}{Hz}. \]
+Ellenőrzés: $N=109$ mintából $48\,000/109\approx\qty{440,4}{Hz}$, $N=110$ mintából $48\,000/110\approx\qty{436,4}{Hz}$ adódik. Egyetlen minta eltérés tényleg kb. \qty{4}{Hz}-et jelent.
+\csapda{A 0,0092 (a) a relatív hiba, nem Hz-ben értendő. A \qty{25,34}{Hz} (d) a helyes érték $2\pi$-szerese: a körfrekvencia hibája \unit{rad/s}-ban. A 0,0576 (b) az a) $2\pi$-szerese.}
+\end{megoldas}
+\end{feladat}

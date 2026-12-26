@@ -1,0 +1,25 @@
+% META {"id":"2009-jun-MT4","section":"idofrek","answer":"c","key":"ok"}
+\begin{feladat}{2009-jun}{Méréstechnika 4.}{2}
+\qty{11025}{Hz} névleges frekvenciájú periodikus jel frekvenciáját mérjük, számlálós periódusidő-mérővel. A mérési idő változtatható. A műszer a mérési idő alatt a mérendő jelből mindig annyi (egész számú) periódust mér meg, amennyi a kijelölt mérési időbe belefér. (Állandó kapuidejű mérés.) Mekkora mérési időt válasszunk, ha a műszer órajele \qty{10}{MHz} frekvenciájú, és célunk, hogy a mérés relatív hibája \qty{10}{\ppm} legyen? Az órajel hibáját elhanyagoljuk.
+\begin{tasks}(4)
+\task $\approx\qty{91}{\micro s}$\task \qty{1}{ms}\task \qty{10}{ms}\task \qty{100}{\micro s}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$t_{\mathrm m}$ & a keresett mérési idő (kapuidő) & $[\unit{s}]$\\
+$f_0$ & az órajel frekvenciája, \qty{10}{MHz} & $[\unit{Hz}]$\\
+$N$ & a mérés alatt megszámlált órajel-impulzusok száma & $[-]$\\
+$h$ & a mérés relatív hibája, \qty{10}{\ppm} & $[-]$
+\end{jelolesek}
+\lepes{1. Miből ered a hiba?} A periódusidő-mérő kapuját a mérendő jel nyitja és zárja, és a nyitott kapu alatt a műszer az órajel impulzusait számolja. A két jel nincs összehangolva, ezért a számláló legfeljebb $\pm1$ impulzust téved. Ha összesen $N$ impulzust számolt, a relatív hiba $h=1/N$.
+
+\lepes{2. Hány impulzus kell?} A \unit{\ppm} milliomodrészt jelent, vagyis $\qty{10}{\ppm}=10\cdot10^{-6}=10^{-5}$. Ehhez
+\[ N=\frac{1}{h}=\frac{1}{10^{-5}}=10^5\ \text{impulzus} \]
+kell.
+
+\lepes{3. Mennyi idő alatt érkezik ennyi?}
+\[ t_{\mathrm m}=\frac{N}{f_0}=\frac{10^5}{\qty{10}{MHz}}=\qty{10}{ms}. \]
+A jel frekvenciájára ehhez nem volt szükség. Az csak azt szabja meg, hány periódus fér a mérési időbe: $\qty{11025}{Hz}\cdot\qty{10}{ms}=110{,}25$, tehát 110 egész periódus. Ezek együtt \qty{9,98}{ms}-ig tartanak, ami a hibát gyakorlatilag nem változtatja meg (\qty{10,02}{\ppm}).
+\csapda{A \qty{91}{\micro s} (a) a jel egyetlen periódusa. Ennyi idő alatt csak kb. 907 órajel-impulzus érkezik, a hiba kb. \qty{0,11}{\percent} volna. A \qty{100}{\micro s} (d) idejébe is csak egyetlen egész periódus fér, az \qty{1}{ms} (b) pedig tízszer nagyobb, \qty{100}{\ppm} hibát adna.}
+\end{megoldas}
+\end{feladat}

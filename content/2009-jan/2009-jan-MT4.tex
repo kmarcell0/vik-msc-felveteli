@@ -1,0 +1,35 @@
+% META {"id":"2009-jan-MT4","section":"idofrek","answer":"c","key":"ok"}
+\begin{feladat}{2009-jan}{Méréstechnika 4.}{2}
+Átlagperiódusidő-mérővel mérjük egy $f=\qty{50}{kHz}$ névleges frekvenciájú tiszta szinuszos jel frekvenciáját. A műszer órajele $f_0=\qty{5}{MHz}$ frekvenciájú, hibája elhanyagolható. A műszer a jelből $n=100$ periódust mér meg. Adja meg a frekvenciamérés relatív hibáját!
+\begin{tasks}(4)
+\task $2\cdot10^{-7}$\task $2\cdot10^{-5}$\task \qty{0,01}{\percent}\task \qty{0,1}{\percent}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$T$ & a mért jel periódusideje, $1/f=\qty{20}{\micro s}$ & $[\unit{s}]$\\
+$N$ & a mérés alatt megszámlált órajel-impulzusok száma & $[-]$\\
+$h$ & a mérés relatív hibája & $[-]$
+\end{jelolesek}
+\lepes{1. Hogyan működik a műszer?} A periódusidő-mérő kapuját a \emph{mérendő jel} nyitja és zárja, itt pontosan 100 periódusra. Amíg a kapu nyitva van, egy számláló az ennél sokkal gyorsabb órajel impulzusait számolja. Az ábra ugyanezt mutatja $n=3$ periódusra:
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[left] at (0,1.65){mérendő jel};
+\draw (0,1.45)--(.6,1.45) \foreach \i in {0,1,2,3}{--(.6+1.6*\i,1.9)--(1.4+1.6*\i,1.9)--(1.4+1.6*\i,1.45)--(2.2+1.6*\i,1.45)};
+\node[left] at (0,.95){kapu};
+\draw[fo,line width=1pt] (0,.75)--(.6,.75)--(.6,1.15)--(5.4,1.15)--(5.4,.75)--(7,.75);
+\draw[densely dashed,szurke] (.6,1.9)--(.6,-.5) (5.4,1.9)--(5.4,-.5);
+\node[left] at (0,.2){számlált órajel};
+\foreach \i in {0,...,29}{\draw[jo] ({.68+.16*\i},0)--++(0,.4);}
+\draw[nyil,<->] (.6,-.35)--(5.4,-.35) node[midway,below]{$nT$};
+\end{tikzpicture}
+\end{center}
+\lepes{2. A számlált impulzusok.} A 100 periódus $nT=100\cdot\qty{20}{\micro s}=\qty{2}{ms}$ ideig tart, ezalatt
+\[ N=f_0\cdot nT=\qty{5}{MHz}\cdot\qty{2}{ms}=10^4 \]
+impulzus érkezik.
+
+\lepes{3. A kvantálási hiba.} A kapu nyitása és zárása nem az órajelhez igazodik, ezért a számláló legfeljebb $\pm1$ impulzust tévedhet. Az órajel hibája elhanyagolható, így ez az egyetlen hibaforrás:
+\[ h=\frac{1}{N}=\frac{1}{10^4}=10^{-4}=\qty{0,01}{\percent}. \]
+A frekvencia a periódusidő reciproka, ezért a relatív hibája ugyanekkora nagyságú.
+\csapda{A \qty{0,1}{\percent} (d) akkor jönne ki, ha 100 külön megmért periódus eredményét átlagolnánk: egy periódus alatt csak 100 órajel-impulzus fér el, ez \qty{1}{\percent} hiba, amit az átlagolás $\sqrt{100}=10$-ed részére csökkent. Itt azonban a számláló a 100 periódus alatt megszakítás nélkül fut, ezért a $\pm1$ impulzus csak egyszer jelentkezik, és a javulás 100-szoros. Az a) és a b) nem relatív hiba, hanem az órajel, illetve a jel periódusideje másodpercben (\qty{0,2}{\micro s} és \qty{20}{\micro s}).}
+\end{megoldas}
+\end{feladat}

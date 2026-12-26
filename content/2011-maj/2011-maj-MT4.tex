@@ -1,0 +1,21 @@
+% META {"id":"2011-maj-MT4","section":"idofrek","answer":"b","key":"ok"}
+\begin{feladat}{2011-maj}{Méréstechnika 4.}{2}
+Egy kerékpárra szerelhető sebességmérő a digitális periódusidő-mérő elvén működik. Az egyik kerékre szerelt jeladó fordulatonként triggerimpulzust ad, és az impulzusok közötti idő méréséből, valamint a beprogramozott kerékátmérőből számítja a műszer a sebességet. A műszer órajele $f_0=\qty{50}{kHz}$, a sebességet a műszer az utolsó $K=2$ fordulat alapján számítja. Adja meg az időmérés hibáját, ha a kerék kerülete $l=\qty{2}{m}$, és a kerékpár $v=\qty{10}{m/s}$ sebességgel halad! (Az órajel hibájától eltekintünk.)
+\begin{tasks}(4)
+\task \qty{20}{\ppm}\task \qty{50}{\ppm}\task \qty{180}{\ppm}\task \qty{720}{\ppm}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$t$ & a $K$ fordulat ideje, ezt méri a műszer & $[\unit{s}]$\\
+$N$ & a $t$ idő alatt megszámlált órajel-impulzusok száma & $[-]$\\
+$h$ & az időmérés relatív hibája & $[-]$
+\end{jelolesek}
+\lepes{1. Mekkora a mért idő?} Egy fordulat alatt a kerékpár a kerék kerületével, \qty{2}{m}-rel jut előbbre, két fordulat alatt tehát \qty{4}{m}-rel. Ennek ideje
+\[ t=\frac{K\,l}{v}=\frac{2\cdot\qty{2}{m}}{\qty{10}{m/s}}=\qty{0,4}{s}. \]
+\lepes{2. Hány impulzust számol a műszer?} A jeladó impulzusai indítják és állítják le a számlálót, közben az órajel impulzusait számoljuk:
+\[ N=f_0\,t=\qty{50}{kHz}\cdot\qty{0,4}{s}=20\,000. \]
+\lepes{3. A kvantálási hiba.} A jeladó impulzusai nem az órajelhez igazodnak, ezért a számlálás legfeljebb $\pm1$ impulzust téved. Az órajel hibájától eltekintünk, így
+\[ h=\frac{1}{N}=\frac{1}{20\,000}=5\cdot10^{-5}=\qty{50}{\ppm}. \]
+\csapda{A \qty{20}{\ppm} (a) mögött az órajel periódusideje áll, $1/\qty{50}{kHz}=\qty{20}{\micro s}$: ez az időmérés abszolút hibája, még osztani kell \qty{0,4}{s}-mal. A \qty{180}{\ppm} (c) akkor jön ki, ha $\qty{10}{m/s}=\qty{36}{km/h}$ miatt a képletbe a 36-ot írjuk, mintha m/s volna ($t=4/36\approx\qty{0,111}{s}$). A \qty{720}{\ppm} (d) ugyanez a hiba, ha ráadásul $K$-val szorzás helyett osztunk ($t=2/72\approx\qty{0,028}{s}$).}
+\end{megoldas}
+\end{feladat}

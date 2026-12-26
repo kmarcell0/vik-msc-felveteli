@@ -1,0 +1,22 @@
+% META {"id":"2012-jan-MT4","section":"idofrek","answer":"b","key":"ok"}
+\begin{feladat}{2012-jan}{Méréstechnika 4.}{1}
+Az \qty{50}{Hz} névleges frekvenciájú hálózat tényleges frekvenciáját mérjük. A mérést úgy végezzük, hogy megszámoljuk, \qty{10}{sec} mérési idő alatt a hálózati feszültségnek hány pozitív nullátmenete volt. Az időt \qty{10}{kHz} frekvenciájú, elhanyagolható hibájú kvarcoszcillátorral mérjük. Adja meg a mérés abszolút hibáját, ha feltételezhetjük, hogy a hálózati feszültség zajmentes szinuszos jel!
+\begin{tasks}(4)
+\task \qty{0,5}{Hz}\task \qty{0,1}{Hz}\task \qty{0,001}{Hz}\task $5\cdot10^{-4}\ \unit{Hz}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$f_x$ & a hálózat frekvenciája & $[\unit{Hz}]$\\
+$t_{\mathrm m}$ & a mérési idő, \qty{10}{s} & $[\unit{s}]$\\
+$N$ & a mérési idő alatt megszámolt nullátmenetek száma & $[-]$
+\end{jelolesek}
+\lepes{1. Mit számolunk?} Itt a \emph{mérendő jel} periódusait számoljuk egy ismert hosszúságú időablakban (minden periódusban egy pozitív nullátmenet van). A frekvencia a darabszám és az idő hányadosa:
+\[ f_x=\frac{N}{t_{\mathrm m}},\qquad N\approx\qty{50}{Hz}\cdot\qty{10}{s}=500. \]
+\lepes{2. A számlálás hibája.} Az időablak kezdete és vége nem a hálózati jelhez igazodik, ezért a darabszám legfeljebb $\pm1$-gyel téved. Ez a frekvenciában
+\[ \Delta f_x=\frac{1}{t_{\mathrm m}}=\frac{1}{\qty{10}{s}}=\qty{0,1}{Hz}. \]
+Ez relatív hibában $1/500=\qty{0,2}{\percent}$, és $0{,}002\cdot\qty{50}{Hz}$ valóban \qty{0,1}{Hz}.
+
+\lepes{3. Számít-e a kvarcoszcillátor?} A frekvenciáját pontosnak vesszük. Az időt $1/\qty{10}{kHz}=\qty{0,1}{ms}$ lépésekben méri, ez a \qty{10}{s}-hoz képest $10^{-5}$, vagyis legfeljebb $10^{-5}\cdot\qty{50}{Hz}=5\cdot10^{-4}\ \unit{Hz}$ hibát okozhat. A \qty{0,1}{Hz} mellett ez elhanyagolható.
+\csapda{Az $5\cdot10^{-4}\ \unit{Hz}$ (d) éppen ez az utóbbi. Ekkora volna a hiba, ha periódusidőt mérnénk, vagyis a hálózati jel egész számú periódusa alatt az oszcillátor impulzusait számolnánk ($10^5$ darabot). A feladatban viszont a hálózati jel nullátmeneteit számoljuk, amiből csak 500 van.}
+\end{megoldas}
+\end{feladat}

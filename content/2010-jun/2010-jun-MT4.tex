@@ -1,0 +1,25 @@
+% META {"id":"2010-jun-MT4","section":"idofrek","answer":"a","key":"ok"}
+\begin{feladat}{2010-jun}{Méréstechnika 4.}{2}
+Két szinuszos jel közötti fázistolást mérünk a $\varphi=2\pi\cdot\tau/T$ képlet segítségével, ahol $T$ a periódusidő, $\tau$ a két jel pozitív nullátmenetei közötti idő. $T$-t és $\tau$-t is számlálós időmérővel mérjük, és csak egyetlen periódust, illetve azon belüli $\tau$-t mérünk. A műszer órajele $f_0=\qty{10}{kHz}$, rendszeres hibája $h_0=\qty{0,1}{\percent}$. A szinuszos jelek frekvenciája \qty{50}{Hz}, a fázistolás névleges értéke $\pi/2$. Adja meg $\varphi$ mérésének abszolút hibáját!
+\begin{tasks}(4)
+\task \qty{0,0393}{rad}\task \qty{0,0408}{rad}\task \qty{0,0424}{rad}\task \qty{0,025}{rad}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$N_T,\ N_\tau$ & a $T$, illetve a $\tau$ alatt megszámlált órajel-impulzusok száma & $[-]$\\
+$h_\varphi$ & a fázistolás relatív hibája & $[-]$\\
+$\Delta\varphi$ & a fázistolás abszolút hibája & $[\unit{rad}]$
+\end{jelolesek}
+\lepes{1. A két mért idő.} A periódusidő $T=1/\qty{50}{Hz}=\qty{20}{ms}$. A $\pi/2$ fázistolás a teljes periódus ($2\pi$) negyede, ezért $\tau=T/4=\qty{5}{ms}$. A számláló tartalma a két mérés végén
+\[ N_T=\qty{10}{kHz}\cdot\qty{20}{ms}=200,\qquad N_\tau=\qty{10}{kHz}\cdot\qty{5}{ms}=50. \]
+\lepes{2. Az órajel hibája kiesik.} Mindkét időt \emph{ugyanazzal} az órajellel mérjük. Ha az órajel például \qty{0,1}{\percent}-kal szapora, akkor $N_T$ és $N_\tau$ is \qty{0,1}{\percent}-kal nagyobb lesz, a hányadosuk viszont nem változik. A képletben csak a hányados szerepel:
+\[ \varphi=2\pi\,\frac{\tau}{T}=2\pi\,\frac{N_\tau}{N_T}, \]
+ezért $h_0$ nem okoz hibát.
+
+\lepes{3. A kvantálási hiba marad.} Mindkét számlálás $\pm1$ impulzust tévedhet. Hányadosnál a relatív hibák legrosszabb esetben összeadódnak:
+\[ h_\varphi=\frac{1}{N_\tau}+\frac{1}{N_T}=\frac{1}{50}+\frac{1}{200}=0{,}02+0{,}005=0{,}025. \]
+\lepes{4. Abszolút hiba.} A relatív hibát a mért értékkel szorozzuk:
+\[ \Delta\varphi=h_\varphi\cdot\varphi=0{,}025\cdot\frac{\pi}{2}\ \unit{rad}\approx\qty{0,0393}{rad}. \]
+\csapda{A \qty{0,0408}{rad} (b) úgy jön ki, ha a \qty{0,1}{\percent}-ot egyszer, a \qty{0,0424}{rad} (c) pedig úgy, ha kétszer hozzáadjuk: $0{,}026\cdot\pi/2$, illetve $0{,}027\cdot\pi/2$. A 0,025 (d) még csak a relatív hiba, meg kell szorozni $\varphi$-vel. (Négyzetes összegzéssel \qty{0,0324}{rad} volna, ilyen válasz nincs, tehát a feladat a legrosszabb esetet kéri.)}
+\end{megoldas}
+\end{feladat}

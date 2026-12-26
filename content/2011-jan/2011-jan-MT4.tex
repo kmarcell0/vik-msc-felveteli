@@ -1,0 +1,31 @@
+% META {"id":"2011-jan-MT4","section":"idofrek","answer":"b","key":"ok"}
+\begin{feladat}{2011-jan}{Méréstechnika 4.}{2}
+Periodikus jelek frekvenciáját mikrokontrollerrel mérjük, úgy, hogy a jelet AD-átalakítóval digitalizáljuk, majd megszámoljuk, hogy $t_m=\qty{0,1}{sec}$ alatt hány periódus érkezett be, majd a mérési eredmény alapján kiszámoljuk a kérdéses frekvenciát. A processzor órajele $f_0=\qty{5}{MHz}$, az adott időt ilyen felbontással képes mérni. Mekkora hibát követünk el egy $f_x\approx\qty{200}{Hz}$ frekvenciájú jel mérésekor?
+\begin{tasks}(4)
+\task \qty{2}{\ppm}\task \qty{5}{\percent}\task \qty{2}{\percent}\task \qty{5}{\ppm}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$N$ & a $t_m$ alatt megszámlált periódusok száma & $[-]$\\
+$h$ & a mérés relatív hibája & $[-]$
+\end{jelolesek}
+\lepes{1. Mit számolunk?} Itt nem az órajelet, hanem a \emph{mérendő jel periódusait} számoljuk egy ismert hosszúságú időablakban, a frekvencia pedig $f_x=N/t_m$. A számolt darabszám
+\[ N=f_x\,t_m=\qty{200}{Hz}\cdot\qty{0,1}{s}=20. \]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[left] at (0,1.05){időablak};
+\draw[fo,line width=1pt] (0,.85)--(.6,.85)--(.6,1.25)--(6.2,1.25)--(6.2,.85)--(7,.85);
+\draw[densely dashed,szurke] (.6,1.25)--(.6,-.45) (6.2,1.25)--(6.2,-.45);
+\node[left] at (0,.25){a jel periódusai};
+\foreach \i in {0,...,12}{\draw[jo,line width=1pt] ({.35+.52*\i},0)--++(0,.45);}
+\draw[nyil,<->] (.6,-.3)--(6.2,-.3) node[midway,below]{$t_m$};
+\end{tikzpicture}
+\end{center}
+\lepes{2. A kvantálási hiba.} Az időablak kezdete és vége nem a jelhez igazodik, ezért attól függően, hogyan esik az ablak a jelre, a számolás legfeljebb $\pm1$ periódust tévedhet. A 20-hoz képest ez sok:
+\[ h=\frac{1}{N}=\frac{1}{20}=0{,}05=\qty{5}{\percent}, \]
+ami frekvenciában $\pm\qty{10}{Hz}$.
+
+\lepes{3. Számít-e az órajel felbontása?} Az időablak hossza egy órajel-periódusra, \qty{0,2}{\micro s}-ra pontos. Ez a \qty{0,1}{s}-hoz képest csak $\qty{0,2}{\micro s}/\qty{0,1}{s}=\qty{2}{\ppm}$, vagyis az \qty{5}{\percent} mellett elhanyagolható.
+\csapda{A \qty{2}{\ppm} (a) éppen ez az utóbbi, csak az időmérés hibája. Akkor volna jó, ha fordítva mérnénk: a jel periódusai nyitnák és zárnák a kaput, és közben az órajelet számolnánk (periódusidő-mérés). Kis frekvencián ezért jobb a periódusidőt mérni.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,25 @@
+% META {"id":"2013-jan-MT4","section":"idofrek","answer":"d","key":"ok"}
+\begin{feladat}{2013-jan}{Méréstechnika 4.}{1}
+Az \qty{50}{Hz} névleges frekvenciájú hálózat tényleges frekvenciáját mérjük, állandó kapuidejű átlagperiódus\-idő-\hspace{0pt}mérővel. A műszer a frekvenciát reciprokképzéssel maga számítja ki, ennek a műveletnek a hibáját elhanyagolhatjuk. A műszer órajele $f_0=\qty{100}{kHz}$ frekvenciájú, hibája elhanyagolható. Legalább mekkora mérési időt kell választani, hogy a frekvenciamérés hibája legfeljebb $\Delta f=\qty{10}{mHz}$ legyen?
+\begin{tasks}(4)
+\task \qty{5}{msec}\task \qty{10}{msec}\task \qty{20}{msec}\task \qty{50}{msec}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$f_x$ & a hálózat frekvenciája, névlegesen \qty{50}{Hz} & $[\unit{Hz}]$\\
+$t_{\mathrm m}$ & a keresett mérési idő (kapuidő) & $[\unit{s}]$\\
+$N$ & a mérési idő alatt megszámlált órajel-impulzusok száma & $[-]$\\
+$h$ & a megengedett relatív hiba & $[-]$
+\end{jelolesek}
+\lepes{1. Relatív hiba.} A számlálás hibáját relatív értékben egyszerű felírni, ezért a megengedett \qty{10}{mHz}-et átváltjuk:
+\[ h=\frac{\Delta f}{f_x}=\frac{\qty{0,01}{Hz}}{\qty{50}{Hz}}=2\cdot10^{-4}. \]
+A periódusidő relatív hibája ugyanekkora lehet, mert $f_x=1/T_x$, és a reciprokképzés a relatív hiba nagyságát nem változtatja meg.
+
+\lepes{2. Hány impulzus kell?} Az átlagperiódusidő-mérő a jel több periódusa alatt az órajel impulzusait számolja, legfeljebb $\pm1$ hibával. Ezért $1/N\le h$ kell:
+\[ N\ge\frac{1}{h}=\frac{1}{2\cdot10^{-4}}=5000. \]
+\lepes{3. A mérési idő.}
+\[ t_{\mathrm m}\ge\frac{N}{f_0}=\frac{5000}{\qty{100}{kHz}}=\qty{50}{ms}. \]
+A valóságban a kapu egész számú periódusig van nyitva. Ha a műszer az \qty{50}{ms} letelte után a következő nullátmenetet is megvárja, akkor $3$ periódust, \qty{60}{ms}-ot mér, és a hiba még kisebb, kb. \qty{8,3}{mHz}.
+\csapda{A többi válasznál túl kevés impulzus gyűlik össze. A képlet szerint \qty{20}{ms} alatt 2000 impulzus érkezik, a hiba $\qty{50}{Hz}/2000=\qty{25}{mHz}$, \qty{10}{ms}-nál \qty{50}{mHz}, \qty{5}{ms}-nál \qty{100}{mHz}. Az utóbbi két idő a hálózati jel egyetlen periódusánál (\qty{20}{ms}) is rövidebb.}
+\end{megoldas}
+\end{feladat}
