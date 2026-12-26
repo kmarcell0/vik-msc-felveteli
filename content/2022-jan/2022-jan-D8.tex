@@ -1,0 +1,54 @@
+% META {"id":"2022-jan-D8","section":"aszinkron","answer":"igen, mert minden bemenetnél minden állapotból stabil állapotba jut","key":"none"}
+
+\begin{feladat}{2022-jan}{Digitális technika, 8. kérdés}{1}
+Adott az alábbi állapottábla.
+\begin{abra}
+\begin{allapottabla}{4}
+$X_1,X_2$ & 00 & 01 & 11 & 10\\\hline
+A & A,1 & D,1 & A,1 & B,1\\\hline
+B & A,0 & B,0 & C,0 & B,0\\\hline
+C & C,1 & C,1 & C,1 & D,1\\\hline
+D & C,0 & B,0 & D,0 & D,0
+\end{allapottabla}
+\end{abra}
+Működhet-e aszinkron módon? (indoklással)
+
+(Az eredetiben legördülő listából kellett választani. A listából a forrásban csak egy elem látszik: „Moore modell, mert Z=F(y)”. A helyes választ a forrás nem közli.)
+\begin{megoldas}{igen, mert minden bemenetnél stabil állapotba jut}
+\begin{jelolesek}
+$y$ & a hálózat jelenlegi állapota (A, B, C vagy D) & \\
+$Z$ & a kimenet, a cellákban a vessző utáni érték &
+\end{jelolesek}
+\lepes{1. Mi az aszinkron működés feltétele?} Szinkron hálózatban az állapot csak az órajel élénél változik, ezért ott bármilyen állapottábla működik. Aszinkron módban nincs órajel: a következő állapot azonnal jelenlegi állapottá válik, és a hálózat rögtön onnan lép tovább. Változatlan bemenet mellett ez a tábla egyetlen oszlopában való ugrálást jelent. Akkor áll meg, ha \emph{stabil} állapothoz ér, vagyis olyan cellához, ahol a következő állapot maga a sor állapota.
+
+A tábla tehát akkor működhet aszinkron módon, ha minden oszlopban, bármelyik állapotból indulva, stabil állapotba jutunk. Ha valamelyik oszlopban körbejárnánk (például $\mathrm{A}\to\mathrm{B}\to\mathrm{A}\to\dots$), a hálózat oszcillálna.
+
+\lepes{2. A stabil állapotok és az útvonalak.} Bal oldalon félkövér a stabil állapot, jobb oldalon az látszik, hova jut a hálózat az egyes állapotokból.
+\begin{center}
+\begin{allapottabla}{4}
+$X_1,X_2$ & 00 & 01 & 11 & 10\\\hline
+A & \stabil{A},1 & D,1 & \stabil{A},1 & B,1\\\hline
+B & A,0 & \stabil{B},0 & C,0 & \stabil{B},0\\\hline
+C & \stabil{C},1 & \stabil{C},1 & \stabil{C},1 & D,1\\\hline
+D & C,0 & B,0 & \stabil{D},0 & \stabil{D},0
+\end{allapottabla}
+\qquad
+\begin{igazsagtabla}{c|c|l}
+$X_1X_2$ & stabil & a többi állapotból\\\hline
+00 & A, C & B $\to$ \textbf{A},\quad D $\to$ \textbf{C}\\
+01 & B, C & A $\to$ D $\to$ \textbf{B},\quad D $\to$ \textbf{B}\\
+11 & A, C, D & B $\to$ \textbf{C}\\
+10 & B, D & A $\to$ \textbf{B},\quad C $\to$ \textbf{D}
+\end{igazsagtabla}
+\end{center}
+\lepes{3. Következtetés.} Mind a négy oszlopban van stabil állapot, és minden útvonal stabil állapotban ér véget, kör sehol sincs. A hálózat \textbf{működhet aszinkron módon}.
+
+\emph{Megjegyzések.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item A 01 oszlopban A-ból két lépésben, a nem stabil D-n át jutunk B-be. Ez nem oszcilláció, a hálózat megáll. Ha valaki azt is megköveteli, hogy minden átmenet egyetlen lépésben érjen stabil állapotba, akkor annak ez az egy cella nem felel meg.
+\item A forrás nem közli a helyes választ, ezért a fenti eredményt nem lehetett kulccsal összevetni.
+\item A tábla csak a lehetőséget mutatja. Egy megépített hálózat hibátlan működéséhez az állapotkódolást (versenyhelyzetek) és a lényeges hazárdot is ellenőrizni kell.
+\end{itemize}
+\csapda{A listában látható „Moore modell, mert $Z=F(y)$” állítás önmagában igaz: minden soron belül azonos a kimenet, tehát $Z$ csak az állapottól függ. A kérdésre azonban nem válaszol, mert a Moore- vagy Mealy-jellegnek nincs köze ahhoz, hogy a hálózat működhet-e órajel nélkül.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,54 @@
+% META {"id":"2023-proba-D8","section":"memoria","answer":"c","key":"ok"}
+\begin{feladat}{2023-proba}{Digitális technika, 8. kérdés}{1}
+Mi lesz az \textbf{A} regiszter értéke az alábbi utasítássorozat végrehajtása után, ha a memóriában a 8080H címtől kezdődően az 55h, 88h értékek találhatók?
+\begin{asm}
+\utas{LXI H, 8080h}{LXI rp,n16:\quad rp := n16}
+\utas{MOV A,L}{MOV r1,r2:\quad r1 := r2}
+\utas{XRA M}{XRA M:\quad A := A XOR [HL]}
+\utas{INX H}{INX rp:\quad rp := rp + 1}
+\utas{ANA M}{ANA M:\quad A := A AND [HL]}
+\end{asm}
+\begin{tasks}(4)
+\task 88h
+\task 55h
+\task 80h
+\task 00h
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+A & akkumulátor: 8 bites regiszter, a logikai műveletek egyik operandusa és az eredmény helye & \\
+HL & 16 bites regiszterpár: H a felső, L az alsó bájt & \\
+M, [HL] & az a memóriabájt, amelynek a címe HL-ben van & \\
+h & a szám végén: hexadecimális (tizenhatos) számrendszer &
+\end{jelolesek}
+\lepes{1. Végrehajtás lépésenként.} Minden sorban az utasítás \emph{utáni} értékek állnak.
+\begin{center}
+\begin{igazsagtabla}{l|c|c|c|l}
+utasítás & HL & A & A binárisan & mi történik\\\hline
+\texttt{LXI H, 8080h} & 8080h & ? & ? & HL a 8080h címre mutat\\
+\texttt{MOV A,L} & 8080h & 80h & $1000\,0000$ & A a cím alsó bájtját kapja\\
+\texttt{XRA M} & 8080h & D5h & $1101\,0101$ & 80h XOR [8080h] = 80h XOR 55h\\
+\texttt{INX H} & 8081h & D5h & $1101\,0101$ & csak a cím nő, A nem változik\\
+\texttt{ANA M} & 8081h & 80h & $1000\,0000$ & D5h ÉS [8081h] = D5h ÉS 88h
+\end{igazsagtabla}
+\end{center}
+\lepes{2. A két logikai művelet bitenként.} Az XOR ott ad 1-et, ahol a két bit különbözik:
+\begin{center}
+\begin{igazsagtabla}{l|c|c}
+A & 80h & $1000\,0000$\\
+{[8080h]} & 55h & $0101\,0101$\\\hline
+XOR & D5h & $1101\,0101$
+\end{igazsagtabla}
+\end{center}
+Az ÉS ott ad 1-et, ahol mindkét bit 1. Az \texttt{INX H} után HL már a következő bájtra, a 88h-ra mutat:
+\begin{center}
+\begin{igazsagtabla}{l|c|c}
+A & D5h & $1101\,0101$\\
+{[8081h]} & 88h & $1000\,1000$\\\hline
+ÉS & 80h & $1000\,0000$
+\end{igazsagtabla}
+\end{center}
+Csak a legfelső bit 1 mindkét számban, ezért az eredmény 80h, ez a \textbf{c)} válasz.
+\csapda{A 00h akkor jön ki, ha kimarad a \texttt{MOV A,L}, és A-t 0-nak vesszük: 55h ÉS 88h = 00h. Az 55h és a 88h csak a memória két bájtja. A \texttt{MOV A,L} a cím alsó bájtját tölti A-ba, nem a memória tartalmát (az a \texttt{MOV A,M} lenne).}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,54 @@
+% META {"id":"2018-jun-D7","section":"memoria","answer":"a","key":"ok"}
+\begin{feladat}{2018-jun}{Digitális technika 7.}{1}
+Válassza ki, hogy mi lesz az A regiszter értéke az alábbi utasítássorozat végrehajtása után, ha a memóriában a 8080H címtől kezdődően az 55h, 66h értékek találhatók!
+\begin{asm}
+\utas{LXI H, 8080h}{LXI rp,n16:\quad rp := n16}
+\utas{MOV A,L}{MOV r1,r2:\quad r1 := r2}
+\utas{XRA M}{XRA M:\quad A := A XOR [HL]}
+\utas{INX H}{INX rp:\quad rp := rp + 1}
+\utas{ANA M}{ANA M:\quad A := A AND [HL]}
+\end{asm}
+\begin{tasks}(4)
+\task 44h
+\task 55h
+\task 66h
+\task 77h
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+A & akkumulátor: 8 bites regiszter, a logikai műveletek egyik operandusa és az eredmény helye & \\
+HL & 16 bites regiszterpár: H a felső, L az alsó bájt & \\
+M, [HL] & az a memóriabájt, amelynek a címe HL-ben van & \\
+h & a szám végén: hexadecimális (tizenhatos) számrendszer &
+\end{jelolesek}
+\lepes{1. Végrehajtás lépésenként.} Minden sorban az utasítás \emph{utáni} értékek állnak.
+\begin{center}
+\begin{igazsagtabla}{l|c|c|c|l}
+utasítás & HL & A & A binárisan & mi történik\\\hline
+\texttt{LXI H, 8080h} & 8080h & ? & ? & HL a 8080h címre mutat\\
+\texttt{MOV A,L} & 8080h & 80h & $1000\,0000$ & A a cím alsó bájtját kapja\\
+\texttt{XRA M} & 8080h & D5h & $1101\,0101$ & 80h XOR [8080h] = 80h XOR 55h\\
+\texttt{INX H} & 8081h & D5h & $1101\,0101$ & csak a cím nő, A nem változik\\
+\texttt{ANA M} & 8081h & 44h & $0100\,0100$ & D5h ÉS [8081h] = D5h ÉS 66h
+\end{igazsagtabla}
+\end{center}
+\lepes{2. A két logikai művelet bitenként.} Az XOR ott ad 1-et, ahol a két bit különbözik:
+\begin{center}
+\begin{igazsagtabla}{l|c|c}
+A & 80h & $1000\,0000$\\
+{[8080h]} & 55h & $0101\,0101$\\\hline
+XOR & D5h & $1101\,0101$
+\end{igazsagtabla}
+\end{center}
+Az ÉS ott ad 1-et, ahol mindkét bit 1. Az \texttt{INX H} után HL már a következő bájtra, a 66h-ra mutat:
+\begin{center}
+\begin{igazsagtabla}{l|c|c}
+A & D5h & $1101\,0101$\\
+{[8081h]} & 66h & $0110\,0110$\\\hline
+ÉS & 44h & $0100\,0100$
+\end{igazsagtabla}
+\end{center}
+Az eredmény 44h, ez az \textbf{a)} válasz.
+\csapda{Az 55h és a 66h a memória két bájtja, a 77h pedig a kettő VAGY kapcsolata. A \texttt{MOV A,L} a cím alsó bájtját tölti A-ba, nem a memória tartalmát (az a \texttt{MOV A,M} lenne).}
+\end{megoldas}
+\end{feladat}

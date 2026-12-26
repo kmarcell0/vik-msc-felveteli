@@ -1,0 +1,27 @@
+% META {"id":"2022-jan-D9","section":"memoria","answer":"c","key":"ok"}
+\begin{feladat}{2022-jan}{Digitális technika, 9. kérdés}{1}
+Egy SRAM memória áramkör A0\ldots A12 címvonalakkal, D0\ldots D3 adatvonalakkal rendelkezik.
+
+Mekkora a memória áramkör kapacitása?
+\begin{tasks}(4)
+\task 1 kbyte
+\task 2 kbyte
+\task 4 kbyte
+\task 8 kbyte
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$N_{\mathrm{c}}$ & a címvonalak száma & $[\text{db}]$\\
+$N_{\mathrm{d}}$ & az adatvonalak száma, egyben a szóhossz & $[\text{db}]$\\
+$K$ & a memória kapacitása & $[\text{bit}]$ vagy $[\text{byte}]$
+\end{jelolesek}
+\lepes{1. Hány szó van a memóriában?} A címvonalak egy bináris számot adnak meg, ez választja ki a megszólított szót. A0-tól A12-ig $N_{\mathrm{c}}=13$ címvonal van (a 0-t is számoljuk), ezeken $2^{13}=8192$ különböző cím adható meg.
+
+\lepes{2. Hány bites egy szó?} Minden címen annyi bit van, ahány adatvonal, mert az áramkör egyszerre olvassa vagy írja a teljes szót. D0-tól D3-ig $N_{\mathrm{d}}=4$ adatvonal van, tehát egy szó csak fél bájt.
+
+\lepes{3. Kapacitás.} Először bitben, majd 8-cal osztva bájtban (a memóriáknál 1 kbyte $=1024$ byte):
+\[ K=2^{N_{\mathrm{c}}}\cdot N_{\mathrm{d}}=8192\cdot4\ \text{bit}=32768\ \text{bit}=\frac{32768}{8}\ \text{byte}=4096\ \text{byte}=\qty{4}{kbyte}. \]
+Ez a \textbf{c)} válasz.
+\csapda{A 8 kbyte (d) akkor jön ki, ha minden címen egy teljes bájtot tételezünk fel, pedig itt csak 4 bit van. A 2 kbyte (b) akkor, ha A0\ldots A12-t tévesen 12 címvonalnak számoljuk.}
+\end{megoldas}
+\end{feladat}

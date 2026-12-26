@@ -1,0 +1,51 @@
+% META {"id":"2020-jan-D8","section":"memoria","answer":"a","key":"ok"}
+\begin{feladat}{2020-jan}{Digitális technika 8.}{1}
+Válassza ki, hogy mi lesz az A regiszter értéke az alábbi (i8085) utasítássorozat végrehajtása után, ha a memóriában a 8000H címtől kezdődően a 20h, 20h értékek találhatók!
+\begin{asm}
+\utas{LXI H, 8000h}{LXI H,n16:\quad HL := n16}
+\utas{XRA A}{XRA r:\quad A := A XOR r}
+\utas{XRA M}{XRA M:\quad A := A XOR [HL]}
+\utas{INX H}{INX H:\quad HL := HL + 1}
+\utas{XRA M}{XRA M:\quad A := A XOR [HL]}
+\end{asm}
+\begin{tasks}(4)
+\task 00h
+\task FFh
+\task 20h
+\task 21h
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+A & akkumulátor: 8 bites regiszter, a logikai műveletek egyik operandusa és az eredmény helye & \\
+HL & 16 bites regiszterpár: H a felső, L az alsó bájt & \\
+M, [HL] & az a memóriabájt, amelynek a címe HL-ben van & \\
+h & a szám végén: hexadecimális (tizenhatos) számrendszer &
+\end{jelolesek}
+\lepes{1. Végrehajtás lépésenként.} Minden sorban az utasítás \emph{utáni} értékek állnak.
+\begin{center}
+\begin{igazsagtabla}{l|c|c|c|l}
+utasítás & HL & A & A binárisan & mi történik\\\hline
+\texttt{LXI H, 8000h} & 8000h & ? & ? & HL a 8000h címre mutat\\
+\texttt{XRA A} & 8000h & 00h & $0000\,0000$ & önmagával XOR: mindig 0\\
+\texttt{XRA M} & 8000h & 20h & $0010\,0000$ & 0 XOR [8000h] = 0 XOR 20h\\
+\texttt{INX H} & 8001h & 20h & $0010\,0000$ & csak a cím nő, A nem változik\\
+\texttt{XRA M} & 8001h & 00h & $0000\,0000$ & 20h XOR [8001h] = 20h XOR 20h
+\end{igazsagtabla}
+\end{center}
+\lepes{2. Az XOR két tulajdonsága.} Az XOR bitenként akkor ad 1-et, ha a két bit különbözik. Ebből következik:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item egy szám önmagával vett XOR kapcsolata 0, ezért az \texttt{XRA A} az A ismeretlen kezdeti értékétől függetlenül töröl;
+\item 0-val vett XOR nem változtat, ezért az első \texttt{XRA M} egyszerűen betölti a memóriabájtot.
+\end{itemize}
+\lepes{3. Az utolsó művelet.} HL már a 8001h címre mutat, de ott is 20h áll. Két egyforma szám XOR kapcsolata 0:
+\begin{center}
+\begin{igazsagtabla}{l|c|c}
+A & 20h & $0010\,0000$\\
+{[8001h]} & 20h & $0010\,0000$\\\hline
+XOR & 00h & $0000\,0000$
+\end{igazsagtabla}
+\end{center}
+Az eredmény 00h, ez az \textbf{a)} válasz.
+\csapda{A 20h az utolsó utasítás előtti érték, és ugyanez jönne ki akkor is, ha az utolsó lépésben XOR helyett VAGY műveletet végeznénk. A 21h-hoz két hiba kell: az \texttt{INX H} A-t növelné a HL cím helyett, és az utolsó \texttt{XRA M} is kimaradna.}
+\end{megoldas}
+\end{feladat}

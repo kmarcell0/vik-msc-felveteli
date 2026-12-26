@@ -1,0 +1,49 @@
+% META {"id":"2017-maj-D3","section":"aszinkron","answer":"8 soros előzetes állapottábla (lásd a megoldást)","key":"ok"}
+
+\begin{feladat}{2017-maj}{Digitális technika 3.}{1}
+Adja meg egy olyan kétbemenetű ($DC$) és egykimenetű ($Z$) aszinkron sorrendi hálózatnak az előzetes állapottábláját, amely felfutóél-vezérelt D flip-flopot valósít meg!
+\begin{abra}
+\begin{allapottabla}{4}
+$y\backslash DC$ & \hbox to 2.6em{\hfil 00\hfil} & \hbox to 2.6em{\hfil 01\hfil} & \hbox to 2.6em{\hfil 11\hfil} & \hbox to 2.6em{\hfil 10\hfil}\\\hline
+~&&&&\\\hline ~&&&&\\\hline ~&&&&\\\hline ~&&&&\\\hline ~&&&&\\\hline ~&&&&\\\hline ~&&&&\\\hline ~&&&&
+\end{allapottabla}
+\end{abra}
+\begin{megoldas}{8 soros tábla, lásd a 3. lépésben}
+\lepes{1. Mit kell tudnia a hálózatnak?} A $C$ bemenet az órajel. A $Z$ kimenet csak akkor változhat, amikor $C$ 0-ról 1-re vált (felfutó él), és ilyenkor $D$ pillanatnyi értékét veszi fel. Minden más esetben tartja az értékét, akkor is, ha $C=1$ mellett $D$ változik.
+
+\lepes{2. Az állapotok.} Az \emph{előzetes} állapottáblában minden sorban pontosan egy \emph{stabil} állapot van, vagyis olyan cella, ahol a következő állapot maga a sor állapota. Ezért minden tartósan előforduló (bemenet, kimenet) párhoz külön sort veszünk fel. A két bemenet négyféle lehet, és mindegyik mellett állhat a kimenet 0-n is és 1-en is, ez $4\cdot2=8$ sor:
+\begin{center}
+\begin{igazsagtabla}{l|cccc|cccc}
+állapot & A & B & D & C & H & G & E & F\\\hline
+$DC$ & 00 & 01 & 11 & 10 & 00 & 01 & 11 & 10\\
+$Z$ & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 1
+\end{igazsagtabla}
+\end{center}
+(A betűzés tetszőleges, itt a hivatalos megoldáshoz igazodik. A C és a D \emph{állapot} nem azonos a $C$ és a $D$ \emph{bemenettel}.)
+
+\lepes{3. A sorok kitöltése.} Félkövér a stabil állapot.
+\begin{center}
+\begin{allapottabla}{4}
+$y\backslash DC$ & 00 & 01 & 11 & 10\\\hline
+A & \stabil{A},0 & B,0 & -- & C,0\\\hline
+B & A,0 & \stabil{B},0 & D,0 & --\\\hline
+C & A,0 & -- & \textcolor{baj}{E,--} & \stabil{C},0\\\hline
+D & -- & B,0 & \stabil{D},0 & C,0\\\hline
+E & -- & G,1 & \stabil{E},1 & F,1\\\hline
+F & H,1 & -- & E,1 & \stabil{F},1\\\hline
+G & H,1 & \stabil{G},1 & E,1 & --\\\hline
+H & \stabil{H},1 & \textcolor{baj}{B,--} & -- & F,1
+\end{allapottabla}
+\end{center}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{Közömbös cellák (--).} Egyszerre csak egy bemenet változhat, ezért a stabil celláról csak a szomszédos oszlopokba lehet lépni (a 10 és a 00 oszlop is szomszédos). A stabil állapottól két bitben eltérő oszlop nem fordulhat elő.
+\item \emph{Felfutó él.} $C$ a $00\to01$ és a $10\to11$ lépésnél vált 0-ról 1-re. A $00\to01$ lépésnél $D=0$, tehát a cél $Z=0$: az A és a H állapotból is B-be jutunk. A $10\to11$ lépésnél $D=1$, tehát a cél $Z=1$: a C és az F állapotból is E-be jutunk.
+\item \emph{Minden más lépés.} A kimenet marad, csak az új bemenethez tartozó sorba megyünk át. Például a B állapotból ($01$, $Z=0$) $D$ változására a D állapotba ($11$, $Z=0$) jutunk: $C=1$ marad, nincs él.
+\item \emph{A két piros cella.} Itt vált a kimenet. Az átmenet rövid ideje alatt mindegy, hogy még a régi vagy már az új érték látszik, ezért a kimenet közömbös.
+\end{itemize}
+\lepes{Ellenőrzés.} A kimenet csak a két piros átmenetnél változik, és mindkettő felfutó él. Ez a kívánt működés.
+
+\emph{Kiegészítés.} Az A, B, D sorok nem mondanak ellent egymásnak, ahogy az E, F, G sorok sem, ezért ezek összevonhatók. A végleges tábla így négysoros: $\{\mathrm{A,B,D}\}$, $\{\mathrm{C}\}$, $\{\mathrm{E,F,G}\}$, $\{\mathrm{H}\}$. A feladat azonban az előzetes, még össze nem vont táblát kéri.
+\csapda{Ha a B sor 11 oszlopába E kerül (és az E sor 01 oszlopába B), akkor a kimenet $C=1$ alatt végig követi $D$-t. Az szintvezérelt tároló (DG flip-flop), nem élvezérelt.}
+\end{megoldas}
+\end{feladat}

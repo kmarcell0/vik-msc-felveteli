@@ -1,0 +1,37 @@
+% META {"id":"2020-jan-D7","section":"memoria","answer":"b","key":"ok"}
+\begin{feladat}{2020-jan}{Digitális technika 7.}{1}
+Adott az alábbi kivezetésekkel rendelkező memória áramkör. Jelölje meg, mekkora kapacitással rendelkezik!
+\begin{abra}
+\begin{tikzpicture}[font=\small]
+\draw (0,.35) rectangle (3.2,-5.55);
+\foreach \n [count=\i from 0] in {A0,A1,A2,A3,A4,A5,A6,A7,A8,A9,R/$\overline{\mathrm{W}}$,$\overline{\mathrm{CS}}$,$\overline{\mathrm{OE}}$}{%
+ \draw[nyil] (-.9,-.43*\i) -- (0,-.43*\i);\node[right] at (0,-.43*\i){\n};}
+\node[left] at (3.2,0){D0};\node[left] at (3.2,-.45){\ldots};\node[left] at (3.2,-.9){D63};
+\draw[nyil,{Stealth}-{Stealth}] (3.2,0) -- (4.1,0);\draw[nyil,{Stealth}-{Stealth}] (3.2,-.9) -- (4.1,-.9);
+\node[font=\large] at (3.65,-.45){D};
+\node[font=\large] at (1.7,-1.9){$K={?}$};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(4)
+\task \qty{32}{kbit}
+\task \qty{64}{kbit}
+\task \qty{16}{kbyte}
+\task \qty{1}{kbyte}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$N_{\mathrm{c}}$ & a címvezetékek száma & $[\text{db}]$\\
+$N_{\mathrm{d}}$ & az adatvezetékek száma, egyben a szóhossz & $[\text{db}]$
+\end{jelolesek}
+\lepes{1. Hány szó van a memóriában?} A címvezetékek egy bináris számot adnak meg, ez választja ki a megszólított szót. $N_{\mathrm{c}}$ vezetéken $2^{N_{\mathrm{c}}}$ különböző cím lehetséges. Az ábrán A0-tól A9-ig $N_{\mathrm{c}}=10$ címvezeték van (a 0-t is számoljuk), tehát
+\[ 2^{N_{\mathrm{c}}}=2^{10}=1024\ \text{szó}. \]
+A többi bemenet vezérlőjel, a kapacitást nem befolyásolja: R/$\overline{\mathrm{W}}$ választ olvasás és írás között, $\overline{\mathrm{CS}}$ (chip select) kijelöli az áramkört, $\overline{\mathrm{OE}}$ (output enable) engedélyezi a kimenetét.
+
+\lepes{2. Hány bites egy szó?} Az áramkör egy címről egyszerre olvas ki egy teljes szót, minden bitet külön vezetéken. D0-tól D63-ig $N_{\mathrm{d}}=64$ adatvezeték van, tehát egy szó 64 bites.
+
+\lepes{3. Kapacitás.} A szavak száma szorozva a szóhosszal (a memóriáknál 1 kbit $=2^{10}=1024$ bit):
+\[ K=2^{N_{\mathrm{c}}}\cdot N_{\mathrm{d}}=2^{10}\cdot2^{6}\ \text{bit}=2^{16}\ \text{bit}=65536\ \text{bit}=\qty{64}{kbit}. \]
+Ez a \textbf{b)} válasz. Bájtban ugyanez $64/8=\qty{8}{kbyte}$.
+\csapda{Az \qty{1}{kbyte} (d) akkor jönne ki, ha minden címen csak egy bájt lenne, pedig itt 64 bit, azaz 8 bájt van. Figyelni kell a mértékegységre is: két válasz bitben, kettő bájtban van megadva. A \qty{16}{kbyte} (c) \qty{128}{kbit}, a valódi kapacitás kétszerese, a \qty{32}{kbit} (a) pedig a fele.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,48 @@
+% META {"id":"2017-proba-D8","section":"memoria","answer":"a","key":"ok"}
+\begin{feladat}{2017-proba}{Digitális technika 8.}{1}
+\textbf{Válassza ki}, hogy mi lesz az A regiszter értéke az alábbi utasítássorozat végrehajtása után, ha a memóriában a 8000H címtől kezdődően az AAh, 55h értékek találhatók.
+\begin{asm}
+\utas{LXI H, 8000h}{LXI rp,n16:\quad rp := n16}
+\utas{XRA A}{XRA r:\quad A := A XOR r}
+\utas{ORA M}{ORA M:\quad A := A OR [HL]}
+\utas{INX H}{INX rp:\quad rp := rp + 1}
+\utas{ANA M}{ANA M:\quad A := A AND [HL]}
+\end{asm}
+\begin{tasks}(4)
+\task 00h
+\task FFh
+\task AAh
+\task 55h
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+A & akkumulátor: 8 bites regiszter, a logikai műveletek egyik operandusa és az eredmény helye & \\
+HL & 16 bites regiszterpár: H a felső, L az alsó bájt & \\
+M, [HL] & az a memóriabájt, amelynek a címe HL-ben van & \\
+h & a szám végén: hexadecimális (tizenhatos) számrendszer &
+\end{jelolesek}
+\lepes{1. Végrehajtás lépésenként.} Minden sorban az utasítás \emph{utáni} értékek állnak.
+\begin{center}
+\begin{igazsagtabla}{l|c|c|c|l}
+utasítás & HL & A & A binárisan & mi történik\\\hline
+\texttt{LXI H, 8000h} & 8000h & ? & ? & HL a 8000h címre mutat\\
+\texttt{XRA A} & 8000h & 00h & $0000\,0000$ & önmagával XOR: mindig 0\\
+\texttt{ORA M} & 8000h & AAh & $1010\,1010$ & 0 VAGY [8000h] = 0 VAGY AAh\\
+\texttt{INX H} & 8001h & AAh & $1010\,1010$ & csak a cím nő, A nem változik\\
+\texttt{ANA M} & 8001h & 00h & $0000\,0000$ & AAh ÉS [8001h] = AAh ÉS 55h
+\end{igazsagtabla}
+\end{center}
+\lepes{2. Miért nem számít A kezdeti értéke?} Nem ismerjük, de az \texttt{XRA A} törli: minden bitet önmagával hasonlít össze, és az XOR egyforma bitekre 0-t ad.
+
+\lepes{3. Az utolsó művelet bitenként.} Az ÉS csak ott ad 1-et, ahol mindkét bit 1:
+\begin{center}
+\begin{igazsagtabla}{l|c|c}
+A & AAh & $1010\,1010$\\
+{[8001h]} & 55h & $0101\,0101$\\\hline
+ÉS & 00h & $0000\,0000$
+\end{igazsagtabla}
+\end{center}
+Az AAh és az 55h egymás bitenkénti negáltja, ezért sehol nincs két egyes egymás alatt. Az eredmény 00h, vagyis az \textbf{a)} válasz.
+\csapda{Az FFh akkor jön ki, ha az utolsó lépésben ÉS helyett VAGY műveletet végzünk. Az AAh az utolsó utasítás előtti érték, az 55h pedig csak a memória második bájtja. Az \texttt{INX H} a címet növeli, nem a memória tartalmát.}
+\end{megoldas}
+\end{feladat}

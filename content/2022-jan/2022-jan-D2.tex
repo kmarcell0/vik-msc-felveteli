@@ -1,0 +1,43 @@
+% META {"id":"2022-jan-D2","section":"memoria","answer":"c","key":"ok"}
+\begin{feladat}{2022-jan}{Digitális technika, 2. kérdés}{1}
+\textbf{Válassza ki}, hogy mi lesz az L regiszter értéke az alábbi (i8085) utasítássorozat végrehajtása után, ha a memóriában a 6000H címtől kezdődően a 20h, 30h értékek találhatók.
+\begin{asm}
+\utas{LXI H, 6000h}{LXI H,n16:\quad HL := n16}
+\utas{XRA A}{XRA r:\quad A := A XOR r}
+\utas{XRA M}{XRA M:\quad A := A XOR [HL]}
+\utas{INX H}{INX H:\quad HL := HL + 1}
+\utas{XRA M}{XRA M:\quad A := A XOR [HL]}
+\end{asm}
+\begin{tasks}(4)
+\task 50h
+\task 10h
+\task 01h
+\task 60h
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+A & akkumulátor: 8 bites regiszter, a logikai műveletek egyik operandusa és az eredmény helye & \\
+HL & 16 bites regiszterpár: H a felső, L az alsó bájt & \\
+M, [HL] & az a memóriabájt, amelynek a címe HL-ben van & \\
+h & a szám végén: hexadecimális (tizenhatos) számrendszer &
+\end{jelolesek}
+\lepes{1. Végrehajtás lépésenként.} Minden sorban az utasítás \emph{utáni} értékek állnak.
+\begin{center}
+\begin{igazsagtabla}{l|c|c|c|l}
+utasítás & HL & A & A binárisan & mi történik\\\hline
+\texttt{LXI H, 6000h} & 6000h & ? & ? & HL a 6000h címre mutat\\
+\texttt{XRA A} & 6000h & 00h & $0000\,0000$ & önmagával XOR: mindig 0\\
+\texttt{XRA M} & 6000h & 20h & $0010\,0000$ & 0 XOR [6000h] = 0 XOR 20h\\
+\texttt{INX H} & 6001h & 20h & $0010\,0000$ & csak a cím nő, A nem változik\\
+\texttt{XRA M} & 6001h & 10h & $0001\,0000$ & 20h XOR [6001h] = 20h XOR 30h
+\end{igazsagtabla}
+\end{center}
+\lepes{2. Mi változtatja meg L-et?} L a HL regiszterpár alsó bájtja, ezért csak azok az utasítások számítanak, amelyek HL-t írják. Az \texttt{XRA} eredménye mindig A-ba kerül, HL-t legfeljebb címként használja. Marad két utasítás:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \texttt{LXI H, 6000h}: HL = 6000h, tehát H = 60h és L = 00h;
+\item \texttt{INX H}: a teljes 16 bites HL eggyel nő, HL = 6001h, tehát H = 60h és L = 01h.
+\end{itemize}
+A végén L = 01h, ez a \textbf{c)} válasz. A memóriában lévő 20h és 30h csak A-t befolyásolja, L-et nem.
+\csapda{A 10h az A regiszter végső értéke, nem L-é. Az 50h a két memóriabájt összege. A 60h a H regiszter értéke: aki felcseréli a két felet, ezt választja, pedig L az \emph{alsó} (low), H a \emph{felső} (high) bájt.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,51 @@
+% META {"id":"2021-jan-D3","section":"memoria","answer":"c","key":"ok"}
+\begin{feladat}{2021-jan}{Digitális technika, 3. kérdés}{1}
+\textbf{Válassza ki}, hogy mi lesz az A regiszter értéke az alábbi (i8085) utasítássorozat végrehajtása után, ha a memóriában a 7000H címtől kezdődően a 20h, 30h értékek találhatók.
+\begin{asm}
+\utas{LXI H, 7000h}{LXI H,n16:\quad HL := n16}
+\utas{XRA A}{XRA r:\quad A := A XOR r}
+\utas{XRA M}{XRA M:\quad A := A XOR [HL]}
+\utas{INX H}{INX H:\quad HL := HL + 1}
+\utas{XRA M}{XRA M:\quad A := A XOR [HL]}
+\end{asm}
+\begin{tasks}(4)
+\task 50h
+\task 20h
+\task 10h
+\task 30h
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+A & akkumulátor: 8 bites regiszter, a logikai műveletek egyik operandusa és az eredmény helye & \\
+HL & 16 bites regiszterpár: H a felső, L az alsó bájt & \\
+M, [HL] & az a memóriabájt, amelynek a címe HL-ben van & \\
+h & a szám végén: hexadecimális (tizenhatos) számrendszer &
+\end{jelolesek}
+\lepes{1. Végrehajtás lépésenként.} Minden sorban az utasítás \emph{utáni} értékek állnak.
+\begin{center}
+\begin{igazsagtabla}{l|c|c|c|l}
+utasítás & HL & A & A binárisan & mi történik\\\hline
+\texttt{LXI H, 7000h} & 7000h & ? & ? & HL a 7000h címre mutat\\
+\texttt{XRA A} & 7000h & 00h & $0000\,0000$ & önmagával XOR: mindig 0\\
+\texttt{XRA M} & 7000h & 20h & $0010\,0000$ & 0 XOR [7000h] = 0 XOR 20h\\
+\texttt{INX H} & 7001h & 20h & $0010\,0000$ & csak a cím nő, A nem változik\\
+\texttt{XRA M} & 7001h & 10h & $0001\,0000$ & 20h XOR [7001h] = 20h XOR 30h
+\end{igazsagtabla}
+\end{center}
+\lepes{2. Az XOR két tulajdonsága.} Az XOR bitenként akkor ad 1-et, ha a két bit különbözik. Ebből következik:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item egy szám önmagával vett XOR kapcsolata 0, ezért az \texttt{XRA A} az A ismeretlen kezdeti értékétől függetlenül töröl;
+\item 0-val vett XOR nem változtat, ezért az első \texttt{XRA M} egyszerűen betölti a memóriabájtot.
+\end{itemize}
+\lepes{3. Az utolsó művelet bitenként.} HL már a 7001h címre mutat, ahol 30h áll:
+\begin{center}
+\begin{igazsagtabla}{l|c|c}
+A & 20h & $0010\,0000$\\
+{[7001h]} & 30h & $0011\,0000$\\\hline
+XOR & 10h & $0001\,0000$
+\end{igazsagtabla}
+\end{center}
+A két szám csak a 4-es sorszámú bitben (helyiértéke $2^4=16=$ 10h) tér el, ezért az eredmény 10h, ez a \textbf{c)} válasz.
+\csapda{Az 50h a két szám összege: az XOR azonban nem összeadás, a két egyes nem ad átvitelt. A 30h akkor jön ki, ha az utolsó lépésben XOR helyett VAGY műveletet végzünk. A 20h az utolsó utasítás előtti érték.}
+\end{megoldas}
+\end{feladat}

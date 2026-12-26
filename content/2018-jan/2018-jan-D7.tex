@@ -1,0 +1,43 @@
+% META {"id":"2018-jan-D7","section":"memoria","answer":"b","key":"ok"}
+\begin{feladat}{2018-jan}{Digitális technika 7.}{1}
+Válassza ki, hogy mi lesz az L regiszter értéke az alábbi utasítássorozat végrehajtása után, ha a memóriában a 8000H címtől kezdődően az AAh, 55h értékek találhatók!
+\begin{asm}
+\utas{LXI H, 8000h}{LXI rp,n16:\quad rp := n16}
+\utas{XRA A}{XRA r:\quad A := A XOR r}
+\utas{ORA M}{ORA M:\quad A := A OR [HL]}
+\utas{INX H}{INX rp:\quad rp := rp + 1}
+\utas{ANA M}{ANA M:\quad A := A AND [HL]}
+\end{asm}
+\begin{tasks}(4)
+\task FFh
+\task 01h
+\task AAh
+\task 55h
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+A & akkumulátor: 8 bites regiszter, a logikai műveletek egyik operandusa és az eredmény helye & \\
+HL & 16 bites regiszterpár: H a felső, L az alsó bájt & \\
+M, [HL] & az a memóriabájt, amelynek a címe HL-ben van & \\
+h & a szám végén: hexadecimális (tizenhatos) számrendszer &
+\end{jelolesek}
+\lepes{1. Végrehajtás lépésenként.} Minden sorban az utasítás \emph{utáni} értékek állnak.
+\begin{center}
+\begin{igazsagtabla}{l|c|c|c|l}
+utasítás & HL & A & A binárisan & mi történik\\\hline
+\texttt{LXI H, 8000h} & 8000h & ? & ? & HL a 8000h címre mutat\\
+\texttt{XRA A} & 8000h & 00h & $0000\,0000$ & önmagával XOR: mindig 0\\
+\texttt{ORA M} & 8000h & AAh & $1010\,1010$ & 0 VAGY [8000h] = 0 VAGY AAh\\
+\texttt{INX H} & 8001h & AAh & $1010\,1010$ & csak a cím nő, A nem változik\\
+\texttt{ANA M} & 8001h & 00h & $0000\,0000$ & AAh ÉS [8001h] = AAh ÉS 55h
+\end{igazsagtabla}
+\end{center}
+\lepes{2. Mi változtatja meg L-et?} L a HL regiszterpár alsó bájtja, ezért csak azok az utasítások számítanak, amelyek HL-t írják. Az \texttt{XRA}, \texttt{ORA} és \texttt{ANA} eredménye mindig A-ba kerül, HL-t ezek legfeljebb címként használják. Marad két utasítás:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \texttt{LXI H, 8000h}: HL = 8000h, tehát H = 80h és L = 00h;
+\item \texttt{INX H}: a teljes 16 bites HL eggyel nő, HL = 8001h, tehát H = 80h és L = 01h.
+\end{itemize}
+A végén L = 01h, ez a \textbf{b)} válasz.
+\csapda{A feladat adatai az akkumulátor követésére csábítanak. A két memóriabájt (AAh és 55h) azonban csak A-t befolyásolja. Az AAh a memória első bájtja és egyben A közbenső értéke, az 55h a második bájt, az FFh pedig a kettő VAGY kapcsolata. Az A végső értéke egyébként 00h, ez nincs a válaszok között.}
+\end{megoldas}
+\end{feladat}

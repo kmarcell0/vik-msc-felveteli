@@ -1,0 +1,50 @@
+% META {"id":"2018-jan-D6","section":"aszinkron","answer":"b","key":"ok"}
+\begin{feladat}{2018-jan}{Digitális technika 6.}{1}
+Adott az alábbi aszinkron állapottábla. Adja meg, hogy a jelölt állapotátmenetek közül melyik eredményezhet lényeges hazárdot!
+\begin{abra}
+\begin{allapottabla}{4}
+$X_1,X_2$: & 00 & 01 & 11 & 10\\\hline
+A & \stabil{A},0 & B,0 & \cella{a1}{\stabil{A},0} & \cella{a2}{B,0}\\\hline
+B & \cella{b2}{D,0} & \stabil{B},0 & C,0 & \cella{b1}{\stabil{B},0}\\\hline
+C & \cella{c1}{\stabil{C},1} & \cella{c2}{B,0} & \stabil{C},1 & \cella{c3}{\stabil{C},1}\\\hline
+D & \stabil{D},0 & B,0 & \cella{d1}{\stabil{D},0} & \cella{d2}{C,0}
+\end{allapottabla}%
+\nyilcella{a1}{a2}\nyilcella{c1}{c2}\nyilcella{d1}{d2}%
+\begin{tikzpicture}[remember picture,overlay]
+\draw[nyil,line width=1pt,baj] (b1.east) -- ++(.55,0);
+\draw[nyil,line width=1pt,baj] ($(b2.west)+(-.55,0)$) -- (b2.west);
+\foreach \p/\n in {a2/4,b1/3,c3/2,d2/1}{\node[draw,inner sep=2.5pt,font=\small] at ($(\p.east)+(1,0)$){\n};}
+\end{tikzpicture}\hspace*{1.4cm}
+\end{abra}
+\begin{tasks}(4)
+\task Csak a 4-es.
+\task A 3-as és a 4-es.
+\task Mindegyik.
+\task Csak a 3-as.
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Mi a lényeges hazárd?} Az aszinkron hálózatnak nincs órajele: az állapotát visszacsatolt jelek tárolják. Ha egy bemenet megváltozik, a változás nem egyszerre ér el a hálózat minden részéhez. Előfordulhat, hogy az állapot már átváltott, de a hálózat egy lassabb ága még a régi bemenetet látja. Ez az ág úgy viselkedik, mintha a bemenet visszaváltott volna, majd ismét előre. Ha a hálózat emiatt rossz állapotban állapodik meg, az a lényeges hazárd. Hogy tényleg bekövetkezik-e, az a késleltetéseken múlik, a \emph{lehetősége} viszont az állapottáblából kiolvasható.
+
+\lepes{2. A vizsgálat módja.} Induljunk a nyíl kezdőpontjánál álló stabil állapotból (félkövér). Változtassuk meg a bemenetet \emph{egyszer}, majd nézzük meg, hova jutunk, ha ugyanaz a bemenet \emph{háromszor} vált (oda, vissza, oda). Ha a két végállapot különbözik, lényeges hazárd léphet fel.
+
+A táblában a sor a jelenlegi állapot. Bemenetváltáskor vízszintesen lépünk át az új oszlopba, majd a cellában talált állapot sorába ugrunk.
+\begin{center}
+\begin{igazsagtabla}{c|c|c|c|c|c|c}
+nyíl & kiindulás & változás & 1. váltás után & vissza & 3. váltás után & 1. és 3.\\\hline
+1 & (D, 11) & $11\to10$ & C & C & C & azonos\\
+2 & (C, 00) & $00\to01$ & B & D & B & azonos\\
+3 & (B, 10) & $10\to00$ & D & C & C & \textbf{különbözik}\\
+4 & (A, 11) & $11\to10$ & B & C & C & \textbf{különbözik}
+\end{igazsagtabla}
+\end{center}
+\lepes{3. Mi történik az egyes nyilaknál?}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{Az 1-es:} D-ből C lesz, és C a régi (11) és az új (10) oszlopban is stabil. A végállapot helyes.
+\item \textbf{A 2-es:} C-ből B lesz. A régi bemenet (00) ugyan D-be vihet, de a 01 oszlopban D-ből is B-be jutunk. A végállapot helyes.
+\item \textbf{A 3-es:} a 10 és a 00 oszlop szomszédos (csak $X_1$ változik), ezért a nyíl a tábla jobb szélén kilép, és a bal szélén folytatódik. B-ből D lesz. A lassabb ág még $X_1=1$-et lát, és a D sor 10 oszlopa szerint C-be visz, ami a 00 oszlopban is stabil. A helyes D helyett C az eredmény.
+\item \textbf{A 4-es:} $X_2$ 1-ről 0-ra vált, A-ból B lesz. A lassabb ág még $X_2=1$-et lát, és a B sor 11 oszlopa szerint C-be visz tovább. Mire $X_2=0$ mindenhova megérkezik, a hálózat már C-ben van, és ott is marad, mert C a 10 oszlopban stabil. A helyes B helyett C az eredmény.
+\end{itemize}
+A 3-es és a 4-es átmenet eredményezhet lényeges hazárdot, ez a \textbf{b)} válasz. (Ugyanez a vizsgálat az ábrán nem jelölt A, $00\to10$ átmenetnél is hazárdot mutat, de arra a feladat nem kérdez rá.)
+\csapda{Nem elég, hogy a nyíl mentén az állapot megváltozik: ez mind a négynél igaz, a c) válasz mégis hibás. A hazárdhoz az kell, hogy a régi bemenet az új állapotból egy harmadik állapotba vigyen, ahonnan az új bemenet már nem vezet vissza.}
+\end{megoldas}
+\end{feladat}

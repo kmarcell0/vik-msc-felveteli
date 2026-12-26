@@ -1,0 +1,70 @@
+% META {"id":"2023-proba-D7","section":"aszinkron","answer":"b","key":"ok"}
+\begin{feladat}{2023-proba}{Digitális technika, 7. kérdés}{1}
+Az alábbi aszinkron állapottáblák közül melyik valósít meg lefutóél-vezérelt D flip-flop működést, ha a C bemenetet tekintjük órajelbemenetnek?
+\begin{tasks}(2)
+\task \begin{allapottabla}{4}
+$y\backslash DC$ & 00 & 01 & 11 & 10\\\hline
+A & A,0 & A,0 & A,0 & B,0\\\hline
+B & A,0 & --,-- & C,-- & B,0\\\hline
+C & D,1 & C,1 & C,1 & C,1\\\hline
+D & D,1 & A,-- & --,-- & C,1
+\end{allapottabla}
+\task \begin{allapottabla}{4}
+$y\backslash DC$ & 00 & 01 & 11 & 10\\\hline
+A & A,0 & A,0 & B,0 & A,0\\\hline
+B & --,-- & A,0 & B,0 & C,--\\\hline
+C & C,1 & D,1 & C,1 & C,1\\\hline
+D & A,-- & D,1 & C,1 & --,--
+\end{allapottabla}
+\task \begin{allapottabla}{4}
+$y\backslash DC$ & 00 & 01 & 11 & 10\\\hline
+A & A,0 & A,0 & A,0 & B,0\\\hline
+B & A,0 & --,-- & C,-- & B,0\\\hline
+C & C,1 & C,1 & C,1 & D,1\\\hline
+D & C,1 & --,-- & A,-- & D,1
+\end{allapottabla}
+\task \begin{allapottabla}{4}
+$y\backslash DC$ & 00 & 01 & 11 & 10\\\hline
+A & A,0 & A,0 & B,0 & A,0\\\hline
+B & --,-- & A,0 & B,0 & C,--\\\hline
+C & C,1 & C,1 & D,1 & C,1\\\hline
+D & --,-- & C,1 & D,1 & A,--
+\end{allapottabla}
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Hogyan olvassuk a táblát?} A sor a jelenlegi állapot, az oszlop a $D$ és a $C$ bemenet értéke. A cellában a következő állapot és a kimenet áll. Ha a következő állapot maga a sor állapota, az állapot \emph{stabil}, a hálózat ott marad. Mindegyik táblában az A és a B sorban 0, a C és a D sorban 1 a kimenet. A flip-flop tehát akkor billen, amikor az \{A, B\} és a \{C, D\} pár között lépünk át. (A C és a D \emph{állapot} nem azonos a $C$ és a $D$ \emph{bemenettel}.)
+
+\lepes{2. Mit várunk?} Lefutóél-vezérelt D flip-flop kimenete csak akkor változhat, amikor $C$ 1-ről 0-ra vált, és ekkor $D$ értékét veszi fel. Az oszlopokban ez két lépés:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $11\to10$: lefutó él $D=1$ mellett, a kimenet 1 legyen;
+\item $01\to00$: lefutó él $D=0$ mellett, a kimenet 0 legyen.
+\end{itemize}
+\lepes{3. A b) tábla ellenőrzése.} Félkövér a stabil állapot, piros az a két cella, ahol a kimenet vált.
+\begin{center}
+\begin{allapottabla}{4}
+$y\backslash DC$ & 00 & 01 & 11 & 10\\\hline
+A & \stabil{A},0 & \stabil{A},0 & B,0 & \stabil{A},0\\\hline
+B & --,-- & A,0 & \stabil{B},0 & \textcolor{baj}{C,--}\\\hline
+C & \stabil{C},1 & D,1 & \stabil{C},1 & \stabil{C},1\\\hline
+D & \textcolor{baj}{A,--} & \stabil{D},1 & C,1 & --,--
+\end{allapottabla}
+\end{center}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{A} (kimenet 0): alapállapot. Csak $DC=11$-nél lép tovább, B-be.
+\item \textbf{B} (kimenet 0): $C=1$ és $D=1$, a hálózat felkészült az 1 beírására. Ha most $C$ esik le (10), a C állapotba jut, és a kimenet 1 lesz. Ha viszont $D$ vált vissza 0-ra (01), visszalép A-ba.
+\item \textbf{C} (kimenet 1): az A párja. Csak $DC=01$-nél lép tovább, D-be.
+\item \textbf{D} (kimenet 1): $C=1$ és $D=0$, a hálózat felkészült a 0 beírására. Ha most $C$ esik le (00), az A állapotba jut, és a kimenet 0 lesz. Ha $D$ vált vissza 1-re (11), visszalép C-be.
+\end{itemize}
+A kimenet tehát pontosan a két várt lépésnél vált. Ez a \textbf{b)} tábla.
+
+A „--,--” cellák olyan bemenetek, amelyek az adott sorban nem fordulhatnak elő, mert a stabil bemenethez képest $D$-nek és $C$-nek egyszerre kellene váltania. A piros cellákban a kimenet közömbös, mert az átmenet pillanatában mindegy, hogy még a régi vagy már az új érték látszik.
+
+\lepes{4. Mit valósít meg a többi tábla?}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) A kimenet a $10\to11$ (0-ról 1-re) és a $00\to01$ (1-ről 0-ra) lépésnél vált: \emph{felfutóél}-vezérelt D flip-flop.
+\item c) A $10\to11$ lépésnél B-ből C-be, de D-ből A-ba is jutunk: $D=1$ mellett minden \emph{felfutó} élnél az ellenkezőjére vált, $D=0$ mellett tart. Ez T flip-flop.
+\item d) Ugyanez a $11\to10$ lépésnél: \emph{lefutó} élre billenő T flip-flop.
+\end{itemize}
+\csapda{Az a) tábla is D flip-flop, csak a másik élre működik. Az él irányát a kimenetet váltó cella oszlopa árulja el: ha ott $C=0$, akkor lefutó, ha $C=1$, akkor felfutó él váltja a kimenetet.}
+\end{megoldas}
+\end{feladat}

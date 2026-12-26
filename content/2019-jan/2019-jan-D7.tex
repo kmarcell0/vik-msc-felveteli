@@ -1,0 +1,54 @@
+% META {"id":"2019-jan-D7","section":"memoria","answer":"d","key":"ok"}
+\begin{feladat}{2019-jan}{Digitális technika 7.}{1}
+Válassza ki, hogy mi lesz az A regiszter értéke az alábbi utasítássorozat végrehajtása után, ha a memóriában az 5050H címtől kezdődően az 55h, 66h értékek találhatók!
+\begin{asm}
+\utas{LXI H, 5050h}{LXI rp,n16:\quad rp := n16}
+\utas{MOV A,H}{MOV r1,r2:\quad r1 := r2}
+\utas{ORA M}{ORA M:\quad A := A OR [HL]}
+\utas{INX H}{INX rp:\quad rp := rp + 1}
+\utas{ANA M}{ANA M:\quad A := A AND [HL]}
+\end{asm}
+\begin{tasks}(4)
+\task 77h
+\task 66h
+\task 55h
+\task 44h
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+A & akkumulátor: 8 bites regiszter, a logikai műveletek egyik operandusa és az eredmény helye & \\
+HL & 16 bites regiszterpár: H a felső, L az alsó bájt & \\
+M, [HL] & az a memóriabájt, amelynek a címe HL-ben van & \\
+h & a szám végén: hexadecimális (tizenhatos) számrendszer &
+\end{jelolesek}
+\lepes{1. Végrehajtás lépésenként.} Minden sorban az utasítás \emph{utáni} értékek állnak.
+\begin{center}
+\begin{igazsagtabla}{l|c|c|c|l}
+utasítás & HL & A & A binárisan & mi történik\\\hline
+\texttt{LXI H, 5050h} & 5050h & ? & ? & HL az 5050h címre mutat\\
+\texttt{MOV A,H} & 5050h & 50h & $0101\,0000$ & A a cím felső bájtját kapja\\
+\texttt{ORA M} & 5050h & 55h & $0101\,0101$ & 50h VAGY [5050h] = 50h VAGY 55h\\
+\texttt{INX H} & 5051h & 55h & $0101\,0101$ & csak a cím nő, A nem változik\\
+\texttt{ANA M} & 5051h & 44h & $0100\,0100$ & 55h ÉS [5051h] = 55h ÉS 66h
+\end{igazsagtabla}
+\end{center}
+\lepes{2. A két logikai művelet bitenként.} A VAGY ott ad 1-et, ahol legalább az egyik bit 1:
+\begin{center}
+\begin{igazsagtabla}{l|c|c}
+A & 50h & $0101\,0000$\\
+{[5050h]} & 55h & $0101\,0101$\\\hline
+VAGY & 55h & $0101\,0101$
+\end{igazsagtabla}
+\end{center}
+Az ÉS ott ad 1-et, ahol mindkét bit 1. Az \texttt{INX H} után HL már a következő bájtra, a 66h-ra mutat:
+\begin{center}
+\begin{igazsagtabla}{l|c|c}
+A & 55h & $0101\,0101$\\
+{[5051h]} & 66h & $0110\,0110$\\\hline
+ÉS & 44h & $0100\,0100$
+\end{igazsagtabla}
+\end{center}
+Az eredmény 44h, ez a \textbf{d)} válasz.
+\csapda{A 77h akkor jön ki, ha az utolsó lépésben is VAGY műveletet végzünk. Az 55h az utolsó utasítás előtti érték, a 66h pedig csak a memória második bájtja.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,35 @@
+% META {"id":"2019-maj-D7","section":"memoria","answer":"b","key":"ok"}
+\begin{feladat}{2019-maj}{Digitális technika 7.}{1}
+Adott az alábbi kivezetésekkel rendelkező memória áramkör, melynek kapacitása $K=\qty{64}{kbit}$. Jelölje meg, hány adatvezetékkel rendelkezik!
+\begin{abra}
+\begin{tikzpicture}[font=\small]
+\draw (0,.35) rectangle (3.2,-5.55);
+\foreach \n [count=\i from 0] in {A0,A1,A2,A3,A4,A5,A6,A7,A8,A9,R/$\overline{\mathrm{W}}$,$\overline{\mathrm{CS}}$,$\overline{\mathrm{OE}}$}{%
+ \draw[nyil] (-.9,-.43*\i) -- (0,-.43*\i);\node[right] at (0,-.43*\i){\n};}
+\node[left] at (3.2,0){D0};\node[left] at (3.2,-.45){\ldots};\node[left] at (3.2,-.9){D$n$};
+\draw[nyil,{Stealth}-{Stealth}] (3.2,0) -- (4.1,0);\draw[nyil,{Stealth}-{Stealth}] (3.2,-.9) -- (4.1,-.9);
+\node[font=\large] at (3.65,-.45){?};
+\node[font=\large] at (1.7,-1.9){$K$};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(4)
+\task 32 db (D0\ldots D31)
+\task 64 db (D0\ldots D63)
+\task 16 db (D0\ldots D15)
+\task 8 db (D0\ldots D7)
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$N_{\mathrm{c}}$ & a címvezetékek száma & $[\text{db}]$\\
+$N_{\mathrm{d}}$ & az adatvezetékek száma, egyben a szóhossz & $[\text{db}]$
+\end{jelolesek}
+\lepes{1. Hány szó van a memóriában?} A címvezetékek egy bináris számot adnak meg, ez választja ki a megszólított szót. $N_{\mathrm{c}}$ vezetéken $2^{N_{\mathrm{c}}}$ különböző cím lehetséges. Az ábrán A0-tól A9-ig $N_{\mathrm{c}}=10$ címvezeték van (a 0-t is számoljuk), tehát
+\[ 2^{N_{\mathrm{c}}}=2^{10}=1024\ \text{szó}. \]
+A többi bemenet vezérlőjel, a kapacitást nem befolyásolja: R/$\overline{\mathrm{W}}$ választ olvasás és írás között, $\overline{\mathrm{CS}}$ (chip select) kijelöli az áramkört, $\overline{\mathrm{OE}}$ (output enable) engedélyezi a kimenetét.
+
+\lepes{2. Hány bites egy szó?} Az áramkör egy címről egyszerre olvas ki egy teljes szót, minden bitet külön vezetéken. A szóhossz ezért megegyezik az adatvezetékek számával, a kapacitás pedig a szavak számának és a szóhossznak a szorzata:
+\[ K=2^{N_{\mathrm{c}}}\cdot N_{\mathrm{d}}\;\Rightarrow\; N_{\mathrm{d}}=\frac{K}{2^{N_{\mathrm{c}}}}=\frac{64\cdot1024\ \text{bit}}{1024}=64. \]
+A memóriáknál 1 kbit $=2^{10}=1024$ bit. A 64 adatvezeték jele D0\ldots D63, tehát $n=63$. Ez a \textbf{b)} válasz.
+\csapda{A 8 bites (bájtos) szervezés megszokott, de itt nem jó: \qty{64}{kbit} 8 adatvezetékkel $65536/8=8192=2^{13}$ szó lenne, ehhez 13 címvezeték kellene. Ugyanígy 16 adatvezetékhez 12, 32 adatvezetékhez 11 címvezeték tartozna.}
+\end{megoldas}
+\end{feladat}
