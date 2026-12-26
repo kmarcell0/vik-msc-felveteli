@@ -34,6 +34,6 @@ A $z^{-1}$ egy ütem késleltetés, ezért az időtartományban
 \[ y[k]-0{,}4\,y[k-1]=3u[k]+0{,}8u[k-1]. \]
 Próba $u[k]=\delta[k]$-val: $y[0]=3$, $y[1]=0{,}4\cdot3+0{,}8=2$, $y[2]=0{,}4\cdot2=0{,}8$. A megadott $h[k]$ ugyanezt adja: $3$, $2\cdot0{,}4^0=2$, $2\cdot0{,}4^1=0{,}8$.
 
-\csapda{Ha a második tagnál elfelejtjük a késleltetést, akkor $3+2z/(z-0{,}4)=(5z-1{,}2)/(z-0{,}4)$ jön ki: ez az (i) d), és ebből adódik a (ii) a). A „nem kauzális” válaszok (i: c, ii: d) azért hibásak, mert $h[k]=0$ minden $k<0$-ra, vagyis a rendszer kauzális.}
+\csapda{Ha a második tagnál elfelejtjük a késleltetést, akkor $3+2z/(z-0{,}4)=(5z-1{,}2)/(z-0{,}4)$ jön ki: ez az (i) d), és ebből adódik a (ii) a). Az (i) b) a $0{,}4\cdot2^k$ jel transzformáltja: ott a szorzó és a hatvány alapja cserélt helyet, a $3\delta[k]$ tag és a késleltetés pedig hiányzik. Az (i) a) nagy $z$-re 2-höz tart, pedig $h[0]=3$. A „nem kauzális” válaszok (i: c, ii: d) azért hibásak, mert $h[k]=0$ minden $k<0$-ra, vagyis a rendszer kauzális.}
 \end{megoldas}
 \end{feladat}

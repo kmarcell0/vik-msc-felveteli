@@ -20,7 +20,7 @@ $P(z)$ & a $p[k]$ bemeneti jel z-transzformáltja &
 \end{center}
 \lepes{1. Időtartomány.} A késleltető kimenetén az előző ütem bemenete jelenik meg: $q[k]=p[k-1]$. Egy ütemmel előretekintve $p[k]=q[k+1]$, tehát a bemenet a kimenet egy ütemmel \emph{siettetett} változata.
 
-\lepes{2. A sietés z-transzformáltja.} A z-transzformáció csak a $k\ge0$ ütemeket veszi figyelembe:
+\lepes{2. A sietés z-transzformáltja.} A (szokásos, egyoldalas) z-transzformáció csak a $k\ge0$ ütemeket összegzi:
 \[ P(z)=\sum_{k=0}^{\infty}q[k+1]z^{-k}=q[1]+q[2]z^{-1}+q[3]z^{-2}+\ldots \]
 Hasonlítsuk össze ezt a $Q(z)$ $z$-szeresével:
 \[ zQ(z)=z\,q[0]+q[1]+q[2]z^{-1}+q[3]z^{-2}+\ldots \]
@@ -28,6 +28,6 @@ A kettő csak a $z\,q[0]$ tagban tér el: a siettetéssel a $q[0]$ érték a $k=
 \[ P(z)=zQ(z)-z\cdot q[0]. \]
 \lepes{3. Mi a $q[0]$?} A késleltető kezdeti tartalma. Ha a rendszer a $k=0$ ütem előtt nem energiamentes, akkor $q[0]$ nem feltétlenül nulla, ezért a tagot nem szabad elhagyni.
 
-\csapda{A b) csak akkor igaz, ha $q[0]=0$ (például belépő $p[k]$ esetén). Az általános válasz az e), és az ezt az esetet is tartalmazza. Az a) a fordított irány: $z^{-1}$-gyel a bemenetből kapjuk a kimenetet. A d) az $e^{j\vartheta}$ szorzót a spektrum eltolási szabályából veszi, az pedig csak a $z=e^{j\vartheta}$ helyen egyenlő $z$-vel. A c) azért nem igaz, mert $q[k]=p[k-1]$ a késleltető saját egyenlete, bármihez csatlakozik is.}
+\csapda{A b) csak akkor igaz, ha $q[0]=0$ (például belépő $p[k]$ esetén). Az általános válasz az e), és az ezt az esetet is tartalmazza. (A \emph{kétoldalas} z-transzformációval, amely a $k<0$ ütemeket is összegzi, a b) volna a szabály. A feladat az egyoldalasra gondol, ezért szerepel a válaszok között $q[0]$.) Az a) a fordított irány: $z^{-1}$-gyel a bemenetből kapjuk a kimenetet. A d) az $e^{j\vartheta}$ szorzót a spektrum eltolási szabályából veszi, az pedig csak a $z=e^{j\vartheta}$ helyen egyenlő $z$-vel. A c) azért nem igaz, mert $q[k]=p[k-1]$ a késleltető saját egyenlete, bármihez csatlakozik is.}
 \end{megoldas}
 \end{feladat}
