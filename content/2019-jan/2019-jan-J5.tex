@@ -1,0 +1,19 @@
+% META {"id":"2019-jan-J5","section":"mintavetel","answer":"c","key":"ok"}
+\begin{feladat}{2019-jan}{Jelek és rendszerek 5.}{1}
+Egy sávkorlátozott jel $T=\qty{5}{\micro s}$-onként vett mintáiból hibamentesen rekonstruálható. Válassza ki az alábbiak közül a legnagyobb olyan körfrekvenciát, amely a jel sávkorlátja lehet!
+\begin{tasks}(5)
+\task \qty{2,513}{Mrad/s}\task \qty{4}{Mrad/s}\task \qty{600}{krad/s}\task \qty{1,757}{krad/s}\task \qty{3,14}{Mrad/s}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\Omega$ & a jel sávkorlátja & $[\unit{rad/s}]$\\
+$\omega_{\mathrm{s}}$ & mintavételi körfrekvencia & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. A mintavételi körfrekvencia.} A periódusidőből
+\[ \omega_{\mathrm{s}}=\frac{2\pi}{T}=\frac{2\pi}{\qty{5}{\micro s}}\approx\qty{1,257}{Mrad/s}=\qty{1257}{krad/s}. \]
+\lepes{2. A legnagyobb sávkorlát.} A visszaállításhoz $\omega_{\mathrm{s}}\ge2\Omega$ kell, ezért a sávkorlát legfeljebb a mintavételi körfrekvencia fele:
+\[ \Omega\le\frac{\omega_{\mathrm{s}}}{2}=\frac{\pi}{T}\approx\qty{628}{krad/s}. \]
+\lepes{3. Választás.} A kérdés nem magát a határt kéri, hanem a felsoroltak közül a legnagyobb megengedett értéket. A \qty{628}{krad/s} alatt két érték van: \qty{600}{krad/s} (c) és \qty{1,757}{krad/s} (d). A nagyobb a \qty{600}{krad/s}.
+\csapda{Figyelni kell a krad/s és a Mrad/s különbségére: a \qty{2,513}{Mrad/s} (a), a \qty{4}{Mrad/s} (b) és a \qty{3,14}{Mrad/s} (e) mind jóval a határ fölött van. A \qty{2,513}{Mrad/s} a $4\pi/T$: itt a mintavételi körfrekvenciát felezés helyett megkétszereztük.}
+\end{megoldas}
+\end{feladat}

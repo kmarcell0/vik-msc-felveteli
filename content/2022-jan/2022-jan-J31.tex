@@ -1,0 +1,19 @@
+% META {"id":"2022-jan-J31","section":"mintavetel","answer":"c","key":"ok"}
+\begin{feladat}{2022-jan}{Jelek és rendszerek, 31. kérdés}{1}
+Egy folytonos idejű $x(t)$ jel sávkorlátja \qty{0,68}{krad/s}. Válassza ki az alábbi $T$ mintavételi periódusidők közül azt a legnagyobbat, amelyre teljesül, hogy $x(t)$ hibamentesen rekonstruálható az $x(kT)$, $-\infty<k<+\infty$ mintáiból.
+\begin{tasks}(5)
+\task \qty{2}{ms}\task \qty{3}{ms}\task \qty{4}{ms}\task \qty{5}{ms}\task \qty{7}{ms}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\Omega$ & a jel sávkorlátja, \qty{0,68}{krad/s} & $[\unit{rad/s}]$\\
+$\omega_{\mathrm{s}}$ & mintavételi körfrekvencia, $\omega_{\mathrm{s}}=2\pi/T$ & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. A mintavételi tétel.} A visszaállításhoz a mintavételi körfrekvenciának legalább a sávkorlát kétszeresének kell lennie, különben a spektrum ismétlődő másolatai átlapolódnak:
+\[ \omega_{\mathrm{s}}=\frac{2\pi}{T}\ge2\Omega\;\Rightarrow\;T\le\frac{\pi}{\Omega}=\frac{\pi}{\qty{0,68}{krad/s}}\approx\qty{4,62}{ms}. \]
+A krad/s reciproka ms, ezért nem kell átváltani.
+
+\lepes{2. Választás.} A \qty{4,62}{ms} \emph{felső} korlát, ezért lefelé kell lépni a listán: a legnagyobb megfelelő érték a \qty{4}{ms}.
+\csapda{Az \qty{5}{ms} (d) a kerekítés csapdája: közelebb van \qty{4,62}{ms}-hoz, de már túllépi a korlátot. Ekkor $\omega_{\mathrm{s}}=2\pi/\qty{5}{ms}\approx\qty{1,257}{krad/s}$, ami kisebb a szükséges \qty{1,36}{krad/s}-nál. A \qty{7}{ms} (e) akkor látszik jónak, ha kimarad a kétszeres szorzó: $2\pi/\Omega\approx\qty{9,24}{ms}$.}
+\end{megoldas}
+\end{feladat}

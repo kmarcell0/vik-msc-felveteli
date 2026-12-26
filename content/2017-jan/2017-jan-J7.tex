@@ -1,0 +1,23 @@
+% META {"id":"2017-jan-J7","section":"mintavetel","answer":"b","key":"ok"}
+\begin{feladat}{2017-jan}{Jelek és rendszerek 7.}{1}
+Egy periodikus jel \qty{4}{krad/s} sávkorláttal rendelkezik. Milyen feltételnek kell teljesülnie a $T_{\mathrm{d}}$ mintavételi időre ahhoz, hogy a mintáiból az eredeti jel rekonstruálható legyen?
+\begin{tasks}(3)
+\task $T_{\mathrm{d}}>\qty{0,7854}{ms}$
+\task $T_{\mathrm{d}}<\qty{0,7854}{ms}$
+\task $T_{\mathrm{d}}<\qty{1,5708}{s}$
+\task $T_{\mathrm{d}}>\qty{1,5708}{s}$
+\task Nem megadható
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$\Omega$ & a jel sávkorlátja, \qty{4}{krad/s} & $[\unit{rad/s}]$\\
+$\omega_{\mathrm{s}}$ & mintavételi körfrekvencia, $\omega_{\mathrm{s}}=2\pi/T_{\mathrm{d}}$ & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. A mintavételi tétel.} A jel akkor állítható vissza a mintáiból, ha a mintavételi körfrekvencia nagyobb a sávkorlát kétszeresénél. Különben a spektrum ismétlődő másolatai átlapolódnak.
+\[ \omega_{\mathrm{s}}>2\Omega=\qty{8}{krad/s}. \]
+\lepes{2. Átírás mintavételi időre.} Az idő a körfrekvencia reciprokával arányos, ezért a reláció megfordul:
+\[ \frac{2\pi}{T_{\mathrm{d}}}>2\Omega\;\Rightarrow\;T_{\mathrm{d}}<\frac{\pi}{\Omega}=\frac{\pi}{\qty{4}{krad/s}}=\qty{0,7854}{ms}. \]
+\lepes{3. Számít-e, hogy a jel periodikus?} Nem. Sávkorlátozott periodikus jel véges sok felharmonikus összege. A tételhez elég a legnagyobb körfrekvencia, a periódusidőt nem kell ismerni, tehát az e) nem igaz.
+\csapda{Az a) fordított irányú: a ritkább mintavétel rontja a visszaállíthatóságot. Az $1{,}5708$ (c) és d) a $2\pi/\Omega=2\pi/4$: ebből kimaradt a kétszeres szorzó, ráadásul az egysége ms volna, nem s.}
+\end{megoldas}
+\end{feladat}

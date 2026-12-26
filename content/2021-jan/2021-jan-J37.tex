@@ -1,0 +1,20 @@
+% META {"id":"2021-jan-J37","section":"mintavetel","answer":"c","key":"ok"}
+\begin{feladat}{2021-jan}{Jelek és rendszerek, 37. kérdés}{1}
+Egy sávkorlátozott $x(t)$ folytonos idejű jel sávkorlátja \qty{0,31}{krad/s}. Válassza ki az alábbi mintavételi periódusidők közül a legnagyobb olyat, amelyre teljesül, hogy az $x(t)$ jel hibamentesen rekonstruálható az ilyen periódusidővel vett mintáiból.
+\begin{tasks}(5)
+\task \qty{8}{ms}\task \qty{9}{ms}\task \qty{10}{ms}\task \qty{11}{ms}\task \qty{13}{ms}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\Omega$ & a jel sávkorlátja, \qty{0,31}{krad/s} & $[\unit{rad/s}]$\\
+$T$ & mintavételi periódusidő & $[\unit{s}]$\\
+$\omega_{\mathrm{s}}$ & mintavételi körfrekvencia, $\omega_{\mathrm{s}}=2\pi/T$ & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. A mintavételi tétel.} A visszaállításhoz a mintavételi körfrekvenciának legalább a sávkorlát kétszeresének kell lennie, különben a spektrum ismétlődő másolatai átlapolódnak:
+\[ \omega_{\mathrm{s}}=\frac{2\pi}{T}\ge2\Omega\;\Rightarrow\;T\le\frac{\pi}{\Omega}=\frac{\pi}{\qty{0,31}{krad/s}}\approx\qty{10,13}{ms}. \]
+A krad/s reciproka ms, ezért nem kell átváltani.
+
+\lepes{2. Választás.} A \qty{8}{ms}, a \qty{9}{ms} és a \qty{10}{ms} is megfelel, ezek közül a legnagyobb a \qty{10}{ms}. A \qty{11}{ms} már túl hosszú: ekkor $\omega_{\mathrm{s}}=2\pi/\qty{11}{ms}\approx\qty{0,571}{krad/s}$, ami kisebb a szükséges \qty{0,62}{krad/s}-nál.
+\csapda{Ha a kétszeres szorzó kimarad, a határ $2\pi/\Omega\approx\qty{20,3}{ms}$, és tévesen a legnagyobb felsorolt érték, a \qty{13}{ms} (e) is megfelelőnek látszik.}
+\end{megoldas}
+\end{feladat}

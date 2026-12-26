@@ -1,0 +1,28 @@
+% META {"id":"2013-maj-J15","section":"mintavetel","answer":"e","key":"ok"}
+\begin{feladat}{2013-maj}{Jelek és rendszerek 15.}{1}
+Az $x(t)=5\cos(2\pi t)$ jelet $T=0{,}75$ periódussal mintavételezzük. Adja meg a mintákból alkotott diszkrét jel időfüggvényét!
+\begin{tasks}(2)
+\task Nem lehet, mert a mintavételi tétel kritériuma nem teljesül
+\task $x[k]=5\cos\left(\dfrac{3\pi}{4}k\right)$
+\task $x[k]=5(-1)^k$
+\task $x[k]=5\cos(\pi k)$
+\task $x[k]=5\cos\left(\dfrac{3\pi}{2}k\right)$
+\end{tasks}
+\begin{megoldas}{e)}
+\lepes{1. Mintavétel.} A $k$-adik minta a jel értéke a $t=kT$ pillanatban, ezért $t$ helyére $kT=0{,}75k$ kerül:
+\[ x[k]=x(kT)=5\cos(2\pi\cdot0{,}75k)=5\cos\left(\frac{3\pi}{2}k\right). \]
+Az első minták: 5, 0, $-5$, 0, 5, \dots
+
+\lepes{2. Számít-e a mintavételi tétel?} A tétel itt valóban nem teljesül. A mintavételi körfrekvencia $2\pi/0{,}75\approx8{,}38$, pedig legalább $2\cdot2\pi\approx12{,}57$ kellene. Ez azonban csak a \emph{visszaállítást} akadályozza meg, a mintákat ettől még egyértelműen fel lehet írni. A visszaállítás azért nem megy, mert ugyanezek a minták egy lassabb jelhez is tartoznak:
+\begin{center}
+\begin{tengely}[xmin=-0.2,xmax=3.5,ymin=-5.6,ymax=6.6,egyseg=24mm,yegyseg=2.4mm,xt={},yt={-5,5},xcim=$t$,ycim={}]
+\draw[fo,line width=1pt] plot[domain=0:3.3,samples=160] (\x,{5*cos(360*\x)});
+\draw[jo,densely dashed,line width=1pt] plot[domain=0:3.3,samples=60] (\x,{5*cos(120*\x)});
+\foreach \x/\y/\t in {.75/0/{0{,}75},1.5/-5/{1{,}5},2.25/0/{2{,}25},3/5/3}{\draw[densely dotted] (\x,\y) -- (\x,-6.2) node[below,font=\footnotesize]{$\t$};}
+\foreach \x/\y in {0/5,.75/0,1.5/-5,2.25/0,3/5}{\fill[baj] (\x,\y) circle[radius=2pt];}
+\end{tengely}
+\end{center}
+A folytonos kék görbe $5\cos(2\pi t)$, a szaggatott zöld $5\cos(2\pi t/3)$. A piros mintavételi pontokban a kettő megegyezik. Ugyanez képlettel: $\cos\left(\frac{3\pi}{2}k\right)=\cos\left(2\pi k-\frac{3\pi}{2}k\right)=\cos\left(\frac{\pi}{2}k\right)$.
+\csapda{Az a) a mintavételt keveri össze a visszaállítással. A b) $\pi t$-vel számol $2\pi t$ helyett. A c) és a d) ugyanaz a jel, hiszen $\cos(\pi k)=(-1)^k$. Ez $T=0{,}5$ esetén jönne ki.}
+\end{megoldas}
+\end{feladat}

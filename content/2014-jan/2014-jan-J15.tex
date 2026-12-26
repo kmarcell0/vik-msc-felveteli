@@ -1,0 +1,23 @@
+% META {"id":"2014-jan-J15","section":"mintavetel","answer":"e","key":"ok"}
+\begin{feladat}{2014-jan}{Jelek és rendszerek 15.}{1}
+Adja meg a $h(t)=\varepsilon(t)Ae^{-\beta t}\quad(\beta>0)$ impulzusválaszú, folytonos idejű rendszer diszkrét szimulátora átviteli függvényének pólusát, ha a mintavételi idő $T=\dfrac{0{,}1}{\beta}$!
+\begin{tasks}(5)
+\task $10\beta$\task $1{,}105\beta$\task $1{,}105$\task $\dfrac{\beta}{A}$\task $0{,}905$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$h_{\mathrm{d}}[k]$ & a diszkrét idejű szimulátor impulzusválasza & \\
+$H_{\mathrm{d}}(z)$ & a szimulátor átviteli függvénye & 
+\end{jelolesek}
+\lepes{1. A szimulátor impulzusválasza.} A feladat az impulzusválaszt adja meg, ezért az impulzusválasz szimulációjával dolgozunk: a szimulátor impulzusválasza $h(t)$ mintáiból áll, $T$-vel szorozva.
+\[ h_{\mathrm{d}}[k]=\varepsilon[k-1]\,T\,h(kT)=\varepsilon[k-1]\,TA\,e^{-\beta kT}=\varepsilon[k-1]\,TA\left(e^{-\beta T}\right)^k. \]
+A kitevőben $\beta T=\beta\cdot\frac{0{,}1}{\beta}=0{,}1$, tehát az ütemenkénti szorzó $q=e^{-0{,}1}\approx0{,}905$.
+
+\lepes{2. A pólus.} Az $\varepsilon[k-1]\,q^k$ sorozat z-transzformáltja $q/(z-q)$, ezért
+\[ H_{\mathrm{d}}(z)=TA\,\frac{q}{z-q},\qquad\text{a pólus } z=q=e^{-0{,}1}\approx0{,}905. \]
+Az $A$ és a $T$ szorzó, valamint a kezdő ütem a pólus helyét nem befolyásolja.
+
+\lepes{3. Általános szabály és ellenőrzés.} A folytonos rendszer pólusa $s=-\beta$, a szimulátoré $z=e^{sT}$. Stabilis rendszerből stabilis szimulátor lett, mert $0{,}905<1$. A bilineáris transzformáció ($p=2$) is ezt adná három jegyre: $(2-\beta T)/(2+\beta T)=1{,}9/2{,}1\approx0{,}905$.
+\csapda{Az $1{,}105=e^{+0{,}1}$ (c) előjelhiba: ez az egységkörön kívül van, vagyis a szimulátor válasza elszállna, pedig az eredeti rendszeré lecseng. Az a) az $1/T$. Az a), a b) és a d) azért sem lehet jó, mert az eredmény nem függhet $\beta$-tól: $\beta T$ rögzített szám, a z-síkon pedig a pólus mértékegység nélküli.}
+\end{megoldas}
+\end{feladat}

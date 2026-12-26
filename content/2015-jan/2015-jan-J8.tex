@@ -1,0 +1,39 @@
+% META {"id":"2015-jan-J8","section":"mintavetel","answer":"(i) e, (ii) c","key":"ok"}
+\begin{feladat}{2015-jan}{Jelek és rendszerek 8. (i)--(ii)}{2}
+\resz{i} A $H_{\mathrm{c}}(s)=2/(s+1)$ átviteli függvényű, folytonos idejű rendszerhez rendeljen hozzá egy diszkrét idejű rendszert a bilineáris transzformáció segítségével, $T=2$ mintavételi periódusidő és $p=2$ paraméterérték mellett!
+\begin{tasks}(5)
+\task $\dfrac{z^{-1}-1}{z^{-1}+1}$
+\task $\dfrac{2z^{-1}}{1+z^{-2}}$
+\task $\dfrac{z-1}{z+0{,}1}$
+\task $\dfrac{z}{z+1}$
+\task $\dfrac{z+1}{z}$
+\end{tasks}
+\resz{ii} Határozza meg a diszkrét rendszer impulzusválaszát!
+\begin{tasks}(5)
+\task $\varepsilon[k](0{,}1)^k$
+\task $\varepsilon[k-1](0{,}1)^{k-1}$
+\task $\delta[k]+\delta[k-1]$
+\task $\delta[k]+\varepsilon[k-1]$
+\task $2\varepsilon[k-1]$
+\end{tasks}
+\begin{megoldas}{(i) e), (ii) c)}
+\begin{jelolesek}
+$H_{\mathrm{d}}(z)$ & a diszkrét rendszer átviteli függvénye & \\
+$h_{\mathrm{d}}[k]$ & a diszkrét rendszer impulzusválasza & 
+\end{jelolesek}
+\resz{i}
+\lepes{1. A bilineáris transzformáció.} Az $s$-sel való szorzás deriválást jelent. A bilineáris transzformáció ezt a mintákból számolt közelítéssel helyettesíti: $s$ helyére mindenhol a következő kifejezést írjuk.
+\[ s=\frac{p}{T}\cdot\frac{z-1}{z+1}=\frac{2}{2}\cdot\frac{z-1}{z+1}=\frac{z-1}{z+1}. \]
+\lepes{2. Behelyettesítés.} Az emeletes törtet $(z+1)$-gyel bővítjük:
+\[ H_{\mathrm{d}}(z)=\frac{2}{\dfrac{z-1}{z+1}+1}=\frac{2(z+1)}{(z-1)+(z+1)}=\frac{2(z+1)}{2z}=\frac{z+1}{z}. \]
+\lepes{3. Gyors ellenőrzés.} Az $s=0$ pontnak $z=1$ felel meg, ezért az egyenáramú erősítésnek meg kell maradnia: $H_{\mathrm{c}}(0)=2$. A válaszok értéke $z=1$-ben sorra 0, 1, 0, $1/2$ és 2, tehát csak az e) jó.
+\csapda{Az a) átalakítva $(1-z)/(1+z)$, ami az $s$ helyére írandó kifejezés $-1$-szerese, nem az átviteli függvény. A d) a helyes eredmény reciproka.}
+\resz{ii}
+\lepes{4. Impulzusválasz.} Az impulzusválasz az átviteli függvény inverz z-transzformáltja. A számlálót tagonként osztjuk $z$-vel:
+\[ H_{\mathrm{d}}(z)=\frac{z+1}{z}=1+z^{-1}\;\Rightarrow\;h_{\mathrm{d}}[k]=\delta[k]+\delta[k-1], \]
+mert az 1 a $\delta[k]$, a $z^{-1}$ pedig az egy ütemmel késleltetett impulzus transzformáltja. Az impulzusválasz tehát két ütem után véget ér (véges impulzusválaszú, FIR rendszer).
+
+\lepes{5. Ellenőrzés.} Az impulzusválasz elemeinek összege az egyenáramú erősítés: $1+1=2$.
+\csapda{A d) csak egy jelben tér el: $\varepsilon[k-1]$ nem egyetlen impulzus, hanem $k=1$-től végig 1. Ennek az összege végtelen, a hozzá tartozó átviteli függvény $1+1/(z-1)=z/(z-1)$.}
+\end{megoldas}
+\end{feladat}

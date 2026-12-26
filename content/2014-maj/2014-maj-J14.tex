@@ -1,0 +1,22 @@
+% META {"id":"2014-maj-J14","section":"mintavetel","answer":"c","key":"ok"}
+\begin{feladat}{2014-maj}{Jelek és rendszerek 14.}{1}
+Egy folytonos idejű jel értéke a $[\qty{0}{s},\,\qty{3}{s}]$ időintervallumon kívül azonosan zérus. A jel valamilyen értelemben közelítőleg sávkorlátozottnak tekinthető: spektrumát a $[\qty{-20}{kHz},\,\qty{20}{kHz}]$ frekvenciasávon kívül elhanyagoljuk. A jelből a $[\qty{0}{s},\,\qty{3}{s}]$ intervallumon \emph{egyenlő időközönként} mintákat veszünk, az elsőt a $t=0$, míg az utolsót a $t=\qty{3}{s}$ pillanatban. Legalább hány mintát kell venni ilyen módon ahhoz, hogy ezekből a folytonos idejű jel jó közelítéssel rekonstruálható legyen?
+\begin{tasks}(5)
+\task $4\cdot10^3$\task $4\cdot10^4$\task $1{,}2\cdot10^5$\task $4{,}8\cdot10^5$\task $1{,}2\cdot10^6$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$f_{\mathrm{B}}$ & a jel sávkorlátja, \qty{20}{kHz} & $[\unit{Hz}]$\\
+$f_{\mathrm{s}}$ & mintavételi frekvencia & $[\unit{Hz}]$\\
+$N$ & a minták száma & 
+\end{jelolesek}
+\lepes{1. Mintavételi frekvencia.} A legnagyobb frekvencia a jelben \qty{20}{kHz}. A mintavételi tétel szerint ennek legalább a kétszeresével kell mintavételezni:
+\[ f_{\mathrm{s}}\ge2f_{\mathrm{B}}=2\cdot\qty{20}{kHz}=\qty{40}{kHz},\qquad\text{azaz másodpercenként }4\cdot10^4\text{ minta kell.} \]
+\lepes{2. A minták száma.} A mintavétel \qty{3}{s}-ig tart:
+\[ N=\qty{3}{s}\cdot40\,000\,\frac{1}{\unit{s}}+1=120\,001\approx1{,}2\cdot10^5. \]
+A $+1$ azért kell, mert az intervallum mindkét végén van minta: $120\,000$ időközt $120\,001$ pont határol. Ennek itt nincs jelentősége.
+
+\lepes{3. Miért csak közelítés?} Véges ideig tartó, nem nulla jel sosem lehet pontosan sávkorlátozott, ezért ír a feladat „jó közelítést”. Az intervallumon kívül viszont a jel nulla, ezért elég véges sok minta.
+\csapda{A $4\cdot10^4$ (b) csak az egy másodpercre jutó minták száma: kimaradt a \qty{3}{s}-mal való szorzás. A d) és az e) is elég sok minta, de nem a legkevesebb.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,19 @@
+% META {"id":"2019-maj-J1","section":"mintavetel","answer":"d","key":"ok"}
+\begin{feladat}{2019-maj}{Jelek és rendszerek 1.}{1}
+Egy folytonos idejű jelből \qty{100}{kHz} frekvenciával veszünk mintát. Az alább felsoroltak közül maximum mekkora lehet a jel sávkorlátja, ha a vett mintákból a jel rekonstruálható?
+\begin{tasks}(5)
+\task \qty{25}{krad/s}\task \qty{50}{krad/s}\task \qty{100}{krad/s}\task \qty{300}{krad/s}\task \qty{600}{krad/s}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$f_{\mathrm{s}},\ \omega_{\mathrm{s}}$ & mintavételi frekvencia és körfrekvencia, $\omega_{\mathrm{s}}=2\pi f_{\mathrm{s}}$ & $[\unit{Hz}],\ [\unit{rad/s}]$\\
+$\Omega$ & a jel sávkorlátja & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. Közös mennyiségre hozás.} A mintavétel frekvenciája kHz-ben adott, a válaszok viszont körfrekvenciák (krad/s). Ezért átváltunk:
+\[ \omega_{\mathrm{s}}=2\pi f_{\mathrm{s}}=2\pi\cdot\qty{100}{kHz}\approx\qty{628}{krad/s}. \]
+\lepes{2. A mintavételi tétel.} A visszaállításhoz $\omega_{\mathrm{s}}\ge2\Omega$ kell, tehát
+\[ \Omega\le\frac{\omega_{\mathrm{s}}}{2}=\pi f_{\mathrm{s}}\approx\qty{314}{krad/s}. \]
+\lepes{3. Választás.} A felsoroltak közül a \qty{314}{krad/s}-ot nem meghaladó legnagyobb érték a \qty{300}{krad/s}.
+\csapda{A \qty{600}{krad/s} (e) csak $\omega_{\mathrm{s}}$-nél kisebb, a felénél nem: itt elmaradt a felezés. Az \qty{50}{krad/s} (b) akkor jön ki, ha az $f_{\mathrm{s}}/2=\qty{50}{kHz}$ értéket $2\pi$-s átváltás nélkül krad/s-nak olvassuk. Ez is megengedett sávkorlát, de nem a legnagyobb.}
+\end{megoldas}
+\end{feladat}

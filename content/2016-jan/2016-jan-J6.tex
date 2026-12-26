@@ -1,0 +1,24 @@
+% META {"id":"2016-jan-J6","section":"mintavetel","answer":"e","key":"ok"}
+\begin{feladat}{2016-jan}{Jelek és rendszerek 6.}{1}
+Egy folytonos idejű rendszert szimuláló diszkrét idejű rendszer átviteli függvénye $H(z)=\dfrac{z+1}{21z-19}$. A szimulátort bilineáris transzformációval, $p=2$ paraméterrel és $T_{\mathrm{d}}=0{,}1$ mintavételi időközzel kaptuk. Mi a folytonos idejű rendszer átviteli függvénye?
+\begin{tasks}(5)
+\task $\dfrac{0{,}476s+0{,}476}{s-0{,}905}$
+\task $\dfrac{0{,}1s+0{,}1}{2{,}1s-1{,}9}$
+\task $\dfrac{0{,}1s+0{,}1}{s-0{,}905}$
+\task $0{,}1\,\dfrac{s-1}{s+1}$
+\task $\dfrac{1}{s+1}$
+\end{tasks}
+\begin{megoldas}{e)}
+\lepes{1. A transzformáció megfordítása.} Szimulátor készítésekor $s$ helyére $z$-s kifejezést írunk. Most visszafelé haladunk, ezért ebből kifejezzük $z$-t:
+\[ s=\frac{p}{T_{\mathrm{d}}}\cdot\frac{z-1}{z+1}=20\,\frac{z-1}{z+1}\;\Rightarrow\;s(z+1)=20(z-1)\;\Rightarrow\;z=\frac{20+s}{20-s}. \]
+\lepes{2. Behelyettesítés.} Külön kiszámoljuk a számlálót és a nevezőt:
+\begin{align*}
+z+1&=\frac{(20+s)+(20-s)}{20-s}=\frac{40}{20-s},\\
+21z-19&=\frac{21(20+s)-19(20-s)}{20-s}=\frac{40+40s}{20-s}.
+\end{align*}
+A közös $(20-s)$ nevező és a 40 kiesik:
+\[ H(s)=\frac{40}{40+40s}=\frac{1}{s+1}. \]
+\lepes{3. Gyors ellenőrzés.} Az $s=0$ pontnak $z=1$ felel meg, ezért a két rendszer egyenáramú erősítése egyenlő. Itt $H(z=1)=2/(21-19)=1$, tehát $H(s=0)=1$ kell. A válaszok értéke $s=0$-ban sorra $-0{,}526$, $-0{,}053$, $-0{,}110$, $-0{,}1$ és 1: csak az e) jó.
+\csapda{A b) úgy jön ki, hogy $z$ helyére egyszerűen $s$-et írunk (a tört $0{,}1$-del bővítve). A c)-ben ezután csak a nevezőt osztották el $2{,}1$-del, a számlálót nem, az a) pedig a b) tízszerese. Az a), a b) és a c) pólusa ráadásul $s=+0{,}905$, vagyis ezek nem stabilisak. A szimulátor pólusa viszont $z=19/21\approx0{,}905$, ez az egységkörön belül van. A bilineáris transzformáció a stabilitást megtartja, tehát a folytonos rendszer is stabilis.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,19 @@
+% META {"id":"2018-jan-J1","section":"mintavetel","answer":"c","key":"ok"}
+\begin{feladat}{2018-jan}{Jelek és rendszerek 1.}{1}
+Egy folytonos idejű sávkorlátozott jel sávkorlátja $\Omega=\qty{15}{krad/s}$. Legalább mekkora frekvenciával kell mintavételezni a jelet, hogy a mintáiból újra előállítható legyen?
+\begin{tasks}(5)
+\task \qty{30}{kHz}\task \qty{30}{rad/s}\task \qty{4,775}{kHz}\task \qty{4,775}{krad/s}\task \qty{47,124}{kHz}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\omega_{\mathrm{s}}$ & mintavételi körfrekvencia & $[\unit{rad/s}]$\\
+$f_{\mathrm{s}}$ & mintavételi frekvencia, $f_{\mathrm{s}}=\omega_{\mathrm{s}}/(2\pi)$ & $[\unit{Hz}]$
+\end{jelolesek}
+\lepes{1. A mintavételi tétel.} A visszaállításhoz a mintavételi körfrekvenciának legalább a sávkorlát kétszeresének kell lennie, különben a spektrum ismétlődő másolatai átlapolódnak:
+\[ \omega_{\mathrm{s}}\ge2\Omega=2\cdot\qty{15}{krad/s}=\qty{30}{krad/s}. \]
+\lepes{2. Átváltás frekvenciára.} A kérdés frekvenciát kér, nem körfrekvenciát, ezért $2\pi$-vel osztunk:
+\[ f_{\mathrm{s}}=\frac{\omega_{\mathrm{s}}}{2\pi}\ge\frac{\qty{30}{krad/s}}{2\pi}\approx\qty{4,775}{kHz}. \]
+(Szigorúan véve az egyenlőség csak akkor elég, ha pontosan $\Omega$-nál nincs szinuszos összetevő.)
+\csapda{A \qty{30}{kHz} (a) a $2\Omega$, amelyet $2\pi$-vel való osztás nélkül neveztünk át kHz-re. A b)-ből a \qty{30}{krad/s} „kilo” előtagja hiányzik. A d) számértéke jó, de az egysége körfrekvenciáé: \qty{4,775}{krad/s} még a jel sávkorlátjánál is kisebb. A \qty{47,124}{kHz} (e) a $15\pi$: itt $\pi$-vel osztás helyett szoroztunk.}
+\end{megoldas}
+\end{feladat}

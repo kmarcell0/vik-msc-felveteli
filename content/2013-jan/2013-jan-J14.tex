@@ -1,0 +1,19 @@
+% META {"id":"2013-jan-J14","section":"mintavetel","answer":"e","key":"ok"}
+\begin{feladat}{2013-jan}{Jelek és rendszerek 14.}{1}
+Egy folytonos idejű jel sávkorlátja $\Omega=\qty{15}{krad/s}$. Legfeljebb mekkora periódusidővel mintavételezhetjük a jelet, hogy az a mintákból még rekonstruálható legyen?
+\begin{tasks}(3)
+\task \qty{4,7746}{ms}\task nincs ilyen véges érték\task \qty{2,3873}{ms}\task \qty{0,4189}{ms}\task \qty{0,2094}{ms}
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$T$ & mintavételi periódusidő & $[\unit{s}]$\\
+$\omega_{\mathrm{s}}$ & mintavételi körfrekvencia, $\omega_{\mathrm{s}}=2\pi/T$ & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. A mintavételi tétel.} A jel spektruma a $-\Omega\ldots\Omega$ sávban van. Mintavételkor ez a sáv $\omega_{\mathrm{s}}$-enként megismétlődik. A másolatok akkor nem lapolódnak át az eredetivel, ha
+\[ \omega_{\mathrm{s}}\ge2\Omega=2\cdot\qty{15}{krad/s}=\qty{30}{krad/s}. \]
+\lepes{2. Átírás periódusidőre.} A legkisebb megengedett körfrekvenciához tartozik a leghosszabb periódusidő:
+\[ T\le\frac{2\pi}{2\Omega}=\frac{\pi}{\Omega}=\frac{\pi}{\qty{15}{krad/s}}\approx\qty{0,2094}{ms}. \]
+A krad/s reciproka ms, ezért nem kell külön átváltani. (Szigorúan véve az egyenlőség csak akkor elég, ha pontosan $\Omega$-nál nincs szinuszos összetevő.)
+\csapda{A \qty{0,4189}{ms} (d) a $2\pi/\Omega$: kimaradt a kétszeres szorzó. Az a) számértéke a fordított tört: $\Omega/\pi=15/\pi=4{,}7746$, ez valójában a legkisebb mintavételi \emph{frekvencia} kHz-ben. A c) számértéke $\Omega/(2\pi)=2{,}3873$, a sávkorlát kHz-ben. A b) akkor volna igaz, ha a jel nem lenne sávkorlátozott.}
+\end{megoldas}
+\end{feladat}

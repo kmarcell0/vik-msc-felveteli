@@ -1,0 +1,19 @@
+% META {"id":"2017-maj-J6","section":"mintavetel","answer":"b","key":"ok"}
+\begin{feladat}{2017-maj}{Jelek és rendszerek 6.}{1}
+Legfeljebb mekkora lehet a $T_{\mathrm{d}}=\qty{20}{\micro s}$ periódusidővel mintavételezett jel sávkorlátja (körfrekvenciában megadva), hogy a jel a mintáiból rekonstruálható legyen?
+\begin{tasks}(5)
+\task \qty{314}{krad/s}\task \qty{157}{krad/s}\task \qty{157}{Mrad/s}\task \qty{3,14}{Mrad/s}\task \qty{628}{krad/s}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$\Omega$ & a jel sávkorlátja & $[\unit{rad/s}]$\\
+$\omega_{\mathrm{s}}$ & mintavételi körfrekvencia & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. A mintavételi körfrekvencia.} A periódusidőből
+\[ \omega_{\mathrm{s}}=\frac{2\pi}{T_{\mathrm{d}}}=\frac{2\pi}{\qty{20}{\micro s}}\approx\qty{314}{krad/s}. \]
+\lepes{2. A mintavételi tétel.} A visszaállításhoz a mintavételi körfrekvenciának legalább a sávkorlát kétszeresének kell lennie, $\omega_{\mathrm{s}}\ge2\Omega$. A jelben tehát legfeljebb $\omega_{\mathrm{s}}/2$ körfrekvenciájú összetevő lehet:
+\[ \Omega\le\frac{\omega_{\mathrm{s}}}{2}=\frac{\pi}{T_{\mathrm{d}}}=\frac{\pi}{\qty{20}{\micro s}}\approx\qty{157}{krad/s}. \]
+(Szigorúan véve az egyenlőség csak akkor elég, ha pontosan $\Omega$-nál nincs szinuszos összetevő.)
+\csapda{A \qty{314}{krad/s} (a) maga a mintavételi körfrekvencia: elmaradt a felezés. A \qty{628}{krad/s} (e) a $4\pi/T_{\mathrm{d}}$: itt felezés helyett kétszereztünk. A \qty{157}{Mrad/s} (c) számértéke jó, de az átváltás ezerszeres hibájú: a \unit{\micro s} reciproka Mrad/s, és $\pi/20$ Mrad/s csak \qty{0,157}{Mrad/s}.}
+\end{megoldas}
+\end{feladat}

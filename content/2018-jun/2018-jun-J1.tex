@@ -1,0 +1,28 @@
+% META {"id":"2018-jun-J1","section":"mintavetel","answer":"a","key":"ok"}
+\begin{feladat}{2018-jun}{Jelek és rendszerek 1.}{1}
+$\Omega$ sávkorlátú jeleket kell átvinni egy $H(s)=1/(s+0{,}4)$ átviteli függvényű hálózaton. Bilineáris transzformációt ($p=2$) és a maximálisan alkalmazható mintavételi időt használva hogy néz ki a diszkrét szimulátor átviteli függvénye?
+\begin{tasks}[after-item-skip=2ex](3)
+\task $H(z)=\dfrac{\dfrac{\pi}{0{,}4\pi+2\Omega}(z+1)}{z+\dfrac{0{,}4\pi-2\Omega}{0{,}4\pi+2\Omega}}$
+\task $H(z)=\dfrac{\dfrac{\pi}{0{,}4\pi+2\Omega}(z-1)}{z-\dfrac{0{,}4\pi-2\Omega}{0{,}4\pi+2\Omega}}$
+\task $H(z)=\dfrac{\dfrac{2\pi}{0{,}4\pi+\Omega}(z-1)}{z-\dfrac{0{,}4\pi-\Omega}{0{,}4\pi+\Omega}}$
+\task $H(z)=\dfrac{\dfrac{\pi}{0{,}4\pi+\Omega}(z-1)}{z-\dfrac{0{,}4\pi-\Omega}{0{,}4\pi+\Omega}}$
+\task $H(z)=\dfrac{\dfrac{2\pi}{0{,}4\pi+2\Omega}(z-1)}{z-\dfrac{0{,}4\pi-2\Omega}{0{,}4\pi+2\Omega}}$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$T$ & mintavételi idő & $[\unit{s}]$
+\end{jelolesek}
+\lepes{1. A legnagyobb mintavételi idő.} A mintavételi tétel szerint a mintavételi körfrekvenciának legalább $2\Omega$-nak kell lennie. A leghosszabb megengedett idő tehát
+\[ \frac{2\pi}{T}=2\Omega\;\Rightarrow\;T=\frac{\pi}{\Omega}. \]
+\lepes{2. A bilineáris transzformáció.} Az $s$ helyére a következő kifejezés kerül:
+\[ s=\frac{p}{T}\cdot\frac{z-1}{z+1}=\frac{2\Omega}{\pi}\cdot\frac{z-1}{z+1}. \]
+\lepes{3. Behelyettesítés.} A törtet $\pi(z+1)$-gyel bővítjük, hogy eltűnjenek az emeletes törtek:
+\[ H(z)=\frac{1}{\dfrac{2\Omega}{\pi}\cdot\dfrac{z-1}{z+1}+0{,}4}=\frac{\pi(z+1)}{2\Omega(z-1)+0{,}4\pi(z+1)}. \]
+A nevezőben összegyűjtjük a $z$-s és a $z$ nélküli tagokat:
+\[ H(z)=\frac{\pi(z+1)}{(0{,}4\pi+2\Omega)\,z+(0{,}4\pi-2\Omega)}. \]
+Végül a számlálót és a nevezőt is elosztjuk $z$ együtthatójával, $(0{,}4\pi+2\Omega)$-val. Ez az a) válasz.
+
+\lepes{4. Gyors ellenőrzés.} Az $s=0$ pontnak $z=1$ felel meg, ezért $H(z=1)$ értékének $H(s=0)=1/0{,}4=2{,}5$-nek kell lennie. Az a) valóban ennyit ad: $2\pi/(0{,}8\pi)=2{,}5$. A többi válasz számlálójában $(z-1)$ áll, ezért azok $z=1$-ben nullát adnak. A rendszer aluláteresztő, az egyenáramot nem zárhatja ki.
+\csapda{A b) akkor jön ki, ha a transzformációt fordítva jegyezzük meg, és $(z-1)/(z+1)$ helyett a reciprokát, $(z+1)/(z-1)$-et írjuk. A d)-ben emellett a mintavételi idő is hibás, $T=2\pi/\Omega$: kimaradt a mintavételi tétel kétszeres szorzója. A c) a d)-től, az e) a b)-től egy további 2-es szorzóban tér el.}
+\end{megoldas}
+\end{feladat}

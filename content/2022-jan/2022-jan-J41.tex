@@ -1,0 +1,21 @@
+% META {"id":"2022-jan-J41","section":"mintavetel","answer":"d","key":"ok"}
+\begin{feladat}{2022-jan}{Jelek és rendszerek, 41. kérdés}{1}
+Egy elsőrendű, folytonos idejű rendszer átviteli függvényének pólusa \qty{-0,6}{ms^{-1}}. A rendszerhez diszkrét szimulátort készítünk az átviteli függvény szimulációja alapján, a bilineáris transzformáció alkalmazásával ($p=2$ paraméterrel). A mintavételi periódusidő $T=\qty{0,05}{ms}$. Számítsa ki a szimulátor átviteli függvényének pólusát.
+\begin{tasks}(5)
+\task $-0{,}9417$\task $1{,}0305$\task $0{,}9417$\task $0{,}9704$\task $-0{,}9704$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$s_1$ & a folytonos rendszer pólusa, \qty{-0,6}{ms^{-1}} & $[\unit{ms^{-1}}]$\\
+$z_1$ & a szimulátor pólusa & 
+\end{jelolesek}
+\lepes{1. A transzformáció.} A szimulátort úgy kapjuk, hogy az átviteli függvényben $s$ helyére a $\frac{p}{T}\cdot\frac{z-1}{z+1}$ kifejezés kerül. A nevező ott lesz nulla, ahol ez a kifejezés éppen az $s_1$ pólussal egyenlő. Elég tehát egyetlen pontot átszámolni:
+\[ \frac{p}{T}\cdot\frac{z_1-1}{z_1+1}=s_1. \]
+\lepes{2. Rendezés $z_1$-re.} A nevezőkkel átszorozva $p(z_1-1)=s_1T(z_1+1)$, ebből
+\[ z_1=\frac{p+s_1T}{p-s_1T}. \]
+Itt $s_1T=\qty{-0,6}{ms^{-1}}\cdot\qty{0,05}{ms}=-0{,}03$, ezért
+\[ z_1=\frac{2-0{,}03}{2+0{,}03}=\frac{1{,}97}{2{,}03}\approx0{,}9704. \]
+\lepes{3. Ellenőrzés.} A pontos megfeleltetés $z=e^{s_1T}=e^{-0{,}03}\approx0{,}9704$ volna. A bilineáris transzformáció ezt közelíti, és ilyen kis $T$ mellett négy jegyre egyezik vele. A pólus az egységkörön belül van, tehát a stabilis rendszer szimulátora is stabilis.
+\csapda{Az $1{,}0305=2{,}03/1{,}97$ (b) a pólus előjelének hibájából adódik: ez az egységkörön kívül lenne, vagyis instabil szimulátort jelentene. A $0{,}9417=0{,}97/1{,}03$ (c) a $p=1$ paraméterhez tartozik. Az a) és az e) negatív pólusa ütemenként előjelet váltó választ adna, pedig a folytonos rendszer válasza előjelváltás nélkül cseng le.}
+\end{megoldas}
+\end{feladat}

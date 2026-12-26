@@ -1,0 +1,38 @@
+% META {"id":"2023-proba-J44","section":"mintavetel","answer":"e","key":"ok"}
+\begin{feladat}{2023-proba}{Jelek és rendszerek, 44. kérdés}{1}
+Egy folytonos idejű, sávkorlátozott $x(t)$ jel spektruma zérus, ha $|\omega|\ge\qty{12}{krad/s}$. Tekintsük az $y(t)=x(t)\cos(\omega_0t)$ jelet, ahol $\omega_0=\qty{2}{krad/s}$. Legalább mekkora körfrekvenciával kell mintavételezni az $y(t)$ jelet, hogy az a mintáiból hibamentesen rekonstruálható legyen?
+\begin{tasks}(5)
+\task \qty{24}{krad/s}\task \qty{14}{krad/s}\task \qty{22}{krad/s}\task \qty{12}{krad/s}\task \qty{28}{krad/s}
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$X(\mathrm{j}\omega),\ Y(\mathrm{j}\omega)$ & az $x(t)$ és az $y(t)$ jel spektruma & \\
+$\Omega_x,\ \Omega_y$ & az $x(t)$ és az $y(t)$ jel sávkorlátja & $[\unit{rad/s}]$\\
+$\omega_{\mathrm{s}}$ & mintavételi körfrekvencia & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. Mit tesz a koszinusszal való szorzás?} Ez amplitúdómoduláció. A szorzás a spektrumot két fele akkora példányra bontja, és az egyiket $\omega_0$-lal jobbra, a másikat $\omega_0$-lal balra tolja:
+\[ Y(\mathrm{j}\omega)=\tfrac12X\bigl(\mathrm{j}(\omega-\omega_0)\bigr)+\tfrac12X\bigl(\mathrm{j}(\omega+\omega_0)\bigr). \]
+Az ábrán a spektrum háromszög alakja csak példa, a szaggatott vonalak a két eltolt példányt mutatják, $\omega$ egysége krad/s:
+\begin{center}
+\begin{tikzpicture}[x=1.85mm,y=13mm,font=\footnotesize]
+\draw[nyil] (-17,0) -- (18,0) node[below]{$\omega$};
+\draw[fo,line width=1.2pt] (-12,0) -- (0,1) -- (12,0);
+\foreach \x in {-12,12}{\draw (\x,.05) -- (\x,-.05) node[below]{$\x$};}
+\node at (0,1.25){$X(\mathrm{j}\omega)$};
+\begin{scope}[xshift=7.7cm]
+\draw[nyil] (-17,0) -- (18,0) node[below]{$\omega$};
+\foreach \c in {-2,2}{\draw[szurke,densely dashed,line width=.8pt] (\c-12,0) -- (\c,.5) -- (\c+12,0);}
+\draw[jo,line width=1.2pt] (-14,0) -- (-10,.1667) -- (-2,.8333) -- (2,.8333) -- (10,.1667) -- (14,0);
+\foreach \x in {-14,14}{\draw (\x,.05) -- (\x,-.05) node[below]{$\x$};}
+\node at (0,1.25){$Y(\mathrm{j}\omega)$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\lepes{2. Az új sávkorlát.} A jobbra tolt példány felső széle
+\[ \Omega_y=\Omega_x+\omega_0=\qty{12}{krad/s}+\qty{2}{krad/s}=\qty{14}{krad/s}. \]
+\lepes{3. A mintavételi tétel.} A visszaállításhoz a sávkorlát kétszeresére van szükség:
+\[ \omega_{\mathrm{s}}\ge2\Omega_y=2\cdot\qty{14}{krad/s}=\qty{28}{krad/s}. \]
+Itt az egyenlőség is elég, mert $Y$ már magában a \qty{14}{krad/s} pontban is nulla.
+\csapda{A \qty{24}{krad/s} (a) az $x(t)$ jelhez volna elég: kimaradt a moduláció okozta sávszélesedés. A \qty{14}{krad/s} (b) az új sávkorlát, a kétszeres szorzó nélkül. A \qty{12}{krad/s} (d) mindkét lépést kihagyja.}
+\end{megoldas}
+\end{feladat}

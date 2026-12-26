@@ -1,0 +1,23 @@
+% META {"id":"2016-maj-J2","section":"mintavetel","answer":"c","key":"ok"}
+\begin{feladat}{2016-maj}{Jelek és rendszerek 2.}{1}
+Milyen megkötést kell tennünk a mintavételi körfrekvenciára, hogy az $f(t)=\sin(3t)+\cos(4t)$ folytonos idejű jel ($[t]=\unit{ms}$) mintáiból az eredeti jel rekonstruálható legyen?
+\begin{tasks}(5)
+\task $\omega_{\mathrm{s}}>\qty{3}{krad/s}$
+\task $\omega_{\mathrm{s}}>\qty{6}{krad/s}$
+\task $\omega_{\mathrm{s}}>\qty{8}{krad/s}$
+\task $\omega_{\mathrm{s}}\le\qty{3}{krad/s}$
+\task $\omega_{\mathrm{s}}\le\qty{8}{krad/s}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\Omega$ & a jel sávkorlátja, a legnagyobb előforduló körfrekvencia & $[\unit{rad/s}]$\\
+$\omega_{\mathrm{s}}$ & mintavételi körfrekvencia & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. A sávkorlát.} A jel két szinuszos összetevőből áll, a körfrekvenciájuk 3 és 4. Mivel az idő ms-ban értendő, ez \qty{3}{krad/s} és \qty{4}{krad/s}. A sávkorlátot a \emph{legnagyobb} körfrekvencia adja: $\Omega=\qty{4}{krad/s}$. Az összetevők amplitúdója és fázisa nem számít.
+
+\lepes{2. A mintavételi tétel.} A jel akkor állítható vissza a mintáiból, ha a mintavételi körfrekvencia nagyobb a sávkorlát kétszeresénél:
+\[ \omega_{\mathrm{s}}>2\Omega=2\cdot\qty{4}{krad/s}=\qty{8}{krad/s}. \]
+\lepes{3. Miért nem elég az egyenlőség?} Pontosan $\omega_{\mathrm{s}}=\qty{8}{krad/s}$ mellett a mintavételi idő $T=2\pi/8$ (ms), és a $\cos(4t)$ mintái $\cos(\pi k)=(-1)^k$. A $\sin(4t)$ mintái viszont mind nullák, $\sin(\pi k)=0$. A mintákból tehát nem derülne ki, hogy van-e a jelben $\sin(4t)$ összetevő is.
+\csapda{A b) csak a $\sin(3t)$ összetevőt veszi figyelembe ($2\cdot3=6$), az a) még a kétszeres szorzót is elhagyja. A d) és az e) fordított irányú: a mintavételi körfrekvenciának alsó korlátja van, a mintavételi \emph{időnek} van felső korlátja.}
+\end{megoldas}
+\end{feladat}

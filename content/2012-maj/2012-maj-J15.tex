@@ -1,0 +1,19 @@
+% META {"id":"2012-maj-J15","section":"mintavetel","answer":"b","key":"ok"}
+\begin{feladat}{2012-maj}{Jelek és rendszerek 15.}{1}
+Egy folytonos idejű rendszer válasza az $u_{\mathrm{c}}(t)=\varepsilon(t)$ gerjesztésre $y_{\mathrm{c}}(t)=\varepsilon(t)\left(2-3e^{-0{,}5t}\right)$. Mi volna a rendszer \emph{tökéletes} (idealizált) diszkrét idejű szimulátorának az $u_{\mathrm{d}}[k]=\varepsilon[k]$ gerjesztésre adott válasza, ha a mintavétel a $t=0{,}2k+0$ $(k\in\mathbb{Z})$ helyeken történik?
+\begin{tasks}(3)
+\task $\varepsilon[k]\left(-8{,}8+7{,}8\cdot0{,}9^k\right)$
+\task $\varepsilon[k]\left(2-3\cdot0{,}9^k\right)$
+\task $\varepsilon[k-1]\left(0{,}4-0{,}6\cdot0{,}9^k\right)$
+\task $\delta[k]+\varepsilon[k-1]\left(2-3\cdot0{,}9^k\right)$
+\task $-\delta[k]+\varepsilon[k-1]\left(0{,}3\cdot0{,}9^k\right)$
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Mit tud a tökéletes szimulátor?} A szimulátor diszkrét idejű rendszer, amely a folytonos rendszert utánozza. Ha a gerjesztés mintáit kapja, akkor \emph{tökéletes} esetben pontosan a folytonos válasz mintáit adja. Az $\varepsilon[k]$ éppen az $\varepsilon(t)$ mintasorozata, ezért csak mintát kell venni $y_{\mathrm{c}}(t)$-ből:
+\[ y_{\mathrm{d}}[k]=y_{\mathrm{c}}(0{,}2k+0). \]
+\lepes{2. Behelyettesítés.} A $+0$ azt jelenti, hogy az ugrás helyén, $t=0$-ban a jobb oldali értéket vesszük, ahol $\varepsilon(+0)=1$. Így már a $k=0$ minta is része a válasznak, és a szorzó $\varepsilon[k]$:
+\[ y_{\mathrm{d}}[k]=\varepsilon[k]\left(2-3e^{-0{,}5\cdot0{,}2k}\right)=\varepsilon[k]\left(2-3\left(e^{-0{,}1}\right)^k\right),\qquad e^{-0{,}1}=0{,}905\approx0{,}9. \]
+\lepes{3. Ellenőrzés a két végén.} $k=0$-nál $2-3=-1$, ugyanannyi, mint $y_{\mathrm{c}}(+0)$. Ha $k\to\infty$, az érték 2, ugyanannyi, mint $y_{\mathrm{c}}(\infty)$. A többi válasz közül egyik sem teljesíti mindkettőt: az a) végértéke $-8{,}8$, a c)-é $0{,}4$, az e)-é 0, a d) pedig $k=0$-nál $+1$.
+\csapda{Az e) valódi szimulátorhoz tartozik, de más jel: a rendszer impulzusválasza $h_{\mathrm{c}}(t)=y_{\mathrm{c}}'(t)=-\delta(t)+\varepsilon(t)\,1{,}5e^{-0{,}5t}$, és ebből az impulzusválasz szimulációjával $h_{\mathrm{d}}[k]=-\delta[k]+\varepsilon[k-1]\,0{,}2\cdot1{,}5\cdot0{,}9^k$ lesz. A kérdés viszont az ugrásra adott válasz. A c) válasz a mintákat fölöslegesen megszorozza $T=0{,}2$-vel, és a $k=0$ mintát is elhagyja. $T$-vel az impulzusválaszt kell szorozni, a válasz mintáit nem.}
+\end{megoldas}
+\end{feladat}

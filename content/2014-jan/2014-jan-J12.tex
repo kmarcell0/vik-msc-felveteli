@@ -1,0 +1,23 @@
+% META {"id":"2014-jan-J12","section":"mintavetel","answer":"d","key":"ok"}
+\begin{feladat}{2014-jan}{Jelek és rendszerek 12.}{1}
+Egy folytonos idejű jel sávkorlátja $f_{\mathrm{B}}=\qty{1,5}{MHz}$. Legfeljebb mekkora periódusidővel mintavételezhetjük a jelet, hogy az a mintáiból még rekonstruálható legyen?
+\begin{tasks}(5)
+\task \qty{41,7}{ns}\task \qty{83,3}{\micro s}\task \qty{0,167}{\micro s}\task \qty{0,33}{\micro s}\task \qty{0,51}{ms}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$T$ & mintavételi periódusidő & $[\unit{s}]$\\
+$f_{\mathrm{s}}$ & mintavételi frekvencia, $f_{\mathrm{s}}=1/T$ & $[\unit{Hz}]$
+\end{jelolesek}
+\lepes{1. A mintavételi tétel frekvenciával.} A sávkorlát itt frekvenciában (MHz) van megadva, nem körfrekvenciában, ezért $2\pi$-re nincs szükség. A jel akkor állítható vissza, ha a legnagyobb frekvenciájának legalább kétszeresével mintavételezzük:
+\[ f_{\mathrm{s}}\ge2f_{\mathrm{B}}=2\cdot\qty{1,5}{MHz}=\qty{3}{MHz}. \]
+Ha ennél ritkább a mintavétel, a spektrum ismétlődő másolatai átlapolódnak.
+
+\lepes{2. Átírás periódusidőre.}
+\[ T=\frac{1}{f_{\mathrm{s}}}\le\frac{1}{2f_{\mathrm{B}}}=\frac{1}{\qty{3}{MHz}}\approx\qty{0,33}{\micro s}. \]
+(Szigorúan véve az egyenlőség csak akkor elég, ha pontosan $f_{\mathrm{B}}$-nél nincs szinuszos összetevő.)
+
+\lepes{3. A többi válasz.} A \qty{41,7}{ns} (a) és a \qty{0,167}{\micro s} (c) is megfelelő mintavétel volna, de nem a \emph{legnagyobb} megengedett érték. A \qty{83,3}{\micro s} (b) és a \qty{0,51}{ms} (e) túl hosszú.
+\csapda{A \qty{0,167}{\micro s} (c) az $1/(4f_{\mathrm{B}})$: a kétszeres szorzót kétszer vettük figyelembe.}
+\end{megoldas}
+\end{feladat}
