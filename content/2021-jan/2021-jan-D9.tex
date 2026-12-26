@@ -1,0 +1,28 @@
+% META {"id":"2021-jan-D9","section":"minimal","answer":"a","key":"ok"}
+\begin{feladat}{2021-jan}{Digitális technika, 9. kérdés}{1}
+Adott az alábbi négyváltozós függvény Karnaugh-táblázata.
+\begin{abra}\kmap{F}{--,0,0,--,0,1,1,1,0,0,1,1,--,0,0,0}\end{abra}
+Válassza ki, hogy az alábbi algebrai alakok közül melyik ennek a függvénynek a legegyszerűbb kétszintű konjunktív alakja!
+\begin{tasks}(2)
+\task $B\cdot(\overline{A}+C)\cdot(C+D)$
+\task $B\cdot(A+\overline{C})\cdot(\overline{C}+\overline{D})$
+\task $\overline{B}\cdot(\overline{A}+C)\cdot(C+D)$
+\task $\overline{B}\cdot(A+\overline{C})\cdot(\overline{C}+\overline{D})$
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. Konjunktív alak: a 0-kat fogjuk össze.} A konjunktív alak összegek szorzata, minden tényező egy hurok a \emph{nullák} körül. A tényezőbe a hurkon belül állandó változók kerülnek: egyenesen, ha értékük ott 0, negálva, ha 1. Így a tényező éppen a hurokban ad 0-t. A közömbös („--”) cellákat 0-nak vesszük, ha így nagyobb hurok adódik.
+
+\lepes{2. A hurkok.} A sorok $AB=00,\,01,\,11,\,10$, az oszlopok $CD=00,\,01,\,11,\,10$.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Az első és az utolsó sor, nyolc cella: végig $B=0$, a tényező $B$.
+\item Az alsó két sor első két oszlopa, négy cella: $A=1$ és $C=0$, a tényező $(\overline{A}+C)$. Ez fedi le az 1101 cella 0-ját.
+\item A teljes első oszlop, négy cella: $C=0$ és $D=0$, a tényező $(C+D)$. Ez fedi le a 0100 cella 0-ját.
+\end{itemize}
+\begin{center}
+\kmap[\hurok{4-1}{1-4}\hurok[jo]{3-4}{1-2}\hurok[baj]{1-4}{1}]{F}{--,0,0,--,0,1,1,1,0,0,1,1,--,0,0,0}
+\end{center}
+\[ F=B\,(\overline{A}+C)\,(C+D). \]
+Minden 0 le van fedve, és egyik hurok sem hagyható el vagy növelhető. Ez az \textbf{a)} válasz.
+\csapda{A d) akkor jön ki, ha a hurkokat jól rajzoljuk meg, de a változókat úgy írjuk be, mint az 1-esek összefogásánál (1 egyenesen, 0 negálva). A c) már a $\overline{B}$ miatt sem lehet jó: 0-t adna a két középső sorban, pedig az összes 1-es ott van. Gyors próba a b)-re: $ABCD=0111$-nél 0-t ad, a táblában ott 1 áll.}
+\end{megoldas}
+\end{feladat}

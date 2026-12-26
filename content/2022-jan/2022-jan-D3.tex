@@ -1,0 +1,27 @@
+% META {"id":"2022-jan-D3","section":"minimal","answer":"c","key":"ok"}
+\begin{feladat}{2022-jan}{Digitális technika, 3. kérdés}{1}
+Adott az alábbi négyváltozós függvény Karnaugh-táblázata.
+\begin{abra}\kmap{F}{--,0,0,--,0,0,1,0,0,1,1,0,0,1,1,--}\end{abra}
+Válassza ki, hogy az alábbi algebrai alakok közül melyik ennek a függvénynek a legegyszerűbb kétszintű diszjunktív alakja!
+\begin{tasks}(2)
+\task $\overline{D}\cdot(\overline{A}+\overline{C})\cdot(\overline{A}+\overline{B})$
+\task $\overline{D}\cdot(A+\overline{C})\cdot(A+\overline{B})$
+\task $A\cdot D+B\cdot C\cdot D$
+\task $D\cdot(A+\overline{C})\cdot(\overline{A}+\overline{B})$
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. Diszjunktív alak: az 1-eseket fogjuk össze.} A diszjunktív alak szorzatok összege, minden szorzat egy hurok az \emph{1-esek} körül. A szorzatba a hurkon belül állandó változók kerülnek: egyenesen, ha értékük ott 1, negálva, ha 0. Már ez is eldönti a kérdést: az a), b) és d) zárójeles összegek szorzata, vagyis konjunktív alak, egyedül a \textbf{c)} diszjunktív.
+
+\lepes{2. Ellenőrzés a hurkokkal.} A sorok $AB=00,\,01,\,11,\,10$, az oszlopok $CD=00,\,01,\,11,\,10$.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Az alsó két sor két középső oszlopa, négy 1-es: $A=1$ és $D=1$ állandó, a szorzat $AD$.
+\item A maradék 1-es a 0111. Egyetlen 1-es szomszédja az 1111, vele kettes hurkot alkot: $B=1$, $C=1$, $D=1$, a szorzat $BCD$.
+\end{itemize}
+\begin{center}
+\kmap[\hurok{3-4}{2-3}\hurok[jo]{2-3}{3}]{F}{--,0,0,--,0,0,1,0,0,1,1,0,0,1,1,--}
+\end{center}
+\[ F=AD+BCD. \]
+A közömbös („--”) cellákat 0-nak vettük, mert egyik hurkot sem tudnák nagyobbá tenni.
+\csapda{A többi válasz nemcsak a formája miatt rossz. Az a) és a b) a $\overline{D}$ tényező miatt minden $D=1$ helyen 0, pedig az összes 1-es ott van. A d) az $ABCD=1111$ helyen 0, a táblában viszont 1 áll. A helyes konjunktív alak $D(A+B)(A+C)$ lenne.}
+\end{megoldas}
+\end{feladat}

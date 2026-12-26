@@ -1,0 +1,31 @@
+% META {"id":"2020-jan-D6","section":"minimal","answer":"a, c","key":"ok"}
+\begin{feladat}{2020-jan}{Digitális technika 6.}{1}
+Adott az alábbi Karnaugh-tábla. Jelölje meg, hogy a megadott algebrai alakok közül mely(ek) prímimplikánsai a $Z$ függvénynek!
+\begin{abra}\kmap{Z}{0,0,0,0,0,0,1,1,1,1,1,0,1,1,0,0}\end{abra}
+\begin{tasks}(4)
+\task $A+B$
+\task $BC$
+\task $ABD$
+\task $\overline{A}+B+\overline{C}$
+\end{tasks}
+\begin{megoldas}{a) és c)}
+\lepes{1. Mi a prímimplikáns?} \emph{Implikáns} minden olyan hurok a táblában, amely csupa azonos értékű cellát fog össze (1, 2, 4, 8, \ldots\ darabot, téglalap alakban, a széleken átfordulva is). \emph{Prímimplikáns} akkor, ha már nem növelhető tovább, vagyis nincs benne egy kétszer akkora, szintén szabályos hurokban. Kétféle alakban szerepelhet:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{szorzat}, ha az 1-eseket fogjuk össze (diszjunktív alak): a szorzat a hurok minden cellájában 1,
+\item \emph{összeg}, ha a 0-kat fogjuk össze (konjunktív alak): az összeg a hurok minden cellájában 0.
+\end{itemize}
+
+\lepes{2. A lehetőségek egyenként.} A sorok $AB=00,\,01,\,11,\,10$, az oszlopok $CD=00,\,01,\,11,\,10$.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) $A+B$: akkor 0, ha $A=0$ és $B=0$. Ez a teljes felső sor, mind a négy cella 0. Nyolcas hurokká a második vagy az utolsó sorral bővíthetnénk, de mindkettőben van 1. \textbf{Prímimplikáns}, a konjunktív alakhoz.
+\item b) $BC$: a 0110, 0111, 1111 és 1110 cella. Az 1110 helyén 0 áll, ezért nem is implikáns.
+\item c) $ABD$: az 1101 és az 1111 cella, mindkettő 1. Négyes hurokká egy változó elhagyásával bővíthetnénk, de $AB$ az 1110, $AD$ az 1011, $BD$ pedig a 0101 cella 0-ját is tartalmazná. \textbf{Prímimplikáns}, a diszjunktív alakhoz.
+\item d) $\overline{A}+B+\overline{C}$: akkor 0, ha $A=1$, $B=0$, $C=1$. Ez az 1011 és az 1010 cella, mindkettő 0, tehát implikáns. Része viszont a $(B+\overline{C})$ négyes huroknak (0011, 0010, 1011, 1010), ezért nem prím.
+\end{itemize}
+\begin{center}
+\kmap[\hurok[jo]{1}{1-4}\hurok{3}{2-3}\hurok[baj,dashed]{4}{3-4}]{Z}{0,0,0,0,0,0,1,1,1,1,1,0,1,1,0,0}
+\end{center}
+A zöld hurok az a) (nullák), a kék a c) (egyesek), a szaggatott piros a d), amely a felső sor jobb felével négyes hurokká bővíthető.
+\csapda{Egy kételemű hurok is lehet prímimplikáns, mint a c). Nem a méret dönt, hanem az, hogy bővíthető-e. A 0-k köré rajzolt hurkok (a és d) összeg alakban ugyanígy számítanak.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,31 @@
+% META {"id":"2017-proba-D6","section":"minimal","answer":"a","key":"ok"}
+\begin{feladat}{2017-proba}{Digitális technika 6.}{1}
+Adott az alábbi Karnaugh-tábla. \textbf{Jelölje meg}, hogy a megadott algebrai alakok közül mely(ek) prímimplikáns(ok)!
+\begin{abra}\kmap{}{0,0,0,0,0,0,1,1,1,1,1,0,1,1,0,0}\end{abra}
+\begin{tasks}(4)
+\task $A\overline{C}$
+\task $BC$
+\task $\overline{A}+C$
+\task $AB\overline{C}$
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. Mi a prímimplikáns?} \emph{Implikáns} minden olyan hurok a táblában, amely csupa azonos értékű cellát fog össze (1, 2, 4, 8, \ldots\ darabot, téglalap alakban, a széleken átfordulva is). \emph{Prímimplikáns} akkor, ha már nem növelhető tovább, vagyis nincs benne egy kétszer akkora, szintén szabályos hurokban. Kétféle alakban szerepelhet:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{szorzat}, ha az 1-eseket fogjuk össze (diszjunktív alak): a szorzat a hurok minden cellájában 1,
+\item \emph{összeg}, ha a 0-kat fogjuk össze (konjunktív alak): az összeg a hurok minden cellájában 0.
+\end{itemize}
+
+\lepes{2. A lehetőségek egyenként.} A sorok $AB=00,\,01,\,11,\,10$, az oszlopok $CD=00,\,01,\,11,\,10$.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) $A\overline{C}$: az alsó két sor és az első két oszlop közös része, négy cella (1100, 1101, 1000, 1001), mind 1. Nyolcas hurokká az $A$ vagy a $\overline{C}$ elhagyásával bővíthetnénk, de az alsó két sorban és az első két oszlopban is van 0. \textbf{Prímimplikáns.}
+\item b) $BC$: a 0110, 0111, 1111 és 1110 cella. Az 1110 helyén 0 áll, ezért nem is implikáns.
+\item c) $\overline{A}+C$: ez összeg, tehát 0-kat kellene összefognia. Akkor 0, ha $A=1$ és $C=0$, de ott csupa 1 van. Nem implikáns.
+\item d) $AB\overline{C}$: az 1100 és az 1101 cella, mindkettő 1. Implikáns, de része az a) négyes huroknak, ezért nem prím.
+\end{itemize}
+\begin{center}
+\kmap[\hurok{3-4}{1-2}\hurok[baj,dashed]{3}{1-2}]{}{0,0,0,0,0,0,1,1,1,1,1,0,1,1,0,0}
+\end{center}
+A kék hurok az a), a szaggatott piros a benne lévő d).
+\csapda{A c) úgy keletkezik, hogy az $A\overline{C}$ szorzatot negáljuk: $\overline{A\overline{C}}=\overline{A}+C$. A nullák köré rajzolt szabályos hurok $(A+C)$ lenne, a két változó azonos előjelével.}
+\end{megoldas}
+\end{feladat}
