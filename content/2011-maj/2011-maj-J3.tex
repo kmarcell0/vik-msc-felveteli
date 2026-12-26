@@ -30,12 +30,12 @@ $\overline{U}_{\mathrm{csp}}$ & a csillagpont feszültsége a földhöz képest 
 \[ \overline{U}_{\mathrm{csp}}+\overline{U}_A=0\;\Rightarrow\;\overline{U}_{\mathrm{csp}}=-\overline{U}_A. \]
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
-\coordinate(N) at (0,0);\coordinate(A) at (90:2.4);\coordinate(B) at (-30:2.4);\coordinate(C) at (210:2.4);
+\coordinate(N) at (0,0);\coordinate(A) at (90:2.9);\coordinate(B) at (-30:2.9);\coordinate(C) at (210:2.9);
 \draw[densely dashed,szurke] (A) -- (B) -- (C) -- cycle;
-\draw[nyil,fo] (N) -- (B) node[midway,above right,inner sep=1pt]{$\overline{U}_B$};
-\draw[nyil,fo] (N) -- (C) node[midway,above left,inner sep=1pt]{$\overline{U}_C$};
-\draw[nyil,fo] (-.06,0) -- (-.06,2.4) node[midway,left]{$\overline{U}_A$};
-\draw[nyil,baj] (.06,2.4) -- (.06,0) node[midway,right]{$\overline{U}_{\mathrm{csp}}$};
+\draw[nyil,fo] (N) -- (B) node[pos=.35,above right,inner sep=1pt]{$\overline{U}_B$};
+\draw[nyil,fo] (N) -- (C) node[pos=.35,above left,inner sep=1pt]{$\overline{U}_C$};
+\draw[nyil,fo] (-.06,0) -- (-.06,2.9) node[pos=.3,left]{$\overline{U}_A$};
+\draw[nyil,baj] (.06,2.9) -- (.06,0) node[pos=.7,right]{$\overline{U}_{\mathrm{csp}}$};
 \pont{A}\pont{N}
 \node[above] at (A){$A$ fázis = föld};\node[below] at (0,-.45){csillagpont};
 \node[below right] at (B){$B$};\node[below left] at (C){$C$};
@@ -45,6 +45,6 @@ A csillagpont tehát éppen fázisfeszültségnyire kerül a földtől.
 
 \lepes{3. Nagyság.} A \qty{20}{kV} a vonali feszültség, a fázisfeszültség ennek $\sqrt3$-ad része:
 \[ U_{\mathrm{csp}}=\frac{\qty{20}{kV}}{\sqrt3}\approx\qty{11,5}{kV}. \]
-\csapda{A \qty{20}{kV} (b) válasz) a két \emph{ép} fázis feszültsége a földhöz képest: ezek a zárlat alatt a fázisfeszültségről a vonali feszültségre nőnek (az ábrán a szaggatott $AB$ és $AC$ oldal). A $120/\sqrt3\,\unit{kV}$ (e) válasz) a másik, \qty{120}{kV}-os oldal fázisfeszültsége.}
+\csapda{A \qty{20}{kV} (b) válasz) a két \emph{ép} fázis feszültsége a földhöz képest: ezek a zárlat alatt a fázisfeszültségről a vonali feszültségre nőnek (az ábrán a szaggatott $AB$ és $AC$ oldal). A $120/\sqrt3\,\unit{kV}$ (e) válasz) a másik, \qty{120}{kV}-os oldal fázisfeszültsége. A $20\sqrt3\,\unit{kV}$ (d) válasz) akkor jön ki, ha $\sqrt3$-mal osztás helyett szorzunk, a $20\sqrt2\,\unit{kV}$ (c) válasz) pedig a vonali feszültség csúcsértéke.}
 \end{megoldas}
 \end{feladat}
