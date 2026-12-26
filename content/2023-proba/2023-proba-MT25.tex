@@ -1,0 +1,17 @@
+% META {"id":"2023-proba-MT25","section":"feszultseg","answer":"b","key":"ok"}
+\begin{feladat}{2023-proba}{Méréstechnika, 25. kérdés}{1}
+Áramot mérünk Deprez-műszerrel felépített ampermérővel. A méréshatár $I_{\mathrm{max}}=\qty{6}{A}$, a műszer osztálypontossága ebben a méréshatárban $\mathrm{op}=0{,}5$.
+
+Adja meg az árammérés abszolút véletlen hibáját, ha a mért áram $I_m=\qty{3}{A}$!
+\begin{tasks}(4)
+\task $\Delta I=\qty{1}{mA}$\task $\Delta I=\qty{30}{mA}$\task $\Delta I=\qty{0,5}{mA}$\task $\Delta I=\qty{60}{mA}$
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Mit jelent az osztálypontosság?} A mutatós műszer legnagyobb abszolút hibáját adja meg a \emph{méréshatár} (végkitérés) százalékában. A 0,5-ös osztály tehát a \qty{6}{A} $0{,}5\,\%$-át jelenti:
+\[ \Delta I=\frac{\mathrm{op}}{100}\cdot I_{\mathrm{max}}=\frac{0{,}5}{100}\cdot\qty{6}{A}=\qty{0,03}{A}=\qty{30}{mA}. \]
+\lepes{2. Mire jó a mért érték?} Az abszolút hiba a skála minden pontján ugyanennyi, a mért \qty{3}{A} ezért nem szerepel a számításban. Csak a relatív hibához kellene:
+\[ \frac{\Delta I}{I_m}=\frac{\qty{30}{mA}}{\qty{3}{A}}=1\,\%. \]
+Ez kétszerese az osztálypontosságnak, mert a műszer csak a skála feléig tér ki. Ezért érdemes a méréshatárt úgy választani, hogy a mutató a végkitérés közelében álljon.
+\csapda{A \qty{0,5}{mA} (c) az osztálypontosság számértékét közvetlenül milliampernek veszi, pedig az a méréshatárra vonatkozó százalék. A \qty{60}{mA} (d) a \qty{6}{A} $1\,\%$-a: ez akkor jön ki, ha a \qty{3}{A}-re kapott $1\,\%$-os relatív hibát tévesen a méréshatárral szorozzuk.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,21 @@
+% META {"id":"2009-jun-MT3","section":"jelzaj","answer":"b","key":"ok"}
+\begin{feladat}{2009-jun}{Méréstechnika 3.}{2}
+Egy $f=\qty{10}{kHz}$ frekvenciájú, $U=\qty{2}{V}$ effektív értékű zajos szinuszjel jel-zaj viszonya $\mathrm{SNR}=\qty{40}{dB}$. A jelet a $0\ldots\qty{1}{MHz}$ frekvenciaintervallumba eső fehér zaj terheli. A zajos jelet egy olyan ideális aluláteresztő szűrővel szűrjük, amelynek törésponti frekvenciája $f_c=\qty{100}{kHz}$. Hány dB-lel javul a jel-zaj viszony?
+\begin{tasks}(4)
+\task \qty{0}{dB}\task \qty{10}{dB}\task \qty{20}{dB}\task \qty{40}{dB}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$B$ & a zaj eredeti sávszélessége, \qty{1}{MHz} & $[\unit{Hz}]$\\
+$\Delta\mathrm{SNR}$ & a jel-zaj viszony javulása & $[\unit{dB}]$
+\end{jelolesek}
+\lepes{1. A hasznos jel.} A \qty{10}{kHz}-es szinusz a \qty{100}{kHz}-es törésponti frekvencia alatt van, az ideális szűrő változatlanul átengedi.
+
+\lepes{2. A zaj.} A fehér zaj teljesítménye egyenletesen oszlik el a $0\ldots\qty{1}{MHz}$ sávban. A szűrő után csak a $0\ldots\qty{100}{kHz}$ rész marad, vagyis a zajteljesítmény tizede.
+
+\lepes{3. A javulás.} A jel-zaj viszony teljesítményarány, ezért $10\lg$-vel számolunk:
+\[ \Delta\mathrm{SNR}=10\lg\frac{B}{f_c}=10\lg\frac{\qty{1}{MHz}}{\qty{100}{kHz}}=10\lg 10=\qty{10}{dB}. \]
+Az új jel-zaj viszony \qty{50}{dB}. A \qty{2}{V} és a \qty{40}{dB} a kérdéshez nem kell.
+\csapda{A \qty{20}{dB} (c) a $20\lg 10$ értéke, ami feszültségarányra vonatkozna. A sávszélességgel a zaj \emph{teljesítménye} arányos, a zajfeszültség csak a gyökével: az $\sqrt{10}$-ed részére csökken.}
+\end{megoldas}
+\end{feladat}

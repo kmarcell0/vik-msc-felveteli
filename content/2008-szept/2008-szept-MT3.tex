@@ -1,0 +1,19 @@
+% META {"id":"2008-szept-MT3","section":"jelzaj","answer":"b","key":"ok"}
+\begin{feladat}{2008-szept}{Méréstechnika 3.}{2}
+Egy zajjal terhelt szinuszjel jel-zaj viszonya \qty{30}{dB}. A sávkorlátozott fehér zaj sávszélessége \qty{600}{kHz}, a szinuszjel frekvenciája \qty{20}{kHz}. Mekkora törésponti frekvenciájú aluláteresztő szűrővel szűrjük a zajos jelet, ha \qty{6}{dB} jel-zaj viszony javulást szeretnénk elérni?
+\begin{tasks}(4)
+\task \qty{20}{kHz}\task \qty{150}{kHz}\task \qty{300}{kHz}\task \qty{100}{kHz}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$B$ & a zaj eredeti sávszélessége, \qty{600}{kHz} & $[\unit{Hz}]$\\
+$f_{\mathrm c}$ & a szűrő törésponti frekvenciája & $[\unit{Hz}]$
+\end{jelolesek}
+\lepes{1. Mennyivel kell csökkenteni a zajt?} A jel-zaj viszony a jel és a zaj \emph{teljesítményének} aránya, ezért decibelben $10\lg(\cdot)$ tartozik hozzá. Ha a szűrő a szinuszjelet átengedi, a javulás teljes egészében a zajteljesítmény csökkenéséből adódik:
+\[ 10\lg\frac{P_{\mathrm{n,előtte}}}{P_{\mathrm{n,utána}}}=\qty{6}{dB}\;\Rightarrow\;\frac{P_{\mathrm{n,előtte}}}{P_{\mathrm{n,utána}}}=10^{0{,}6}\approx4. \]
+\lepes{2. Sávszélesség.} A fehér zaj teljesítménye egyenletesen oszlik el a sávjában, ezért a szűrő után megmaradó zajteljesítmény a sávszélességgel arányos. Negyedakkora teljesítményhez negyedakkora sáv kell:
+\[ f_{\mathrm c}=\frac{B}{4}=\frac{\qty{600}{kHz}}{4}=\qty{150}{kHz}. \]
+\lepes{3. Ellenőrzés.} A \qty{20}{kHz}-es jel jóval a \qty{150}{kHz} alatt van, a szűrő tehát valóban nem gyengíti. A kiinduló \qty{30}{dB}-re nincs szükség, mert csak a változást kérdezték.
+\csapda{A \qty{300}{kHz} (c) akkor jön ki, ha a teljesítményarányra $20\lg$-t használunk. A sáv felezése valójában csak \qty{3}{dB}-t javít.}
+\end{megoldas}
+\end{feladat}

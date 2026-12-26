@@ -1,0 +1,20 @@
+% META {"id":"2009-jan-MT3","section":"jelzaj","answer":"b","key":"ok"}
+\begin{feladat}{2009-jan}{Méréstechnika 3.}{2}
+Egy $f=\qty{1}{kHz}$ frekvenciájú, $U=\qty{1}{V}$ effektív értékű zajos szinuszjel jel-zaj viszonya $\mathrm{SNR}=\qty{10}{dB}$. A jelet a $0\ldots\qty{100}{kHz}$ frekvenciaintervallumba eső fehér zaj terheli. A jelet egy olyan erősítőre vezetjük, amelynek feszültségerősítése $A=\qty{20}{dB}$. Az áramkörben ideális aluláteresztő szűrő is működik, amelynek törésponti frekvenciája $f_c=\qty{10}{kHz}$. Mekkora lesz az erősített jelre vonatkozó jel-zaj viszony?
+\begin{tasks}(4)
+\task \qty{10}{dB}\task \qty{20}{dB}\task \qty{30}{dB}\task \qty{40}{dB}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$B$ & a zaj eredeti sávszélessége, \qty{100}{kHz} & $[\unit{Hz}]$\\
+$\mathrm{SNR}_{\mathrm{ki}}$ & a jel-zaj viszony az erősítő kimenetén & $[\unit{dB}]$
+\end{jelolesek}
+\lepes{1. Az erősítés hatása.} Az erősítő a hasznos jelet és a bemenetére jutó zajt ugyanannyiszorosra növeli. A kettő aránya ettől nem változik, a \qty{20}{dB}-es erősítés tehát kiesik. (Az erősítő saját zajáról a feladat nem szól, ezért elhanyagoljuk.)
+
+\lepes{2. A szűrés hatása.} Az \qty{1}{kHz}-es jel átjut a \qty{10}{kHz}-es szűrőn. A fehér zaj teljesítménye arányos a sávszélességgel, így a \qty{100}{kHz}-es sávból csak a tizedrésze marad meg:
+\[ 10\lg\frac{B}{f_c}=10\lg\frac{\qty{100}{kHz}}{\qty{10}{kHz}}=\qty{10}{dB}\ \text{javulás}. \]
+\lepes{3. Eredmény.}
+\[ \mathrm{SNR}_{\mathrm{ki}}=\qty{10}{dB}+\qty{10}{dB}=\qty{20}{dB}. \]
+\csapda{A \qty{40}{dB} (d) az erősítést is hozzáadja ($10+10+20$), pedig az a zajt is erősíti. A \qty{30}{dB} (c) akkor jön ki, ha a sávszélességek arányára, ami teljesítményarány, $20\lg$-t használunk ($10+20$).}
+\end{megoldas}
+\end{feladat}

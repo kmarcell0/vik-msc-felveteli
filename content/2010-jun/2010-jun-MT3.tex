@@ -1,0 +1,22 @@
+% META {"id":"2010-jun-MT3","section":"jelzaj","answer":"c","key":"ok"}
+\begin{feladat}{2010-jun}{Méréstechnika 3.}{2}
+Az $u_x(t)=[0{,}1+0{,}5\cos\omega t]$ V időfüggvényű jelet $\sigma=\qty{100}{mV}$ szórású Gauss-zaj terheli. Hány dB a jel-zaj viszony?
+\begin{tasks}(4)
+\task \qty{11,14}{dB}\task \qty{22,27}{dB}\task \qty{11,30}{dB}\task \qty{22,61}{dB}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$P_x$ & a hasznos jel teljesítménye, vagyis az effektív értékének négyzete & $[\unit{V^2}]$\\
+$P_{\mathrm n}$ & a zaj teljesítménye, vagyis az effektív értékének négyzete & $[\unit{V^2}]$\\
+$\mathrm{SNR}$ & jel-zaj viszony (signal-to-noise ratio), a két teljesítmény aránya & $[\unit{dB}]$
+\end{jelolesek}
+\lepes{1. A jel teljesítménye.} A jel egy \qty{0,1}{V}-os egyenszintből és egy \qty{0,5}{V} csúcsértékű szinuszos összetevőből áll. A teljesítményük összeadódik. Az egyenszint effektív értéke önmaga, a szinuszé a csúcsérték $\sqrt2$-ed része, a négyzete tehát a csúcsérték négyzetének fele:
+\[ P_x=(\qty{0,1}{V})^2+\frac{(\qty{0,5}{V})^2}{2}=\qty{0,01}{V^2}+\qty{0,125}{V^2}=\qty{0,135}{V^2}. \]
+\lepes{2. A zaj teljesítménye.} A nulla átlagú zaj effektív értéke a szórása:
+\[ P_{\mathrm n}=\sigma^2=(\qty{0,1}{V})^2=\qty{0,01}{V^2}. \]
+\lepes{3. Jel-zaj viszony.}
+\[ \mathrm{SNR}=10\lg\frac{P_x}{P_{\mathrm n}}=10\lg\frac{0{,}135}{0{,}01}=10\lg13{,}5\approx\qty{11,30}{dB}. \]
+Az egyenszint itt a hasznos jel része, mert a megadott $u_x(t)$ tartalmazza. Nélküle $10\lg12{,}5\approx\qty{10,97}{dB}$ lenne, ilyen válasz nincs.
+\csapda{A \qty{11,14}{dB} (a) az egyenszint négyzetét is elosztja kettővel: $(0{,}1^2+0{,}5^2)/2=0{,}13$. A \qty{22,61}{dB} (d) a jó teljesítményarányhoz $20\lg$-t használ, a \qty{22,27}{dB} (b) pedig mindkét hibát elköveti.}
+\end{megoldas}
+\end{feladat}

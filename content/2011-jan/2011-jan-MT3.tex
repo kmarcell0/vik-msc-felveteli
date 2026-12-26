@@ -1,0 +1,22 @@
+% META {"id":"2011-jan-MT3","section":"jelzaj","answer":"d","key":"ok"}
+\begin{feladat}{2011-jan}{Méréstechnika 3.}{2}
+$f=\qty{1}{kHz}$ frekvenciájú, $U=\qty{3}{V}$ csúcsértékű szinuszjelre $\sigma=\qty{10}{mV}$ szórású fehér zaj és \qty{20}{mV} amplitúdójú \qty{50}{Hz}-es zavarjel szuperponálódik. Adja meg a jel-zaj viszonyt!
+\begin{tasks}(4)
+\task \qty{85,00}{dB}\task \qty{42,55}{dB}\task \qty{83,52}{dB}\task \qty{41,77}{dB}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$P_x$ & a hasznos jel teljesítménye, vagyis az effektív értékének négyzete & $[\unit{V^2}]$\\
+$P_{\mathrm n}$ & a zaj teljesítménye, vagyis az effektív értékének négyzete & $[\unit{V^2}]$\\
+$\mathrm{SNR}$ & jel-zaj viszony (signal-to-noise ratio), a két teljesítmény aránya & $[\unit{dB}]$
+\end{jelolesek}
+\lepes{1. A jel teljesítménye.} Szinuszjelnél az effektív érték négyzete a csúcsérték négyzetének fele:
+\[ P_x=\frac{(\qty{3}{V})^2}{2}=\qty{4,5}{V^2}. \]
+\lepes{2. A zaj teljesítménye.} Zajnak számít minden, ami nem a hasznos jel, tehát a fehér zaj és a hálózati zavarjel is. A kettő független egymástól, ezért a teljesítményük összeadódik. A fehér zaj effektív értéke a szórása. A zavarjel szinuszos, és az \emph{amplitúdóját} ismerjük, ezért ott is kell az $\frac12$:
+\[ P_{\mathrm n}=\sigma^2+\frac{(\qty{20}{mV})^2}{2}=\qty{e-4}{V^2}+\qty{2e-4}{V^2}=\qty{3e-4}{V^2}. \]
+\lepes{3. Jel-zaj viszony.}
+\[ \mathrm{SNR}=10\lg\frac{\qty{4,5}{V^2}}{\qty{3e-4}{V^2}}=10\lg15000\approx\qty{41,76}{dB}. \]
+Ez a \textbf{d)} válasz, a nyomtatott 41,77 az utolsó jegyben kerekítési eltérés.
+\csapda{A \qty{42,55}{dB} (b) mindkét szinusznál csúcsértékkel számol: $3^2/(0{,}01^2+0{,}02^2)=18000$. A két gyök kettes itt nem esik ki, mert a fehér zajnál a szórás már effektív érték. A \qty{83,52}{dB} (c) a jó teljesítményarány $20\lg$-vel.}
+\end{megoldas}
+\end{feladat}

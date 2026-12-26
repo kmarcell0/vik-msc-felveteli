@@ -1,0 +1,25 @@
+% META {"id":"2012-maj-MT3","section":"jelzaj","answer":"a","key":"ok"}
+\begin{feladat}{2012-maj}{Méréstechnika 3.}{1}
+Egy $f=\qty{8}{kHz}$ frekvenciájú, $U=\qty{0,5}{V}$ effektív értékű szinuszjelet a $0\ldots\qty{1}{MHz}$ frekvenciaintervallumba eső, $U=\qty{10}{mV}$ effektív értékű fehér zaj terhel. A zajos jel szűrésével előállítható-e legalább \qty{60}{dB} jel-zaj viszonyú jel?
+\begin{tasks}(1)
+\task Igen, \qty{2,5}{kHz} sávszélességű sáváteresztő szűrővel.
+\task Igen, \qty{2,5}{kHz} sávszélességű aluláteresztő szűrővel.
+\task Nem lehet előállítani.
+\task A jel-zaj viszony a szűrés előtt is több mint \qty{60}{dB}.
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$B$ & a zaj eredeti sávszélessége, \qty{1}{MHz} & $[\unit{Hz}]$\\
+$B_{\mathrm{sz}}$ & a szűrő sávszélessége & $[\unit{Hz}]$\\
+$\mathrm{SNR}_0$ & jel-zaj viszony szűrés előtt & $[\unit{dB}]$
+\end{jelolesek}
+\lepes{1. Szűrés előtt.} Két effektív értékből közvetlenül $20\lg$-vel számolhatunk:
+\[ \mathrm{SNR}_0=20\lg\frac{\qty{0,5}{V}}{\qty{10}{mV}}=20\lg50\approx\qty{34}{dB}. \]
+Ez kevesebb, mint \qty{60}{dB}, a d) tehát hamis. Még \qty{26}{dB} javulás kell.
+
+\lepes{2. Mekkora sáv engedhető meg?} A fehér zaj teljesítménye a sávszélességgel arányos. A \qty{26}{dB} teljesítményarányban
+\[ \frac{B}{B_{\mathrm{sz}}}=10^{2{,}6}\approx400\;\Rightarrow\; B_{\mathrm{sz}}=\frac{\qty{1}{MHz}}{400}=\qty{2,5}{kHz}. \]
+\lepes{3. Milyen típusú szűrő legyen?} A szűrőnek át kell engednie a \qty{8}{kHz}-es jelet. Egy \qty{8}{kHz} köré hangolt, \qty{2,5}{kHz} sávszélességű (ideálisnak vett) sáváteresztő ezt teljesíti, és a zajból csak a kívánt négyszázadrészt hagyja meg. A jel-zaj viszony így éppen \qty{60}{dB}, ezért az \textbf{a)} a jó, a c) pedig hamis.
+\csapda{A b) aluláteresztő szűrője a $0\ldots\qty{2,5}{kHz}$ sávot engedi át, így a \qty{8}{kHz}-es hasznos jelet is kiszűri. Aluláteresztővel legalább \qty{8}{kHz} sáv kellene, azzal pedig csak $34+10\lg\frac{\qty{1}{MHz}}{\qty{8}{kHz}}\approx\qty{55}{dB}$ érhető el.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,18 @@
+% META {"id":"2012-jan-MT3","section":"jelzaj","answer":"c","key":"ok"}
+\begin{feladat}{2012-jan}{Méréstechnika 3.}{1}
+Egy referenciának tekinthető sztochasztikus jelforrás teljesítménye legyen \qty{0}{dB}. 10 független, a referenciával megegyező teljesítményű sztochasztikus forrás jelének összege hány dB teljesítményű?
+\begin{tasks}(4)
+\task \qty{-10}{dB}\task \qty{0}{dB}\task \qty{10}{dB}\task \qty{20}{dB}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$P_0$ & a referenciaforrás teljesítménye & $[\unit{W}]$\\
+$P$ & a tíz jel összegének teljesítménye & $[\unit{W}]$
+\end{jelolesek}
+\lepes{1. Teljesítmények összege.} Független (nulla átlagú) sztochasztikus jelek szorzatának az átlaga nulla. Az összeg négyzetének átlagában ezért csak az egyes jelek négyzetei maradnak meg, a teljesítmények összeadódnak:
+\[ P=10\,P_0. \]
+\lepes{2. Átszámítás decibelre.} A decibel itt a $P_0$ referenciához viszonyított teljesítményarányt jelenti:
+\[ 10\lg\frac{P}{P_0}=10\lg10=\qty{10}{dB}. \]
+\csapda{A \qty{20}{dB} (d) akkor lenne igaz, ha mind a tíz jel ugyanaz a jel volna: ilyenkor a feszültség lesz tízszeres, a teljesítmény pedig százszoros. A \qty{0}{dB} (b) onnan jöhet, hogy a decibelértékeket adjuk össze ($10\cdot\qty{0}{dB}$), pedig a \qty{0}{dB} nem nulla teljesítményt jelent, hanem a referenciával egyenlőt. A \qty{-10}{dB} (a) előjelhibás: az összeg teljesítménye nagyobb a referenciánál, nem kisebb.}
+\end{megoldas}
+\end{feladat}

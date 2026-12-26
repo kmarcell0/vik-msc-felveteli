@@ -1,0 +1,20 @@
+% META {"id":"2010-jan-MT3","section":"jelzaj","answer":"b","key":"none"}
+\begin{feladat}{2010-jan}{Méréstechnika 3.}{2}
+Egy $f=\qty{5}{kHz}$ frekvenciájú, $U=\qty{5}{V}$ effektív értékű szinuszjelet 4 független zajforrásból eredő zaj terhel. Az egyes zajforrásokra vonatkozó jel-zaj viszony külön-külön \qty{60}{dB}. Mekkora lesz a jel-zaj viszony, ha mind a 4 zaj terheli a szinuszjelet?
+\begin{tasks}(4)
+\task \qty{48}{dB}\task \qty{54}{dB}\task \qty{60}{dB}\task \qty{66}{dB}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$P_x$ & a hasznos jel teljesítménye, vagyis az effektív értékének négyzete & $[\unit{V^2}]$\\
+$P_1$ & egyetlen zajforrás teljesítménye & $[\unit{V^2}]$\\
+$\mathrm{SNR}$ & jel-zaj viszony (signal-to-noise ratio), a két teljesítmény aránya & $[\unit{dB}]$
+\end{jelolesek}
+\lepes{1. Független zajok összege.} Független, nulla átlagú zajok szorzatának az átlaga nulla, ezért az összegük teljesítménye a teljesítmények összege. A négy zaj egyforma, mert mindegyikre ugyanaz a \qty{60}{dB} adódik, így az együttes zajteljesítmény $4P_1$.
+
+\lepes{2. Az új jel-zaj viszony.} A nevezőben álló 4-es szorzó a decibel-skálán kivonás:
+\[ \mathrm{SNR}=10\lg\frac{P_x}{4P_1}=10\lg\frac{P_x}{P_1}-10\lg4=\qty{60}{dB}-\qty{6}{dB}=\qty{54}{dB}. \]
+A jel frekvenciája és effektív értéke nem kell a számításhoz.
+\csapda{A \qty{48}{dB} (a) úgy számol, mintha a zajok effektív értékei adódnának össze: $20\lg4\approx\qty{12}{dB}$ romlás. Ez csak akkor lenne igaz, ha a négy zaj azonos jelalakú volna, de függetlenek. A \qty{66}{dB} (d) rossz irányba változtat: több zajtól a jel-zaj viszony romlik.}
+\end{megoldas}
+\end{feladat}
