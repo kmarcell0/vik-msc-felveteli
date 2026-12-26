@@ -71,7 +71,7 @@
 % \ragaszt: no page break before the next paragraph, not even after a displayed formula
 \newcommand{\ragaszt}{\par\ifinner\skip0=\lastskip\ifdim\skip0=0pt\else\unskip\fi\ifnum\lastpenalty=0 \unpenalty\fi\penalty10000 \vskip\skip0 \else\nopagebreak\fi}
 \newcommand{\lepes}[1]{\par\vspace{2pt}{\sffamily\bfseries\small #1}\enspace}
-\newenvironment{jelolesek}{\par{\sffamily\bfseries\small Jelölések}\par\vspace{-2pt}\small\begin{tabular}{@{\quad}l@{\enspace--\enspace}V{.62\linewidth}@{\qquad}l}}{\end{tabular}\par\vspace{2pt}}
+\newenvironment{jelolesek}{\par{\sffamily\bfseries\small Jelölések}\par\nopagebreak\vspace{-2pt}\small\begin{tabular}{@{\quad}l@{\enspace--\enspace}V{.62\linewidth}@{\qquad}l}}{\end{tabular}\par\vspace{2pt}}
 \newcommand{\kulcshiba}[1]{\ragaszt\vspace{3pt}\leavevmode{\color{baj}{\sffamily\bfseries\small Hibás hivatalos kulcs.}\enspace #1}}
 \newcommand{\csapda}[1]{\ragaszt\vspace{2pt}{\sffamily\bfseries\small Tipikus csapda.}\enspace #1}
 % --- Karnaugh map: \kmap[highlight tikz]{F}{16 values, row by row}

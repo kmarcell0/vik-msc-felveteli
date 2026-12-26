@@ -1,5 +1,5 @@
 """Called by check.sh. Compiles the given exercises (or, with --macros, the examples of tex/MACROS.md) and writes page images."""
-import os, re, shutil, sys, tempfile
+import glob, os, re, shutil, sys, tempfile, time
 import pymupdf
 from common import ROOT, Exercise, compare_with_catalog, load_catalog, load_sections, locate, marked, other_sources, read_log, tectonic
 import lock
@@ -73,6 +73,9 @@ def main():
             return 1
         first = next(iter(exercises))
         versions = [("feladatok", False, body), ("megoldasok", True, body)]
+    for old in glob.glob(f"{ROOT}/build/check/.tmp-*"):  # left by an interrupted run
+        if time.time() - os.path.getmtime(old) > 3600:
+            shutil.rmtree(old, ignore_errors=True)
     tmp = tempfile.mkdtemp(prefix=".tmp-", dir=f"{ROOT}/build/check")
     seen, images = set(), []
     for name, solved, source in versions:
