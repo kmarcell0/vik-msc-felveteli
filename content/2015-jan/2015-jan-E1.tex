@@ -1,0 +1,62 @@
+% META {"id":"2015-jan-E1","section":"muvfrek","answer":"(i) d, (ii) b, (iii) a","key":"ok"}
+\begin{feladat}{2015-jan}{Elektronika 1. (i)--(iii)}{3}
+Adott az alábbi kapcsolás: $R_1=\qty{1}{\kilo\ohm}$, $R_2=\qty{9}{\kilo\ohm}$. A műveleti erősítő erősítése
+\[ A=\frac{A_0}{\left(1+\dfrac{s}{\omega_1}\right)\cdot\left(1+\dfrac{s}{\omega_2}\right)},\qquad \omega_1=2\pi\,100\ \unit{rad/s},\quad \omega_2=2\pi\,1\ \unit{Mrad/s}. \]
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$A$};
+\draw (O.-) -- ++(-.3,0) coordinate(m) to[R,l_=$R_1$,*-] ++(-2.1,0) node[ground,rotate=-90]{};
+\coordinate (k) at ($(O.out)+(.3,0)$);
+\draw (m) -- ++(0,.9) coordinate(f) to[R,l=$R_2$] (f -| k) -- (k);
+\draw (O.out) to[short,-o] (k);
+\draw (O.+) to[short,-o] ++(-.3,0) coordinate(p);
+\draw[nyil] ($(p)+(0,-.2)$) -- ++(0,-.8) node[midway,left]{$U_{\mathrm{be}}$};
+\draw ($(p)+(0,-1.2)$) node[ocirc]{} -- ++(0,-.1) node[ground]{};
+\draw[nyil] ($(k)+(0,-.2)$) -- ++(0,-1.29) node[midway,right]{$U_{\mathrm{ki}}$};
+\draw (k |- 0,-1.69) node[ocirc]{} -- ++(0,-.1) node[ground]{};
+\end{circuitikz}
+\end{abra}
+\resz{i} Mekkora a fenti kapcsolás egyenáramú feszültségerősítése, ha $A_0=\infty$?
+\begin{tasks}(7)
+\task $9$\task $-9$\task $-1/2$\task $10$\task $-10$\task $-1$\task $0{,}11$
+\end{tasks}
+\resz{ii} Mekkora a feszültségátvitel Bode-diagramjának törésponti frekvenciája, ha $A_0=10^5$?
+\begin{tasks}(5)
+\task \qty{6,28}{MHz}\task \qty{6,28}{Mrad/s}\task \qty{1}{Mrad/s}\task \qty{10}{Mrad/s}\task \qty{10}{MHz}
+\end{tasks}
+\resz{iii} Mekkora a kimeneti hibafeszültség abszolút értéke, ha a műveleti erősítő bemeneti ofszetfeszültsége \qty{5}{mV} és $A_0=\infty$?
+\begin{tasks}(5)
+\task \qty{50}{mV}\task \qty{5}{mV}\task \qty{10}{mV}\task \qty{45}{mV}\task \qty{20}{mV}
+\end{tasks}
+\begin{megoldas}{(i) d), (ii) b), (iii) a)}
+\begin{jelolesek}
+$\beta$ & visszacsatolási tényező: a kimenet hányad része jut az invertáló bemenetre & $[-]$\\
+$\omega_0$ & a visszacsatolt erősítő törésponti (sajátkör-)frekvenciája & $[\unit{rad/s}]$\\
+$\zeta$ & a másodfokú nevező csillapítási tényezője & $[-]$
+\end{jelolesek}
+\lepes{(i) Nem invertáló alapkapcsolás.} A jel a nem invertáló bemenetre jut, $R_1$ bal vége földön van. Ideális erősítőnél az invertáló bemenet is $U_{\mathrm{be}}$-n van, és ez a kimenet $R_2$--$R_1$ osztóval leosztott értéke:
+\[ \beta=\frac{R_1}{R_1+R_2}=\frac{\qty{1}{\kilo\ohm}}{\qty{10}{\kilo\ohm}}=0{,}1,\qquad \frac{U_{\mathrm{ki}}}{U_{\mathrm{be}}}=\frac1\beta=1+\frac{R_2}{R_1}=10. \]
+\lepes{(ii) Töréspont.} Véges erősítésnél $U_{\mathrm{ki}}=A\,(U_{\mathrm{be}}-\beta U_{\mathrm{ki}})$, ebből
+\[ \frac{U_{\mathrm{ki}}}{U_{\mathrm{be}}}=\frac{A}{1+\beta A}=\frac{A_0}{\beta A_0+\left(1+\dfrac{s}{\omega_1}\right)\left(1+\dfrac{s}{\omega_2}\right)}. \]
+$\beta A_0=10^4$ mellett az 1 elhanyagolható. A nevező másodfokú, a töréspontja ott van, ahol az $s^2$-es tag nagysága eléri az állandó tagot:
+\begin{align*}
+\frac{\omega_0^2}{\omega_1\omega_2}&=\beta A_0,\\
+\omega_0&=\sqrt{\beta A_0\,\omega_1\omega_2}=2\pi\sqrt{10^4\cdot10^2\cdot10^6}\ \unit{rad/s}=2\pi\cdot10^6\,\unit{rad/s}\approx\qty{6,28}{Mrad/s}.
+\end{align*}
+Egyetlen töréspont van, mert a két pólus konjugált komplex pár: $\zeta=(\omega_1+\omega_2)/(2\omega_0)\approx0{,}5<1$. A töréspontos diagram $\omega_0$-ig vízszintes (\qty{20}{dB}), utána \qty{-40}{dB/dekád} meredek.
+\begin{center}
+\begin{bodeabra}[dekad=11mm,mag=5mm]{2}{8}{-40}{100}
+\draw[asz,fo] (2,100) -- (2.798,100) -- (6.798,20) -- (8,-28.1);
+\draw[asz,jo,densely dashed] (2,20) -- (6.798,20) -- (8,-28.1);
+\node[felirat,fo,right] at (4.6,70){$|A|$};
+\node[felirat,jo,above] at (4,20){$|U_{\mathrm{ki}}/U_{\mathrm{be}}|$};
+\node[felirat,anchor=south west] at (6.798,20){$\omega_0=\omega_2$};
+\end{bodeabra}
+\end{center}
+Az ábra egy gyorsabb utat is mutat. Az első pólus után $|A|$ úgy csökken, hogy $|A|\cdot\omega=A_0\omega_1$ állandó, és $1/\beta=10$-et az $\omega=\beta A_0\omega_1=2\pi\cdot10^6\,\unit{rad/s}$ helyen éri el. Ez éppen $\omega_2$, ezért törik itt rögtön kettőt a görbe.
+
+\lepes{(iii) Ofszet.} Az ofszetfeszültség a műveleti erősítő bemenetével sorba kötött forrásként modellezhető, ezért a kapcsolás ugyanúgy erősíti, mint $U_{\mathrm{be}}$-t:
+\[ |U_{\mathrm{ki,hiba}}|=\left(1+\frac{R_2}{R_1}\right)\cdot\qty{5}{mV}=10\cdot\qty{5}{mV}=\qty{50}{mV}. \]
+\csapda{(i) és (iii): a $9$ (a), a $-9$ (b) és a \qty{45}{mV} (d) az invertáló kapcsolás $R_2/R_1$ arányával számol. (ii): a \qty{6,28}{MHz} (a) mértékegysége rossz, a helyes frekvencia \qty{1}{MHz}. Az \qty{1}{Mrad/s} (c) kihagyja a $2\pi$-t. A \qty{10}{MHz} (e) az $A_0\omega_1/2\pi$ szorzat, itt a $\beta=0{,}1$ marad ki. A \qty{10}{Mrad/s}-ból (d) a $\beta$ és a $2\pi$ is hiányzik.}
+\end{megoldas}
+\end{feladat}

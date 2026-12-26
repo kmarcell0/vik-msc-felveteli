@@ -1,0 +1,46 @@
+% META {"id":"2016-maj-E2","section":"muvfrek","answer":"d","key":"ok"}
+\begin{feladat}{2016-maj}{Elektronika 2.}{1}
+Adott az alábbi kapcsolás: $R_1=\qty{10}{\kilo\ohm}$, $R_2=\qty{40}{\kilo\ohm}$, $R_3=\qty{10}{\kilo\ohm}$, $R_4=\qty{8}{\kilo\ohm}$, $R_5=\qty{4}{\kilo\ohm}$, $C=\qty{10}{nF}$. A műveleti erősítő ideális.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\draw (O.-) -- ++(-.5,0) coordinate(m) to[R,l_=$R_1$,*-o] ++(-2.1,0) node[left]{$u_{\mathrm{be}}$};
+\coordinate (k) at ($(O.out)+(.5,0)$);
+\draw (m) -- ++(0,.8) coordinate(f) to[R,l_=$R_2$,*-*] (f -| k) coordinate(g) -- (k);
+\draw (f) -- ++(0,.9) coordinate(h) to[C,l=$C$] ($(h)!.45!(h -| k)$) to[R,l=$R_3$] (h -| k) -- (g);
+\draw (O.+) to[R,l=$R_4$] ++(-1.9,0) -- ++(0,-.4) node[ground]{};
+\draw (O.out) to[short,-*] (k) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (k) to[R,l=$R_5$] ++(0,-1.7) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Milyen jellegű az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségátvitel töréspontos amplitúdó Bode-diagramja?
+\begin{tasks}(5)
+\task \bode{(.3,.6)--(1.8,.6)--(3.1,-.7)}{1.8}
+\task \bode{(.2,-.7)--(1.2,.3)--(2.4,.3)--(3.4,-.7)}{1.2,2.4}
+\task \bode{(.2,-.4)--(.9,-.4)--(2,.7)--(3.6,.7)}{.9,2}
+\task \bode{(.1,.7)--(.7,.7)--(1.8,-.4)--(3.3,-.4)}{.7,1.8}
+\task \bode{(.5,-.8)--(1.9,.6)--(3.4,.6)}{1.9}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$Z_2$ & a visszacsatoló ágak eredő impedanciája & $[\unit{\ohm}]$\\
+$\omega_{\mathrm{p}},\ \omega_{\mathrm{z}}$ & az átvitel pólusának és zérusának törésponti körfrekvenciája & $[\unit{rad/s}]$
+\end{jelolesek}
+Az erősítő invertáló kapcsolás: $u_{\mathrm{ki}}/u_{\mathrm{be}}=-Z_2/R_1$. ($R_4$-en nem folyik áram, $R_5$ csak terheli az ideális kimenetet, egyik sem számít.) A diagram jellegéhez elég a két szélső eset.
+
+\lepes{1. Kisfrekvencia.} $C$ szakadás, csak $R_2$ csatol vissza:
+\[ \left|\frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}\right|=\frac{R_2}{R_1}=\frac{\qty{40}{\kilo\ohm}}{\qty{10}{\kilo\ohm}}=4\quad(\approx\qty{12}{dB}). \]
+\lepes{2. Nagyfrekvencia.} $C$ rövidzár, $R_3$ párhuzamosan kapcsolódik $R_2$-vel:
+\[ \left|\frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}\right|=\frac{R_2\parallel R_3}{R_1}=\frac{\qty{8}{\kilo\ohm}}{\qty{10}{\kilo\ohm}}=0{,}8\quad(\approx\qty{-2}{dB}). \]
+Vízszintes szakasz, csökkenés, majd egy alacsonyabb, de véges vízszintes szakasz: ez a \textbf{d)} ábra. A kezdeti érték a \qty{0}{dB}-es tengely fölött, a végső érték alatta van.
+
+\lepes{3. Ellenőrzés a töréspontokkal.}
+\[ Z_2=R_2\parallel\left(R_3+\frac{1}{sC}\right)=R_2\,\frac{1+sR_3C}{1+s(R_2+R_3)C}. \]
+\begin{align*}
+\omega_{\mathrm{p}}&=\frac{1}{(R_2+R_3)C}=\frac{1}{\qty{50}{\kilo\ohm}\cdot\qty{10}{nF}}=\qty{2}{krad/s},\\
+\omega_{\mathrm{z}}&=\frac{1}{R_3C}=\frac{1}{\qty{10}{\kilo\ohm}\cdot\qty{10}{nF}}=\qty{10}{krad/s}.
+\end{align*}
+A pólus van előbb: \qty{2}{krad/s}-nál kezd csökkenni az átvitel, és a zérus \qty{10}{krad/s}-nál megállítja.
+\csapda{Az a) ábra akkor lenne jó, ha $R_3$ nem lenne sorban a kondenzátorral: akkor nagyfrekvencián $Z_2$ nullához tartana. A c) a fordított sorrend, az ilyen erősítés a frekvenciával nő. A b) és az e) kisfrekvencián nullához tart, ehhez a jel útjába kötött soros kondenzátor kellene.}
+\end{megoldas}
+\end{feladat}

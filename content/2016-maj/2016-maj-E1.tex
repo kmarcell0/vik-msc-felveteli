@@ -1,0 +1,29 @@
+% META {"id":"2016-maj-E1","section":"muvfrek","answer":"b","key":"ok"}
+\begin{feladat}{2016-maj}{Elektronika 1.}{1}
+Adott az alábbi kapcsolás: $R_1=\qty{10}{\kilo\ohm}$, $R_2=\qty{40}{\kilo\ohm}$, $R_3=\qty{10}{\kilo\ohm}$, $R_4=\qty{8}{\kilo\ohm}$, $R_5=\qty{4}{\kilo\ohm}$, $C=\qty{10}{nF}$. A műveleti erősítő ideális.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\draw (O.-) -- ++(-.5,0) coordinate(m) to[R,l_=$R_1$,*-o] ++(-2.1,0) node[left]{$u_{\mathrm{be}}$};
+\coordinate (k) at ($(O.out)+(.5,0)$);
+\draw (m) -- ++(0,.8) coordinate(f) to[R,l_=$R_2$,*-*] (f -| k) coordinate(g) -- (k);
+\draw (f) -- ++(0,.9) coordinate(h) to[C,l=$C$] ($(h)!.45!(h -| k)$) to[R,l=$R_3$] (h -| k) -- (g);
+\draw (O.+) to[R,l=$R_4$] ++(-1.9,0) -- ++(0,-.4) node[ground]{};
+\draw (O.out) to[short,-*] (k) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (k) to[R,l=$R_5$] ++(0,-1.7) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségerősítés egyenáramú értéke?
+\begin{tasks}(5)
+\task $4$\task $-4$\task $2$\task $-2$\task $-0{,}8$
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. A kondenzátor egyenáramon szakadás.} A $C$--$R_3$ ágban ezért nem folyik áram, a visszacsatolásból csak $R_2$ marad.
+
+\lepes{2. Mi számít még?} Az ideális műveleti erősítő bemenetén nem folyik áram, így $R_4$-en nem esik feszültség, a nem invertáló bemenet \qty{0}{V}-on van. $R_5$ csak a kimenetet terheli, ez az ideális erősítő kimeneti feszültségét nem változtatja meg.
+
+\lepes{3. Erősítés.} A visszacsatolás miatt az invertáló bemenet is \qty{0}{V}-on van (virtuális földpont). $R_1$ árama teljes egészében $R_2$-n folyik tovább:
+\[ \frac{u_{\mathrm{be}}}{R_1}=-\frac{u_{\mathrm{ki}}}{R_2} \;\Rightarrow\; \frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}=-\frac{R_2}{R_1}=-\frac{\qty{40}{\kilo\ohm}}{\qty{10}{\kilo\ohm}}=-4. \]
+\csapda{A $-0{,}8$ (e) a \emph{nagyfrekvenciás} érték: ott $C$ rövidzár, és $R_2\parallel R_3=\qty{8}{\kilo\ohm}$ a visszacsatoló ellenállás. A $4$ (a) az invertáló kapcsolás negatív előjelét hagyja el.}
+\end{megoldas}
+\end{feladat}

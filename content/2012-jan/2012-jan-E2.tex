@@ -1,0 +1,54 @@
+% META {"id":"2012-jan-E2","section":"muvfrek","answer":"(i) d, (ii) e, (iii) c","key":"ok"}
+\begin{feladat}{2012-jan}{Elektronika 2. (i)--(iii)}{3}
+Adott az alábbi kapcsolás: $R_1=R_2=\qty{9}{\kilo\ohm}$, $R_3=R_4=\qty{5}{\kilo\ohm}$, $R_5=\qty{9}{\kilo\ohm}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp,noinv input up](O) at (0,0){$A$};
+\draw (O.+) -- ++(-.4,0) coordinate(p) to[R,l_=$R_1$,*-o] ++(-2.2,0) coordinate(b);
+\draw (p) to[R,l_=$R_2$] ++(0,1.8) node[ground,yscale=-1]{};
+\draw (O.-) -- ++(-.4,0) coordinate(q) -- ++(0,-.7) coordinate(m) to[R,l_=$R_3$,*-] ++(0,-1.7) node[ground]{};
+\coordinate (k) at ($(O.out)+(.4,0)$);
+\draw (O.out) -- (k) -- (k |- m) coordinate(n);
+\draw (m) to[R,l_=$R_4$,-*] (n) to[R,l_=$R_5$] ++(0,-1.7) node[ground]{};
+\draw[nyil] ($(n)+(.55,-.3)$) -- ++(0,-1.1) node[midway,right]{$U_{\mathrm{ki}}$};
+\draw ($(b)+(0,-1.4)$) node[ocirc]{} -- ++(0,-.1) node[ground]{};
+\draw[nyil] ($(b)+(0,-.2)$) -- ++(0,-1) node[midway,left]{$U_{\mathrm{be}}$};
+\end{circuitikz}
+\end{abra}
+\resz{i} Mekkora a feszültségerősítés ($U_{\mathrm{ki}}/U_{\mathrm{be}}$), ha a műveleti erősítő ideális ($A=\infty$)?
+\begin{tasks}(6)
+\task $2$\task $1/2$\task $-1/2$\task $1$\task $-2$\task $-1$
+\end{tasks}
+\resz{ii} Mekkora a kimeneti hibafeszültség abszolút értéke, ha a műveleti erősítő bemeneti ofszetfeszültsége $U_{\mathrm{off}}=\qty{10}{mV}$ ($U_{\mathrm{be}}=0$, $A=\infty$)?
+\begin{tasks}(5)
+\task \qty{2}{mV}\task \qty{5}{mV}\task \qty{10}{mV}\task \qty{12,4}{mV}\task \qty{20}{mV}
+\end{tasks}
+\resz{iii} Mekkora az erősítő \qty{3}{dB}-es határfrekvenciája, ha a műveleti erősítő differenciális erősítésének frekvenciafüggése
+\[ A=\frac{A_0}{1+\dfrac{s}{\omega_1}},\qquad\text{ahol}\quad A_0=10^5,\quad \omega_1=\qty{10}{rad/s}\,? \]
+\begin{tasks}(5)
+\task \qty{10}{Mrad/s}\task \qty{50}{Hz}\task \qty{0,5}{Mrad/s}\task \qty{100}{Mrad/s}\task \qty{20}{MHz}
+\end{tasks}
+\begin{megoldas}{(i) d), (ii) e), (iii) c)}
+\begin{jelolesek}
+$U_+,\ U_-$ & a nem invertáló és az invertáló bemenet feszültsége & $[\unit{V}]$\\
+$\beta$ & visszacsatolási tényező: a kimenet hányad része jut az invertáló bemenetre & $[-]$\\
+$\omega_{\mathrm{h}}$ & a visszacsatolt erősítő \qty{3}{dB}-es határfrekvenciája & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{(i) Osztó, utána nem invertáló erősítő.} A műveleti erősítő bemenetein nem folyik áram, ezért $R_1$ és $R_2$ terheletlen feszültségosztó:
+\[ U_+=\frac{R_2}{R_1+R_2}\,U_{\mathrm{be}}=\frac{\qty{9}{\kilo\ohm}}{\qty{18}{\kilo\ohm}}\,U_{\mathrm{be}}=\frac12\,U_{\mathrm{be}}. \]
+$U_+$-tól a kimenetig nem invertáló alapkapcsolást látunk. Ideális erősítőnél $U_-=U_+$, és $U_-$ az $R_4$--$R_3$ osztó kimenete, ezért $U_{\mathrm{ki}}=(1+R_4/R_3)\,U_+=2U_+$. A kettő együtt:
+\[ \frac{U_{\mathrm{ki}}}{U_{\mathrm{be}}}=\frac12\cdot2=1. \]
+$R_5$ csak terheli a kimenetet. Az ideális erősítő kimeneti feszültségét ez nem változtatja meg.
+
+\lepes{(ii) Az ofszet a bemeneti osztó után lép be.} Az ofszetfeszültséget egy feszültségforrással modellezzük, amely közvetlenül a műveleti erősítő egyik bemenetével sorban van. $U_{\mathrm{be}}=0$ miatt a nem invertáló bemenetre más jel nem jut. Az ofszetet tehát már csak a nem invertáló alapkapcsolás erősíti:
+\[ |U_{\mathrm{ki,hiba}}|=\left(1+\frac{R_4}{R_3}\right)U_{\mathrm{off}}=2\cdot\qty{10}{mV}=\qty{20}{mV}. \]
+\lepes{(iii) Véges, frekvenciafüggő erősítés.} A kimenet a két bemenet különbségének $A$-szorosa: $U_{\mathrm{ki}}=A\,(U_+-\beta U_{\mathrm{ki}})$, ahol
+\[ \beta=\frac{R_3}{R_3+R_4}=\frac12. \]
+Ezt rendezzük, és beírjuk $A$ képletét:
+\[ \frac{U_{\mathrm{ki}}}{U_+}=\frac{1}{\beta+\dfrac1A}=\frac{1}{\beta+\dfrac{1}{A_0}+\dfrac{s}{A_0\omega_1}}. \]
+$1/A_0=10^{-5}$ a $\beta=0{,}5$ mellett elhanyagolható. Az erősítés ott csökken \qty{3}{dB}-lel, ahol a nevező képzetes része eléri a valósat:
+\[ \frac{\omega_{\mathrm{h}}}{A_0\omega_1}=\beta \;\Rightarrow\; \omega_{\mathrm{h}}=\beta A_0\omega_1=\frac12\cdot10^5\cdot\qty{10}{rad/s}=\qty{0,5}{Mrad/s}. \]
+A bemeneti osztó frekvenciafüggetlen, ezért ez a teljes kapcsolás határfrekvenciája is. Hertzben $\qty{0,5}{Mrad/s}/2\pi\approx\qty{80}{kHz}$.
+\csapda{Az (i) $2$ (a) a bemeneti osztót, az $1/2$ (b) pedig az erősítést hagyja ki. A (ii) \qty{10}{mV} (c) a teljes kapcsolás 1-szeres erősítésével számol, de az ofszet nem megy át a bemeneti osztón. Az \qty{5}{mV} (b) csak az osztót veszi figyelembe, az erősítést nem. A határfrekvenciát is a $\beta$ dönti el, nem az $U_{\mathrm{ki}}/U_{\mathrm{be}}=1$ érték: ha ebből indulunk ki, \qty{1}{Mrad/s} jönne ki.}
+\end{megoldas}
+\end{feladat}

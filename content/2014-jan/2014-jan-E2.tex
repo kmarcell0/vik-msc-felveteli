@@ -1,0 +1,41 @@
+% META {"id":"2014-jan-E2","section":"muvfrek","answer":"(i) e, (ii) b","key":"ok"}
+\begin{feladat}{2014-jan}{Elektronika 2. (i)--(ii)}{2}
+Adott az alábbi kapcsolás. Az ellenállások: $R_1=R_2=R_3=\qty{10}{\kilo\ohm}$. A műveleti erősítő véges, frekvenciafüggő differenciális erősítése
+\[ A(s)=\frac{A_0}{1+\dfrac{s}{\omega_0}},\qquad\text{ahol}\quad A_0=3\cdot10^5\quad\text{és}\quad \omega_0=\qty{10}{rad/s}. \]
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$A(s)$};
+\coordinate (m) at ($(O.-)+(-.5,.35)$);\coordinate (n) at ($(O.+)+(-.5,-.35)$);
+\draw (O.-) -- ++(-.2,0) |- (m) to[R,l_=$R_1$,*-o] ++(-2.1,0) node[left]{$u_{\mathrm{be}}$};
+\draw (O.+) -- ++(-.2,0) |- (n) -- ++(0,-.1) node[ground]{};\pont{n}
+\draw (m) to[R,l_=$R_3$] (n);
+\coordinate (k) at ($(O.out)+(.3,0)$);
+\draw (m) -- ++(0,.8) coordinate(f) to[R,l=$R_2$] (f -| k) -- (k);
+\draw (O.out) to[short,-*] (k) to[short,-o] ++(.6,0) node[right]{$u_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{abra}
+\resz{i} Mekkora az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségerősítés, ha a műveleti erősítő minden szempontból ideális \mbox{($A(s)=\infty$)}?
+\begin{tasks}(5)
+\task $1$\task $-0{,}5$\task $-10$\task $-2$\task $-1$
+\end{tasks}
+\resz{ii} Mekkora az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségerősítés \qty{3}{dB}-es határfrekvenciája, ha a műveleti erősítő véges $A_0$ erősítését és $\omega_0$ pólusfrekvenciáját vesszük figyelembe? (A műveleti erősítő minden más szempontból ideális.)
+\begin{tasks}(5)
+\task \qty{30}{kHz}\task $10^6\,\unit{rad/s}$\task \qty{3}{Mrad/s}\task \qty{1}{MHz}\task \qty{3}{MHz}
+\end{tasks}
+\begin{megoldas}{(i) e), (ii) b)}
+\begin{jelolesek}
+$u_-$ & az invertáló bemenet feszültsége & $[\unit{V}]$\\
+$\beta$ & visszacsatolási tényező: a kimenet hányad része jut az invertáló bemenetre, ha $u_{\mathrm{be}}=0$ & $[-]$\\
+$\omega_{\mathrm{h}}$ & a visszacsatolt erősítő \qty{3}{dB}-es határfrekvenciája & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{(i) Ideális erősítő.} A nem invertáló bemenet földön van, ezért $u_-=0$ (virtuális földpont). $R_3$ mindkét vége \qty{0}{V}-on van, rajta nem folyik áram, tehát nem számít. Marad az invertáló alapkapcsolás:
+\[ \frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}=-\frac{R_2}{R_1}=-\frac{\qty{10}{\kilo\ohm}}{\qty{10}{\kilo\ohm}}=-1. \]
+\lepes{(ii) Véges erősítésnél $R_3$ már számít.} Most $u_-=-u_{\mathrm{ki}}/A(s)$ kicsi, de nem nulla, és $R_3$-on is folyik áram. A visszacsatolási tényezőhöz $u_{\mathrm{be}}=0$-t veszünk: ekkor $R_1$ is a földre megy, tehát párhuzamos $R_3$-mal.
+\[ R_1\parallel R_3=\qty{5}{\kilo\ohm},\qquad \beta=\frac{R_1\parallel R_3}{R_2+R_1\parallel R_3}=\frac{\qty{5}{\kilo\ohm}}{\qty{15}{\kilo\ohm}}=\frac13. \]
+Az invertáló bemenetre két forrás jut: $u_{\mathrm{ki}}$ $\beta$-szorosa, és $u_{\mathrm{be}}$-ből (mivel $R_1=R_2$) ugyancsak $\beta$-szoros rész. Így $u_{\mathrm{ki}}=-A(s)\,\beta\,(u_{\mathrm{be}}+u_{\mathrm{ki}})$, amiből
+\[ \frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}=-\frac{\beta A(s)}{1+\beta A(s)}=-\frac{1}{1+\dfrac{1}{\beta A_0}+\dfrac{s}{\beta A_0\omega_0}}. \]
+$1/(\beta A_0)=10^{-5}$ elhanyagolható. A \qty{3}{dB}-es csökkenés ott van, ahol a nevező képzetes része is 1:
+\[ \omega_{\mathrm{h}}=\beta A_0\omega_0=\frac13\cdot3\cdot10^5\cdot\qty{10}{rad/s}=10^6\,\unit{rad/s}\quad(\approx\qty{159}{kHz}). \]
+\csapda{(ii): a \qty{3}{Mrad/s} (c) az $A_0\omega_0$ szorzat, vagyis kimarad a $\beta$. Ha $R_3$-at itt is elhagyjuk, $\beta=1/2$ és \qty{1,5}{Mrad/s} adódik, ez nincs is a válaszok között. Az \qty{1}{MHz} (d) és a \qty{3}{MHz} (e) a körfrekvenciát hertzben adja meg. (i): a $-0{,}5$ (b) úgy jön ki, hogy a bemenőjelet még leosztjuk az $R_1$--$R_3$ osztóval, a $-2$ (d) pedig úgy, hogy $R_1$ helyett $R_1\parallel R_3$-mal számolunk. A virtuális földpont miatt $R_3$ egyiket sem okozza.}
+\end{megoldas}
+\end{feladat}

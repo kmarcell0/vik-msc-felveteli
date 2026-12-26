@@ -1,0 +1,76 @@
+% META {"id":"2013-jan-E2","section":"muvfrek","answer":"(i) b, (ii) a","key":"ok"}
+\begin{feladat}{2013-jan}{Elektronika 2. (i)--(ii)}{2}
+\providecommand{\kisjel}[2]{\begin{tikzpicture}[x=4.6mm,y=5.5mm,baseline=(current bounding box.north),font=\scriptsize]
+\draw[-{Stealth[length=1.6mm]}] (-.8,0) -- (3.5,0) node[below]{$t$};
+\draw[-{Stealth[length=1.6mm]}] (0,-1.4) -- (0,1.7) node[left]{$U_{\mathrm{ki}}$};
+\draw (-.1,1) -- (.1,1) (-.1,-1) -- (.1,-1);
+\node[left] at (-.75,.85){$+#1\,\mathrm{V}$};\node[left] at (-.75,-.85){$-#1\,\mathrm{V}$};
+\draw[line width=1.1pt] #2;\end{tikzpicture}}
+Adott az alábbi áramkör: $R_1=R_2=R_0=\qty{10}{\kilo\ohm}$, $C_0=\qty{10}{nF}$. Az ideális műveleti erősítők karakterisztikája a jobb oldali ábrán látható.
+\begin{abra}
+\begin{circuitikz}[scale=.85,transform shape]
+\node[op amp,noinv input up](O) at (0,0){};
+\draw (O.+) -- ++(-.2,0) coordinate(p) to[R,l_=$R_1$,*-] ++(-1.9,0) coordinate(b);
+\draw (O.-) -- ++(-.2,0) -- ++(0,-.3) node[ground]{};
+\coordinate (x) at ($(O.out)+(.3,0)$);
+\draw (p) -- ++(0,1) coordinate(f) to[R,l=$R_2$] (f -| x) -- (x);
+\draw (O.out) to[short,-*] (x) to[R,l=$R_0$,-*] ++(1.9,0) coordinate(m);
+\draw (m) -- ++(.2,0) node[op amp,anchor=-](P){};
+\draw (P.+) -- ++(-.2,0) -- ++(0,-.3) node[ground]{};
+\coordinate (k) at ($(P.out)+(.3,0)$);
+\draw (m) -- ++(0,1) coordinate(g) to[C,l=$C_0$,-*] (g -| k) coordinate(h) -- (k);
+\draw (P.out) to[short,-*] (k) to[short,-o] ++(.5,0) node[right]{$U_{\mathrm{ki}}$};
+\draw (h) -- (h |- 0,2.6) -- (b |- 0,2.6) -- (b);
+\end{circuitikz}\quad
+\begin{tikzpicture}[x=6mm,y=6mm,font=\footnotesize]
+\draw[-{Stealth}] (-2.2,0) -- (2.4,0) node[below]{$(U_+-U_-)$};
+\draw[-{Stealth}] (0,-1.5) -- (0,1.8) node[left]{$U_{\mathrm{ki}}$};
+\draw[line width=1.5pt] (-2,-1) -- (0,-1) -- (0,1) -- (2,1);
+\node[above] at (1.2,1){$+\qty{12}{V}$};\node[below] at (-1.2,-1){$\qty{-12}{V}$};
+\end{tikzpicture}
+\end{abra}
+\resz{i} Milyen a kimenőjel időfüggvénye?
+\begin{tasks}(3)
+\task \kisjel{6}{(-.7,-1)--(0,-1)--(0,1)--(.7,1)--(.7,-1)--(1.4,-1)--(1.4,1)--(2.1,1)--(2.1,-1)--(2.8,-1)}
+\task \kisjel{12}{(0,1)--(.5,-1)--(1,1)--(1.5,-1)--(2,1)--(2.5,-1)}
+\task \kisjel{12}{(-.6,-.5)--(0,-1)--(0,1)--(1.2,-1)--(1.2,1)--(2.4,-1)}
+\task \kisjel{12}{(-.7,-1)--(0,-1)--(0,1)--(.7,1)--(.7,-1)--(1.4,-1)--(1.4,1)--(2.1,1)--(2.1,-1)--(2.8,-1)}
+\task \kisjel{6}{(0,1)--(.5,-1)--(1,1)--(1.5,-1)--(2,1)--(2.5,-1)}
+\task \kisjel{6}{(-.6,-.5)--(0,-1)--(0,1)--(1.2,-1)--(1.2,1)--(2.4,-1)}
+\end{tasks}
+\resz{ii} Mekkora a periodikus kimenőjel frekvenciája?
+\begin{tasks}(6)
+\task \qty{2,5}{kHz}\task \qty{2,5}{krad/s}\task \qty{5}{kHz}\task \qty{5}{krad/s}\task \qty{5}{MHz}\task \qty{5}{Mrad/s}
+\end{tasks}
+\begin{megoldas}{(i) b), (ii) a)}
+\begin{jelolesek}
+$U_1$ & az első műveleti erősítő kimeneti feszültsége & $[\unit{V}]$\\
+$U_{1+}$ & az első műveleti erősítő nem invertáló bemenetének feszültsége & $[\unit{V}]$\\
+$T,\ f$ & a kimenőjel periódusideje és frekvenciája & $[\unit{s}],\ [\unit{Hz}]$
+\end{jelolesek}
+\lepes{1. Felismerés.} Az első fokozatnál $R_2$ a \emph{nem invertáló} bemenetre csatol vissza. Ez pozitív visszacsatolás, ezért az erősítő komparátorként működik: $U_1$ csak \qty{+12}{V} vagy \qty{-12}{V} lehet. A második fokozat $R_0$-lal és $C_0$-lal invertáló integrátor. A komparátor négyszögjelét integrálja, a kimenete pedig visszahat a komparátorra, így a kör magától rezeg.
+
+\lepes{2. Mikor billen a komparátor?} Az invertáló bemenet földön van, tehát a billenés ott történik, ahol $U_{1+}$ előjelet vált. $R_1=R_2$ miatt $U_{1+}$ a két végpont átlaga:
+\[ U_{1+}=\frac{U_{\mathrm{ki}}R_2+U_1R_1}{R_1+R_2}=\frac{U_{\mathrm{ki}}+U_1}{2}=0 \;\Rightarrow\; U_{\mathrm{ki}}=-U_1. \]
+Ha $U_1=\qty{+12}{V}$, akkor a billenés $U_{\mathrm{ki}}=\qty{-12}{V}$-nál következik be, ha $U_1=\qty{-12}{V}$, akkor \qty{+12}{V}-nál.
+
+\lepes{(i) Jelalak.} Két billenés között $U_1$ állandó. Az integrátor invertáló bemenete virtuális földpont, ezért $R_0$-n állandó $U_1/R_0$ áram folyik, és ez tölti $C_0$-t. A kimenet meredeksége
+\[ \frac{\mathrm{d}U_{\mathrm{ki}}}{\mathrm{d}t}=-\frac{U_1}{R_0C_0}=\mp\frac{\qty{12}{V}}{\qty{10}{\kilo\ohm}\cdot\qty{10}{nF}}=\mp\frac{\qty{12}{V}}{\qty{0,1}{ms}}=\mp\qty{120}{V/ms}. \]
+A jel egyenes szakaszokból áll, felfelé és lefelé egyforma meredek, a csúcsai $\pm\qty{12}{V}$-nál vannak: ez a szimmetrikus háromszögjel, a \textbf{b)} ábra.
+\begin{center}
+\begin{tikzpicture}[x=16mm,y=7mm,font=\footnotesize]
+\draw[-{Stealth}] (-.2,0) -- (4.6,0) node[right]{$t\ [\unit{ms}]$};
+\draw[-{Stealth}] (0,-1.4) -- (0,1.7) node[left]{$[\unit{V}]$};
+\node[left] at (0,1){$12$};\node[left] at (0,-1){$-12$};
+\foreach \x/\l/\h in {1/{0,2}/above,2/{0,4}/below,3/{0,6}/above,4/{0,8}/below}{\draw (\x,.1) -- (\x,-.1);\node[\h\space right=0pt and -1pt] at (\x,0){\l};}
+\draw[fo,line width=1.2pt] (0,1) -- (1,-1) -- (2,1) -- (3,-1) -- (4,1);
+\draw[baj,densely dashed,line width=.9pt] (0,1.12) -- (1,1.12) -- (1,-1.12) -- (2,-1.12) -- (2,1.12) -- (3,1.12) -- (3,-1.12) -- (4,-1.12);
+\draw[fo,line width=1.2pt] (5.6,.5) -- +(.35,0) node[right,black]{$U_{\mathrm{ki}}$};
+\draw[baj,densely dashed,line width=.9pt] (5.6,-.5) -- +(.35,0) node[right,black]{$U_1$};
+\end{tikzpicture}
+\end{center}
+\lepes{(ii) Frekvencia.} Egy periódus alatt a jel \qty{24}{V}-ot esik és \qty{24}{V}-ot emelkedik:
+\[ T=2\cdot\frac{\qty{24}{V}}{\qty{120}{V/ms}}=2\cdot\qty{0,2}{ms}=\qty{0,4}{ms},\qquad f=\frac1T=\qty{2,5}{kHz}. \]
+\csapda{(i): a d) négyszögjel a komparátor kimenetén, $U_1$-en jelenik meg, nem $U_{\mathrm{ki}}$-n. Az e) csúcsértékéhez $R_1/R_2=1/2$ kellene. A c) és az f) fűrészjelhez az kellene, hogy a jel az egyik irányban ugrásszerűen változzon. (ii): az \qty{5}{kHz} (c) csak a fél periódust veszi figyelembe. A \qty{2,5}{krad/s} (b) mértékegysége rossz: a körfrekvencia $2\pi f\approx\qty{15,7}{krad/s}$.}
+\end{megoldas}
+\end{feladat}

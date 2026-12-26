@@ -1,0 +1,46 @@
+% META {"id":"2012-maj-E2","section":"muvfrek","answer":"(i) e, (ii) c","key":"ok"}
+\begin{feladat}{2012-maj}{Elektronika 2. (i)--(ii)}{2}
+Adott az alábbi kapcsolás: $R_1=\qty{10}{\kilo\ohm}$, $R_2=R_3=\qty{20}{\kilo\ohm}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\draw (O.-) -- ++(-.3,0) coordinate(m) to[R,l_=$R_1$,*-o] ++(-2.1,0) node[left]{$U_{\mathrm{be}}$};
+\draw (O.+) -- ++(-.3,0) -- ++(0,-.3) node[ground]{};
+\draw (O.out) -- ++(.3,0) coordinate(x);
+\draw (x) -- ++(.5,0) node[op amp,noinv input up,anchor=+](P){$A$};
+\draw (P.-) -- ++(-.2,0) -- ++(0,-.3) node[ground]{};
+\draw (m) -- ++(0,1.6) coordinate(f) -- (f -| x) coordinate(g);
+\draw (g) to[R,l_=$R_2$,*-*] (x);
+\coordinate (k) at ($(P.out)+(.3,0)$);
+\draw (g) to[R,l=$R_3$] (g -| k) -- (k);
+\draw (P.out) to[short,-*] (k) to[short,-o] ++(.6,0) node[right]{$U_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{abra}
+\resz{i} Mekkora a feszültségerősítés ($U_{\mathrm{ki}}/U_{\mathrm{be}}$), ha mindkét műveleti erősítő ideális ($A=\infty$)?
+\begin{tasks}(6)
+\task $2$\task $1/2$\task $-1/2$\task $1$\task $-2$\task $-1$
+\end{tasks}
+\resz{ii} Mekkora az erősítő \qty{3}{dB}-es határfrekvenciája, ha
+\[ A=\frac{A_0}{1+\dfrac{s}{\omega_1}},\qquad A_0=10^5,\qquad \omega_1=\qty{10}{rad/s}\,? \]
+\begin{tasks}(5)
+\task \qty{10}{rad/s}\task \qty{1}{MHz}\task \qty{1}{Mrad/s}\task \qty{100}{krad/s}\task \qty{20}{MHz}
+\end{tasks}
+\begin{megoldas}{(i) e), (ii) c)}
+\begin{jelolesek}
+$U_1$ & az első ($\infty$ jelű) műveleti erősítő kimeneti feszültsége & $[\unit{V}]$\\
+$\omega_{\mathrm{h}}$ & a teljes kapcsolás \qty{3}{dB}-es határfrekvenciája & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. Egyenletek.} Az első erősítő mindig ideális, a nem invertáló bemenete földön van. A visszacsatolás miatt az invertáló bemenete is \qty{0}{V}-on van (virtuális földpont). Ide három ellenállás csatlakozik, és az erősítő bemenetébe nem folyik áram, ezért a három áram összege nulla:
+\[ \frac{U_{\mathrm{be}}}{R_1}+\frac{U_1}{R_2}+\frac{U_{\mathrm{ki}}}{R_3}=0. \]
+A második erősítő invertáló bemenete földön van, a másik bemenetére $U_1$ jut, ezért $U_{\mathrm{ki}}=A\,U_1$, azaz $U_1=U_{\mathrm{ki}}/A$.
+
+\lepes{(i) Ideális eset.} Ha $A=\infty$, akkor véges kimenethez $U_1=0$ tartozik. $R_2$-n ekkor nem folyik áram, $U_{\mathrm{be}}/R_1$ teljes egészében $R_3$-on folyik tovább:
+\[ \frac{U_{\mathrm{ki}}}{U_{\mathrm{be}}}=-\frac{R_3}{R_1}=-\frac{\qty{20}{\kilo\ohm}}{\qty{10}{\kilo\ohm}}=-2. \]
+\lepes{(ii) Véges $A$.} Most $U_1=U_{\mathrm{ki}}/A$-t írunk be, és kihasználjuk, hogy $R_2=R_3$:
+\[ \frac{U_{\mathrm{ki}}}{U_{\mathrm{be}}}=-\frac{R_3}{R_1}\cdot\frac{1}{1+\dfrac{R_3}{R_2}\cdot\dfrac1A}=-2\cdot\frac{1}{1+\dfrac{1}{A_0}+\dfrac{s}{A_0\omega_1}}. \]
+$1/A_0=10^{-5}$ elhanyagolható az 1 mellett. A határfrekvencián a nevező képzetes része is 1, ettől lesz a nagysága $\sqrt2$-szeres, vagyis az erősítés \qty{3}{dB}-lel kisebb:
+\[ \omega_{\mathrm{h}}=A_0\omega_1=10^5\cdot\qty{10}{rad/s}=10^6\,\unit{rad/s}=\qty{1}{Mrad/s}. \]
+Ez hertzben $10^6/2\pi\approx\qty{159}{kHz}$.
+\csapda{(i): az $-1$ (f) akkor jön ki, ha $R_2$-t és $R_3$-at párhuzamosnak vesszük ($-\qty{10}{\kilo\ohm}/\qty{10}{\kilo\ohm}$). Bal végük közös, de a jobb végük két különböző kimenetre megy. A $2$ (a) előjelhibás, a $-1/2$ (c) a fordított arány. (ii): az \qty{1}{MHz} (b) csak a mértékegységben téved, a \qty{10}{rad/s} (a) pedig a visszacsatolás nélküli második erősítő határfrekvenciája. A \qty{100}{krad/s} (d) csak az $A_0$ számértéke, az $\omega_1$-gyel való szorzás nélkül.}
+\end{megoldas}
+\end{feladat}
