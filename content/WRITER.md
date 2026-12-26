@@ -17,3 +17,9 @@ missing macros. Nothing else.
 ## Clarifications
 - 2010-jan has only an unofficial key: use `"key":"none"`, and say in your report if you disagree with it.
 - Moodle papers (2021 to 2023) print no option letters: use a), b), c) in the printed order.
+
+## Lessons from reviews
+- Most errors were in `\csapda` boxes, not the main steps. Calculate the trap's number too, and make sure the stated reason
+  is true. If you cannot reproduce a wrong option, leave the trap out.
+- Use t = −0 and +0 when the excitation contains a Dirac impulse.
+- Say which curve (u(i) or i(u)) a slope refers to. Check the last printed digit of rounded values.
