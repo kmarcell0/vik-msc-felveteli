@@ -83,6 +83,7 @@ to `build/check/<first id>/feladatok-N.png` and `megoldasok-N.png`. Exit code 1 
 `python3 scripts/build.py` builds both books (long: only the coordinator runs it); `python3 scripts/status.py` compares files with the catalogue.
 
 ## Workflow
+Batches are in `content/batches.json`; briefs are `content/WRITER.md` and `content/REVIEWER.md`.
 1. Catalogue and tooling. 2. Writers, in batches by subject. 3. Independent review of every exercise: the
 reviewer re-solves it, compares it with the original page, fixes it, and logs changes in `content/review/`.
 4. Full build, visual pass, `REPORT.md` (done, not done, key disagreements, what to check).

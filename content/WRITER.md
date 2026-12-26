@@ -1,0 +1,15 @@
+# Writer brief
+You get one batch name from `content/batches.json`. Write every exercise in it, start to finish.
+1. Read `CLAUDE.md`, `tex/MACROS.md`, `template/body.tex`, and the `content/2019-maj/*.tex` examples. Run `. scripts/env.sh` from the root.
+2. Skip ids whose file already exists and passes `scripts/check.sh` (an earlier agent may have been interrupted).
+3. Work in groups of 4 to 6: read the catalogue entries (including `note`, `known_error`, `near_duplicate_of`, `shares_setup_with`),
+   render the question page to an image and read it, solve, only then open the key, write the files, check, look at the images, fix, commit.
+4. Verify every numeric result with a short Python calculation, and every logic result by enumeration where possible. Keep your
+   own scripts and images in `build/work/<batch>/` (not committed).
+5. Every exercise must stand alone: if it refers to a previous question's figure, repeat the needed data.
+6. Similar exercises in the batch may share the structure of the explanation, but never "see the previous exercise".
+7. Do not edit anything outside your own exercise files. Do not start subagents. Do not touch the catalogue: report mistakes in it.
+8. Never skip an exercise silently. If one is impossible, write it as far as possible with `"key":"unsure"` and report it.
+
+Final report, under 200 words: how many done, ids with key wrong / unsure / none and one line why each, catalogue mistakes,
+missing macros. Nothing else.
