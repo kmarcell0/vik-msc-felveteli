@@ -17,6 +17,6 @@ $x(t)$ & a keresett időfüggvény &
 \lepes{2. Visszatranszformálás tagonként.} Az állandónak Dirac-impulzus felel meg. A törtre az $\varepsilon(t)e^{at}\longleftrightarrow\dfrac{1}{s-a}$ összefüggést használjuk $a=4$-gyel:
 \[ x(t)=2\delta(t)+8\varepsilon(t)e^{4t}. \]
 \lepes{3. Baj-e, hogy ez a jel minden határon túl nő?} Nem. A pólus ($+4$) a jobb félsíkon van, ezért a jelnek \emph{Fourier}-transzformáltja nincs. A Laplace-transzformáció viszont $e^{-st}$-vel súlyoz, és ez ${\mathrm{Re}\,s>4}$ esetén gyorsabban csökken, mint ahogy $e^{4t}$ nő. Az integrál itt véges, tehát az a) válasz hibás.
-\csapda{A d) az előjelen csúszik el: a $+4$ pólushoz $e^{+4t}$ tartozik. Az $e^{-4t}$-hez $s+4$ nevező kellene. A c)-ből hiányzik a Dirac-impulzus: $2\varepsilon(t)e^{4t}$ transzformáltja $\frac{2}{s-4}$, a számlálóbeli $s$ nélkül.}
+\csapda{A d) az előjelen csúszik el: a $+4$ pólushoz $e^{+4t}$ tartozik. Az $e^{-4t}$-hez $s+4$ nevező kellene. A c)-ből hiányzik a Dirac-impulzus: $2\varepsilon(t)e^{4t}$ transzformáltja $\frac{2}{s-4}$, a számlálóbeli $s$ nélkül. Az e) második tagja állandó, nem exponenciális: ahhoz $s=0$ pólus tartozna, nem $+4$.}
 \end{megoldas}
 \end{feladat}
