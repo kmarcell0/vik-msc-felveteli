@@ -1,0 +1,53 @@
+% META {"id":"2018-jun-E2","section":"tranzisztor","answer":"c","key":"ok"}
+\begin{feladat}{2018-jun}{Elektronika 2.}{1}
+Adott az alábbi kapcsolás. Tápfeszültség: $U_{\mathrm{t}}=\qty{10}{V}$. Ellenállások: $R_{\mathrm{S}}=\qty{2,2}{\kilo\ohm}$, $R_{\mathrm{D}}=R_{\mathrm{f}}=\qty{2}{\kilo\ohm}$, $R_1=\qty{100}{\kilo\ohm}$, $R_2=\qty{100}{\kilo\ohm}$. Kondenzátorok: $C_1\to\infty$, $C_2\to\infty$, $C_3\to\infty$. A növekményes MOSFET transzfer karakterisztikája elzáródásos tartományban
+\[ i_{\mathrm{D}}=I_{\mathrm{D00}}\left(\frac{u_{\mathrm{GS}}-U_{\mathrm{p}}}{U_{\mathrm{p}}}\right)^{2},\qquad U_{\mathrm{p}}=\qty{2}{V},\quad I_{\mathrm{D00}}=\qty{4}{mA}. \]
+A további, nem specifikált paraméterek alapértelmezés szerinti (extrém) értékűek.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[nigfete](T) at (0,0){};
+\coordinate (t) at (0,3.1);\coordinate (n) at (-1.5,0 |- T.G);
+\draw (T.D) -- (0,.95) coordinate(c) to[R,l=$R_{\mathrm{D}}$,*-*] (t);
+\draw (T.S) -- (0,-.95) coordinate(e) to[R,l_=$R_{\mathrm{S}}$,*-] (0,-2.7) node[ground]{};
+\draw (T.G) -- (n) to[C,l_=$C_1$,*-o] (-3.3,0 |- n) node[left]{$u_{\mathrm{be}}$};
+\draw (n) to[R,l=$R_2$] (n |- t) to[short,-o] (1.3,3.1) node[right]{$U_{\mathrm{t}}$};
+\draw (n) to[R,l_=$R_1$] (-1.5,-2.7) node[ground]{};
+\draw (e) -- (1.2,-.95) to[C,l=$C_3$] (1.2,-2.4) node[ground]{};
+\draw (c) to[C,l=$C_2$] (2.6,.95) coordinate(f) to[R,l=$R_{\mathrm{f}}$,*-] (2.6,-.85) node[ground]{};
+\draw (f) to[short,-o] (3.5,.95) node[right]{$u_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{abra}
+Hogyan függ $R_{\mathrm{S}}$ értékétől az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségerősítés középfrekvenciás értékének abszolút értéke?
+\begin{tasks}(1)
+\task Nem függ.
+\task Ha $R_{\mathrm{S}}$ nő, akkor nő a munkaponti áram, és ezért csökken az erősítés.
+\task Ha $R_{\mathrm{S}}$ nő, akkor csökken a munkaponti áram, és ezért csökken az erősítés.
+\task Ha $R_{\mathrm{S}}$ nő, akkor nő a munkaponti áram, és ezért nő az erősítés.
+\task Ha $R_{\mathrm{S}}$ nő, akkor csökken a munkaponti áram, és ezért nő az erősítés.
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$I_{\mathrm{D0}}$ & munkaponti drain-áram & $[\unit{A}]$\\
+$U_{\mathrm{GS0}}$ & gate--source feszültség a munkapontban & $[\unit{V}]$\\
+$g_{\mathrm{m}}$ & meredekség: a drain-áram változása egységnyi $u_{\mathrm{GS}}$ változásra & $[\unit{S}=\unit{A/V}]$
+\end{jelolesek}
+\lepes{1. Hogyan hat $R_{\mathrm{S}}$ a munkaponti áramra?} A gate-en nem folyik egyenáram, ezért az osztó $R_{\mathrm{S}}$-től függetlenül \qty{5}{V}-ot ad a gate-re. Ez $U_{\mathrm{GS0}}$ és $R_{\mathrm{S}}$ feszültsége között oszlik meg:
+\[ \qty{5}{V}=U_{\mathrm{GS0}}+I_{\mathrm{D0}}R_{\mathrm{S}}. \]
+Tegyük fel, hogy $R_{\mathrm{S}}$ nő. Ha az áram nem változna, $R_{\mathrm{S}}$-en több feszültség esne, $U_{\mathrm{GS0}}$-ra kevesebb jutna, kisebb $U_{\mathrm{GS0}}$-hoz viszont kisebb áram tartozik. Az új egyensúly ezért kisebb áramnál és kisebb $U_{\mathrm{GS0}}$-nál áll be: $I_{\mathrm{D0}}$ \emph{csökken}.
+
+\lepes{2. Hogyan hat az áram az erősítésre?} A meredekség a karakterisztika deriváltja a munkapontban:
+\[ g_{\mathrm{m}}=\frac{\mathrm{d}i_{\mathrm{D}}}{\mathrm{d}u_{\mathrm{GS}}}=\frac{2I_{\mathrm{D00}}}{U_{\mathrm{p}}}\cdot\frac{U_{\mathrm{GS0}}-U_{\mathrm{p}}}{U_{\mathrm{p}}}=\frac{2}{U_{\mathrm{p}}}\sqrt{I_{\mathrm{D00}}I_{\mathrm{D0}}}. \]
+Kisebb áramhoz kisebb meredekség tartozik. Középfrekvencián $C_3$ a source-ot a földre köti, ezért
+\[ \left|\frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}\right|=g_{\mathrm{m}}(R_{\mathrm{D}}\parallel R_{\mathrm{f}}), \]
+vagyis az erősítés is \emph{csökken}: \textbf{c)}.
+
+\lepes{3. Ellenőrzés számokkal.} Az 1. lépés egyenletét a karakterisztikával együtt megoldva:\nopagebreak
+\begin{center}\begin{tabular}{cccc}\toprule
+$R_{\mathrm{S}}$ & $U_{\mathrm{GS0}}$ & $I_{\mathrm{D0}}$ & $|u_{\mathrm{ki}}/u_{\mathrm{be}}|$\\\midrule
+\qty{2,2}{\kilo\ohm} & \qty{2,96}{V} & \qty{0,93}{mA} & $1{,}92$\\
+\qty{3,3}{\kilo\ohm} & \qty{2,81}{V} & \qty{0,66}{mA} & $1{,}63$\\\bottomrule
+\end{tabular}\end{center}
+A b) és a d) az áram változásának irányát téveszti el, az e) az áram és az erősítés kapcsolatát.
+\csapda{Az a) mellett szólna, hogy $C_3$ rövidre zárja $R_{\mathrm{S}}$-t. Ez csak a jelre igaz: a munkaponti egyenáram $R_{\mathrm{S}}$-en folyik, és a meredekség ettől az áramtól függ.}
+\end{megoldas}
+\end{feladat}

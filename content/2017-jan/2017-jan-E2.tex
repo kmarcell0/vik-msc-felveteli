@@ -1,0 +1,36 @@
+% META {"id":"2017-jan-E2","section":"tranzisztor","answer":"b","key":"ok"}
+\begin{feladat}{2017-jan}{Elektronika 2.}{1}
+Adott az alábbi kapcsolás. Tápfeszültség: $U_{\mathrm{t}}=\qty{10}{V}$. Ellenállások: $R_{\mathrm{E}}=\qty{2,2}{\kilo\ohm}$, $R_{\mathrm{C}}=R_{\mathrm{f}}=\qty{2}{\kilo\ohm}$, $R_1=\qty{50}{\kilo\ohm}$, $R_2=\qty{50}{\kilo\ohm}$. Kondenzátorok: $C_1\to\infty$, $C_2\to\infty$, $C_3\to\infty$.
+
+A tranzisztor adatai: áramerősítés $A=1$ $(B=\infty)$, bázis--emitter nyitófeszültség $U_{\mathrm{BE0}}=\qty{0,6}{V}$, kollektor--emitter maradékfeszültség $U_{\mathrm{m}}=\qty{0,5}{V}$, emitteráram munkaponti értéke $I_{\mathrm{E0}}=\qty{2}{mA}$, kimeneti vezetés: $1/g_{22}\to\infty$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\coordinate (t) at (0,3.1);\coordinate (n) at (-1.5,0);
+\draw (T.C) -- (0,.95) coordinate(c) to[R,l=$R_{\mathrm{C}}$,*-*] (t);
+\draw (T.E) -- (0,-.95) coordinate(e) to[R,l_=$R_{\mathrm{E}}$,*-] (0,-2.7) node[ground]{};
+\draw (T.B) -- (n) to[C,l_=$C_1$,*-o] (-3.3,0) node[left]{$u_{\mathrm{be}}$};
+\draw (n) to[R,l=$R_2$] (n |- t) to[short,-o] (1.3,3.1) node[right]{$U_{\mathrm{t}}$};
+\draw (n) to[R,l_=$R_1$] (-1.5,-2.7) node[ground]{};
+\draw (e) -- (1.2,-.95) to[C,l=$C_3$] (1.2,-2.4) node[ground]{};
+\draw (c) to[C,l=$C_2$] (2.6,.95) coordinate(f) to[R,l=$R_{\mathrm{f}}$,*-] (2.6,-.85) node[ground]{};
+\draw (f) to[short,-o] (3.5,.95) node[right]{$u_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{abra}
+Ha $C_2=\qty{25}{\micro F}$, akkor mennyi a feszültségerősítés \qty{3}{dB}-es alsó határ-körfrekvenciája?
+\begin{tasks}(5)
+\task \qty{10}{Hz}\task \qty{10}{rad/s}\task \qty{40}{rad/s}\task \qty{20}{rad/s}\task \qty{40}{Hz}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$\omega_{\mathrm{a}}$ & alsó határ-körfrekvencia & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. Melyik elem okoz alsó határfrekvenciát?} $C_1$ és $C_3$ végtelen, ezek minden frekvencián rövidzárak. Csak $C_2$ véges. A jel útjában sorosan áll, ezért kisfrekvencián egyre nagyobb impedanciájával „lezárja” a kimenetet.
+
+\lepes{2. Mekkora ellenállást lát $C_2$?} A tranzisztor kollektora váltakozó áramú szempontból áramgenerátor, belső ellenállása $1/g_{22}\to\infty$, vagyis nem terhel. A tápfeszültség a jel számára föld. $C_2$ bal oldalán tehát $R_{\mathrm{C}}$, jobb oldalán $R_{\mathrm{f}}$ megy a földre. A kondenzátor árama mindkettőn átfolyik, ezért a két ellenállás \emph{sorosan} számít.
+
+\lepes{3. A határ-körfrekvencia.} Ott van, ahol a kondenzátor reaktanciája egyenlő a körben lévő ellenállással:
+\[ \omega_{\mathrm{a}}=\frac{1}{(R_{\mathrm{C}}+R_{\mathrm{f}})\,C_2}=\frac{1}{(\qty{2}{\kilo\ohm}+\qty{2}{\kilo\ohm})\cdot\qty{25}{\micro F}}=\frac{1}{\qty{0,1}{s}}=\qty{10}{rad/s}. \]
+\csapda{A \qty{20}{rad/s} (d) csak az egyik ellenállással, a \qty{40}{rad/s} (c) a párhuzamos eredővel számol. Az a) és az e) mértékegysége hibás: \qty{10}{rad/s} frekvenciában $10/(2\pi)\approx\qty{1,6}{Hz}$.}
+\end{megoldas}
+\end{feladat}

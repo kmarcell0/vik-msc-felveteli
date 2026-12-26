@@ -1,0 +1,51 @@
+% META {"id":"2018-jan-E1","section":"tranzisztor","answer":"f","key":"ok"}
+\begin{feladat}{2018-jan}{Elektronika 1.}{1}
+Adott az alábbi kapcsolás. Tápfeszültség: $U_{\mathrm{t}}=\qty{10}{V}$. Ellenállások: $R_{\mathrm{E}}=\qty{2,2}{\kilo\ohm}$, $R_{\mathrm{C}}=R_{\mathrm{f}}=\qty{2}{\kilo\ohm}$, $R_1=\qty{50}{\kilo\ohm}$, $R_2=\qty{50}{\kilo\ohm}$. Kondenzátorok: $C_1\to\infty$, $C_2\to\infty$, $C_3\to\infty$.
+
+A tranzisztor adatai: áramerősítés $A=1$ $(B=\infty)$, bázis--emitter nyitófeszültség $U_{\mathrm{BE0}}=\qty{0,6}{V}$, kollektor--emitter maradékfeszültség $U_{\mathrm{m}}=\qty{0,5}{V}$, emitteráram munkaponti értéke $I_{\mathrm{E0}}=\qty{2}{mA}$, kimeneti vezetés: $1/g_{22}\to\infty$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\coordinate (t) at (0,3.1);\coordinate (n) at (-1.5,0);
+\draw (T.C) -- (0,.95) coordinate(c) to[R,l=$R_{\mathrm{C}}$,*-*] (t);
+\draw (T.E) -- (0,-.95) coordinate(e) to[R,l_=$R_{\mathrm{E}}$,*-] (0,-2.7) node[ground]{};
+\draw (T.B) -- (n) to[C,l_=$C_1$,*-o] (-3.3,0) node[left]{$u_{\mathrm{be}}$};
+\draw (n) to[R,l=$R_2$] (n |- t) to[short,-o] (1.3,3.1) node[right]{$U_{\mathrm{t}}$};
+\draw (n) to[R,l_=$R_1$] (-1.5,-2.7) node[ground]{};
+\draw (e) -- (1.2,-.95) to[C,l=$C_3$] (1.2,-2.4) node[ground]{};
+\draw (c) to[C,l=$C_2$] (2.6,.95) coordinate(f) to[R,l=$R_{\mathrm{f}}$,*-] (2.6,-.85) node[ground]{};
+\draw (f) to[short,-o] (3.5,.95) node[right]{$u_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{abra}
+Mely állítás igaz az $R_{\mathrm{C}}$ értéke és a tranzisztor munkaponti disszipációs teljesítménye közti összefüggésre?
+\begin{tasks}(1)
+\task $R_{\mathrm{C}}$ értékétől nem függ a tranzisztor disszipációs teljesítménye.
+\task Ha $R_{\mathrm{C}}$ nő, akkor nő a munkaponti áram, és ezért nő a tranzisztor disszipációs teljesítménye.
+\task Ha $R_{\mathrm{C}}$ nő, akkor csökken a munkaponti áram, és ezért nő a tranzisztor disszipációs teljesítménye.
+\task Ha $R_{\mathrm{C}}$ nő, akkor nő a munkaponti kollektor--emitter feszültség, és ezért nő a tranzisztor disszipációs teljesítménye.
+\task Ha $R_{\mathrm{C}}$ nő, akkor csökken a munkaponti kollektor--emitter feszültség, és ezért nő a tranzisztor disszipációs teljesítménye.
+\task Ha $R_{\mathrm{C}}$ nő, akkor csökken a munkaponti kollektor--emitter feszültség, és ezért csökken a tranzisztor disszipációs teljesítménye.
+\end{tasks}
+\begin{megoldas}{f)}
+\begin{jelolesek}
+$U_{\mathrm{B0}}$ & a bázis egyenszintje a földhöz képest & $[\unit{V}]$\\
+$U_{\mathrm{CE0}}$ & kollektor--emitter feszültség a munkapontban & $[\unit{V}]$\\
+$P_{\mathrm{D}}$ & a tranzisztoron hővé alakuló teljesítmény & $[\unit{W}]$
+\end{jelolesek}
+A disszipáció $P_{\mathrm{D}}=U_{\mathrm{CE0}}I_{\mathrm{E0}}$ (a kollektor- és az emitteráram $A=1$ miatt egyenlő). Azt kell megnézni, hogy $R_{\mathrm{C}}$ a két tényező közül melyikre hat. Egyenáramú kérdésről van szó, a kondenzátorok szakadások, $R_{\mathrm{f}}$ nem játszik szerepet.
+
+\lepes{1. Az áram.} Ezt a bázisosztó és $R_{\mathrm{E}}$ szabja meg:
+\[ U_{\mathrm{B0}}=U_{\mathrm{t}}\frac{R_1}{R_1+R_2}=\qty{5}{V},\qquad I_{\mathrm{E0}}=\frac{U_{\mathrm{B0}}-U_{\mathrm{BE0}}}{R_{\mathrm{E}}}=\frac{\qty{5}{V}-\qty{0,6}{V}}{\qty{2,2}{\kilo\ohm}}=\qty{2}{mA}. \]
+$R_{\mathrm{C}}$ nincs benne: a tranzisztor áramgenerátorként ugyanazt az áramot hajtja át a kollektorkörön, bármekkora is ott az ellenállás. A b) és a c) ezért hamis.
+
+\lepes{2. A feszültség.} A tápfeszültségből az marad a tranzisztorra, ami a két ellenálláson nem esik el:
+\[ U_{\mathrm{CE0}}=U_{\mathrm{t}}-I_{\mathrm{E0}}(R_{\mathrm{C}}+R_{\mathrm{E}})=\qty{10}{V}-\qty{2}{mA}\cdot(\qty{2}{\kilo\ohm}+\qty{2,2}{\kilo\ohm})=\qty{1,6}{V}. \]
+Ha $R_{\mathrm{C}}$ nő, több feszültség esik rajta, $U_{\mathrm{CE0}}$ \emph{csökken}.
+
+\lepes{3. A teljesítmény.} Az áram állandó, a feszültség csökken, tehát a szorzatuk is \emph{csökken}: \textbf{f)}. A megadott értékekkel $P_{\mathrm{D}}=\qty{1,6}{V}\cdot\qty{2}{mA}=\qty{3,2}{mW}$, $R_{\mathrm{C}}=\qty{2,5}{\kilo\ohm}$-nál már csak $\qty{0,6}{V}\cdot\qty{2}{mA}=\qty{1,2}{mW}$.
+
+A d) a feszültség változásának irányát téveszti el, az e) pedig önmagának mond ellent: változatlan áram mellett kisebb feszültség nem adhat nagyobb teljesítményt.
+
+Az összefüggés a normál aktív tartományban érvényes, vagyis amíg $U_{\mathrm{CE0}}$ nagyobb a \qty{0,5}{V}-os maradékfeszültségnél ($R_{\mathrm{C}}<\qty{2,55}{\kilo\ohm}$).
+\end{megoldas}
+\end{feladat}

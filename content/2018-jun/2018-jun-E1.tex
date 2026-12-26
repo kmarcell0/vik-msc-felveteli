@@ -1,0 +1,50 @@
+% META {"id":"2018-jun-E1","section":"tranzisztor","answer":"d","key":"ok"}
+\begin{feladat}{2018-jun}{Elektronika 1.}{1}
+Adott az alábbi kapcsolás. Tápfeszültség: $U_{\mathrm{t}}=\qty{10}{V}$. Ellenállások: $R_{\mathrm{S}}=\qty{2,2}{\kilo\ohm}$, $R_{\mathrm{D}}=R_{\mathrm{f}}=\qty{2}{\kilo\ohm}$, $R_1=\qty{100}{\kilo\ohm}$, $R_2=\qty{100}{\kilo\ohm}$. Kondenzátorok: $C_1\to\infty$, $C_2\to\infty$, $C_3\to\infty$. A növekményes MOSFET transzfer karakterisztikája elzáródásos tartományban
+\[ i_{\mathrm{D}}=I_{\mathrm{D00}}\left(\frac{u_{\mathrm{GS}}-U_{\mathrm{p}}}{U_{\mathrm{p}}}\right)^{2},\qquad U_{\mathrm{p}}=\qty{2}{V},\quad I_{\mathrm{D00}}=\qty{4}{mA}. \]
+A további, nem specifikált paraméterek alapértelmezés szerinti (extrém) értékűek.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[nigfete](T) at (0,0){};
+\coordinate (t) at (0,3.1);\coordinate (n) at (-1.5,0 |- T.G);
+\draw (T.D) -- (0,.95) coordinate(c) to[R,l=$R_{\mathrm{D}}$,*-*] (t);
+\draw (T.S) -- (0,-.95) coordinate(e) to[R,l_=$R_{\mathrm{S}}$,*-] (0,-2.7) node[ground]{};
+\draw (T.G) -- (n) to[C,l_=$C_1$,*-o] (-3.3,0 |- n) node[left]{$u_{\mathrm{be}}$};
+\draw (n) to[R,l=$R_2$] (n |- t) to[short,-o] (1.3,3.1) node[right]{$U_{\mathrm{t}}$};
+\draw (n) to[R,l_=$R_1$] (-1.5,-2.7) node[ground]{};
+\draw (e) -- (1.2,-.95) to[C,l=$C_3$] (1.2,-2.4) node[ground]{};
+\draw (c) to[C,l=$C_2$] (2.6,.95) coordinate(f) to[R,l=$R_{\mathrm{f}}$,*-] (2.6,-.85) node[ground]{};
+\draw (f) to[short,-o] (3.5,.95) node[right]{$u_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{abra}
+Mely állítás igaz az $R_{\mathrm{D}}$ értéke és a tranzisztor munkaponti disszipációs teljesítménye közti összefüggésre?
+\begin{tasks}(1)
+\task $R_{\mathrm{D}}$ értékétől nem függ a tranzisztor disszipációs teljesítménye.
+\task Ha $R_{\mathrm{D}}$ nő, akkor nő a munkaponti áram, és ezért nő a tranzisztor disszipációs teljesítménye.
+\task Ha $R_{\mathrm{D}}$ nő, akkor csökken a munkaponti áram, és ezért nő a tranzisztor disszipációs teljesítménye.
+\task Ha $R_{\mathrm{D}}$ nő, akkor csökken a munkaponti drain--source feszültség, és ezért csökken a tranzisztor disszipációs teljesítménye.
+\task Ha $R_{\mathrm{D}}$ nő, akkor csökken a munkaponti drain--source feszültség, és ezért nő a tranzisztor disszipációs teljesítménye.
+\task Ha $R_{\mathrm{D}}$ nő, akkor nő a munkaponti drain--source feszültség, és ezért nő a tranzisztor disszipációs teljesítménye.
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$I_{\mathrm{D0}}$ & munkaponti drain-áram & $[\unit{A}]$\\
+$U_{\mathrm{GS0}}$ & gate--source feszültség a munkapontban & $[\unit{V}]$\\
+$U_{\mathrm{DS0}}$ & drain--source feszültség a munkapontban & $[\unit{V}]$\\
+$P_{\mathrm{D}}$ & a tranzisztoron hővé alakuló teljesítmény & $[\unit{W}]$
+\end{jelolesek}
+A disszipáció $P_{\mathrm{D}}=U_{\mathrm{DS0}}I_{\mathrm{D0}}$. Azt kell megnézni, hogy $R_{\mathrm{D}}$ a két tényező közül melyikre hat. Egyenáramú kérdésről van szó, a kondenzátorok szakadások, $R_{\mathrm{f}}$ nem játszik szerepet.
+
+\lepes{1. Az áram.} A gate-en nem folyik egyenáram, ezért az osztó a tápfeszültség felét, \qty{5}{V}-ot ad a gate-re. Ez a feszültség $U_{\mathrm{GS0}}$ és $R_{\mathrm{S}}$ között oszlik meg:
+\[ \qty{5}{V}=U_{\mathrm{GS0}}+I_{\mathrm{D0}}R_{\mathrm{S}},\qquad I_{\mathrm{D0}}=I_{\mathrm{D00}}\left(\frac{U_{\mathrm{GS0}}-U_{\mathrm{p}}}{U_{\mathrm{p}}}\right)^2. \]
+A két egyenletben csak két ismeretlen van, $U_{\mathrm{GS0}}$ és $I_{\mathrm{D0}}$, és $R_{\mathrm{D}}$ \emph{nem szerepel} bennük. Az áram tehát nem függ $R_{\mathrm{D}}$-től, a b) és a c) hamis. (A megoldás $U_{\mathrm{GS0}}\approx\qty{2,96}{V}$, $I_{\mathrm{D0}}\approx\qty{0,93}{mA}$, de erre a válaszhoz nincs szükség.)
+
+\lepes{2. A feszültség.} A tápfeszültségből az marad a tranzisztorra, ami a két ellenálláson nem esik el:
+\[ U_{\mathrm{DS0}}=U_{\mathrm{t}}-I_{\mathrm{D0}}(R_{\mathrm{D}}+R_{\mathrm{S}}). \]
+Ha $R_{\mathrm{D}}$ nő, több feszültség esik rajta, $U_{\mathrm{DS0}}$ \emph{csökken}.
+
+\lepes{3. A teljesítmény.} Az áram állandó, a feszültség csökken, tehát a szorzatuk is \emph{csökken}: \textbf{d)}. Számokkal: $R_{\mathrm{D}}=\qty{2}{\kilo\ohm}$-nál $\qty{6,1}{V}\cdot\qty{0,93}{mA}\approx\qty{5,7}{mW}$, $\qty{3}{\kilo\ohm}$-nál $\qty{5,2}{V}\cdot\qty{0,93}{mA}\approx\qty{4,8}{mW}$.
+
+Az f) a feszültség változásának irányát téveszti el, az e) pedig önmagának mond ellent: változatlan áram mellett kisebb feszültség nem adhat nagyobb teljesítményt. Mindez addig igaz, amíg a tranzisztor elzáródásos tartományban van ($U_{\mathrm{DS0}}>U_{\mathrm{GS0}}-U_{\mathrm{p}}\approx\qty{1}{V}$), ez itt bőven teljesül.
+\end{megoldas}
+\end{feladat}
