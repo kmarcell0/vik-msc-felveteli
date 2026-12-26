@@ -1,0 +1,33 @@
+% META {"id":"2012-maj-J1","section":"egyfazis","answer":"a","key":"ok"}
+\begin{feladat}{2012-maj}{Jelek és rendszerek 1.}{1}
+Az alábbi áramkört $u(t)=325{,}27\,\sin(314{,}16\cdot t)\ \unit{V}$ feszültség táplálja. Tudjuk, hogy $L=\qty{0,15}{H}$ és $R=\qty{10}{\ohm}$, valamint hogy az áramkör teljesítménytényezőjének ($\cos\varphi$) értéke $0{,}9$ (induktív). Mekkora a $C$ értéke?
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,3) to[short,o-*] (1.6,3) to[L,l=$L$] (1.6,1.5) to[R,l=$R$,-*] (1.6,0) to[short,-o] (0,0);
+\draw (1.6,3) -- (3.1,3) to[C,l=$C$] (3.1,0) -- (1.6,0);
+\draw[nyil] (0,.5) -- (0,2.5) node[midway,left]{$U$};
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(5)
+\task $C=\qty{57,98}{\micro F}$\task $C=\qty{71,3}{\micro F}$\task $C=\qty{75,05}{\micro F}$\task $C=\qty{115,96}{\micro F}$\task $C=\qty{142,6}{\micro F}$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$U,\ \omega$ & a feszültség effektív értéke és a körfrekvencia & $[\unit{V}],\ [\unit{rad/s}]$\\
+$I_{RL}$ & a soros $R$--$L$ ág áramának effektív értéke & $[\unit{A}]$\\
+$P,\ Q$ & a fogyasztó hatásos és meddő teljesítménye & $[\unit{W}],\ [\unit{\var}]$\\
+$Q_L,\ Q_C$ & a tekercs által felvett, ill. a kondenzátor által leadott meddő teljesítmény & $[\unit{\var}]$
+\end{jelolesek}
+\lepes{Az ötlet.} A kondenzátor nem vesz fel hatásos teljesítményt, csak a tekercs meddőigényének egy részét fedezi helyben. Ezért $P$-t és $Q_L$-t az $R$--$L$ ág egyedül meghatározza, $C$-t pedig abból kapjuk, mennyi meddőt kell eltüntetni ahhoz, hogy $\cos\varphi=0{,}9$ legyen.
+
+\lepes{1. Az $R$--$L$ ág.} A feszültség effektív értéke $U=\qty{325,27}{V}/\sqrt2=\qty{230}{V}$, a tekercs reaktanciája $\omega L=\qty{314,16}{rad/s}\cdot\qty{0,15}{H}=\qty{47,12}{\ohm}$. Az ág áramának négyzete:
+\[ I_{RL}^2=\frac{U^2}{R^2+(\omega L)^2}=\frac{(\qty{230}{V})^2}{(\qty{10}{\ohm})^2+(\qty{47,12}{\ohm})^2}=\qty{22,8}{A^2}. \]
+Ebből az ellenállás hatásos és a tekercs meddő teljesítménye:
+\[ P=I_{RL}^2R=\qty{228}{W},\qquad Q_L=I_{RL}^2\,\omega L=\qty{1074}{\var}. \]
+\lepes{2. Mennyi meddő maradhat?} $\cos\varphi=0{,}9$-hez $\varphi=25{,}84^\circ$, $\tan\varphi=0{,}484$ tartozik. Induktív fogyasztónál a megmaradó meddő pozitív:
+\[ Q=P\tan\varphi=\qty{228}{W}\cdot 0{,}484=\qty{110}{\var}. \]
+\lepes{3. A kondenzátor.} A különbséget a kondenzátor adja, amelyre a teljes $U$ feszültség jut, tehát $Q_C=U^2\omega C$:
+\[ Q_C=Q_L-Q=\qty{1074}{\var}-\qty{110}{\var}=\qty{964}{\var},\qquad C=\frac{Q_C}{\omega U^2}=\frac{\qty{964}{\var}}{\qty{314,16}{rad/s}\cdot(\qty{230}{V})^2}\approx\qty{58}{\micro F}. \]
+\csapda{A b) válasz ($\qty{71,3}{\micro F}$) akkor jön ki, ha $Q=\qty{-110}{\var}$, vagyis ha túlkompenzálunk: ott is $\cos\varphi=0{,}9$, de kapacitív.}
+\end{megoldas}
+\end{feladat}

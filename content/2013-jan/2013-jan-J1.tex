@@ -1,0 +1,35 @@
+% META {"id":"2013-jan-J1","section":"egyfazis","answer":"c","key":"ok"}
+\begin{feladat}{2013-jan}{Jelek és rendszerek 1.}{1}
+Az alábbi fogyasztót $u(t)=325{,}27\,\sin(314{,}16\cdot t)\ \unit{V}$ váltakozó feszültség táplálja. Tudjuk, hogy $R=\qty{10}{\ohm}$, $L=\qty{0,15}{H}$ és $C=\qty{58}{\micro F}$. Mekkora a fogyasztó teljesítménytényezője ($\cos\varphi$)?
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,3) to[short,o-*] (1.6,3) to[L,l=$L$] (1.6,1.5) to[R,l=$R$,-*] (1.6,0) to[short,-o] (0,0);
+\draw (1.6,3) -- (3.1,3) to[C,l=$C$] (3.1,0) -- (1.6,0);
+\draw[nyil] (0,.5) -- (0,2.5) node[midway,left]{$U$};
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(3)
+\task $\cos\varphi=0{,}9$ (kapacitív)\task $\cos\varphi=0{,}707$ (induktív)\task $\cos\varphi=0{,}9$ (induktív)\task $\cos\varphi=0{,}707$ (kapacitív)\task $\cos\varphi=1$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U,\ \omega$ & a feszültség effektív értéke és a körfrekvencia & $[\unit{V}],\ [\unit{rad/s}]$\\
+$I_{RL}$ & a soros $R$--$L$ ág áramának effektív értéke & $[\unit{A}]$\\
+$P,\ Q$ & a fogyasztó hatásos és meddő teljesítménye & $[\unit{W}],\ [\unit{\var}]$\\
+$Q_L,\ Q_C$ & a tekercs által felvett, ill. a kondenzátor által leadott meddő teljesítmény & $[\unit{\var}]$
+\end{jelolesek}
+\lepes{Az ötlet.} A teljesítménytényező a hatásos és a látszólagos teljesítmény hányadosa. Párhuzamos ágak teljesítményei összeadódnak, ezért ágankénti teljesítményekkel kényelmesebb számolni, mint eredő impedanciával.
+
+\lepes{1. Az $R$--$L$ ág.} A feszültség effektív értéke $U=\qty{325,27}{V}/\sqrt2=\qty{230}{V}$, a tekercs reaktanciája $\omega L=\qty{314,16}{rad/s}\cdot\qty{0,15}{H}=\qty{47,12}{\ohm}$. Az ág árama, majd az ellenállás hatásos és a tekercs meddő teljesítménye:
+\begin{align*}
+I_{RL}^2&=\frac{U^2}{R^2+(\omega L)^2}=\frac{(\qty{230}{V})^2}{(\qty{10}{\ohm})^2+(\qty{47,12}{\ohm})^2}=\qty{22,8}{A^2},\\
+P&=I_{RL}^2R=\qty{228}{W},\qquad Q_L=I_{RL}^2\,\omega L=\qty{1074,2}{\var}.
+\end{align*}
+\lepes{2. A kondenzátor.} A kondenzátorra a teljes $U$ feszültség jut. Hatásos teljesítményt nem vesz fel, meddőt viszont lead:
+\[ Q_C=U^2\omega C=(\qty{230}{V})^2\cdot\qty{314,16}{rad/s}\cdot\qty{58e-6}{F}=\qty{963,9}{\var}. \]
+\lepes{3. Eredő.} A hálózatból felvett meddő teljesítmény a kettő különbsége, ebből a fázisszög:
+\[ Q=Q_L-Q_C=\qty{1074,2}{\var}-\qty{963,9}{\var}=\qty{110,3}{\var},\qquad \tan\varphi=\frac{Q}{P}=\frac{\qty{110,3}{\var}}{\qty{228}{W}}=0{,}484\;\Rightarrow\;\cos\varphi=0{,}9. \]
+$Q>0$, tehát a tekercs meddőigénye a nagyobb: a fogyasztó \emph{induktív}.
+\csapda{A kondenzátor jelenléte önmagában nem teszi kapacitívvá a fogyasztót (a) válasz). Az dönt, hogy $Q_L$ vagy $Q_C$ a nagyobb.}
+\end{megoldas}
+\end{feladat}

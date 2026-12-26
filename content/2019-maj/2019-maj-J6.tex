@@ -1,0 +1,31 @@
+% META {"id":"2019-maj-J6","section":"egyfazis","answer":"d","key":"ok"}
+\begin{feladat}{2019-maj}{Jelek és rendszerek 6.}{1}
+Az alábbi ohmos-induktív fogyasztót \qty{50}{Hz} frekvenciájú, szinuszos, $\qty{231}{V}_{\text{eff}}$ fázis-nulla feszültségről tápláljuk. A fogyasztó adatai: $R=\qty{20}{\ohm}$, $L=\qty{22,5}{mH}$. Milyen értékű legyen a $C$ kondenzátor, hogy a hálózatból felvett meddő teljesítmény nulla, azaz $\cos\varphi=1$ legyen?
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,3) to[short,o-*] (1.6,3) to[L,l=$L$] (1.6,1.5) to[R,l=$R$,-*] (1.6,0) to[short,-o] (0,0);
+\draw (1.6,3) -- (3.1,3) to[C,l=$C$] (3.1,0) -- (1.6,0);
+\draw[nyil] (0,.5) -- (0,2.5) node[midway,left]{$U$};
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(5)
+\task \qty{2,31}{\micro F}\task \qty{10}{\micro F}\task \qty{20}{\micro F}\task \qty{50}{\micro F}\task \qty{231}{\micro F}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$\omega$ & körfrekvencia, $2\pi\cdot\qty{50}{Hz}=\qty{314,16}{rad/s}$ & $[\unit{rad/s}]$\\
+$I_{RL}$ & a soros $R$--$L$ ág áramának effektív értéke & $[\unit{A}]$\\
+$Q_L,\ Q_C$ & a tekercs által felvett, ill. a kondenzátor által leadott meddő teljesítmény & $[\unit{\var}]$
+\end{jelolesek}
+\lepes{1. A feltétel.} A hálózat felé akkor nulla a meddő teljesítmény, ha a kondenzátor pontosan annyit ad le, amennyit a tekercs felvesz: $Q_C=Q_L$. Ez a fázisjavítás (meddőkompenzáció).
+
+\lepes{2. A tekercs meddő teljesítménye.} A reaktancia $\omega L=\qty{314,16}{rad/s}\cdot\qty{22,5e-3}{H}=\qty{7,07}{\ohm}$.
+\begin{align*}
+I_{RL}^2&=\frac{U^2}{R^2+(\omega L)^2}=\frac{(\qty{231}{V})^2}{(\qty{20}{\ohm})^2+(\qty{7,07}{\ohm})^2}=\qty{118,6}{A^2},\\
+Q_L&=I_{RL}^2\,\omega L=\qty{118,6}{A^2}\cdot\qty{7,07}{\ohm}=\qty{838}{\var}.
+\end{align*}
+\lepes{3. A kondenzátor.} A kondenzátorra a teljes $U$ jut, ezért $Q_C=U^2\omega C$:
+\[ C=\frac{Q_L}{\omega U^2}=\frac{\qty{838}{\var}}{\qty{314,16}{rad/s}\cdot(\qty{231}{V})^2}=\qty{50}{\micro F}. \]
+A feszültség kiesik a számításból. Paraméteresen $C=\dfrac{L}{R^2+(\omega L)^2}=\dfrac{\qty{22,5}{mH}}{\qty{450}{\ohm^2}}=\qty{50}{\micro F}$.
+\end{megoldas}
+\end{feladat}

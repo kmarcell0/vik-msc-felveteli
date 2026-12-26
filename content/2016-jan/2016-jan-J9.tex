@@ -1,0 +1,28 @@
+% META {"id":"2016-jan-J9","section":"egyfazis","answer":"a","key":"ok"}
+\begin{feladat}{2016-jan}{Jelek és rendszerek 9.}{1}
+A CERN egyik berendezését $U=\sqrt2\cdot 25\,000\cdot\sin(3141{,}6\cdot t)$ időfüggvényű ($\qty{25}{kV}_{\text{eff}}$, \qty{500}{Hz}) feszültségről tápláljuk. A berendezés kapcsolása és adatai: $R=\qty{1}{\ohm}$, $L=\qty{50}{mH}$ és $C=\qty{2}{\micro F}$. Mekkora a berendezés hatásosteljesítmény-felvétele kW-ban?
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,3) to[short,o-*] (1.6,3) to[L,l=$L$] (1.6,1.5) to[R,l=$R$,-*] (1.6,0) to[short,-o] (0,0);
+\draw (1.6,3) -- (3.1,3) to[C,l=$C$] (3.1,0) -- (1.6,0);
+\draw[nyil] (0,.5) -- (0,2.5) node[midway,left]{$U$};
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(5)
+\task \qty{25,3}{kW}\task \qty{35,7}{kW}\task \qty{625}{kW}\task \qty{1250}{kW}\task \qty{4000}{kW}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\omega$ & körfrekvencia, itt \qty{3141,6}{rad/s} & $[\unit{rad/s}]$\\
+$I_{RL}$ & a soros $R$--$L$ ág áramának effektív értéke & $[\unit{A}]$\\
+$P$ & hatásos teljesítmény & $[\unit{W}]$
+\end{jelolesek}
+\lepes{1. Hol keletkezik hatásos teljesítmény?} Csak az ellenálláson. A tekercs és a kondenzátor átlagosan nem fogyaszt, periódusonként visszaadja a felvett energiát. A kondenzátor ráadásul párhuzamosan kapcsolódik a forrásra, ezért az $R$--$L$ ág áramát sem befolyásolja: $C$ értékére nincs szükség.
+
+\lepes{2. Az ellenállás árama.} A tekercs reaktanciája $\omega L=\qty{3141,6}{rad/s}\cdot\qty{0,05}{H}=\qty{157,1}{\ohm}$, ehhez képest $R=\qty{1}{\ohm}$ elhanyagolható:
+\[ I_{RL}=\frac{U}{\sqrt{R^2+(\omega L)^2}}=\frac{\qty{25000}{V}}{\sqrt{(\qty{1}{\ohm})^2+(\qty{157,1}{\ohm})^2}}=\qty{159,2}{A}. \]
+\lepes{3. Teljesítmény.}
+\[ P=I_{RL}^2R=(\qty{159,2}{A})^2\cdot\qty{1}{\ohm}\approx\qty{25,3}{kW}. \]
+\csapda{$P=U^2/R$ itt nem használható, mert a \qty{25}{kV} döntő része a tekercsre jut, nem az ellenállásra. ($U^2/R$ egyébként \qty{625}{MW} lenne, nem \qty{625}{kW}.)}
+\end{megoldas}
+\end{feladat}

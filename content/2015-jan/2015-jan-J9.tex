@@ -1,0 +1,35 @@
+% META {"id":"2015-jan-J9","section":"egyfazis","answer":"c","key":"ok"}
+\begin{feladat}{2015-jan}{Jelek és rendszerek 9.}{1}
+Az alábbi fogyasztót $u(t)=325{,}27\,\sin(314{,}16\cdot t)\ \unit{V}$ váltakozó feszültség táplálja, ahol $t$ mértékegysége sec. Tudjuk, hogy $R=\qty{10}{\ohm}$, $L=\qty{0,15}{H}$ és $C=\qty{58}{\micro F}$. A fogyasztó kapocsfeszültségéhez viszonyítva mekkora a fogyasztó által felvett áram fázisszöge?
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,3) to[short,o-*] (1.6,3) to[L,l=$L$] (1.6,1.5) to[R,l=$R$,-*] (1.6,0) to[short,-o] (0,0);
+\draw (1.6,3) -- (3.1,3) to[C,l=$C$] (3.1,0) -- (1.6,0);
+\draw[nyil] (0,.5) -- (0,2.5) node[midway,left]{$U$};
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(5)
+\task $+25{,}8^\circ$\task $-45^\circ$\task $-25{,}8^\circ$\task $+45^\circ$\task $0^\circ$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U,\ \omega$ & a feszültség effektív értéke és a körfrekvencia & $[\unit{V}],\ [\unit{rad/s}]$\\
+$I_{RL}$ & a soros $R$--$L$ ág áramának effektív értéke & $[\unit{A}]$\\
+$P,\ Q$ & a fogyasztó hatásos és meddő teljesítménye & $[\unit{W}],\ [\unit{\var}]$\\
+$Q_L,\ Q_C$ & a tekercs által felvett, ill. a kondenzátor által leadott meddő teljesítmény & $[\unit{\var}]$
+\end{jelolesek}
+\lepes{Az ötlet.} Az áram és a feszültség közötti szög nagyságát a meddő és a hatásos teljesítmény aránya adja meg. A párhuzamos ágak teljesítményei összeadódnak, ezért áganként számolunk.
+
+\lepes{1. Az $R$--$L$ ág.} A feszültség effektív értéke $U=\qty{325,27}{V}/\sqrt2=\qty{230}{V}$, a tekercs reaktanciája $\omega L=\qty{314,16}{rad/s}\cdot\qty{0,15}{H}=\qty{47,12}{\ohm}$. Az ág árama, majd az ellenállás hatásos és a tekercs meddő teljesítménye:
+\begin{align*}
+I_{RL}^2&=\frac{U^2}{R^2+(\omega L)^2}=\frac{(\qty{230}{V})^2}{(\qty{10}{\ohm})^2+(\qty{47,12}{\ohm})^2}=\qty{22,8}{A^2},\\
+P&=I_{RL}^2R=\qty{228}{W},\qquad Q_L=I_{RL}^2\,\omega L=\qty{1074,2}{\var}.
+\end{align*}
+\lepes{2. A kondenzátor.} A kondenzátorra a teljes $U$ feszültség jut. Hatásos teljesítményt nem vesz fel, meddőt viszont lead:
+\[ Q_C=U^2\omega C=(\qty{230}{V})^2\cdot\qty{314,16}{rad/s}\cdot\qty{58e-6}{F}=\qty{963,9}{\var}. \]
+\lepes{3. A szög nagysága.} A hálózatból felvett meddő teljesítmény a kettő különbsége:
+\[ Q=Q_L-Q_C=\qty{1074,2}{\var}-\qty{963,9}{\var}=\qty{110,3}{\var},\qquad \varphi=\arctan\frac{Q}{P}=\arctan\frac{\qty{110,3}{\var}}{\qty{228}{W}}\approx 25{,}8^\circ. \]
+\lepes{4. Az előjel.} $Q>0$, a fogyasztó eredőben induktív, ezért az áram \emph{késik} a feszültséghez képest. A feszültség fázisszöge 0, így az áramé $-25{,}8^\circ$.
+\csapda{A $+25{,}8^\circ$ (a) válasz) a feszültség szöge az áramhoz képest, vagyis az impedancia szöge. A kérdés fordított: az áram szöge a feszültséghez képest.}
+\end{megoldas}
+\end{feladat}

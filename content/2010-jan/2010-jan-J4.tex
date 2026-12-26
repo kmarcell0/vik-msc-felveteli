@@ -1,0 +1,39 @@
+% META {"id":"2010-jan-J4","section":"egyfazis","answer":"e","key":"none"}
+\begin{feladat}{2010-jan}{Jelek és rendszerek 4.}{2}
+Mennyi a feszültségforrás hatásos és meddő teljesítménye az alábbi hálózatban?
+\[ u_{\mathrm{s}}(t)=80\cdot\sqrt2\cdot\cos(\omega t)\ \unit{V},\qquad \omega=\qty{1}{krad/s} \]
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,0) to[V] (0,2.4) -- (3,2.4) to[R,l=\qty{10}{\ohm}] (3,0) -- (0,0);
+\draw (1.4,2.4) to[C,l=\qty{2}{\micro F},*-*] (1.4,0);
+\draw[nyil] (-.65,1.9) -- (-.65,.5) node[midway,left]{$u_{\mathrm{s}}$};
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(5)
+\task $P=\qty{-1280}{W}$,\\ $Q=\qty{25,6}{\var}$
+\task $P=\qty{1280}{W}$,\\ $Q=\qty{-25,6}{\var}$
+\task $P=\qty{320}{W}$,\\ $Q=\qty{-6,4}{\var}$
+\task $P=\qty{-480}{W}$,\\ $Q=\qty{10,2}{\var}$
+\task $P=\qty{-640}{W}$,\\ $Q=\qty{12,8}{\var}$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$U_{\mathrm{s}}$ & a forrásfeszültség effektív értéke & $[\unit{V}]$\\
+$P_R$ & az ellenállás által felvett hatásos teljesítmény & $[\unit{W}]$\\
+$Q_C$ & a kondenzátor által felvett meddő teljesítmény & $[\unit{\var}]$
+\end{jelolesek}
+\lepes{1. Effektív érték.} A $80\cdot\sqrt2$ a csúcsérték, a teljesítményhez effektív érték kell: $U_{\mathrm{s}}=\qty{80}{V}$. A forrás, a kondenzátor és az ellenállás párhuzamosan van kötve, ezért mindkét elemen ez a feszültség van.
+
+\lepes{2. A két elem teljesítménye.} Az ellenállás csak hatásos, a kondenzátor csak meddő teljesítményt vesz fel. A kondenzátor meddő teljesítménye megállapodás szerint negatív, mert az árama siet a feszültségéhez képest:
+\begin{align*}
+P_R&=\frac{U_{\mathrm{s}}^2}{R}=\frac{(\qty{80}{V})^2}{\qty{10}{\ohm}}=\qty{640}{W},\\
+Q_C&=-U_{\mathrm{s}}^2\,\omega C=-(\qty{80}{V})^2\cdot\qty{1000}{rad/s}\cdot\qty{2e-6}{F}=\qty{-12,8}{\var}.
+\end{align*}
+\lepes{3. A forrás teljesítménye.} A felvett teljesítmények összege a teljes hálózatra nulla, a hatásosé és a meddőé külön-külön is. Amit a két elem felvesz, azt a forrás adja le, vagyis a forrás felvett teljesítménye ennek az ellentettje:
+\[ P=-P_R=\qty{-640}{W},\qquad Q=-Q_C=\qty{12,8}{\var}. \]
+A negatív $P$ azt jelenti, hogy a forrás termel.
+\csapda{Ha csúcsértékkel számolunk effektív érték helyett, minden teljesítmény a kétszeresére nő: ez az a) válasz ($\qty{-1280}{W}$, $\qty{25,6}{\var}$).}
+
+\emph{Megjegyzés:} az eredeti ábráról lemaradt a mikro jel és az ohm („2 F” és „10” olvasható rajta). A válaszok a \qty{2}{\micro F} és a \qty{10}{\ohm} értékkel jönnek ki.
+\end{megoldas}
+\end{feladat}
