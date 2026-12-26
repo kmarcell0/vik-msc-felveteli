@@ -1,0 +1,23 @@
+% META {"id":"2015-jan-MT1","section":"hibaszamitas","answer":"a","key":"ok"}
+\begin{feladat}{2015-jan}{Méréstechnika 1.}{1}
+Párhuzamosan kapcsoljuk az $R_1,R_2,\ldots,R_N$ ellenállásokat. Az eredő ellenállást jelölje $R_{\mathrm e}$. Egy kiválasztott ellenállás tűrését jelölje $h_i$ (ahol $h_i=\dfrac{\Delta R_i}{R_i}$). Adja meg, hogy a kiválasztott ellenállás tűrése hogyan járul hozzá az eredő ellenállás tűréséhez ($\dfrac{\Delta R_{\mathrm e}}{R_{\mathrm e}}$)!
+\begin{tasks}(4)
+\task $\dfrac{\Delta R_{\mathrm e}}{R_{\mathrm e}}=\dfrac{R_{\mathrm e}}{R_i}\,h_i$
+\task $\dfrac{\Delta R_{\mathrm e}}{R_{\mathrm e}}=h_i$
+\task $\dfrac{\Delta R_{\mathrm e}}{R_{\mathrm e}}=\dfrac{R_i}{R_{\mathrm e}}\,h_i$
+\task $\dfrac{\Delta R_{\mathrm e}}{R_{\mathrm e}}=\dfrac{h_i}{N}$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$R_{\mathrm e}$ & az eredő ellenállás & $[\unit{\ohm}]$\\
+$R_i,\ h_i$ & a kiválasztott ellenállás és relatív tűrése & $[\unit{\ohm}],\ [-]$
+\end{jelolesek}
+\lepes{1. Eredő.} Párhuzamos kapcsolásnál a vezetések összeadódnak: $\dfrac{1}{R_{\mathrm e}}=\displaystyle\sum_j\dfrac{1}{R_j}$.
+
+\lepes{2. Deriválás.} Az $i$-edik ellenállás hatását kapjuk, ha a többit állandónak tekintjük. A bal oldal deriváltja $-\dfrac{1}{R_{\mathrm e}^2}\,\mathrm dR_{\mathrm e}$, a jobbé $-\dfrac{1}{R_i^2}\,\mathrm dR_i$, tehát
+\[ \Delta R_{\mathrm e}=\frac{R_{\mathrm e}^2}{R_i^2}\,\Delta R_i\quad\Rightarrow\quad\frac{\Delta R_{\mathrm e}}{R_{\mathrm e}}=\frac{R_{\mathrm e}}{R_i^2}\,\Delta R_i=\frac{R_{\mathrm e}}{R_i}\,h_i. \]
+Mivel $R_{\mathrm e}\le R_i$ (párhuzamos kapcsolás eredője kisebb bármelyik ágnál), az eredő relatív hibája kisebb, mint az adott ellenállásé: egy nagy értékű ellenállás tűrése alig számít.
+
+\csapda{A b) azt jelentené, hogy az eredő tűrése egyenlő az ellenállásokéval, ami csak egyetlen ellenállás esetén igaz. A c) fordított arányt ad, ami a fenti $R_{\mathrm e}\le R_i$ miatt $1$-nél nagyobb szorzót jelentene: ez lehetetlen.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,18 @@
+% META {"id":"2016-jan-MT1","section":"hibaszamitas","answer":"c","key":"ok"}
+\begin{feladat}{2016-jan}{Méréstechnika 1.}{1}
+Egy $X$ mennyiség kifejezése a következő: $X=2\pi\dfrac{a\,b^{2}}{c^{3}\,d^{4}}$, ahol $a$, $b$, $c$, $d$ mért mennyiségek. Adja meg $X$ meghatározásának relatív hibáját a hibakomponensek worst case összegzésével, ha minden mért mennyiség relatív véletlen hibája $h=0{,}5\,\%$!
+\begin{tasks}(4)
+\task $\dfrac{\Delta X}{X}=2\,\%$\task $\dfrac{\Delta X}{X}=3{,}14\,\%$\task $\dfrac{\Delta X}{X}=5\,\%$\task $\dfrac{\Delta X}{X}=6{,}28\,\%$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$h$ & minden mért mennyiség relatív hibája & $[\%]$\\
+$\Delta X/X$ & az $X$ relatív hibája & $[\%]$
+\end{jelolesek}
+\lepes{1. Kitevők.} Szorzatnál és hányadosnál a relatív hibát a kitevő abszolút értékével szorozzuk. A $2\pi$ állandó, hibamentes. A kitevők: $a$: 1, $b$: 2, $c$: 3, $d$: 4.
+
+\lepes{2. Legrosszabb eset.} Az abszolút értékek összeadódnak:
+\[ \frac{\Delta X}{X}=(1+2+3+4)\,h=10\cdot0{,}5\,\%=5\,\%. \]
+\csapda{A $3{,}14\,\%$ és a $6{,}28\,\%$ (b, d) a $2\pi$-t tévesen hibaforrásnak veszi, pedig az állandó. A $2\,\%$ (a) a kitevők nélküli összeg, $4h$.}
+\end{megoldas}
+\end{feladat}

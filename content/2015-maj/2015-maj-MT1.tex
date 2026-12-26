@@ -1,0 +1,20 @@
+% META {"id":"2015-maj-MT1","section":"hibaszamitas","answer":"d","key":"ok"}
+\begin{feladat}{2015-maj}{Méréstechnika 1.}{1}
+Egy csőben áramló folyadék sebességét mérjük ultrahanggal. A cső két oldalán két adó-vevő pár helyezkedik el. A két irányban mért terjedési idők különbségéből kiszámítható a folyadék sebessége: $v=k\left[\dfrac{1}{t_1}-\dfrac{1}{t_2}\right]$, ahol $k$ a mérésre jellemző konstans, $t_1=\qty{1,9934e-4}{s}$ és $t_2=\qty{2,0067e-4}{s}$ a két terjedési idő. Adja meg a sebességmérés hibáját a hibakomponensek worst case összegzésével, ha az időmérés relatív hibája mindkét esetben $h=10\,\mathrm{ppm}$ !
+\begin{tasks}(4)
+\task $\dfrac{\Delta v}{v}=10\,\mathrm{ppm}$\task $\dfrac{\Delta v}{v}=20\,\mathrm{ppm}$\task $\dfrac{\Delta v}{v}=300\,\mathrm{ppm}$\task $\dfrac{\Delta v}{v}=3000\,\mathrm{ppm}$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$t_1,\ t_2$ & a két irányban mért terjedési idő & $[\unit{s}]$\\
+$h$ & az időmérés relatív hibája & $[-]$
+\end{jelolesek}
+\lepes{1. Hibák.} Az $1/t$ deriváltja $-1/t^2$, ezért az $1/t_i$ tag abszolút hibája $h\,t_i/t_i^2=h/t_i$. Legrosszabb esetben a két hiba összeadódik:
+\[ \frac{\Delta v}{k}=\frac{h}{t_1}+\frac{h}{t_2}=h\,\frac{t_1+t_2}{t_1t_2}. \]
+\lepes{2. Relatív hiba.} A sebesség $v=k\,\dfrac{t_2-t_1}{t_1t_2}$, ezzel osztva a $k$ és a szorzat kiesik:
+\[ \frac{\Delta v}{v}=h\,\frac{t_1+t_2}{t_2-t_1}=10\,\mathrm{ppm}\cdot\frac{\qty{3,9999e-4}{s}}{\qty{0,0133e-4}{s}}\approx10\,\mathrm{ppm}\cdot300{,}8\approx3000\,\mathrm{ppm}. \]
+A két idő majdnem egyforma, ezért a különbségük kicsi, és az időmérés hibája kb. $300$-szorosára nő.
+
+\csapda{A $10$ vagy $20\,\mathrm{ppm}$ (a, b) azt feltételezné, hogy a hiba nem erősödik fel a kivonás miatt. Itt azonban a két idő majdnem egyforma, és éppen ez a lényeg.}
+\end{megoldas}
+\end{feladat}

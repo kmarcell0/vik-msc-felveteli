@@ -1,0 +1,23 @@
+% META {"id":"2014-jan-MT1","section":"hibaszamitas","answer":"d","key":"ok"}
+\begin{feladat}{2014-jan}{Méréstechnika 1.}{1}
+Egy egyenfeszültségű forrás belső ellenállását mérjük úgy, hogy megmérjük a kapocsfeszültségét üresjárásban ($U_1=\qty{4,73}{V}$), illetve $R_{\mathrm t}=\qty{50}{\ohm}$ terheléssel ($U_2=\qty{4,71}{V}$). A belső ellenállás így fejezhető ki: $R_{\mathrm b}=R_{\mathrm t}\,\dfrac{U_1-U_2}{U_2}$. Adja meg a belső ellenállás mérésének relatív hibáját legrosszabb esetben, ha a feszültségmérés hibája mindkét esetben $h=0{,}01\,\%$, a terhelés hibáját pedig elhanyagolhatjuk!
+\begin{tasks}(4)
+\task $0{,}014\,\%$\task $0{,}02\,\%$\task $3{,}34\,\%$\task $4{,}73\,\%$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$U_1,\ U_2$ & a kapocsfeszültség üresjáráskor, illetve terheléssel & $[\unit{V}]$\\
+$R_{\mathrm b}$ & a forrás belső ellenállása & $[\unit{\ohm}]$\\
+$h$ & a feszültségmérés relatív hibája & $[-]$
+\end{jelolesek}
+\lepes{1. Átalakítás.} $R_{\mathrm b}=R_{\mathrm t}\left(\dfrac{U_1}{U_2}-1\right)$. A két feszültség majdnem egyforma, ezért a különbségük kicsi, és ez felerősíti a hibát. Ezt kell kiszámolni.
+
+\lepes{2. Abszolút hibák.} Mindkét feszültséget $h$ relatív hibával mérjük, ezért $\Delta U_1=hU_1$ és $\Delta U_2=hU_2$. A parciális deriváltak:
+\[ \frac{\partial R_{\mathrm b}}{\partial U_1}=\frac{R_{\mathrm t}}{U_2},\qquad \frac{\partial R_{\mathrm b}}{\partial U_2}=-\frac{R_{\mathrm t}U_1}{U_2^2}. \]
+Legrosszabb esetben az abszolút értékek összeadódnak:
+\[ \Delta R_{\mathrm b}=\frac{R_{\mathrm t}}{U_2}\,hU_1+\frac{R_{\mathrm t}U_1}{U_2^2}\,hU_2=R_{\mathrm t}\,h\,\frac{2U_1}{U_2}. \]
+\lepes{3. Relatív hiba.} Osztunk $R_{\mathrm b}=R_{\mathrm t}(U_1-U_2)/U_2$-vel, a terhelés kiesik:
+\[ \frac{\Delta R_{\mathrm b}}{R_{\mathrm b}}=\frac{2\,h\,U_1}{U_1-U_2}=\frac{2\cdot10^{-4}\cdot\qty{4,73}{V}}{\qty{0,02}{V}}=0{,}0473=4{,}73\,\%. \]
+\csapda{A $0{,}02\,\%$ (b) a két $0{,}01\,\%$-os hiba összege, ami figyelmen kívül hagyja, hogy a kivonás miatt a hiba közel $240$-szeresére nő. A kis különbségek mérése mindig érzékeny.}
+\end{megoldas}
+\end{feladat}
