@@ -47,3 +47,5 @@ missing macros. Nothing else.
 - `\qty` drops leading zeros of a display reading (035,24): type such readings as text.
 - In `\hurok`, `4-1` wraps over columns 4 and 1; for a single column write `{1}`. Check every loop against its product term.
 - When a "nem" rests only on a definition, say whether a glitch is still physically possible.
+- State an assumption at the start of the solution, not only in the trap box. Say so when we completed a cut-off figure.
+- "a −1" (mínusz), not "az −1".
