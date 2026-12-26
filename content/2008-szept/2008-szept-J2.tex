@@ -1,0 +1,27 @@
+% META {"id":"2008-szept-J2","section":"fazor","answer":"b","key":"ok"}
+\begin{feladat}{2008-szept}{Jelek és rendszerek 2.}{2}
+Az $R=\qty{5}{\ohm}$-os ellenálláson $i(t)=\left[2+3\cos(\omega_1t)+4\cos(3\omega_1t-30^\circ)\right]\,\unit{A}$ áram folyik át. Mekkora az ellenállás által felvett hatásos teljesítmény?
+\begin{tasks}(5)
+\task \qty{25}{W}
+\task \qty{82,5}{W}
+\task \qty{58}{VA}
+\task \qty{33}{W}
+\task \qty{33}{\var}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$I_{\mathrm{eff}}$ & az áram effektív értéke & $[\unit{A}]$\\
+$I_0$ & az áram egyenösszetevője & $[\unit{A}]$\\
+$\hat I_1,\ \hat I_3$ & az alap- és a harmadik harmonikus csúcsértéke & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. Teljesítmény az effektív értékből.} Az ellenállás pillanatnyi teljesítménye $R\,i^2(t)$, ennek időbeli átlaga a hatásos teljesítmény:
+\[ P=R\,I_{\mathrm{eff}}^2. \]
+\lepes{2. Az effektív érték négyzete.} Az $i^2(t)$ átlagolásakor a különböző frekvenciájú tagok szorzatai nullát adnak, ezért az egyes összetevők külön-külön számíthatók, és a négyzetük összeadódik. Az egyenáram négyzete $I_0^2$, a szinuszos tagé $\hat I^2/2$, mert a szinusz effektív értéke $\hat I/\sqrt2$:
+\[ I_{\mathrm{eff}}^2=I_0^2+\frac{\hat I_1^2}{2}+\frac{\hat I_3^2}{2}=\left(2^2+\frac{3^2}{2}+\frac{4^2}{2}\right)\unit{A^2}=\qty{16,5}{A^2}. \]
+A $-30^\circ$ fázis nem számít, mert csak eltolja a jelet, a négyzetének átlagát nem változtatja meg.
+
+\lepes{3. Behelyettesítés.}
+\[ P=\qty{5}{\ohm}\cdot\qty{16,5}{A^2}=\qty{82,5}{W}. \]
+\csapda{Hatásos teljesítmény egysége \unit{W}. A \unit{VA} a látszólagos, a \unit{\var} a meddő teljesítményé, ezért a c) és az e) számolás nélkül kizárható.}
+\end{megoldas}
+\end{feladat}

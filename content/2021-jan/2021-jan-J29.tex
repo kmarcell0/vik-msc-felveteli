@@ -1,0 +1,27 @@
+% META {"id":"2021-jan-J29","section":"halozat","answer":"c","key":"ok"}
+\begin{feladat}{2021-jan}{Jelek és rendszerek, 29. kérdés}{1}
+Egy nemlineáris ellenállás karakterisztikája az $|u_{\mathrm{N}}|<\qty{5}{V}$ tartományon:
+\[ i_{\mathrm{N}}=5\cdot\sin\left[\frac{\pi}{2}\cdot\frac{u_{\mathrm{N}}}{5}\right] \]
+A feszültség és az áram egysége \emph{volt}, illetve \emph{milliamper}. Határozza meg az $R_{\mathrm{d}}$ dinamikus ellenállást $u_{\mathrm{N}}=\qty{0,6}{V}$ munkaponti feszültség esetén!
+\begin{tasks}(5)
+\task \qty{0,9718}{\kilo\ohm}
+\task \qty{0,7560}{\kilo\ohm}
+\task \qty{0,6481}{\kilo\ohm}
+\task \qty{0,8639}{\kilo\ohm}
+\task \qty{0,5399}{\kilo\ohm}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$G_{\mathrm{d}}$ & dinamikus konduktancia, $G_{\mathrm{d}}=1/R_{\mathrm{d}}$ & $[\unit{S}]$
+\end{jelolesek}
+\lepes{1. Mit keresünk?} A dinamikus ellenállás a munkapont körüli kis változásokra érvényes: $R_{\mathrm{d}}=\frac{\mathrm{d}u_{\mathrm{N}}}{\mathrm{d}i_{\mathrm{N}}}$. Az áram van megadva a feszültség függvényeként, ezért a konduktanciát deriváljuk, és a végén a reciprokát vesszük.
+
+\lepes{2. Deriválás.} A szinusz deriváltja koszinusz, a belső függvény deriváltja $\frac{\pi}{2\cdot5}$:
+\[ G_{\mathrm{d}}=\frac{\mathrm{d}i_{\mathrm{N}}}{\mathrm{d}u_{\mathrm{N}}}=5\cdot\frac{\pi}{10}\cdot\cos\left(\frac{\pi}{10}\,u_{\mathrm{N}}\right)=\frac{\pi}{2}\cos\left(\frac{\pi}{10}\,u_{\mathrm{N}}\right). \]
+\lepes{3. Behelyettesítés.} A szög \emph{radiánban} értendő:
+\[ G_{\mathrm{d}}=\frac{\pi}{2}\cos\left(\frac{\pi}{10}\cdot0{,}6\right)=1{,}5708\cdot\cos(\qty{0,1885}{rad})=1{,}5708\cdot0{,}9823\approx1{,}543. \]
+Az egység $\unit{mA/V}=\unit{mS}$, a reciproka tehát \unit{\kilo\ohm}:
+\[ R_{\mathrm{d}}=\frac{1}{\qty{1,543}{mS}}\approx\qty{0,6481}{\kilo\ohm}. \]
+\csapda{Ne az $u_{\mathrm{N}}/i_{\mathrm{N}}$ hányadost számoljuk: az a \emph{statikus} ellenállás (itt \qty{0,6405}{\kilo\ohm}). Fokra állított számológéppel a koszinusz majdnem pontosan 1, és \qty{0,637}{\kilo\ohm} jön ki.}
+\end{megoldas}
+\end{feladat}

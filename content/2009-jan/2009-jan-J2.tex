@@ -1,0 +1,25 @@
+% META {"id":"2009-jan-J2","section":"fazor","answer":"a","key":"ok"}
+\begin{feladat}{2009-jan}{Jelek és rendszerek 2.}{2}
+Egy $R=\qty{100}{\ohm}$ ellenállás árama: $i(t)=\left[30+40\cos(\omega t+45^\circ)+10\cos(3\omega t-45^\circ)\right]\,\unit{mA}$. Adja meg az ellenállás hatásos teljesítményét!
+\begin{tasks}(5)
+\task \qty{175}{mW}
+\task \qty{900}{mW}
+\task \qty{175}{kW}
+\task \qty{425}{W}
+\task \qty{132,5}{W}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$I_{\mathrm{eff}}$ & az áram effektív értéke & $[\unit{A}]$\\
+$I_0$ & az áram egyenösszetevője & $[\unit{A}]$\\
+$\hat I_1,\ \hat I_3$ & az alap- és a harmadik harmonikus csúcsértéke & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. Teljesítmény az effektív értékből.} Az ellenállás pillanatnyi teljesítménye $R\,i^2(t)$, ennek időbeli átlaga a hatásos teljesítmény:
+\[ P=R\,I_{\mathrm{eff}}^2. \]
+\lepes{2. Az effektív érték négyzete.} Az $i^2(t)$ átlagolásakor a különböző frekvenciájú tagok szorzatai nullát adnak, ezért az összetevők négyzete egyszerűen összeadódik. Az egyenáramé $I_0^2$, a szinuszos tagé $\hat I^2/2$. A kezdőfázisok nem számítanak:
+\[ I_{\mathrm{eff}}^2=I_0^2+\frac{\hat I_1^2}{2}+\frac{\hat I_3^2}{2}=\left(30^2+\frac{40^2}{2}+\frac{10^2}{2}\right)\unit{mA^2}=\qty{1750}{mA^2}. \]
+\lepes{3. Behelyettesítés.} A \unit{mA} négyzete miatt az átváltás $10^{-6}$:
+\[ P=\qty{100}{\ohm}\cdot1750\cdot10^{-6}\,\unit{A^2}=\qty{0,175}{W}=\qty{175}{mW}. \]
+\csapda{A c) válasz ugyanez a számolás átváltás nélkül: $100\cdot1750=175\,000$, amit tévesen \unit{W}-nak olvas. Néhányszor tíz milliamper \qty{100}{\ohm}-on nem adhat \unit{kW} nagyságrendű teljesítményt.}
+\end{megoldas}
+\end{feladat}

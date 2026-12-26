@@ -1,0 +1,23 @@
+% META {"id":"2009-jun-J2","section":"fazor","answer":"a","key":"ok"}
+\begin{feladat}{2009-jun}{Jelek és rendszerek 2.}{2}
+Számítsa ki az $u(t)=\left[20+40\cos(\omega t+45^\circ)+10\cos(3\omega t-45^\circ)\right]\,\unit{V}$ jel effektív értékét!
+\begin{tasks}(4)
+\task \qty{35,36}{V}
+\task \qty{60}{V}
+\task \qty{17,5}{V}
+\task \qty{425}{mV}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$U_{\mathrm{eff}}$ & effektív érték: a jel négyzete időbeli átlagának gyöke & $[\unit{V}]$\\
+$U_0$ & a jel egyenösszetevője & $[\unit{V}]$\\
+$\hat U_1,\ \hat U_3$ & az alap- és a harmadik harmonikus csúcsértéke & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Összetevőnként.} Az $u^2(t)$ átlagolásakor a különböző frekvenciájú tagok szorzatai nullát adnak. Ezért az összetevők effektív értékének \emph{négyzete} adódik össze. Az egyenösszetevő effektív értéke önmaga, a szinuszosé a csúcsérték $\sqrt2$-ed része. A kezdőfázisok nem számítanak.
+
+\lepes{2. Behelyettesítés.}
+\[ U_{\mathrm{eff}}=\sqrt{U_0^2+\frac{\hat U_1^2}{2}+\frac{\hat U_3^2}{2}}=\sqrt{20^2+\frac{40^2}{2}+\frac{10^2}{2}}\ \unit{V}=\sqrt{1250}\ \unit{V}\approx\qty{35,36}{V}. \]
+\lepes{3. Ellenőrzés.} Az effektív érték nem lehet kisebb az egyenösszetevőnél, tehát \qty{20}{V}-nál sem. A c) és a d) válasz ezért eleve kizárható.
+\csapda{Az összetevőket nem szabad egyszerűen összeadni: a csúcsértékek nem egyszerre lépnek fel, ezért az effektív értékek \emph{négyzetét} kell összegezni, majd gyököt vonni.}
+\end{megoldas}
+\end{feladat}

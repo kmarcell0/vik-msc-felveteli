@@ -1,0 +1,30 @@
+% META {"id":"2022-jan-J35","section":"halozat","answer":"c","key":"ok"}
+\begin{feladat}{2022-jan}{Jelek és rendszerek, 35. kérdés}{1}
+Egy soros RC-tag feszültségforrásra csatlakozik. A kondenzátor energiamentes a $t=0$ pillanatban. A feszültségforrás feszültsége \emph{belépő, exponenciális} időfüggésű jel. Az alábbiak közül melyik lehet a körben folyó áram Laplace-transzformáltjának kifejezése?
+\begin{tasks}(4)
+\task $\dfrac{As^2}{(s+a)(s+b)}$
+\task $\dfrac{A}{(s+a)(s+b)}$
+\task $\dfrac{As}{(s+a)(s+b)}$
+\task $A\,\dfrac{s+a}{s+b}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_0$ & a forrásfeszültség kezdeti értéke & $[\unit{V}]$\\
+$a$ & a forrás kitevője: $u(t)=\varepsilon(t)U_0e^{-at}$ & $[\unit{s^{-1}}]$\\
+$Z(s)$ & a soros RC-tag operátoros impedanciája & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{1. A forrás transzformáltja.} A belépő exponenciális jel transzformáltja
+\[ U(s)=\frac{U_0}{s+a}. \]
+\lepes{2. A soros RC-tag impedanciája.} Energiamentes kondenzátornál csak az impedanciákat kell összeadni:
+\[ Z(s)=R+\frac{1}{sC}=R\,\frac{s+\frac{1}{RC}}{s}. \]
+\lepes{3. Az áram.} Az Ohm-törvény $s$-tartományban is érvényes:
+\[ I(s)=\frac{U(s)}{Z(s)}=\frac{U_0}{s+a}\cdot\frac{1}{R}\cdot\frac{s}{s+\frac{1}{RC}}=\frac{A\,s}{(s+a)(s+b)},\qquad A=\frac{U_0}{R},\quad b=\frac{1}{RC}. \]
+A számlálóban álló $s$ a kondenzátortól származik: egyenáramon ($s=0$) szakadás, ezért ott az átvitel nulla.
+
+\lepes{4. Miért nem a többi?} Bekapcsoláskor a kondenzátor rövidzár, ezért az áram véges $U_0/R$ értékre ugrik. A kezdeti érték $\lim_{s\to\infty}s\,I(s)$, ennek kell véges, nem nulla értéket adnia.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Az a) és a d) nagy $s$-re állandóhoz tart, tehát az áramban Dirac-impulzus lenne. Az $R$ ellenállás miatt ez lehetetlen.
+\item A b) kezdeti értéke nulla: az áram nem ugrana. Ilyen alakú a kondenzátor \emph{feszültsége}.
+\end{itemize}
+\end{megoldas}
+\end{feladat}

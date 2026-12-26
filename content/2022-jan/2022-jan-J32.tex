@@ -1,0 +1,21 @@
+% META {"id":"2022-jan-J32","section":"halozat","answer":"d","key":"ok"}
+\begin{feladat}{2022-jan}{Jelek és rendszerek, 32. kérdés}{1}
+Egy $L=2{,}4$ induktivitású tekercs energiamentes a $t=0$ pillanatban. A tekercs feszültségének Laplace-transzformáltja:
+\[ U(s)=2+\frac{6}{s+1} \]
+A számadatok egy koherens egységrendszerre vonatkoznak. Mekkora a tekercs áramának végértéke (azaz $i(t\to\infty)$) ebben az egységrendszerben?
+\begin{tasks}(5)
+\task 0,00
+\task 0,83
+\task 4,71
+\task 3,33
+\task 2,50
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Az áram Laplace-transzformáltja.} A tekercs egyenlete $u=L\,\frac{\mathrm{d}i}{\mathrm{d}t}$. Mivel a tekercs energiamentes, $i(0)=0$, és a deriválás egyszerűen $s$-sel való szorzás:
+\[ U(s)=sL\,I(s)\;\Rightarrow\;I(s)=\frac{U(s)}{sL}. \]
+\lepes{2. Végértéktétel.} Ha a végérték létezik, akkor $i(\infty)=\lim_{s\to0}s\,I(s)$. Itt létezik, mert $s\,I(s)$ egyetlen pólusa $-1$, ez a bal félsíkon van. Az $s$ kiesik:
+\[ i(\infty)=\lim_{s\to0}\frac{U(s)}{L}=\frac{U(0)}{L}=\frac{2+\dfrac{6}{1}}{2{,}4}=\frac{8}{2{,}4}\approx3{,}33. \]
+\lepes{3. Ellenőrzés időtartományban.} A feszültség $u(t)=2\,\delta(t)+6\varepsilon(t)e^{-t}$. A tekercs árama a feszültség integrálja osztva $L$-lel. A Dirac-impulzus alatti terület 2, az exponenciális alatti $6/1=6$, együtt 8, tehát $8/2{,}4\approx3{,}33$.
+\csapda{A b) válasz csak a Dirac-impulzust veszi figyelembe ($2/2{,}4$), az e) csak az exponenciális tagot ($6/2{,}4$). A 0 (a) a \emph{feszültség} végértéke: a feszültség megszűnik, de a tekercs árama megmarad.}
+\end{megoldas}
+\end{feladat}

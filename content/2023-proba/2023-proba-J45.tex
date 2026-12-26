@@ -1,0 +1,24 @@
+% META {"id":"2023-proba-J45","section":"halozat","answer":"e","key":"ok"}
+\begin{feladat}{2023-proba}{Jelek és rendszerek, 45. kérdés}{1}
+Egy folytonos idejű, másodrendű, nemlineáris rendszer állapotegyenletei:
+\[ x_1'=x_2\quad\text{és}\quad x_2'=-\sin x_1 \]
+A rendszer kezdeti állapota: $x_1(0)=\pi/4$ és $x_2(0)=0$. Az előrelépő Euler-módszer alkalmazásával határozza meg az $x_2$ állapotváltozó közelítő értékét a $t=0{,}05$ pillanatban, $h=0{,}05$ időlépés választásával!
+\begin{tasks}(5)
+\task $0{,}0442$
+\task $6{,}85\times10^{-4}$
+\task $-0{,}05$
+\task $0$
+\task $-0{,}0354$
+\end{tasks}
+\begin{megoldas}{e)}
+\lepes{1. Az előrelépő Euler-módszer.} A módszer a deriváltat egy lépésen belül állandónak tekinti, és a lépés \emph{elején} vett értékével számol. Vagyis az érintő mentén lép előre:
+\[ x(t+h)\approx x(t)+h\cdot x'(t). \]
+\lepes{2. Hány lépés kell?} A $t=0{,}05$ időpont a kezdettől pontosan $h=0{,}05$ távolságra van, tehát egyetlen lépés elég.
+
+\lepes{3. A lépés $x_2$-re.} A derivált a kezdeti állapotban:
+\[ x_2'(0)=-\sin x_1(0)=-\sin\frac{\pi}{4}=-0{,}7071. \]
+Ezzel
+\[ x_2(0{,}05)\approx x_2(0)+h\,x_2'(0)=0+0{,}05\cdot(-0{,}7071)\approx-0{,}0354. \]
+\csapda{A szög radiánban van. A b) válasz nagysága akkor jön ki, ha a számológép $\pi/4$-et foknak veszi: $0{,}05\cdot\sin(0{,}785^\circ)=6{,}85\cdot10^{-4}$. A 0 (d) maga a kezdeti érték, a $-0{,}05$ (c) pedig a szinusz kihagyásából adódik ($x_2'=-1$).}
+\end{megoldas}
+\end{feladat}
