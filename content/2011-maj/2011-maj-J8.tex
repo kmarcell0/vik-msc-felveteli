@@ -1,0 +1,19 @@
+% META {"id":"2011-maj-J8","section":"fourier","answer":"e","key":"ok"}
+\begin{feladat}{2011-maj}{Jelek és rendszerek 8.}{2}
+A folytonos idejű $x(t)=3e^{-0{,}4t}$ jel képletébe az idő milliszekundum egységben helyettesítendő. Határozza meg $x(t)$ sávszélességét, ha a maximum \qty{10}{\percent}-ánál kisebb amplitúdóspektrum-értékeket elhanyagoljuk!
+\begin{tasks}(5)
+\task \qty{1,99}{rad/s}\task \qty{2,21}{Mrad/s}\task \qty{7,96}{krad/s}\task nem véges érték\task \qty{3,98}{krad/s}
+\end{tasks}
+\begin{megoldas}{e)}
+\lepes{0. A jel pontos alakja.} A kiírásból hiányzik az $\varepsilon(t)$ szorzó. Enélkül a jel $t\to-\infty$ esetén minden határon túl nőne, és nem volna spektruma. A feladatnak belépő jelre van értelme, a hivatalos kulcs is erre vonatkozik: $x(t)=\varepsilon(t)\,3e^{-0{,}4t}$. A d) válasz szó szerint véve sem volna pontos: nem a sávszélesség végtelen, hanem maga a spektrum nem létezik.
+
+\lepes{1. Az amplitúdóspektrum.} A belépő exponenciális jel spektruma
+\[ X(j\omega)=\frac{3}{j\omega+0{,}4},\qquad |X(j\omega)|=\frac{3}{\sqrt{\omega^2+0{,}4^2}}. \]
+A maximum $\omega=0$-ban van, értéke $3/0{,}4$. Nagyobb $\omega$-n a spektrum folyamatosan csökken.
+
+\lepes{2. A sáv széle.} Itt az amplitúdóspektrum éppen a maximum tizede. A 3-as szorzó mindkét oldalon szerepel, ezért kiesik:
+\[ \frac{0{,}4}{\sqrt{\Delta\omega^2+0{,}4^2}}=0{,}1\;\Rightarrow\;\sqrt{\Delta\omega^2+0{,}4^2}=4\;\Rightarrow\;\Delta\omega=\sqrt{4^2-0{,}4^2}=3{,}98. \]
+\lepes{3. Mértékegység.} Az idő \unit{ms} egységű, a $0{,}4\,t$ kitevő pedig dimenzió nélküli. A csillapítás egysége ezért \unit{1/ms}, a körfrekvenciáé \unit{rad/ms}, ami \unit{krad/s}: $\Delta\omega=\qty{3,98}{krad/s}$.
+\csapda{A \qty{7,96}{krad/s} (c) ennek kétszerese: a negatív körfrekvenciákat is beleszámolja. A sávszélességet csak a pozitív oldalon mérjük, mert valós jelnél a negatív oldal ennek tükörképe.}
+\end{megoldas}
+\end{feladat}

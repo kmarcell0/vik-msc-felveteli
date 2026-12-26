@@ -1,0 +1,17 @@
+% META {"id":"2014-jan-J8","section":"fourier","answer":"b","key":"ok"}
+\begin{feladat}{2014-jan}{Jelek és rendszerek 8.}{1}
+Határozza meg az $x(t)=\varepsilon(t)Ae^{-\alpha t}\ (\alpha>0)$ jel $\Delta\omega$ sávszélességét azzal a feltétellel, hogy a spektrum elhanyagolható ott, ahol amplitúdója kisebb a maximumának \qty{5}{\percent}-ánál!
+\begin{tasks}(5)
+\task $\approx0{,}05\alpha$\task $\approx20\alpha$\task $\approx3\alpha$\task $\approx\dfrac{20}{\alpha}$\task $\approx\dfrac{1}{20\alpha}$
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Az amplitúdóspektrum.} A belépő exponenciális jel spektruma
+\[ X(j\omega)=\frac{A}{j\omega+\alpha},\qquad |X(j\omega)|=\frac{|A|}{\sqrt{\omega^2+\alpha^2}}. \]
+A maximum $\omega=0$-ban van, értéke $|A|/\alpha$. Innen a spektrum folyamatosan csökken.
+
+\lepes{2. A sáv széle.} Itt az amplitúdóspektrum a maximum 0,05-szorosa. $A$ kiesik, ezért a sávszélesség nem függ a jel nagyságától:
+\[ \frac{\alpha}{\sqrt{\Delta\omega^2+\alpha^2}}=0{,}05\;\Rightarrow\;\Delta\omega^2+\alpha^2=(20\alpha)^2\;\Rightarrow\;\Delta\omega=\sqrt{399}\,\alpha=19{,}97\,\alpha\approx20\alpha. \]
+\lepes{3. Ellenőrzés mértékegységgel.} Az $\alpha t$ kitevő dimenzió nélküli, ezért $\alpha$ egysége \unit{1/s}, ugyanaz, mint a körfrekvenciáé. A d) és az e) idő dimenziójú, így nem lehet sávszélesség. Az a) kisebb volna $\alpha$-nál, ott pedig a spektrum még alig csökken.
+\csapda{A $3$-as szorzó (c) az \emph{időtartományból} ismerős: a jel $t=3/\alpha$ idő alatt csökken a kezdeti érték \qty{5}{\percent}-ára, mert $e^{-3}\approx0{,}05$. A spektrum nem exponenciálisan, hanem nagy $\omega$-ra $1/\omega$ szerint csökken, ezért sokkal szélesebb sáv kell.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,16 @@
+% META {"id":"2014-maj-J6","section":"fourier","answer":"c","key":"ok"}
+\begin{feladat}{2014-maj}{Jelek és rendszerek 6.}{1}
+Az $u(t)$ feszültség periodikus és zérus középértékű. Effektív értéke $U_{\mathrm{eff}}=\qty{100}{V}$, valamint alapharmonikusának, második, illetve harmadik harmonikusának effektív értéke rendre $U_{\mathrm{1,eff}}=\qty{90}{V}$, $U_{\mathrm{2,eff}}=\qty{40}{V}$, illetve $U_{\mathrm{3,eff}}=\qty{15}{V}$. Adjon felső korlátot a negyedik harmonikus $U_{\mathrm{4,eff}}$ effektív értékére!
+\begin{tasks}(5)
+\task \qty{82,2}{V}\task \qty{12,2}{V}\task \qty{8,66}{V}\task \qty{6,12}{V}\task \qty{100}{V}
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. Összefüggés az effektív értékek között.} Periodikus jel effektív értékének négyzete az összetevők effektívérték-négyzeteinek összege (Parseval-tétel). A középérték nulla, ezért állandó tag nincs:
+\[ U_{\mathrm{eff}}^2=U_{\mathrm{1,eff}}^2+U_{\mathrm{2,eff}}^2+U_{\mathrm{3,eff}}^2+U_{\mathrm{4,eff}}^2+U_{\mathrm{5,eff}}^2+\ldots \]
+\lepes{2. Mennyi marad a többi harmonikusra?} Az első hármat levonjuk:
+\[ U_{\mathrm{4,eff}}^2+U_{\mathrm{5,eff}}^2+\ldots=\left(100^2-90^2-40^2-15^2\right)\unit{V^2}=\qty{75}{V^2}. \]
+\lepes{3. A felső korlát.} Négyzetösszegben egyik tag sem negatív. Ezért a negyedik harmonikus akkor a legnagyobb, ha nincs több összetevő, és a teljes maradék rá jut:
+\[ U_{\mathrm{4,eff}}\le\sqrt{\qty{75}{V^2}}=\qty{8,66}{V}. \]
+\csapda{A \qty{12,2}{V} (b) ennek $\sqrt2$-szerese, vagyis a \emph{csúcsérték} korlátja. A \qty{6,12}{V} (d) a $\sqrt2$-vel osztott érték, de a \qty{8,66}{V} már effektív érték, nem kell átszámítani. A \qty{100}{V} (e) is felső korlát ugyan, de nem használja fel az ismert harmonikusokat, mint ahogy a \qty{82,2}{V} (a) is feleslegesen laza.}
+\end{megoldas}
+\end{feladat}

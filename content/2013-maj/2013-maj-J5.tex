@@ -1,0 +1,21 @@
+% META {"id":"2013-maj-J5","section":"fourier","answer":"d","key":"ok"}
+\begin{feladat}{2013-maj}{Jelek és rendszerek 5.}{1}
+Egy periodikus, $T=\qty{10}{ms}$ periódusidejű feszültségjel három \emph{komplex} Fourier-együtthatóját ismerjük: $U_0^c=\qty{5}{V}$, $U_1^c=2\,e^{j30^\circ}\,\unit{V}$ és $U_2^c=0{,}5\,e^{j40^\circ}\,\unit{V}$. Adja meg a feszültségjel alapharmonikus összetevőjének időfüggvényét! (Az idő egysége legyen \unit{ms}.)
+\begin{tasks}(2)
+\task $2\cos(0{,}2\pi t+30^\circ)\,\unit{V}$
+\task $(\sqrt3\cos0{,}2\pi t+\sin0{,}2\pi t)\,\unit{V}$
+\task $(2\sqrt3\cos0{,}2\pi t+2\sin0{,}2\pi t)\,\unit{V}$
+\task $4\cos(0{,}2\pi t+30^\circ)\,\unit{V}$
+\task $2\cos(0{,}2\pi t-30^\circ)\,\unit{V}$
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Az alapharmonikus körfrekvenciája.} Az alapharmonikus periódusideje megegyezik a jelével:
+\[ \omega=\frac{2\pi}{T}=\frac{2\pi}{\qty{10}{ms}}=0{,}2\pi\ \unit{rad/ms}. \]
+\lepes{2. A komplex Fourier-sor.} A jel $u(t)=\sum\limits_{p=-\infty}^{\infty}U_p^c\,e^{jp\omega t}$ alakú, tehát az összegben \emph{negatív} indexek is vannak. Valós jelnél ezek együtthatója a pozitív indexűek konjugáltja: $U_{-1}^c=\left(U_1^c\right)^*=2\,e^{-j30^\circ}\,\unit{V}$. Az alapharmonikust a $p=1$ és a $p=-1$ tag \emph{együtt} adja.
+
+\lepes{3. Összevonás.} A két tag egymás konjugáltja, összegük a valós rész kétszerese:
+\[ u_1(t)=2e^{j30^\circ}e^{j\omega t}+2e^{-j30^\circ}e^{-j\omega t}=2\cdot2\cos(\omega t+30^\circ)=4\cos(0{,}2\pi t+30^\circ)\ \unit{V}. \]
+Az amplitúdó tehát a komplex együttható abszolút értékének kétszerese, a kezdőfázis pedig a szöge.
+\csapda{Az a) válaszból a 2-es szorzó hiányzik. A c) átírva $4\cos(0{,}2\pi t-30^\circ)\,\unit{V}$: itt az amplitúdó jó, de a szög előjele hibás. A b) és az e) ugyanaz a jel, ezekben mindkét hiba benne van.}
+\end{megoldas}
+\end{feladat}

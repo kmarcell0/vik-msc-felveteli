@@ -1,0 +1,16 @@
+% META {"id":"2010-jan-J7","section":"fourier","answer":"d","key":"none"}
+\begin{feladat}{2010-jan}{Jelek és rendszerek 7.}{2}
+Állapítsa meg az $X(j\omega)=\dfrac{1}{j\omega+0{,}5}$ spektrumú jel sávszélességét az amplitúdóspektruma alapján, ha a maximum \qty{10}{\percent}-ánál kisebb amplitúdósűrűség már elhanyagolható!
+\begin{tasks}(5)
+\task $\Delta\omega_k=6{,}23$\task $\Delta\omega_k=2{,}15$\task $\Delta\omega_k=0{,}45$\task $\Delta\omega_k=4{,}97$\task $\Delta\omega_k=9{,}03$
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Az amplitúdóspektrum.} A spektrum abszolút értéke
+\[ |X(j\omega)|=\frac{1}{\sqrt{\omega^2+0{,}5^2}}. \]
+A nevező $\omega=0$-ban a legkisebb, ezért itt van a maximum: $|X(j0)|=1/0{,}5=2$. Innen $\omega$ növekedésével a spektrum folyamatosan csökken.
+
+\lepes{2. A sáv széle.} Azt a körfrekvenciát keressük, ahol az amplitúdóspektrum éppen a maximum \qty{10}{\percent}-ára, $0{,}1\cdot2=0{,}2$-re csökken. Ennél nagyobb $\omega$-n már elhanyagolható:
+\[ \frac{1}{\sqrt{\Delta\omega_k^2+0{,}25}}=0{,}2\;\Rightarrow\;\Delta\omega_k^2+0{,}25=\left(\frac{1}{0{,}2}\right)^2=25\;\Rightarrow\;\Delta\omega_k=\sqrt{24{,}75}=4{,}97. \]
+\lepes{3. Gyors becslés.} A sáv szélén $\omega$ jóval nagyobb a 0,5-nél, ezért $|X|\approx1/\omega$. Ebből $\Delta\omega_k\approx1/0{,}2=5$, a pontos érték ennél egy kicsivel kisebb. A sávszélességet a pozitív körfrekvenciákon mérjük, a negatív oldal a valós jel spektrumában csak tükörkép.
+\end{megoldas}
+\end{feladat}

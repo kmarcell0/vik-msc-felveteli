@@ -1,0 +1,37 @@
+% META {"id":"2012-maj-J6","section":"fourier","answer":"c","key":"ok"}
+\begin{feladat}{2012-maj}{Jelek és rendszerek 6.}{1}
+Egy folytonos idejű, valós értékű $x(t)$ jel spektruma nulla az $5<|\omega|<10$ tartományon kívül. Adja meg azt a tartományt, amelyen kívül az $y(t)=x(t)\cdot\cos(2t)$ jel spektruma biztosan nulla!
+\begin{tasks}(5)
+\task $2<|\omega|<10$\task $7<|\omega|<12$\task $3<|\omega|<12$\task $3<|\omega|<8$\task $|\omega|<2$
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. Mit tesz a koszinusszal való szorzás?} Euler képletével $\cos(2t)=\frac12e^{j2t}+\frac12e^{-j2t}$. Az $e^{j\omega_0t}$-vel való szorzás a spektrumot $\omega_0$-lal eltolja (modulációs tétel), ezért
+\[ Y(j\omega)=\tfrac12X\bigl(j(\omega-2)\bigr)+\tfrac12X\bigl(j(\omega+2)\bigr). \]
+Az eredeti spektrum tehát két példányban jelenik meg: 2-vel feljebb és 2-vel lejjebb tolva.
+
+\lepes{2. Az eltolt sávok.} Az $X(j\omega)$ két sávból áll, $-10\ldots{-}5$ és $5\ldots10$. Mindkettőt mindkét irányba el kell tolni:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item felfelé 2-vel: $-8\ldots{-}3$ és $7\ldots12$;
+\item lefelé 2-vel: $-12\ldots{-}7$ és $3\ldots8$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[x=4.6mm,y=7mm,font=\footnotesize]
+\draw[-{Stealth}] (-13.5,0) -- (14,0) node[right]{$\omega$};
+\draw[-{Stealth}] (0,-.15) -- (0,1.5) node[right]{$|X|$ sávja};
+\foreach \a in {-10,5}{\draw[fill=black!12] (\a,0) rectangle +(5,1);}
+\foreach \v in {-10,-5,5,10}{\node[below] at (\v,0){$\v$};}
+\begin{scope}[yshift=-19mm]
+\draw[-{Stealth}] (-13.5,0) -- (14,0) node[right]{$\omega$};
+\draw[-{Stealth}] (0,-.15) -- (0,1.5) node[right]{$|Y|$ sávja};
+\foreach \a in {-8,7}{\draw[fo,fill=fo,fill opacity=.2,draw opacity=1] (\a,0) rectangle +(5,.7);}
+\foreach \a in {-12,3}{\draw[jo,fill=jo,fill opacity=.2,draw opacity=1] (\a,0) rectangle +(5,.7);}
+\foreach \v in {-12,-7,-3,3,7,12}{\node[below] at (\v,0){$\v$};}\foreach \v in {-8,8}{\node[below] at (\v,-.45){$\v$};}
+\node[fo,above] at (10.5,.7){$+2$};\node[fo,above] at (-5,.7){$+2$};
+\node[jo,above] at (5,.7){$-2$};\node[jo,above] at (-10.5,.7){$-2$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\lepes{3. Egyesítés.} A sávok páronként átfedik egymást. Együtt a $-12\ldots{-}3$ és a $3\ldots12$ tartományt fedik le, azaz a $3<|\omega|<12$ tartományon kívül $Y$ biztosan nulla.
+\csapda{A b) és a d) a pozitív oldalon csak az egyik eltolt példányt veszi figyelembe. A koszinusz spektrumában $+2$ és $-2$ is szerepel, ezért mindkettő kell.}
+\end{megoldas}
+\end{feladat}

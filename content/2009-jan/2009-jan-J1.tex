@@ -1,0 +1,20 @@
+% META {"id":"2009-jan-J1","section":"fourier","answer":"b","key":"ok"}
+\begin{feladat}{2009-jan}{Jelek és rendszerek 1.}{2}
+Határozza meg az $f(t)=\varepsilon(t)Ae^{-\alpha t}$ jel komplex spektrumát ($\alpha>0$)!
+\begin{tasks}(5)
+\task $\alpha+j\omega$
+\task $A/(j\omega+\alpha)$
+\task $Ae^{j\alpha}$
+\task $Ae^{j\omega+\alpha}$
+\task $Ae^{j\omega-\alpha}$
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. A definíció.} A komplex spektrum a jel Fourier-transzformáltja. Az $\varepsilon(t)$ szorzó miatt a jel $t<0$-ra nulla, ezért az integrálás 0-tól indul:
+\[ F(j\omega)=\int_{-\infty}^{\infty}f(t)\,e^{-j\omega t}\,\mathrm{d}t=\int_0^\infty A\,e^{-\alpha t}e^{-j\omega t}\,\mathrm{d}t=A\int_0^\infty e^{-(j\omega+\alpha)t}\,\mathrm{d}t. \]
+\lepes{2. Az integrál.} Mivel $\alpha>0$, a felső határon $e^{-(j\omega+\alpha)t}\to0$. Ezért van szükség a feltételre: enélkül az integrál nem volna véges. Az alsó határon az exponenciális értéke 1:
+\[ F(j\omega)=A\left[\frac{e^{-(j\omega+\alpha)t}}{-(j\omega+\alpha)}\right]_0^\infty=\frac{A}{j\omega+\alpha}. \]
+\lepes{3. Ellenőrzés és a többi válasz.} $\omega=0$-ban a spektrum a jel alatti terület: $F(j0)=A/\alpha$, ez valóban az exponenciális jel integrálja. Abszolút integrálható jel spektrumának nagy $\omega$-ra nullához kell tartania. Az a) abszolút értéke ehelyett nő, a c), d) és e) abszolút értéke pedig nem függ $\omega$-tól (rendre $A$, $Ae^{\alpha}$ és $Ae^{-\alpha}$, ha $A>0$).
+
+Ezt a transzformáltpárt érdemes fejben tartani, sok feladat épül rá.
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,27 @@
+% META {"id":"2011-maj-J7","section":"fourier","answer":"e","key":"ok"}
+\begin{feladat}{2011-maj}{Jelek és rendszerek 7.}{2}
+Az alábbiak közül melyik a folytonos idejű $x(t)=2\cdot[\varepsilon(t+3)-\varepsilon(t-3)]$ jel spektruma?
+\begin{tasks}(5)
+\task $6e^{-j\omega}$
+\task $2\pi\delta(\omega)$
+\task $6\left[\dfrac{\sin(3\omega)}{3\omega}\right]^2$
+\task nem létezik
+\task $12\,\dfrac{\sin(3\omega)}{3\omega}$
+\end{tasks}
+\begin{megoldas}{e)}
+\lepes{1. A jel.} Az $\varepsilon(t+3)$ a $t=-3$, az $\varepsilon(t-3)$ a $t=3$ pillanatban ugrik. A különbségük a kettő között 1, máshol 0. A jel tehát 2 magasságú, $-3$-tól $3$-ig tartó négyszögimpulzus.
+\begin{center}
+\begin{tengely}[xmin=-4.5,xmax=5,ymin=-0.3,ymax=2.8,xt={-3,3},egyseg=7mm,yegyseg=6mm,xcim=$t$,ycim={$x(t)$}]
+\draw[fo,line width=1.2pt] (-4.3,0) -- (-3,0) -- (-3,2) -- (3,2) -- (3,0) -- (4.6,0);
+\node[left] at (-3,2){\footnotesize$2$};
+\end{tengely}
+\end{center}
+\lepes{2. A Fourier-transzformált.} Csak a $-3\ldots3$ szakaszon kell integrálni:
+\[ X(j\omega)=\int_{-3}^{3}2\,e^{-j\omega t}\,\mathrm{d}t=2\cdot\frac{e^{j3\omega}-e^{-j3\omega}}{j\omega}=2\cdot\frac{2j\sin(3\omega)}{j\omega}=\frac{4\sin(3\omega)}{\omega}. \]
+A válaszokhoz hasonló alakhoz 3-mal bővítünk: $X(j\omega)=12\,\dfrac{\sin(3\omega)}{3\omega}$.
+
+\lepes{3. Gyors ellenőrzés.} $\omega=0$-ban a spektrum a jel alatti terület: $2\cdot6=12$. Mivel $\frac{\sin(3\omega)}{3\omega}\to1$, ha $\omega\to0$, az e) valóban 12-t ad. Az a) és a c) itt csak 6. Ennyiből is kiválasztható a jó válasz.
+
+\lepes{4. A többi válasz.} A b) az állandó 1 jel spektruma. A c) háromszögimpulzusé (1 magas, $-6$ és $6$ között). A d) hamis: véges ideig tartó, korlátos jel mindig abszolút integrálható, ezért van spektruma.
+\end{megoldas}
+\end{feladat}

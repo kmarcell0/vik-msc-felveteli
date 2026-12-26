@@ -1,0 +1,21 @@
+% META {"id":"2012-jan-J9","section":"fourier","answer":"e","key":"ok"}
+\begin{feladat}{2012-jan}{Jelek és rendszerek 9.}{1}
+Egy folytonos idejű, \emph{páros} jel Laplace-transzformáltja $X(s)=\dfrac{1}{s+\alpha}$, $\alpha\in\mathbb{R}_+$. Adja meg a jel spektrumát!
+\begin{tasks}(5)
+\task nem létezik
+\task $\dfrac{\alpha}{j\omega+\alpha}$
+\task $\dfrac{1}{\omega^2+\alpha^2}$
+\task $\dfrac{1}{j\omega+\alpha}$
+\task $\dfrac{2\alpha}{\omega^2+\alpha^2}$
+\end{tasks}
+\begin{megoldas}{e)}
+\lepes{1. Az időfüggvény.} Az (egyoldalas) Laplace-transzformáció csak a $t\ge0$ részt veszi figyelembe. Az $1/(s+\alpha)$ inverze $e^{-\alpha t}$, tehát $t>0$-ra $x(t)=e^{-\alpha t}$. A $t<0$ részt a „páros” szó adja meg, $x(-t)=x(t)$. A teljes jel ezért
+\[ x(t)=e^{-\alpha|t|}, \]
+vagyis középen 1 értékű, mindkét irányban lecsengő jel.
+
+\lepes{2. A spektrum.} A Fourier-transzformáció az egész időtengelyen integrál, ezért két részre bontjuk. Mindkét rész véges, mert $\alpha>0$:
+\[ X(j\omega)=\int_{-\infty}^{0}e^{\alpha t}e^{-j\omega t}\,\mathrm{d}t+\int_0^\infty e^{-\alpha t}e^{-j\omega t}\,\mathrm{d}t=\frac{1}{\alpha-j\omega}+\frac{1}{\alpha+j\omega}=\frac{2\alpha}{\omega^2+\alpha^2}. \]
+\lepes{3. Ellenőrzés.} Páros valós jel spektruma mindig valós és páros, ezért a b) és a d) kizárható. $\omega=0$-ban a spektrum a jel alatti terület, $2\cdot\frac1\alpha$. Ezt az e) adja, a c) nem: abból hiányzik a $2\alpha$ szorzó.
+\csapda{A d) válasz az $s\to j\omega$ helyettesítés. Ez csak belépő jelre jó, itt viszont a jelnek $t<0$-ra is van értéke.}
+\end{megoldas}
+\end{feladat}

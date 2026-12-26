@@ -1,0 +1,28 @@
+% META {"id":"2015-jan-J5","section":"fourier","answer":"(i) c, (ii) e","key":"ok"}
+\begin{feladat}{2015-jan}{Jelek és rendszerek 5. (i)--(ii)}{2}
+Egy folytonos idejű jel spektruma $X(j\omega)=\dfrac{3}{2+j\omega}$. Az amplitúdóspektrum \emph{maximumánál \qty{40}{dB}-lel kisebb} amplitúdósűrűség-értékeket tekintjük elhanyagolhatónak a sávszélesség meghatározása szempontjából.
+
+\resz{i} Mekkora abszolút amplitúdósűrűség-értéknél kisebb spektrumösszetevőket hanyagolhatunk el a fenti választással?
+\begin{tasks}(5)
+\task 0,00015\task 150\task 0,015\task 0,01\task 0,0001
+\end{tasks}
+\resz{ii} Határozza meg a jel $\Delta\omega$ sávszélességét a fenti feltétel figyelembevételével!
+\begin{tasks}(5)
+\task 499,99\task 19,99\task 9,99\task 99,99\task 199,99
+\end{tasks}
+\begin{megoldas}{(i) c), (ii) e)}
+\begin{jelolesek}
+$X_{\max}$ & az amplitúdóspektrum legnagyobb értéke & $[-]$\\
+$X_{\mathrm{k}}$ & a küszöb: ennél kisebb értékek elhanyagolhatók & $[-]$
+\end{jelolesek}
+\lepes{(i) A küszöb.} Az amplitúdóspektrum a spektrum abszolút értéke:
+\[ |X(j\omega)|=\frac{3}{\sqrt{4+\omega^2}}. \]
+A nevező $\omega=0$-ban a legkisebb, ezért $X_{\max}=3/2=1{,}5$. A decibel arányt ad meg, amplitúdóknál $20\lg$ szorzóval. A \qty{40}{dB}-lel kisebb érték aránya
+\[ 20\lg\frac{X_{\mathrm{k}}}{X_{\max}}=-40\;\Rightarrow\;\frac{X_{\mathrm{k}}}{X_{\max}}=10^{-40/20}=0{,}01\;\Rightarrow\;X_{\mathrm{k}}=0{,}01\cdot1{,}5=0{,}015. \]
+\csapda{A 0,01 (d) csak az \emph{arány}, a kérdés viszont az abszolút érték. A 0,00015 (a) a teljesítményekre érvényes $10\lg$ képletből jön: $10^{-40/10}\cdot1{,}5$. A 0,0001 (e) ugyanennek az aránya, tehát mindkét hibát tartalmazza.}
+
+\lepes{(ii) A sávszélesség.} Az amplitúdóspektrum $\omega$ növekedésével folyamatosan csökken. A sáv ott ér véget, ahol eléri a küszöböt:
+\[ \frac{3}{\sqrt{4+\Delta\omega^2}}=0{,}015\;\Rightarrow\;\sqrt{4+\Delta\omega^2}=\frac{3}{0{,}015}=200\;\Rightarrow\;\Delta\omega=\sqrt{200^2-4}=199{,}99. \]
+A 4 a \num{40000} mellett szinte semmit nem számít, ezért fejben is megy: $\Delta\omega\approx3/0{,}015=200$.
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,19 @@
+% META {"id":"2014-maj-J5","section":"fourier","answer":"a","key":"ok"}
+\begin{feladat}{2014-maj}{Jelek és rendszerek 5.}{1}
+Adja meg az $x(t)=e^{-\alpha|t|}$ folytonos idejű jel $X(j\omega)$ spektrumának értékét az $\omega=\alpha$ körfrekvencián! (Az $\alpha$ pozitív paraméter!)
+\begin{tasks}(5)
+\task $1/\alpha$\task $2/\alpha$\task $1/(2\alpha)$\task $\alpha/2$\task $2\alpha$
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. A jel felbontása.} Az abszolút érték miatt a jel $t>0$-ra $e^{-\alpha t}$, $t<0$-ra pedig $e^{\alpha t}$, tehát mindkét irányban lecseng. A Fourier-integrált ennek megfelelően két részre bontjuk.
+
+\lepes{2. A spektrum.} Mindkét integrál véges, mert $\alpha>0$:
+\[ X(j\omega)=\int_{-\infty}^{0}e^{\alpha t}e^{-j\omega t}\,\mathrm{d}t+\int_0^\infty e^{-\alpha t}e^{-j\omega t}\,\mathrm{d}t=\frac{1}{\alpha-j\omega}+\frac{1}{\alpha+j\omega}=\frac{2\alpha}{\omega^2+\alpha^2}. \]
+Az eredmény valós, ahogy páros valós jelnél lennie kell.
+
+\lepes{3. Behelyettesítés.} Az $\omega=\alpha$ helyen
+\[ X(j\alpha)=\frac{2\alpha}{\alpha^2+\alpha^2}=\frac{2\alpha}{2\alpha^2}=\frac1\alpha. \]
+\lepes{4. Ellenőrzés mértékegységgel.} $\alpha$ egysége \unit{1/s}. A dimenzió nélküli jel spektruma idő szerinti integrál, ezért \unit{s} egységű. A d) és az e) emiatt nem lehet jó.
+\csapda{A $2/\alpha$ (b) a spektrum $\omega=0$-beli értéke, vagyis a jel alatti terület.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,20 @@
+% META {"id":"2013-maj-J6","section":"fourier","answer":"e","key":"ok"}
+\begin{feladat}{2013-maj}{Jelek és rendszerek 6.}{1}
+Az alábbiak közül melyik az a jel, amelynek amplitúdóspektruma $\dfrac{5}{\sqrt{\omega^2+4}}$\,?
+\begin{tasks}(5)
+\task $5\,e^{-2t}$\task $5\,e^{2t}$\task $2{,}5\,e^{j2t}$\task $\varepsilon(t)-\varepsilon(t-2)$\task $5\,\varepsilon(t)e^{-2t}$
+\end{tasks}
+\begin{megoldas}{e)}
+\lepes{1. Milyen komplex spektrumé lehet?} A $\sqrt{\omega^2+4}=\sqrt{\omega^2+2^2}$ a $j\omega+2$ szám abszolút értéke, tehát a megadott kifejezés
+\[ \frac{5}{\sqrt{\omega^2+4}}=\left|\frac{5}{j\omega+2}\right|. \]
+\lepes{2. Vissza az időtartományba.} Az $\varepsilon(t)e^{-\alpha t}\longleftrightarrow\dfrac{1}{j\omega+\alpha}$ pár szerint $\alpha=2$-vel és 5-ös szorzóval ez az $5\,\varepsilon(t)e^{-2t}$ jel spektruma. Ez az e) válasz.
+
+\lepes{3. Miért nem a többi?} Az amplitúdóspektrumból a jel általában nem határozható meg egyértelműen (a fázis hiányzik), ezért a többi választ is nézzük meg.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a), b): $\varepsilon(t)$ nélkül a jel az egyik irányban ($t\to-\infty$, illetve $t\to\infty$) minden határon túl nő. Nem integrálható, nincs spektruma.
+\item c): egyetlen körfrekvenciából áll, spektruma $5\pi\,\delta(\omega-2)$, vagyis egy vonal.
+\item d): 1 magas, 2 széles négyszögimpulzus, spektruma $\omega=0$-ban a területe, 2. A megadott kifejezés ott $5/2=2{,}5$.
+\end{itemize}
+\csapda{Az a) és az e) csak az $\varepsilon(t)$ szorzóban tér el, de ez a döntő: a képlet nemcsak $t>0$-ra, hanem a teljes időtengelyen érvényes.}
+\end{megoldas}
+\end{feladat}

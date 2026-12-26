@@ -1,0 +1,15 @@
+% META {"id":"2010-jun-J3","section":"fourier","answer":"d","key":"ok"}
+\begin{feladat}{2010-jun}{Jelek és rendszerek 3.}{2}
+Adja meg az $x(t)=3\cos^2\!\left(\omega t-\dfrac{\pi}{3}\right)$ jel Fourier-sorában a $2\omega$ körfrekvenciájú összetevő amplitúdóját!
+\begin{tasks}(5)
+\task $\dfrac{\pi}{3}$\task $3$\task $\dfrac13$\task $1{,}5$\task $6$
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. A négyzet átalakítása.} A Fourier-sor állandó és szinuszos tagok összege, a jelet ilyen alakra kell hozni. A négyzetet a $\cos^2\alpha=\frac12(1+\cos2\alpha)$ azonosság tünteti el, itt $\alpha=\omega t-\pi/3$:
+\[ x(t)=3\cdot\frac{1+\cos\left(2\omega t-\frac{2\pi}{3}\right)}{2}=1{,}5+1{,}5\cos\left(2\omega t-\frac{2\pi}{3}\right). \]
+\lepes{2. Leolvasás.} Ez már a teljes Fourier-sor: egy 1,5 értékű állandó és egyetlen, $2\omega$ körfrekvenciájú tag. Ennek amplitúdója 1,5. A $\pi/3$ eltolás csak a kezdőfázisban jelenik meg, az amplitúdót nem befolyásolja.
+
+\lepes{3. Ellenőrzés.} A $3\cos^2$ jel 0 és 3 között változik. Az $1{,}5\pm1{,}5$ szélsőértékei éppen ezek.
+\csapda{A 3 (b) a jel legnagyobb értéke, nem az összetevő amplitúdója: a négyzetre emelésnél keletkező $\frac12$ szorzó hiányzik belőle.}
+\end{megoldas}
+\end{feladat}

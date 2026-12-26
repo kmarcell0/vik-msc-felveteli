@@ -1,0 +1,19 @@
+% META {"id":"2008-szept-J5","section":"fourier","answer":"b","key":"ok"}
+\begin{feladat}{2008-szept}{Jelek és rendszerek 5.}{2}
+Határozza meg az $X(j\omega)=\dfrac{1}{\alpha-j\omega}$ komplex spektrumú jel amplitúdóspektrumát!
+\begin{tasks}(5)
+\task $\dfrac{1}{\sqrt{\alpha^2-\omega^2}}$
+\task $\dfrac{1}{\sqrt{\alpha^2+\omega^2}}$
+\task nem létezik
+\task $1/\omega$
+\task $\dfrac{\sqrt{\alpha}}{\omega}$
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Mit keresünk?} Az amplitúdóspektrum a komplex spektrum abszolút értéke, $|X(j\omega)|$. (A szöge a fázisspektrum.)
+
+\lepes{2. Abszolút érték.} Tört abszolút értéke a számláló és a nevező abszolút értékének hányadosa. A nevező valós része $\alpha$, képzetes része $-\omega$, ezért Pitagorasz tételével
+\[ |\alpha-j\omega|=\sqrt{\alpha^2+(-\omega)^2}=\sqrt{\alpha^2+\omega^2}\quad\Rightarrow\quad |X(j\omega)|=\frac{1}{\sqrt{\alpha^2+\omega^2}}. \]
+\lepes{3. A többi válasz.} Az abszolút érték minden $\omega$-ra képezhető, ahol $X(j\omega)$ értelmezett, ezért a c) hamis. A d) és az e) $\omega=0$-ban végtelenhez tart, pedig ott $|X(j0)|=1/|\alpha|$ véges.
+\csapda{Az a) válasz a $j$-t is négyzetre emeli: $(j\omega)^2=-\omega^2$. Az abszolút értékbe a képzetes rész $j$ nélkül kerül. Az a) $|\omega|>|\alpha|$ esetén nem is adna valós számot.}
+\end{megoldas}
+\end{feladat}

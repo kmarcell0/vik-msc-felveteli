@@ -1,0 +1,33 @@
+% META {"id":"2010-jan-J6","section":"fourier","answer":"a","key":"none"}
+\begin{feladat}{2010-jan}{Jelek és rendszerek 6.}{2}
+Az $x(t)$ folytonos idejű, valós értékű jel spektruma nulla az $\omega$ körfrekvencia $5<\omega<10$ tartományon kívüli pozitív értékeire. Melyik az a frekvenciasáv, amelyen kívül az $y(t)=x(t)\cdot\cos(2t)$ jel spektruma biztosan nulla? (A körfrekvencia mértékegysége \unit{Mrad/s}, az időé \unit{\micro s}.)
+\begin{tasks}(5)
+\task $3<\omega<12$\task $5<\omega<10$\task $4<\omega<11$\task $7<\omega<12$\task $3<\omega<8$
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. Mit tesz a koszinusszal való szorzás?} Euler képletével a koszinusz két komplex exponenciális összege, $\cos(2t)=\frac12e^{j2t}+\frac12e^{-j2t}$. Az $e^{j\omega_0t}$-vel való szorzás a spektrumot $\omega_0$-lal eltolja (modulációs tétel), ezért
+\[ Y(j\omega)=\tfrac12X\bigl(j(\omega-2)\bigr)+\tfrac12X\bigl(j(\omega+2)\bigr). \]
+Az eredmény két fél nagyságú példány az eredeti spektrumból: az egyik 2-vel feljebb, a másik 2-vel lejjebb.
+
+\lepes{2. Az eltolt sávok.} Az $5\ldots10$ sávból felfelé tolva $7\ldots12$, lefelé tolva $3\ldots8$ lesz. Valós jel amplitúdóspektruma páros, ezért $x(t)$-nek a $-10\ldots{-}5$ sávban is van spektruma. Ez eltolás után a $-12\ldots{-}7$ és a $-8\ldots{-}3$ sávba kerül, a pozitív oldalra nem ér át.
+\begin{center}
+\begin{tikzpicture}[x=4.6mm,y=7mm,font=\footnotesize]
+\draw[-{Stealth}] (-13.5,0) -- (14,0) node[right]{$\omega$};
+\draw[-{Stealth}] (0,-.15) -- (0,1.5) node[right]{$|X|$ sávja};
+\foreach \a in {-10,5}{\draw[fill=black!12] (\a,0) rectangle +(5,1);}
+\foreach \v in {-10,-5,5,10}{\node[below] at (\v,0){$\v$};}
+\begin{scope}[yshift=-19mm]
+\draw[-{Stealth}] (-13.5,0) -- (14,0) node[right]{$\omega$};
+\draw[-{Stealth}] (0,-.15) -- (0,1.5) node[right]{$|Y|$ sávja};
+\foreach \a in {-8,7}{\draw[fo,fill=fo,fill opacity=.2,draw opacity=1] (\a,0) rectangle +(5,.7);}
+\foreach \a in {-12,3}{\draw[jo,fill=jo,fill opacity=.2,draw opacity=1] (\a,0) rectangle +(5,.7);}
+\foreach \v in {-12,-7,-3,3,7,12}{\node[below] at (\v,0){$\v$};}\foreach \v in {-8,8}{\node[below] at (\v,-.45){$\v$};}
+\node[fo,above] at (10.5,.7){$+2$};\node[fo,above] at (-5,.7){$+2$};
+\node[jo,above] at (5,.7){$-2$};\node[jo,above] at (-10.5,.7){$-2$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\lepes{3. Egyesítés.} A pozitív oldalon a $3\ldots8$ és a $7\ldots12$ sáv átfedi egymást, együtt a $3<\omega<12$ tartományt adják. Ezen kívül $Y$ biztosan nulla.
+\csapda{A d) csak a felfelé, az e) csak a lefelé tolt példányt veszi figyelembe. A koszinusz spektrumában $+2$ és $-2$ is szerepel, ezért mindkettő kell.}
+\end{megoldas}
+\end{feladat}

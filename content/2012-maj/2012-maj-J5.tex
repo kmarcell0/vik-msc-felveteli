@@ -1,0 +1,20 @@
+% META {"id":"2012-maj-J5","section":"fourier","answer":"a","key":"ok"}
+\begin{feladat}{2012-maj}{Jelek és rendszerek 5.}{1}
+Egy folytonos idejű, periodikus jel Fourier-sora $x(t)=\displaystyle\sum_{p=1}^{\infty}\frac{(-1)^p}{p}\sin(p\,\omega_0t)$ alakú. A periódusidő ${T=\dfrac{2\pi}{\omega_0}}$. Határozza meg a jel effektív értékét, illetve válassza ki az alábbiak közül! (Megjegyzés: becslés vagy közelítés is célravezető lehet.)
+\begin{tasks}(5)
+\task $0{,}91$\task $0{,}71$\task $2{,}27$\task $-0{,}71$\task $0{,}5$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$X_p$ & a $p$-edik harmonikus amplitúdója (csúcsértéke), $X_p=1/p$ & $[-]$\\
+$X_{\mathrm{eff}}$ & a jel effektív értéke & $[-]$
+\end{jelolesek}
+\lepes{1. Effektív érték a Fourier-sorból.} A különböző frekvenciájú összetevők teljesítménye összeadódik (Parseval-tétel). Egy $X_p$ amplitúdójú szinuszos tag effektív értékének négyzete $X_p^2/2$, állandó tag itt nincs. A $(-1)^p$ előjel a négyzetre emeléskor eltűnik:
+\[ X_{\mathrm{eff}}^2=\sum_{p=1}^{\infty}\frac{X_p^2}{2}=\frac12\sum_{p=1}^{\infty}\frac{1}{p^2}=\frac12\left(1+\frac14+\frac19+\frac1{16}+\ldots\right). \]
+\lepes{2. Becslés.} Már az első két tagból $\sqrt{\frac12\left(1+\frac14\right)}=0{,}79$, és minden további tag növeli az értéket. Ezért csak a 0,91 és a 2,27 jöhet szóba. Felülről is becsülhetünk: $p\ge2$-re $\frac{1}{p^2}<\frac{1}{(p-1)p}=\frac{1}{p-1}-\frac1p$, ezek összege 1. Az összes tag összege tehát kisebb 2-nél, így $X_{\mathrm{eff}}<\sqrt{\frac12\cdot2}=1$. Marad a 0,91.
+
+\lepes{3. Pontosan.} A végtelen sor összege ismert, $\sum 1/p^2=\pi^2/6$, ezért
+\[ X_{\mathrm{eff}}=\sqrt{\frac{\pi^2}{12}}=\frac{\pi}{2\sqrt3}=0{,}907\approx0{,}91. \]
+\csapda{A 0,71 (b) csak az alapharmonikus effektív értéke, $1/\sqrt2$. A 0,5 (e) ennek a négyzete. A d) eleve kizárható: effektív érték nem lehet negatív.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,18 @@
+% META {"id":"2012-jan-J8","section":"fourier","answer":"c","key":"ok"}
+\begin{feladat}{2012-jan}{Jelek és rendszerek 8.}{1}
+Határozza meg az $x(t)=\varepsilon(t)e^{-3t}$ jel sávszélességét azzal a feltétellel, hogy az amplitúdóspektrumban a maximumérték \qty{20}{\percent}-ánál kisebb amplitúdójú összetevők elhanyagolhatók! $x(t)$ képletébe az idő [\unit{\micro s}] egységben helyettesítendő.
+\begin{tasks}(5)
+\task \qty{30,1}{krad/s}\task \qty{24,8}{Mrad/s}\task \qty{14,7}{Mrad/s}\task \qty{152}{krad/s}\task \qty{20}{Mrad/s}
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. Az amplitúdóspektrum.} A belépő exponenciális jel spektruma ismert:
+\[ X(j\omega)=\frac{1}{j\omega+3},\qquad |X(j\omega)|=\frac{1}{\sqrt{\omega^2+3^2}}. \]
+A maximum $\omega=0$-ban van, értéke $1/3$. Innen a spektrum folyamatosan csökken.
+
+\lepes{2. A sáv széle.} Itt az amplitúdóspektrum a maximum 0,2-szerese:
+\[ \frac{1}{\sqrt{\Delta\omega^2+9}}=0{,}2\cdot\frac13\;\Rightarrow\;\sqrt{\Delta\omega^2+9}=15\;\Rightarrow\;\Delta\omega=\sqrt{225-9}=\sqrt{216}=14{,}7. \]
+\lepes{3. Mértékegység.} A $3t$ kitevő dimenzió nélküli, és $t$ egysége \unit{\micro s}. A körfrekvenciát ezért $\unit{rad/\micro s}=\unit{Mrad/s}$ egységben kaptuk: $\Delta\omega=\qty{14,7}{Mrad/s}$.
+
+\lepes{4. Gyors becslés.} Ha $\omega$ jóval nagyobb 3-nál, a nevező közelítőleg $\omega$, így $\Delta\omega\approx3/0{,}2=15$. A pontos érték ennél egy kicsivel kisebb, ez csak a c) lehet. A \unit{krad/s} egységű válaszok (a, d) nagyságrendben sem jók.
+\end{megoldas}
+\end{feladat}

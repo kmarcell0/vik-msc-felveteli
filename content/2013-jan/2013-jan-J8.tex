@@ -1,0 +1,17 @@
+% META {"id":"2013-jan-J8","section":"fourier","answer":"b","key":"ok"}
+\begin{feladat}{2013-jan}{Jelek és rendszerek 8.}{1}
+Állapítsa meg az $X(j\omega)=\dfrac{5}{j\omega+2}$ spektrumú jel sávszélességét az amplitúdóspektruma alapján, ha a maximum \qty{15}{\percent}-ánál kisebb amplitúdósűrűség már elhanyagolható!
+\begin{tasks}(5)
+\task $\Delta\omega_x=2$\task $\Delta\omega_x=13{,}18$\task $\Delta\omega_x=19{,}90$\task $\Delta\omega_x=0{,}75$\task $\Delta\omega_x=4{,}32$
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Az amplitúdóspektrum.} A spektrum abszolút értéke
+\[ |X(j\omega)|=\frac{5}{\sqrt{\omega^2+2^2}}. \]
+A maximum $\omega=0$-ban van, $|X(j0)|=5/2=2{,}5$. Innen $\omega$ növekedésével a spektrum folyamatosan csökken, ezért egyetlen határ van, amely felett elhanyagolható.
+
+\lepes{2. A sáv széle.} A határon az amplitúdóspektrum a maximum 0,15-szorosa, $0{,}15\cdot2{,}5=0{,}375$:
+\[ \frac{5}{\sqrt{\Delta\omega_x^2+4}}=0{,}375\;\Rightarrow\;\sqrt{\Delta\omega_x^2+4}=\frac{5}{0{,}375}=13{,}33\;\Rightarrow\;\Delta\omega_x=\sqrt{13{,}33^2-4}=13{,}18. \]
+\lepes{3. Gyors becslés.} Nagy $\omega$-ra a nevező közelítőleg $\omega$, így $\Delta\omega_x\approx2/0{,}15=13{,}3$. A pontos érték ennél egy kicsivel kisebb.
+\csapda{A 2 (a) a \qty{3}{dB}-es határ: ott a spektrum még a maximum \qty{71}{\percent}-a. A 19,90 (c) a megszokott \qty{10}{\percent}-os küszöbbel jön ki, itt viszont \qty{15}{\percent} szerepel.}
+\end{megoldas}
+\end{feladat}

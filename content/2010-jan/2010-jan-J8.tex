@@ -1,0 +1,21 @@
+% META {"id":"2010-jan-J8","section":"fourier","answer":"b","key":"none"}
+\begin{feladat}{2010-jan}{Jelek és rendszerek 8.}{2}
+A folytonos idejű, \emph{páros} $x(t)$ jel Laplace-transzformáltja $X(s)=1/s$. Adja meg a jel spektrumát!
+\begin{tasks}(5)
+\task $1$
+\task $2\pi\cdot\delta(\omega)$
+\task $\dfrac{1}{j\omega}$
+\task $\delta(\omega)$
+\task $\pi\cdot\delta(\omega)+\dfrac{1}{j\omega}$
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. A jel $t>0$-ra.} Az (egyoldalas) Laplace-transzformáció csak a $t\ge0$ részt veszi figyelembe. Az $1/s$ az egységugrás transzformáltja, tehát $x(t)=1$, ha $t>0$. Arról, hogy mi van $t<0$-ra, a transzformált nem mond semmit.
+
+\lepes{2. A jel $t<0$-ra.} Ezt a „páros” szó adja meg: $x(-t)=x(t)$. Így $x(t)=1$ a negatív időkre is, vagyis a jel minden $t$-re az állandó 1.
+
+\lepes{3. Az állandó jel spektruma.} Az állandó jelben egyetlen összetevő van, a nulla körfrekvenciájú. A spektruma ezért $\omega=0$-ra helyezett Dirac-impulzus, $k\cdot\delta(\omega)$ alakban. A $k$ súlyt az inverz Fourier-transzformáció adja meg:
+\[ x(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}k\,\delta(\omega)\,e^{j\omega t}\,\mathrm{d}\omega=\frac{k}{2\pi}=1\;\Rightarrow\;k=2\pi,\qquad X(j\omega)=2\pi\,\delta(\omega). \]
+\lepes{4. Mihez tartozik a többi válasz?} Az a) a $\delta(t)$ spektruma, a d) az $1/(2\pi)$ állandóé. A c) páratlan jelé: értéke $t>0$-ra $\frac12$, $t<0$-ra $-\frac12$. Az e) az $\varepsilon(t)$ egységugrásé, amely nem páros.
+\csapda{Az $s\to j\omega$ helyettesítés (c) itt nem használható. Akkor adja meg biztosan a spektrumot, ha a jel belépő és abszolút integrálható. Ez a jel egyik sem.}
+\end{megoldas}
+\end{feladat}
