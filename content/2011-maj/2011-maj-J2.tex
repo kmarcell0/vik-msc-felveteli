@@ -17,9 +17,9 @@ A motor meddőt vesz fel, ezért az áram késik.
 \lepes{2. Áttérés a vonali feszültségre.} A kérdés az $U_{AB}=U_A-U_B$ feszültséghez viszonyít. Ez $30^\circ$-kal siet az $U_A$ fázisfeszültséghez képest:
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center)]
-\draw[nyil,fo,thick] (0,0) -- (0:2) node[right]{$U_A$};
-\draw[nyil,fo,thick] (0,0) -- (-120:1.15) node[left]{$U_B$};
-\draw[nyil,jo,thick] (0,0) -- (30:3.1) node[right]{$U_{AB}=U_A-U_B$};
+\draw[nyil,fo,thick] (0,0) -- (0:1.75) node[right]{$U_A$};
+\draw[nyil,fo,thick] (0,0) -- (-120:1.75) node[left]{$U_B$};
+\draw[nyil,jo,thick] (0,0) -- (30:3.03) node[right]{$U_{AB}=U_A-U_B$};
 \draw[nyil,baj,thick] (0,0) -- (-26.6:2.4) node[right]{$I_A$};
 \draw (0:1.25) arc (0:30:1.25);\node[felirat] at (15:1.6){$30^\circ$};
 \draw (0:1.05) arc (0:-26.6:1.05);\node[felirat] at (-13.3:1.5){$26{,}6^\circ$};
@@ -29,6 +29,6 @@ Az $A$ fázis árama tehát $30^\circ+26{,}6^\circ=56{,}6^\circ$-kal késik $U_{
 
 \lepes{3. Szögből idő.} Egy teljes periódus $360^\circ$, vagyis \qty{20}{ms}:
 \[ \Delta t=\frac{56{,}6^\circ}{360^\circ}\cdot T=\frac{56{,}6^\circ}{360^\circ}\cdot\qty{20}{ms}=\qty{3,14}{ms}. \]
-\csapda{Az \qty{1,48}{ms} (c) válasz) csak a $26{,}6^\circ$-nak felel meg: ez a fázisfeszültséghez mért késés. Az \qty{1,67}{ms} (d) válasz) pedig csak a $30^\circ$-os eltolásé.}
+\csapda{Az \qty{1,48}{ms} (c) válasz) csak a $26{,}6^\circ$-nak felel meg: ez a fázisfeszültséghez mért késés. (Ennyit késik a delta egy tekercsének árama is a saját, vonali feszültségéhez képest, de a kérdés a hálózat $A$ fázisvezetőjében mért áramra vonatkozik.) Az \qty{1,67}{ms} (d) válasz) pedig csak a $30^\circ$-os eltolásé.}
 \end{megoldas}
 \end{feladat}
