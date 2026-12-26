@@ -1,7 +1,7 @@
 """Called by check.sh. Compiles the given exercises (or, with --macros, the examples of tex/MACROS.md) and writes page images."""
 import os, re, shutil, sys, tempfile
 import pymupdf
-from common import ROOT, Exercise, load_sections, locate, marked, read_log, tectonic
+from common import ROOT, Exercise, compare_with_catalog, load_catalog, load_sections, locate, marked, other_sources, read_log, tectonic
 import lock
 
 HEAD = "\\documentclass[11pt,oneside,openany]{report}\n\\usepackage{felveteli}\n"
@@ -51,13 +51,14 @@ def main():
     else:
         if not args:
             sys.exit("usage: scripts/check.sh content/<exam>/<id>.tex ...")
-        sections = load_sections()
-        if sections is None:
-            print("note: content/sections.json does not exist yet, section keys are not checked")
+        sections, catalog = load_sections(), load_catalog()
         body = "\\renewcommand{\\thefeladat}{\\csname aktid\\endcsname}\n"
         for a in args:
             path = a if os.path.exists(a) else f"{ROOT}/content/{a.rsplit('-', 1)[0]}/{a}.tex"  # a bare id works too
             ex = Exercise(path, sections)
+            bad, odd = compare_with_catalog(ex, catalog)
+            ex.errors += [(1, t) for t in bad]
+            ex.warnings += [(2, t) for t in odd]
             for n, t in ex.errors:
                 print(f"ERROR  {ex.rel}:{n or ''} {t}")
             for n, t in ex.warnings:
@@ -67,7 +68,7 @@ def main():
                 print(f"       {ex.rel} is not compiled until its braces and environments match")
             elif ex.text:
                 exercises[ex.id] = ex
-                body += marked(ex, f"\\def\\aktid{{{ex.id}}}")
+                body += marked(ex, f"\\def\\aktid{{{ex.id}}}" + other_sources(ex.id, catalog))
         if not exercises:
             return 1
         first = next(iter(exercises))

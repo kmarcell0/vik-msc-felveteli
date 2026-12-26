@@ -65,6 +65,7 @@ Order is fixed: source, wording, figure, options, then the solution. In `megolda
   Use `jelolesek` for symbols the question did not define, with units; `\lepes{...}` for steps; numbers substituted with
   units via `\qty`. Skip repeated definitions close together. `\csapda{...}` when a wrong option
   has a recognisable cause. Conceptual questions: say why the others are wrong. Length follows difficulty.
+- **Duplicates**: an entry with `duplicate_of` in the catalogue gets no file; the build adds that exam to the source line of the original.
 - Descriptive subscripts upright: `U_{\mathrm{be}}`. Decimal comma: `\qty{3,5}{\kilo\ohm}`, `0{,}18` in math.
 - Units are typed as macros or plain letters, e.g. `\qty{10}{V}`. Hungarian quotes: „ ”.
 - Needed macro missing? Define it with `\providecommand` inside the exercise, and report it. Only the tooling
@@ -79,7 +80,7 @@ Python. If they differ, look for your own mistake, re-read the page image, then 
 ## Checking
 `scripts/check.sh content/<exam>/<id>.tex ...` compiles only those exercises, solved and unsolved, and writes page images
 to `build/check/<first id>/feladatok-N.png` and `megoldasok-N.png`. Exit code 1 means a real error. **Look at every image** before you call an exercise done.
-`scripts/build.py` builds both books; `scripts/status.py` compares files with the catalogue.
+`python3 scripts/build.py` builds both books (long: only the coordinator runs it); `python3 scripts/status.py` compares files with the catalogue.
 
 ## Workflow
 1. Catalogue and tooling. 2. Writers, in batches by subject. 3. Independent review of every exercise: the

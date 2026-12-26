@@ -31,6 +31,20 @@ def load_sections(path=None):
     return [(k, t, [(sk, st) for sk, st, _ in items(e.get("sections") or [])]) for k, t, e in items(data)]
 
 
+def load_catalog():
+    """{id: entry} from content/catalog.json, or None if the file is missing."""
+    path = f"{ROOT}/content/catalog.json"
+    if not os.path.exists(path):
+        return None
+    return {x["id"]: x for x in json.load(open(path, encoding="utf8"))}
+
+
+def other_sources(ident, catalog):
+    """LaTeX definition that adds the exact duplicates of an exercise to its source line."""
+    same = [x for x in (catalog or {}).values() if x.get("duplicate_of") == ident]
+    return "\\renewcommand{\\tovabbiforras}{" + "".join(f"\\masikforras{{{x['exam']}}}{{{x['label']}}}{{{x['points']}}}" for x in same) + "}"
+
+
 def content_files(folder="content"):
     return sorted(f for f in glob.glob(os.path.join(ROOT, folder, "*", "*.tex")) if os.path.basename(os.path.dirname(f)) != "review")
 
@@ -63,7 +77,7 @@ class Exercise:
         self.id = os.path.splitext(os.path.basename(path))[0]
         self.exam = self.id.rsplit("-", 1)[0]
         self.errors, self.warnings, self.meta = [], [], {}
-        self.section = self.subject = self.solution = ""
+        self.section = self.subject = self.points = self.solution = ""
         self.broken = False  # unbalanced braces or environments: compiling it would only give noise
         try:
             self.text = open(self.path, encoding="utf8").read()
@@ -139,7 +153,7 @@ class Exercise:
                     args.append(a)
                 if args[0] != self.exam:
                     err(line(begins[0]), f"the first argument of feladat is '{args[0]}', expected '{self.exam}'")
-                self.subject = args[1]
+                self.subject, self.points = args[1:]
                 if "\\begin{megoldas}" in code:
                     self.solution = group(code, code.index("\\begin{megoldas}") + len("\\begin{megoldas}"))[0]
                 else:
@@ -178,6 +192,22 @@ def tectonic(tex, outdir, *extra, timeout=1800):
         return 124, [f"tectonic did not finish in {timeout} s (endless loop?)"]
     out = p.stdout.decode("utf8", "replace").split("\n===")[0].split("\n")
     return p.returncode, [x for x in out if x.strip() and not NOISE.search(x)]
+
+
+def compare_with_catalog(ex, catalog):
+    """Differences between an exercise and its catalogue entry as (errors, warnings)."""
+    if catalog is None or not ex.meta:
+        return [], []
+    x = catalog.get(ex.id)
+    if x is None:
+        return [f"{ex.id} is not in content/catalog.json"], []
+    if x.get("duplicate_of"):
+        return [f"{ex.id} is an exact duplicate of {x['duplicate_of']}: it gets no file, build.py adds it to the source line there"], []
+    errors = [] if ex.section == x["section"] else [f"section '{ex.section}' differs from the catalogue: '{x['section']}'"]
+    warnings = [] if ex.subject == x["label"] else [f"printed subject '{ex.subject}' differs from the catalogue: '{x['label']}'"]
+    if ex.points != str(x["points"]):
+        warnings.append(f"points '{ex.points}' differ from the catalogue: {x['points']}")
+    return errors, warnings
 
 
 class Message:
