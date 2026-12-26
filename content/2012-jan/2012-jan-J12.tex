@@ -12,7 +12,7 @@ Egy diszkrét idejű késleltető kimenetén mérhető $v[k]$ jel Fourier-transz
 \begin{jelolesek}
 $x[k],\ X(e^{j\vartheta})$ & a késleltető bemeneti jele és ennek Fourier-transzformáltja &
 \end{jelolesek}
-\lepes{1. Mit csinál a késleltető?} A jelfolyamhálózatok késleltetője egy ütemmel késleltet, a kimenetén az előző ütem bemenete jelenik meg:
+\lepes{1. Mit csinál a késleltető?} A feladat nem írja ki, hány ütemmel késleltet. A „késleltető” szó önmagában a jelfolyamhálózatok alapelemét jelenti, amely \emph{egy} ütemmel késleltet: a kimenetén az előző ütem bemenete jelenik meg:
 \[ v[k]=x[k-1]. \]
 \lepes{2. A késleltetés a frekvenciatartományban.} A Fourier-transzformált definíciójába írva, az $m=k-1$ helyettesítéssel
 \[ V(e^{j\vartheta})=\sum_{k=-\infty}^{\infty}x[k-1]\,e^{-j\vartheta k}=\sum_{m=-\infty}^{\infty}x[m]\,e^{-j\vartheta(m+1)}=e^{-j\vartheta}\,X(e^{j\vartheta}). \]

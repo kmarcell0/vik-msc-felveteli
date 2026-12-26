@@ -10,10 +10,12 @@ $\overline F_p$ & a $p$-edik komplex Fourier-együttható, $p=0,1,2,3$ & \\
 $\vartheta_0$ & alapkörfrekvencia, $2\pi/K$ & $[\unit{rad}]$\\
 $\overline F_1^{\,*}$ & $\overline F_1$ konjugáltja &
 \end{jelolesek}
-A feladat nem mondja ki, de a megoldáshoz fel kell tennünk, hogy a jel \emph{valós}. Enélkül $f[1]$ nem volna egyértelmű.
+A feladat nem mondja ki, de a megoldáshoz fel kell tennünk, hogy a jel \emph{valós}. Erre utal, hogy a négy együtthatóból csak hármat adtak meg: valós jelnél ennyi elég. Enélkül $f[1]$ nem volna egyértelmű.
 
 \lepes{1. A jel felírása az együtthatókkal.} A $K$ periódusú diszkrét idejű jel Fourier-sora véges, $K$ tagú összeg:
 \[ f[k]=\sum_{p=0}^{K-1}\overline F_p\,e^{jp\vartheta_0k},\qquad \vartheta_0=\frac{2\pi}{4}=\frac{\pi}{2}. \]
+Az $1/K$ szorzó az együtthatók képletében szerepel ($\overline F_p=\frac1K\sum_{k=0}^{K-1}f[k]\,e^{-jp\vartheta_0k}$), ezért itt már nem kell osztani. Így lesz $F_0$ a jel középértéke.
+
 \lepes{2. A hiányzó együttható.} Négy tag van, de csak három együtthatót adtak meg. Valós jel együtthatói konjugált párokat alkotnak: $\overline F_{K-p}=\overline F_p^{\,*}$. Ezért
 \[ \overline F_3=\overline F_1^{\,*}=-1{,}5j. \]
 Az $\overline F_2$ önmagának a párja, ezért valós, és csak egyszer szerepel.
