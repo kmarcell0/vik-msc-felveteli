@@ -172,7 +172,7 @@
  doboz/.style={draw,minimum height=8mm,minimum width=10mm,inner sep=3pt},
  osszegzo/.style={circle,draw,minimum size=4.6mm,inner sep=0pt,label={[inner sep=0pt]center:\footnotesize$+$}},
  forrasjel/.style={draw,semicircle,shape border rotate=270,minimum size=2.4mm,inner sep=1pt},
- nyelojel/.style={draw,semicircle,shape border rotate=90,minimum size=2.4mm,inner sep=1pt},
+ nyelojel/.style={draw,semicircle,shape border rotate=270,minimum size=2.4mm,inner sep=1pt},
  erosito/.style={draw,isosceles triangle,isosceles triangle apex angle=60,shape border rotate=#1,minimum size=4.2mm,inner sep=0pt},erosito/.default=0,
  kesleltet/.style={draw,minimum size=6mm,inner sep=0pt,label={[inner sep=0pt]center:\rotatebox{#1}{$>$}}},kesleltet/.default=0,
  integrator/.style={draw,minimum size=6mm,inner sep=0pt,label={[inner sep=0pt]center:$\int$}}}
@@ -184,13 +184,19 @@
 \newcommand{\tengely@}{% axes with ticks, from the \pz@ macros
  \draw[nyil](\pz@xa,0)--(\pz@xb,0);\draw[nyil](0,\pz@ya)--(0,\pz@yb);
  \node[felirat,anchor=north west] at (\pz@xb,0){\pz@xl};\node[felirat,anchor=south west] at (0,\pz@yb){\pz@yl};
- \foreach \t in \pz@xt {\ifx\t\@empty\else\draw(\t,0)++(0,.7mm)--++(0,-1.4mm);\node[felirat,font=\scriptsize,anchor=north] at (\t,-.02){\tizedes{\t}};\fi}
- \foreach \t in \pz@yt {\ifx\t\@empty\else\draw(0,\t)++(.7mm,0)--++(-1.4mm,0);\node[felirat,font=\scriptsize,anchor=east] at (-.02,\t){\tizedes{\t}};\fi}}
+ \foreach \t in \pz@xt {\ifx\t\@empty\else\draw(\t,0)++(0,.7mm)--++(0,-1.4mm);\pz@xf\fi}
+ \foreach \t in \pz@yt {\ifx\t\@empty\else\draw(0,\t)++(.7mm,0)--++(-1.4mm,0);\pz@yf\fi}}
+\newcommand{\pz@xf}{\node[felirat,font=\scriptsize,anchor=north] at (\t,-.02){\tizedes{\t}};}% tick labels
+\newcommand{\pz@yf}{\node[felirat,font=\scriptsize,anchor=east] at (-.02,\t){\tizedes{\t}};}
+% in pole-zero maps the labels stay clear of a mark on the axis, and \pm1 stands outside the unit circle
+\newcommand{\pz@xm}{\def\pz@a{north}\ifx\pz@k\@empty\else\ifdim\t pt=1pt\def\pz@a{north west}\else\ifdim\t pt=-1pt\def\pz@a{north east}\fi\fi\fi
+ \node[felirat,font=\scriptsize,anchor=\pz@a,yshift=-.7mm] at (\t,0){\tizedes{\t}};}
+\newcommand{\pz@ym}{\node[felirat,font=\scriptsize,anchor=east,xshift=-.7mm] at (0,\t){\tizedes{\t}};}
 % \polzer[keys]{poles re/im,...}{zeros re/im,...}; an optional third item is a label (e.g. multiplicity)
-\NewDocumentCommand{\polzer}{O{}mm}{\begingroup\def\pz@xa{-3}\def\pz@xb{1.5}\def\pz@ya{-2.2}\def\pz@yb{2.4}\def\pz@u{7mm}\def\pz@xt{}\def\pz@yt{}\def\pz@xl{$\mathrm{Re}$}\def\pz@yl{$\mathrm{Im}$}\def\pz@k{}\def\pz@r{}%
+\NewDocumentCommand{\polzer}{O{}mm}{\begingroup\def\pz@xa{-3}\def\pz@xb{1.5}\def\pz@ya{-2.2}\def\pz@yb{2.4}\def\pz@u{7mm}\def\pz@xt{}\def\pz@yt{}\def\pz@xl{$\mathrm{Re}$}\def\pz@yl{$\mathrm{Im}$}\def\pz@k{}\def\pz@r{}\let\pz@xf\pz@xm\let\pz@yf\pz@ym%
  \pgfkeys{/polzer/.cd,#1}\begin{tikzpicture}[x=\pz@u,y=\pz@u,baseline=(current bounding box.center)]\pz@k\tengely@
- \foreach \a/\b/\c in {#2}{\ifx\a\@empty\else\draw[line width=1.1pt,fo](\a,\b)++(-1mm,-1mm)--++(2mm,2mm)++(-2mm,0)--++(2mm,-2mm);\ifx\b\c\else\node[felirat,anchor=south west] at (\a,\b){\c};\fi\fi}
- \foreach \a/\b/\c in {#3}{\ifx\a\@empty\else\draw[line width=1.1pt,fo,fill=white](\a,\b) circle[radius=1mm];\ifx\b\c\else\node[felirat,anchor=south west] at (\a,\b){\c};\fi\fi}
+ \foreach \a/\b/\c in {#2}{\ifx\a\@empty\else\draw[line width=1.1pt,fo](\a,\b)++(-1mm,-1mm)--++(2mm,2mm)++(-2mm,0)--++(2mm,-2mm);\ifx\b\c\else\node[felirat,anchor=south west,shift={(.3mm,.5mm)}] at (\a,\b){\c};\fi\fi}
+ \foreach \a/\b/\c in {#3}{\ifx\a\@empty\else\draw[line width=1.1pt,fo,fill=white](\a,\b) circle[radius=1mm];\ifx\b\c\else\node[felirat,anchor=south west,shift={(.3mm,.5mm)}] at (\a,\b){\c};\fi\fi}
  \pz@r\end{tikzpicture}\endgroup}
 % \begin{tengely}[keys] \draw ...; \end{tengely}: plain axes, unit lengths egyseg (x) and yegyseg (y)
 \pgfkeys{/polzer/yegyseg/.store in=\pz@v}

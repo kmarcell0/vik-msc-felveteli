@@ -11,6 +11,7 @@ separated by commas, so wrap an item that contains a comma in braces. Colours: `
 | Macro | Use |
 |---|---|
 | `\resz{i}` | sub-question heading (i) |
+| | a stem of one or two lines stays with the figure or part (1) after it, a question with its options; nothing to add by hand |
 | `\begin{tasks}(4) \task ... \end{tasks}` | options a), b), ... in 4 columns |
 | `\begin{jelolesek} $U$ & leírás & $[\unit{V}]$\\ ... \end{jelolesek}` | symbols of the solution; long descriptions wrap |
 | `\lepes{1. Cím.}` | step heading, runs into the text |
@@ -226,6 +227,7 @@ Capacitors joined to the ground: end the wire with `node[ground]{}`. Voltage arr
 
 ## Pole-zero maps: `\polzer[keys]{poles}{zeros}`
 Items are `re/im` or `re/im/label`. Keys: `kor` unit circle, `xmin xmax ymin ymax`, `egyseg=7mm`, `xt={...}` `yt={...}` ticks, `xcim ycim` axis labels, `rajz={extra TikZ}`.
+Tick labels stay below (left of) the axis and clear of the marks. With `kor` the labels of −1 and 1 stand outside the circle. End extra dashed lines before a `yt` label.
 ```latex
 \polzer[xt={-2,-1},yt={-2,2}]{-2/2,-2/-2}{0.5/0}\qquad
 \polzer[kor,egyseg=14mm,xmin=-1.4,xmax=1.5,ymin=-1.3,ymax=1.4,xt={0.5}]{0.5/0.5,0.5/-0.5}{0/0/{($2\times$)}}
@@ -244,7 +246,7 @@ Same keys as `\polzer`, plus `yegyseg` for a different vertical unit. `\utem[sty
 ```
 
 ## Signal-flow networks and block diagrams (node styles)
-`forrasjel` source, `nyelojel` sink, `osszegzo` adder, `erosito=0` gain (triangle), `kesleltet=0` delay, `integrator`, `doboz` transfer-function box.
+`forrasjel` source, `nyelojel` sink (the line arrives at its flat side), `osszegzo` adder, `erosito=0` gain (triangle), `kesleltet=0` delay, `integrator`, `doboz` transfer-function box.
 End each node with `{}`. The number is the direction of the signal: `0` right, `90` up, `180` left, `270` down. Write the gain as a label. Arrows: `jelnyil`.
 ```latex
 \begin{tikzpicture}[x=1cm,y=1cm]
