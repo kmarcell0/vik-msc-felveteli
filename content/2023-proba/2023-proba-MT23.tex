@@ -1,0 +1,17 @@
+% META {"id":"2023-proba-MT23","section":"hibaszamitas","answer":"b","key":"ok"}
+\begin{feladat}{2023-proba}{Méréstechnika, 23. kérdés}{1}
+Egy erősítő áramkör erősítését két ellenállás értékének hányadosa határozza meg. Az ellenállások értéke hőmérséklet-változás hatására változik, az ellenállás és a hőmérséklet közötti összefüggés determinisztikus és ismert. Feltételezhetjük, hogy az alkalmazás során a két ellenállás hőmérséklete azonos.
+
+Milyen hibaösszegzési módot alkalmazzunk az erősítés hibaszámítása során, ha az erősítés hőmérsékletfüggését vizsgáljuk?
+\begin{tasks}(1)
+\task Valószínűségi összegzést.
+\task Előjeles összegzést.
+\task „Worst case” összegzést.
+\task A felsorolt feltételek alapján nem dönthető el.
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Milyen jellegű a hiba?} A hőmérséklet hatása az ellenállásra determinisztikus és ismert, vagyis iránya és nagysága kiszámítható: ez \emph{rendszeres} hiba. A két ellenállás hőmérséklete azonos, így a változásuk egymással összefügg, nem független.
+
+\lepes{2. Összegzési mód.} Az ismert előjelű hibákat előjelesen kell összegezni, mert így kiejthetik egymást. Az erősítés $A=R_2/R_1$ relatív változása az előjeles összeg: $\frac{\Delta A}{A}=\frac{\Delta R_2}{R_2}-\frac{\Delta R_1}{R_1}$. Ha például mindkét ellenállásnak azonos a hőfoktényezője, a két tag teljesen kiesik, a „worst case” és a valószínűségi összegzés viszont hibát mutatna. Ezért a valószínűségi (a) és a „worst case” (c) rossz választás, az a d) pedig nem igaz, mert a feltételekből eldönthető.
+\end{megoldas}
+\end{feladat}

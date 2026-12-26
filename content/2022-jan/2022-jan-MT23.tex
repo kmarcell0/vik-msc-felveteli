@@ -1,0 +1,20 @@
+% META {"id":"2022-jan-MT23","section":"feszultseg","answer":"c","key":"ok"}
+\begin{feladat}{2022-jan}{Méréstechnika, 23. kérdés}{1}
+Két, azonos típusú analóg feszültségmérőt sorosan kapcsolunk, és az így képzett műszerrel mérünk feszültséget. Mindkét műszeren $U_{\mathrm{max}}=\qty{30}{V}$ méréshatárt állítottunk be, ebben az állásban mindkét műszer belső ellenállása $R_b=\qty{300}{\kilo\ohm}$. Adja meg a két műszerből álló egység méréshatárát ($U'_{\mathrm{max}}$) és belső ellenállását ($R'_b$)!
+\begin{tasks}(2)
+\task $U'_{\mathrm{max}}=\qty{15}{V}$, $R'_b=\qty{600}{\kilo\ohm}$
+\task $U'_{\mathrm{max}}=\qty{60}{V}$, $R'_b=\qty{150}{\kilo\ohm}$
+\task $U'_{\mathrm{max}}=\qty{60}{V}$, $R'_b=\qty{600}{\kilo\ohm}$
+\task $U'_{\mathrm{max}}=\qty{15}{V}$, $R'_b=\qty{150}{\kilo\ohm}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$I_{\mathrm{fs}}$ & egy műszer teljes kitéréséhez tartozó áram & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. Egy műszer.} Teljes kitérésnél a műszeren $I_{\mathrm{fs}}=U_{\mathrm{max}}/R_b=\qty{30}{V}/\qty{300}{\kilo\ohm}=\qty{0,1}{mA}$ folyik.
+
+\lepes{2. Soros kapcsolás.} Sorosan kötve mindkét műszeren ugyanaz az áram folyik, tehát az egység is $I_{\mathrm{fs}}=\qty{0,1}{mA}$-nél éri el a teljes kitérést. Ekkor mindkét műszeren \qty{30}{V} esik, az egységen a kettő összege. A belső ellenállások is összeadódnak:
+\[ U'_{\mathrm{max}}=2\cdot\qty{30}{V}=\qty{60}{V},\qquad R'_b=2\cdot\qty{300}{\kilo\ohm}=\qty{600}{\kilo\ohm}=\frac{\qty{60}{V}}{\qty{0,1}{mA}}. \]
+\csapda{A $\qty{150}{\kilo\ohm}$ (b, d) két \qty{300}{\kilo\ohm} párhuzamos eredője, a $\qty{15}{V}$ (a, d) pedig a méréshatár megfelezése. Soros kapcsolásnál mindkettő fordítva igaz: az ellenállás és a méréshatár is nő.}
+\end{megoldas}
+\end{feladat}

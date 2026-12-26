@@ -1,0 +1,17 @@
+% META {"id":"2022-jan-MT20","section":"hibaszamitas","answer":"d","key":"ok"}
+\begin{feladat}{2022-jan}{Méréstechnika, 20. kérdés}{1}
+Egy erősítő áramkör erősítését két ellenállás értékének hányadosa határozza meg. Az ellenállások értéke, hőfoktényezője és a tűrése is eltérő.
+
+Milyen hibaösszegzési módot használjunk az erősítés hibaszámítása során, ha az erősítés hőmérsékleti hibáját szeretnénk meghatározni?
+\begin{tasks}(1)
+\task A megadott feltételek alapján nem dönthető el.
+\task „Worst case” vagy valószínűségi összegzést.
+\task Csak valószínűségi összegzést.
+\task Csak előjeles összegzést.
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Milyen jellegű a hőmérsékleti hiba?} Az ellenállás értéke a hőmérséklettel determinisztikusan változik: $R(T)=R_0\,(1+\alpha\,\Delta T)$, ahol $\alpha$ a hőfoktényező. Ha $\alpha$ ismert (előjellel együtt), a hatás iránya és nagysága kiszámítható, tehát \emph{rendszeres} hiba, nem véletlen.
+
+\lepes{2. Következmény az összegzésre.} Rendszeres hibákat előjelesen kell összegezni, mert egymást részben kiejthetik (a hányadosnál a nevező hibája ellentétes előjellel hat). A „worst case” és a valószínűségi összegzés előjel nélkül, véletlen vagy ismeretlen előjelű hibákra való. Itt az előjelek ismertek, ezért ezek hibás módszerek (b, c), és az a) sem igaz, mert a feltételekből eldönthető.
+\end{megoldas}
+\end{feladat}

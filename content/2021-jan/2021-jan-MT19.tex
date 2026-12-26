@@ -1,0 +1,24 @@
+% META {"id":"2021-jan-MT19","section":"feszultseg","answer":"d","key":"ok"}
+\begin{feladat}{2021-jan}{Méréstechnika, 19. kérdés}{1}
+Feszültséget mérünk Deprez-műszerrel felépített voltmérővel, a mérendő feszültség $U_x=\qty{0,4}{V}$. A műszeren kiválasztható méréshatárok: \qty{0,1}{V}, \qty{0,3}{V}, \qty{1}{V}, \qty{3}{V}, \qty{10}{V}, \qty{30}{V}. Az $U_x$ feszültséghez általában \qty{1}{V}-os méréshatárt választunk. Elképzelhető-e, hogy más méréshatárt célszerű választani?
+
+Válassza ki az alábbiak közül a helyes választ! Csak akkor jelöljön egy választ helyesnek, ha annak minden állítása helyes!
+\begin{tasks}(1)
+\task Igen, magasabb méréshatárban ugyanis kisebb a műszer belső ellenállása, így a mérendő áramkör terheléséből adódó rendszeres hiba kisebb.
+\task Nem, mindig a lehetséges legkisebb méréshatárban kell mérni, mert a műszer mért értékre vonatkoztatott relatív véletlen mérési hibája ekkor a legkisebb.
+\task Nem, mindig a lehetséges legkisebb méréshatárban kell mérni, mert a műszer mért értékre vonatkoztatott relatív rendszeres mérési hibája ekkor a legkisebb.
+\task Igen, magasabb méréshatárban ugyanis nagyobb a műszer belső ellenállása, így a mérendő áramkör terheléséből adódó rendszeres hiba kisebb.
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$I_{\mathrm{fs}}$ & a műszer teljes kitéréséhez tartozó áram & $[\unit{A}]$\\
+$R_{\mathrm{be}}$ & a voltmérő belső ellenállása & $[\unit{\ohm}]$\\
+$R_{\mathrm f}$ & a mért áramkör (forrás) belső ellenállása & $[\unit{\ohm}]$
+\end{jelolesek}
+\lepes{1. A belső ellenállás a méréshatárral nő.} A mozgótekercses műszer mindig ugyanannál az $I_{\mathrm{fs}}$ áramnál lendül ki teljesen, a méréshatárt előtét-ellenállás állítja be. Így $R_{\mathrm{be}}=U_{\mathrm{max}}/I_{\mathrm{fs}}$: nagyobb méréshatárnál nagyobb a belső ellenállás.
+
+\lepes{2. Mire jó ez?} A voltmérő a mért áramkört terheli: a forrás $R_{\mathrm f}$ belső ellenállásával osztót alkot, a mutatott feszültség $R_{\mathrm{be}}/(R_{\mathrm f}+R_{\mathrm{be}})$-szorosa a valódinak. Ez rendszeres hiba, és nagyobb $R_{\mathrm{be}}$-nél kisebb. A \qty{0,4}{V} a \qty{0,3}{V}-os határon túlcsordulna, tehát \qty{1}{V}, \qty{3}{V}, \qty{10}{V} vagy \qty{30}{V} jöhet szóba. Ha az áramkör nagy belső ellenállású, érdemes magasabb határt választani, hogy a terhelési hiba kisebb legyen. Tehát elképzelhető, hogy nem a legkisebb méréshatár a célszerű.
+
+\lepes{3. A többi válasz.} Az a) azt állítja, hogy magasabb határon kisebb a belső ellenállás: ez fordítva igaz. A b) és c) kizárják a váltást; a legkisebb határ az osztálypontosság hibáját (amely a végértékhez tartozik) valóban csökkenti, de a terhelési hibát növeli, ezért az „mindig” állítás hamis.
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,24 @@
+% META {"id":"2023-proba-MT21","section":"hibaszamitas","answer":"b","key":"ok"}
+\begin{feladat}{2023-proba}{Méréstechnika, 21. kérdés}{1}
+Nagy sebességgel mozgó járművek (pl. repülőgépek) sebességének mérésére alkalmas a Venturi-cső. Az eszköz a jármű sebességét a hozzá képest állónak feltételezett levegőhöz képest méri, nyomáskülönbség mérésére visszavezetve; a nyomást egy folyadékoszlop magasságával mérhetjük. A mért sebesség kifejezése:
+\[ v=\sqrt{\frac{2\varrho_f\,h\,g}{B\,\varrho_{\mathrm{lev}}}}, \]
+ahol $\varrho_f=\qty{1000}{kg/m^3}$, a folyadék sűrűsége; $g=\qty{9,81}{m/s^2}$, a nehézségi gyorsulás; $B=3{,}5$, a műszerre jellemző konstans, $\varrho_{\mathrm{lev}}=\qty{1,29}{kg/m^3}$, a levegő sűrűsége. Egy adott mérésben $h=\qty{0,15}{m}$ volt a folyadékoszlop magassága.
+
+Tegyük fel, hogy a folyadékoszlop magasságát $1\,\%$ véletlen hibával mérjük, továbbá a levegő sűrűségét is $1\,\%$ véletlen hibával ismerjük.
+
+Adja meg sebességmérés hibájának legvalószínűbb értékét!
+\begin{tasks}(4)
+\task $2\,\%$\task $0{,}71\,\%$\task $1\,\%$\task $0\,\%$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$\delta_h,\ \delta_\varrho$ & a magasság és a levegősűrűség relatív hibája & $[\%]$\\
+$\delta_v$ & a sebesség relatív hibája & $[\%]$
+\end{jelolesek}
+\lepes{1. Kitevők.} A gyökjel miatt $v\propto h^{1/2}\varrho_{\mathrm{lev}}^{-1/2}$, ezért mindkét mennyiség relatív hibája $\frac12$ súllyal jelenik meg. A többi mennyiséget pontosnak tekintjük, a számadatok (pl. $h=\qty{0,15}{m}$) a relatív hibát nem befolyásolják.
+
+\lepes{2. Valószínűségi összegzés.} „Legvalószínűbb” hiba: négyzetes összegzés.
+\[ \delta_v=\frac12\sqrt{\delta_h^2+\delta_\varrho^2}=\frac12\sqrt{1^2+1^2}\,\%=\frac{\sqrt2}{2}\,\%\approx0{,}71\,\%. \]
+\csapda{Az $1\,\%$ (c) a legrosszabb eset kitevővel: $\frac12(1+1)$. A $2\,\%$ (a) ugyanez kitevő nélkül, a $0\,\%$ (d) pedig hibamentes mérést jelentene.}
+\end{megoldas}
+\end{feladat}

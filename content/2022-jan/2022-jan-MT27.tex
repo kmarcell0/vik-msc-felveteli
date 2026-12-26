@@ -1,0 +1,24 @@
+% META {"id":"2022-jan-MT27","section":"hibaszamitas","answer":"c","key":"ok"}
+\begin{feladat}{2022-jan}{Méréstechnika, 27. kérdés}{1}
+Ipari viszkozitásmérés során egy folyadékba merülő hengert egyenletes sebességgel forgatnak, és mérik a vele koncentrikus másik hengerre ható forgatónyomatékot. A viszkozitás kifejezése bizonyos egyszerűsítések után a következő:
+\[ \eta=k\left[\frac{1}{r_b^2}-\frac{1}{r_k^2}\right] \]
+ahol $r_b$ és $r_k$ rendre a belső és a külső henger sugara, $k$ pedig a mérés egyéb adatait összefoglaló együttható. Egy mérés során $r_b=\qty{50}{mm}$, $r_k=\qty{52}{mm}$, mindkettőt $0{,}1\,\%$ relatív hibával ismerjük. A $k$ együtthatót hibamentesnek tekintjük. Adja meg a viszkozitás ($\eta$) mérésének relatív hibáját, a hibakomponensek \emph{valószínűségi} összegzésével!
+\begin{tasks}(4)
+\task $0{,}14\,\%$\task $0{,}2\,\%$\task $3{,}6\,\%$\task $5{,}1\,\%$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$A,\ B$ & a két tag: $A=1/r_b^2$, $B=1/r_k^2$ & $[\unit{mm^{-2}}]$\\
+$\Delta A,\ \Delta B$ & a tagok abszolút hibája & $[\unit{mm^{-2}}]$
+\end{jelolesek}
+\lepes{1. A tagok hibája.} Az $r^{-2}$ relatív hibája a kitevő miatt kétszerese $r$ relatív hibájának: $2\cdot0{,}1\,\%=0{,}2\,\%$. Számértékben
+\begin{align*}
+A&=\frac1{50^2}=4{,}000\cdot10^{-4},& \Delta A&=0{,}002\,A=8{,}00\cdot10^{-7},\\
+B&=\frac1{52^2}=3{,}698\cdot10^{-4},& \Delta B&=0{,}002\,B=7{,}40\cdot10^{-7}.
+\end{align*}
+\lepes{2. Valószínűségi összegzés.} Az $\eta=k(A-B)$ különbség hibájánál a két tag hibája négyzetesen összegződik (a különbség miatt a nevezőben $A-B$ áll, nem az összeg):
+\[ \frac{\Delta\eta}{\eta}=\frac{\sqrt{\Delta A^2+\Delta B^2}}{A-B}=\frac{\sqrt{(8{,}00\cdot10^{-7})^2+(7{,}40\cdot10^{-7})^2}}{3{,}02\cdot10^{-5}}=\frac{1{,}09\cdot10^{-6}}{3{,}02\cdot10^{-5}}\approx3{,}6\,\%. \]
+A hiba azért ennyire nagy a $0{,}1\,\%$-os bemenethez képest, mert a két közeli számot ($A\approx B$) kivonjuk egymásból, a különbség sokkal kisebb a tagoknál, a hibájuk viszont nem.
+\csapda{Az $5{,}1\,\%$ (d) a legrosszabb eset: $(\Delta A+\Delta B)/(A-B)=15{,}4\cdot10^{-7}/3{,}02\cdot10^{-5}$. A $0{,}2\,\%$ (b) a tagok hibája a kivonás hatásának figyelembe vétele nélkül. A $0{,}14\,\%$ (a) a két sugárhiba négyzetes összege, $\sqrt{0{,}1^2+0{,}1^2}\,\%$, a kitevő és a kivonás hatása nélkül.}
+\end{megoldas}
+\end{feladat}
