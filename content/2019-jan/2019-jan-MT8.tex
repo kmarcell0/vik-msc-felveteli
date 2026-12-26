@@ -8,7 +8,9 @@ Egy beszédjelet tartalmazó analóg hangfelvétel sávszélessége $B=\qty{20}{
 \task Egyik megoldás sem alkalmas.
 \end{tasks}
 \begin{megoldas}{a)}
-\lepes{1. A szabály.} A mintavételi tétel szerint a mintavételi frekvenciának legalább kétszer akkorának kell lennie, mint a mintavevőre \emph{ténylegesen rájutó} jel sávszélessége. Ha nem az, akkor az $f_s/2$ fölötti összetevők visszatükröződnek a hasznos sávba (átlapolódás).
+Az eljárásokat úgy értjük, ahogy le vannak írva: a mintavételezés után nincs további szűrés. (Ez dönti el a b) megítélését, lásd a végén.)
+
+\lepes{1. A szabály.} A mintavételi tétel szerint a mintavételi frekvenciának legalább kétszer akkorának kell lennie, mint a mintavevőre \emph{ténylegesen rájutó} jel sávszélessége. Ha nem az, akkor az $f_s/2$ fölötti összetevők visszatükröződnek a $0\ldots f_s/2$ sávba (átlapolódás).
 
 \lepes{2. Az a) eljárás.} A szűrő a \qty{4}{kHz} fölötti részt még a mintavételezés előtt eltávolítja. A feltételezés szerint ez a beszédnek nem árt. A mintavevőre már csak \qty{4}{kHz} sávszélességű jel jut, ehhez $2\cdot\qty{4}{kHz}=\qty{8}{kHz}$ elég: az a) \textbf{megfelelő}. (Ez ideális szűrőre pontosan igaz. Valódi szűrő nem vág végtelen meredeken, ott $f_s$-t a \qty{8}{kHz}-nél valamivel nagyobbra választják.)
 
@@ -26,7 +28,7 @@ Egy beszédjelet tartalmazó analóg hangfelvétel sávszélessége $B=\qty{20}{
 \draw[baj,-{Stealth}] (18,1.1) to[bend right=35] (14,1.1);
 \end{tikzpicture}
 \end{center}
-A b) tehát sérti a mintavételi tételt, a c) és a d) ezért szintén hamis.
-\csapda{A \qty{32}{kHz} csak a beszédhez szükséges \qty{8}{kHz}-hez képest sok, a felvétel sávszélességéhez képest kevés. Az ábrán az is látszik, hogy a $0\ldots\qty{4}{kHz}$ sáv itt tiszta marad. Ez csak akkor segítene, ha a mintavételezés után még egy digitális szűrő kivágná a beszédsávot, de a b) ilyet nem említ. Szűrés nélkül a visszahajló rész zavarként benne marad a jelben.}
+A b) tehát sérti a mintavételi tételt: a mintavételezett jelben a felvételen nem létező, hamis összetevők jelennek meg. Ezért a b) nem megfelelő, és így a c) és a d) is hamis. A helyes válasz az \textbf{a)}, a hivatalos kulcs is ezt adja meg.
+\csapda{A \qty{32}{kHz} csak a beszédhez szükséges \qty{8}{kHz}-hez képest sok, a felvétel sávszélességéhez képest kevés. Az ábrán az is látszik, hogy a $0\ldots\qty{4}{kHz}$ sáv itt tiszta marad. Ha tehát a mintavételezés után egy digitális szűrő kivágná a beszédsávot, a b) is használható volna, és a c) lenne a helyes: így működik a gyakorlatban a túlmintavételezés. A b) azonban ilyen szűrőt nem említ, nélküle pedig a visszahajló rész zavarként benne marad a jelben.}
 \end{megoldas}
 \end{feladat}

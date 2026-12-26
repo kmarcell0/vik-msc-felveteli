@@ -21,7 +21,7 @@ Az $f_1$ a 2. vonaltól csak $\delta_1=0{,}1$ távolságra van (\qty{5}{Hz}). Az
 
 \lepes{3. Mekkora a hiba?} Négyszögablaknál a leolvasott amplitúdó jó közelítéssel
 \[ \frac{A_m}{A}\approx\frac{\sin(\pi\delta)}{\pi\delta}:\qquad \delta_1=0{,}1\ \Rightarrow\ 0{,}98,\qquad \delta_2=0{,}5\ \Rightarrow\ 0{,}64. \]
-Az első esetben kb. \qty{2}{\percent}, a másodikban kb. \qty{36}{\percent} (\qty{3,9}{dB}) hiányzik. (A képlet a negatív frekvenciájú tükörkép hatását elhanyagolja, ez a kezdőfázistól függően néhány százalékkal módosítja a számokat, a sorrendet nem.)
+Az első esetben kb. \qty{2}{\percent}, a másodikban kb. \qty{36}{\percent} (\qty{3,9}{dB}) hiányzik. (A képlet a negatív frekvenciájú tükörkép hatását elhanyagolja, ez a kezdőfázistól függően legfeljebb kb. 7 százalékponttal módosítja a számokat, a sorrendet nem.)
 \begin{center}
 \begin{tikzpicture}[x=16mm,y=17mm,font=\small]
 \foreach \s/\f/\c/\n in {0/2.1/jo/{f_1=\qty{105}{Hz}},4.6/2.5/baj/{f_2=\qty{125}{Hz}}}{
@@ -35,6 +35,6 @@ Az első esetben kb. \qty{2}{\percent}, a másodikban kb. \qty{36}{\percent} (\q
 \end{center}
 A kék vonalakat látjuk, a szaggatott görbe csúcsa a valódi amplitúdó.
 
-\lepes{4. Miért nem az a)?} A mintavételezés akkor koherens, ha $f/\Delta f$ egész. Itt sem 2,1, sem 2,5 nem az, ezért mindkét esetben van hiba, és a b)-vel ellentétben nem is egyforma.
+\lepes{4. Miért nem a többi?} A mintavételezés akkor koherens, ha $f/\Delta f$ egész. Itt sem 2,1, sem 2,5 nem az, ezért az a) hamis: mindkét esetben van hiba. A b) és a d) azért hamis, mert a két hiba nem egyforma, és az $f_2$-höz tartozó a nagyobb.
 \end{megoldas}
 \end{feladat}

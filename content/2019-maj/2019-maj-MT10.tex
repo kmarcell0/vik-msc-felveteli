@@ -12,16 +12,16 @@ $f_{\mathrm b}$ & két szomszédos spektrumvonal távolsága & $[\unit{Hz}]$
 \[ f_{\mathrm b}=\frac{f_s}{N}=\frac{\qty{48000}{Hz}}{8000}=\qty{6}{Hz}. \]
 \lepes{2. Mekkora lehet a tévedés?} Csúcsot csak ezeken a helyeken olvashatunk le ($0, 6, 12, 18,\ldots\unit{Hz}$). A legnagyobb érték a valódi frekvenciához legközelebbi vonalon jelenik meg, ezért a leolvasás olyan, mintha a frekvenciát \qty{6}{Hz}-re kerekítenénk. A legrosszabb esetben a jel két vonal között félúton van:
 \[ |\Delta f|_{\max}=\frac{f_{\mathrm b}}{2}=\frac{\qty{6}{Hz}}{2}=\qty{3}{Hz}. \]
-A pontosság $\pm\qty{3}{Hz}$, a helyes válasz a \textbf{c)}.
+A pontosság $\pm\qty{3}{Hz}$, a helyes válasz a \textbf{c)}. Egy példa az \qty{1002}{Hz}-es vonal ($167\cdot\qty{6}{Hz}$) környékén:
 \begin{center}
 \begin{tikzpicture}[x=5mm,y=8mm,font=\small]
 \fill[jo!20] (9,0) rectangle (15,1);
 \draw[-{Stealth}] (4,0) -- (21,0) node[right]{$f\ [\unit{Hz}]$};
-\foreach \x in {6,12,18}{\draw[fo,line width=1.4pt] (\x,0) -- (\x,1);\node[below] at (\x,0){\x};}
+\foreach \x/\t in {6/996,12/1002,18/1008}{\draw[fo,line width=1.4pt] (\x,0) -- (\x,1);\node[below] at (\x,0){\t};}
 \draw[{Stealth}-{Stealth}] (9,1.2) -- node[above]{$\pm\qty{3}{Hz}$} (15,1.2);
 \end{tikzpicture}
 \end{center}
-Az ábrán a zöld sávba eső valódi frekvenciákhoz tartozik a \qty{12}{Hz}-es csúcs.
+A zöld sávba ($999\ldots\qty{1005}{Hz}$) eső valódi frekvenciáknál olvasunk le \qty{1002}{Hz}-et. (Feltettük, hogy a jel frekvenciája nincs csak néhány vonalnyira a 0-tól vagy az $f_s/2$-től. Ott a negatív frekvenciájú tükörkép eltolhatja a csúcsot, és a hiba \qty{3}{Hz} fölé nőhet.)
 \csapda{Az $1/6$ (a) a hányados fordítva: $N/f_s=8000/\qty{48000}{Hz}=1/6\ \unit{s}$, ez a mérési idő, nem frekvencia.}
 \end{megoldas}
 \end{feladat}
