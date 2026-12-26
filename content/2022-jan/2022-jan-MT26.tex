@@ -1,0 +1,25 @@
+% META {"id":"2022-jan-MT26","section":"oszcilloszkop","answer":"c, d","key":"ok"}
+\begin{feladat}{2022-jan}{Méréstechnika, 26. kérdés}{1}
+Digitális oszcilloszkóp 1-es csatornájára (\emph{CH1}) kapcsolt zajos szinuszos jelre vonatkozóan átlagolást végzünk. Az alábbiak közül mi a feltétele annak, hogy az átlagolás eredményes legyen, és a képernyőn megjelenő szinuszos jelalak zajmentes legyen? Több helyes válasz is lehetséges!
+\begin{tasks}(1)
+\task Bármilyen periodikus jel esetén a \emph{LINE} triggert kell kiválasztani.
+\task A triggerjelet is az egyes csatornáról (\emph{CH1}) kell venni.
+\task Azonos frekvenciájú zajmentes periodikus jelet kapcsoljunk az oszcilloszkóp másik (\emph{CH2}) csatornájára, és onnan vegyük a triggerjelet.
+\task Azonos frekvenciájú zajmentes periodikus jelet kapcsoljunk az oszcilloszkóp külső\-trigger-be\-me\-ne\-té\-re (\emph{EXT TRIG}), és onnan vegyük a triggerjelet.
+\end{tasks}
+\begin{megoldas}{c), d)}
+\lepes{1. Mikor működik az átlagolás?} Az oszcilloszkóp sok egymás utáni felvétel azonos helyű mintáit átlagolja. A zaj minden felvételen más, ezért nagyrészt kiátlagolódik. A szinusz viszont csak akkor marad meg torzítatlanul, ha minden felvétel a periódus \emph{ugyanazon pontján} indul. A kezdőpontot a trigger jelöli ki, ezért olyan triggerjel kell, amely
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a mért jellel azonos frekvenciájú (szinkron), így a felvételek nem csúsznak el egymáshoz képest;
+\item zajmentes, így a szintátlépés időpontja nem ugrál.
+\end{itemize}
+\lepes{2. c) és d).} Mindkettő pontosan ilyen triggerjelet ad. Az, hogy a jel a \emph{CH2} csatornán vagy az \emph{EXT TRIG} bemeneten érkezik, nem számít, tehát a \textbf{c)} és a \textbf{d)} is helyes.
+
+\lepes{3. Miért nem a másik kettő?}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{a)} A \emph{LINE} trigger a hálózati feszültséghez (\qty{50}{Hz}) szinkronizál. Csak akkor jó, ha a mért jel is a hálózattal szinkron, „bármilyen periodikus jel” esetén nem.
+\item \textbf{b)} A \emph{CH1} jele zajos. A zaj hol előbb, hol később lépteti át a triggerszintet, ezért a felvételek elcsúsznak, és az átlagolás a szinuszt is elkeni. Ez biztosan nem \emph{feltétele} a jó átlagolásnak.
+\end{itemize}
+\csapda{A „zajmentes” itt azt jelenti, hogy a zaj elhanyagolhatóvá válik: $M$ független felvétel átlagolásakor a zaj effektív értéke $\sqrt M$-ed részére csökken, pontosan nullára nem.}
+\end{megoldas}
+\end{feladat}

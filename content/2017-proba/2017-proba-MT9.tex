@@ -1,0 +1,23 @@
+% META {"id":"2017-proba-MT9","section":"oszcilloszkop","answer":"b","key":"ok"}
+\begin{feladat}{2017-proba}{Méréstechnika 9.}{1}
+Egy digitális oszcilloszkóp képernyőjén \qty{1}{kHz} frekvenciájúnak mérünk egy szinuszjelet. Az oszcilloszkóp \qty{50}{\micro s/div} állásban mér, a képernyőn vízszintesen 10 osztás van, felbontása 500 pont. Mekkora lehetett a mintavételezett analóg szinuszjel frekvenciája? Kérjük, a legpontosabb választ jelölje meg!
+\begin{tasks}(4)
+\task \qty{1}{kHz}\task $k\cdot\qty{1}{MHz}\pm\qty{1}{kHz}$\task $k\cdot\qty{1}{kHz}\pm\qty{1}{MHz}$\task $k\cdot\qty{10}{MHz}\pm\qty{1}{kHz}$
+\end{tasks}
+ahol $k$ egész szám.
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$T_s,\ f_s$ & mintavételi időköz és mintavételi frekvencia & $[\unit{s}],\ [\unit{Hz}]$\\
+$f_m$ & a képernyőn mért frekvencia & $[\unit{Hz}]$\\
+$f_x$ & az analóg jel valódi frekvenciája & $[\unit{Hz}]$
+\end{jelolesek}
+\lepes{1. Mintavételi frekvencia.} A képernyő teljes szélessége $10\cdot\qty{50}{\micro s}=\qty{500}{\micro s}$, ezt 500 mintavételi pont tölti ki:
+\[ T_s=\frac{\qty{500}{\micro s}}{500}=\qty{1}{\micro s}\;\Rightarrow\; f_s=\frac{1}{T_s}=\qty{1}{MHz}. \]
+\lepes{2. Mely frekvenciák adják ugyanazokat a mintákat?} Két szinuszjel mintái megegyezhetnek, ha a frekvenciájuk $f_s$ egész számú többszörösével tér el: ekkor két minta között a gyorsabb jel éppen egész számú periódussal többet tesz meg, és ez a mintákból nem látszik. Ugyanez igaz a tükörfrekvenciákra is, ott csak a fázis fordul meg. A \qty{1}{kHz}-esnek látott jel valódi frekvenciája tehát
+\[ f_x=k f_s\pm f_m=k\cdot\qty{1}{MHz}\pm\qty{1}{kHz}, \]
+ami a \textbf{b)} válasz (természetesen csak a pozitív értékek jönnek szóba). Például $f_x=\qty{1,001}{MHz}$ vagy \qty{2,999}{MHz} ugyanezt a képet adja.
+
+\lepes{3. Miért nem az a)?} Az \qty{1}{kHz} valóban lehetséges ($k=0$), de nem az egyetlen lehetőség. A feladat a legpontosabb választ kéri, ez az összes lehetséges frekvenciát megadó b).
+\csapda{A \qty{10}{MHz}-es d) akkor jön ki, ha az 500 pontot egyetlen osztásra számoljuk: $\qty{50}{\micro s}/500=\qty{0,1}{\micro s}$. Az 500 pont a teljes, 10 osztásnyi képernyőre jut. A c)-ben a mintavételi és a mért frekvencia fel van cserélve.}
+\end{megoldas}
+\end{feladat}

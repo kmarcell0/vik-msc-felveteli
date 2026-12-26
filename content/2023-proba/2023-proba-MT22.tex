@@ -1,0 +1,26 @@
+% META {"id":"2023-proba-MT22","section":"spektrum","answer":"b","key":"ok"}
+\begin{feladat}{2023-proba}{Méréstechnika, 22. kérdés}{1}
+$N=1000$ pontos diszkrét Fourier-transzformációt (DFT) végzünk. A transzformálandó komplex értékű jel időfüggvénye a következő:
+\[ z(n)=A\cdot e^{-j\frac{2\pi}{N}\cdot 2n} \]
+A transzformált vektor elemeit a $k=[0\ldots999]$ tartományban indexeljük.
+
+Mely eleme(i) lesz(nek) nullától különböző(ek) a transzformált vektornak?
+\begin{tasks}(4)
+\task $k=2$\task $k=998$\task $k=1,\ 999$\task $k=2,\ 998$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$Z(k)$ & a $z(n)$ jel DFT-jének $k$-adik eleme & $[-]$
+\end{jelolesek}
+\lepes{1. Mit mér a $k$-adik elem?} A DFT definíciója
+\[ Z(k)=\sum_{n=0}^{N-1}z(n)\,e^{-j\frac{2\pi}{N}kn}. \]
+A $k$-adik elem azt mutatja, mennyi van a jelben az $e^{+j\frac{2\pi}{N}kn}$ alakú, $k$ sorszámú komplex exponenciálisból.
+
+\lepes{2. Behelyettesítés.}
+\[ Z(k)=A\sum_{n=0}^{N-1}e^{-j\frac{2\pi}{N}(k+2)n}. \]
+Ha $k+2$ az $N$ egész számú többszöröse, minden tag 1, és $Z(k)=NA$. Minden más esetben a tagok egyenletesen szétosztott, egységnyi hosszú vektorok a komplex síkon, az összegük nulla.
+
+\lepes{3. Melyik $k$ felel meg?} A $0\ldots999$ tartományban a $k+2=1000$ feltétel egyetlen megoldása $k=998$: \textbf{b)}. Más szóval a jel a $k=-2$ sorszámú, negatív frekvenciájú összetevő, és a DFT $N$ szerint periodikus, ezért ez a $-2+1000=998$ helyen jelenik meg.
+\csapda{A kitevő negatív előjele miatt nem $k=2$ a helyes (a). A d) egy \emph{valós} szinuszos jelre volna igaz, mert az két komplex exponenciális összege, $k=2$-vel és $k=-2$-vel. A c) egy olyan valós szinuszra illik, amelynek a mintasorban egyetlen periódusa van.}
+\end{megoldas}
+\end{feladat}

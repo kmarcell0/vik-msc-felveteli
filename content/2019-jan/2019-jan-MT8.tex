@@ -1,0 +1,32 @@
+% META {"id":"2019-jan-MT8","section":"oszcilloszkop","answer":"a","key":"ok"}
+\begin{feladat}{2019-jan}{Méréstechnika 8.}{1}
+Egy beszédjelet tartalmazó analóg hangfelvétel sávszélessége $B=\qty{20}{kHz}$. A jelet mintavételezzük, azzal a feltételezéssel élve, hogy beszédjel átvitelére $B_2=\qty{4}{kHz}$ sávszélesség is elegendő. Az alábbiak közül melyik eljárás alkalmas az analóg felvétel mintavételezésére?
+\begin{tasks}(1)
+\task A jelet $f_c=\qty{4}{kHz}$ vágási frekvenciájú aluláteresztő szűrővel szűrjük, majd $f_s=\qty{8}{kHz}$ mintavételi frekvenciával mintavételezzük.
+\task A jelet nem szűrjük, de $f_s=\qty{32}{kHz}$ mintavételi frekvenciával mintavételezzük.
+\task Mindkét megoldás alkalmas.
+\task Egyik megoldás sem alkalmas.
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. A szabály.} A mintavételi tétel szerint a mintavételi frekvenciának legalább kétszer akkorának kell lennie, mint a mintavevőre \emph{ténylegesen rájutó} jel sávszélessége. Ha nem az, akkor az $f_s/2$ fölötti összetevők visszatükröződnek a hasznos sávba (átlapolódás).
+
+\lepes{2. Az a) eljárás.} A szűrő a \qty{4}{kHz} fölötti részt még a mintavételezés előtt eltávolítja. A feltételezés szerint ez a beszédnek nem árt. A mintavevőre már csak \qty{4}{kHz} sávszélességű jel jut, ehhez $2\cdot\qty{4}{kHz}=\qty{8}{kHz}$ elég: az a) \textbf{megfelelő}. (Ez ideális szűrőre pontosan igaz. Valódi szűrő nem vág végtelen meredeken, ott $f_s$-t a \qty{8}{kHz}-nél valamivel nagyobbra választják.)
+
+\lepes{3. A b) eljárás.} Szűrés nélkül a teljes, \qty{20}{kHz} sávszélességű felvétel kerül a mintavevőre, ehhez legalább $2\cdot\qty{20}{kHz}=\qty{40}{kHz}$ kellene. $f_s=\qty{32}{kHz}$-nél a $16\ldots\qty{20}{kHz}$ közötti összetevők a $32-20=\qty{12}{kHz}$ és a $32-16=\qty{16}{kHz}$ közötti sávba tükröződnek, és a mintákban már nem választhatók el az ott lévő eredeti összetevőktől:
+\begin{center}
+\begin{tikzpicture}[x=4.6mm,y=9mm,font=\small]
+\fill[fo!18] (0,0) rectangle (16,1);
+\fill[baj!30] (12,0) rectangle (16,1);
+\draw[fo,line width=1pt] (0,1) -- (16,1);
+\draw[baj,densely dashed,line width=1pt] (16,1) -- (20,1) -- (20,0);
+\draw[-{Stealth}] (0,0) -- (22,0) node[right]{$f\ [\unit{kHz}]$};
+\foreach \x in {0,4,12,16,20}{\draw (\x,0) -- (\x,-.1) node[below]{\x};}
+\draw[densely dotted] (16,0) -- (16,1.75) node[above]{$f_s/2$};
+\draw[jo,line width=1pt] (4,0) -- (4,1.2) node[above]{$B_2$};
+\draw[baj,-{Stealth}] (18,1.1) to[bend right=35] (14,1.1);
+\end{tikzpicture}
+\end{center}
+A b) tehát sérti a mintavételi tételt, a c) és a d) ezért szintén hamis.
+\csapda{A \qty{32}{kHz} csak a beszédhez szükséges \qty{8}{kHz}-hez képest sok, a felvétel sávszélességéhez képest kevés. Az ábrán az is látszik, hogy a $0\ldots\qty{4}{kHz}$ sáv itt tiszta marad. Ez csak akkor segítene, ha a mintavételezés után még egy digitális szűrő kivágná a beszédsávot, de a b) ilyet nem említ. Szűrés nélkül a visszahajló rész zavarként benne marad a jelben.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,35 @@
+% META {"id":"2019-maj-MT8","section":"oszcilloszkop","answer":"b","key":"ok"}
+\begin{feladat}{2019-maj}{Méréstechnika 8.}{1}
+Egy analóg jel sávszélessége $B=\qty{20}{kHz}$. A jelet $f_s=\qty{25}{kHz}$ mintavételi frekvenciával szeretnénk továbbítani egy digitális csatornán. Válassza ki a helyes állítást!
+\begin{tasks}(1)
+\task A jelet mintavételezés után $f_c=\qty{12}{kHz}$ vágási frekvenciájú digitális aluláteresztő szűrővel kell szűrni.
+\task A jelet mintavételezés előtt $f_c=\qty{12}{kHz}$ vágási frekvenciájú analóg aluláteresztő szűrővel kell szűrni.
+\task A jelet mintavételezés előtt $f_c=\qty{25}{kHz}$ vágási frekvenciájú analóg aluláteresztő szűrővel kell szűrni.
+\task Nincs szükség a jel szűrésére.
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Mekkora sáv fér át?} A mintavételi tétel szerint $f_s$ mintavételi frekvenciával legfeljebb $f_s/2$ sávszélességű jel vihető át hibátlanul:
+\[ \frac{f_s}{2}=\frac{\qty{25}{kHz}}{2}=\qty{12,5}{kHz}<B=\qty{20}{kHz}. \]
+A jel tehát szélesebb a megengedettnél. A $12{,}5\ldots\qty{20}{kHz}$ közötti rész a mintavételkor visszatükröződne az $5\ldots\qty{12,5}{kHz}$ sávba, mert $25-20=5$ (átlapolódás):
+\begin{center}
+\begin{tikzpicture}[x=4.6mm,y=9mm,font=\small]
+\fill[fo!18] (0,0) rectangle (12.5,1);
+\fill[baj!30] (5,0) rectangle (12.5,1);
+\draw[fo,line width=1pt] (0,1) -- (12.5,1);
+\draw[baj,densely dashed,line width=1pt] (12.5,1) -- (20,1) -- (20,0);
+\draw[-{Stealth}] (0,0) -- (22,0) node[right]{$f\ [\unit{kHz}]$};
+\foreach \x/\t in {0/0,5/5,12.5/{12,5},20/20}{\draw (\x,0) -- (\x,-.1) node[below]{\t};}
+\draw[densely dotted] (12.5,0) -- (12.5,1.85) node[above]{$f_s/2$};
+\draw[baj,-{Stealth}] (16.2,1.1) to[bend right=30] (8.8,1.1);
+\end{tikzpicture}
+\end{center}
+\lepes{2. Mit kell tenni?} A \qty{12,5}{kHz} fölötti részt el kell távolítani, mielőtt visszatükröződne, vagyis a mintavételezés \emph{előtt}, analóg szűrővel. Az $f_c=\qty{12}{kHz}$ éppen \qty{12,5}{kHz} alatt van, így a szűrőnek egy kis átmeneti sáv is marad. Ez a \textbf{b)}. A jel $12\ldots\qty{20}{kHz}$ közötti tartalma ezzel elvész, de a megmaradó rész torzítatlan.
+
+\lepes{3. Miért nem a többi?}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{a)} A mintavételezés után már késő: a visszatükröződött összetevők az $5\ldots\qty{12,5}{kHz}$ sávban összeadódtak a hasznos jellel, és onnan szűréssel nem választhatók le.
+\item \textbf{c)} A \qty{25}{kHz}-es szűrő a teljes \qty{20}{kHz}-es sávot átengedi, az átlapolódás megmarad. A határt $f_s/2$-höz kell igazítani, nem $f_s$-hez.
+\item \textbf{d)} Szűrés nélkül csak $f_s\ge 2B=\qty{40}{kHz}$ volna megfelelő.
+\end{itemize}
+\end{megoldas}
+\end{feladat}

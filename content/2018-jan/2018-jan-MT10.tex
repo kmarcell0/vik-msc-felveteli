@@ -1,0 +1,29 @@
+% META {"id":"2018-jan-MT10","section":"spektrum","answer":"d","key":"ok"}
+\begin{feladat}{2018-jan}{Méréstechnika 10.}{1}
+Egy spektrumanalizátor diszkrét Fourier-transzformációt (DFT) alkalmaz. Egy beállításban a mintavételi frekvencia $f_s=\qty{44,1}{kHz}$, és egy $f_x=\qty{440}{Hz}$ frekvenciájú szinuszos jelet mérünk. Mekkorára válasszuk a DFT $N$ pontszámát, hogy a mérés során ne lépjen fel spektrumszivárgás?
+\begin{tasks}(2)
+\task $N=100$\task $N=1000$\task $N=10000$\task Az eddigiek közül egyik sem.
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$M$ & az $N$ mintába eső periódusok száma & $[-]$
+\end{jelolesek}
+\lepes{1. Mikor nincs spektrumszivárgás?} A DFT úgy kezeli a kivágott $N$ mintát, mintha az periodikusan ismétlődne. Ha a mintasorba egész számú periódus fér, az ismétlés törésmentes, és a szinusz egyetlen spektrumvonalra esik (koherens mintavételezés). Ha nem, a csatlakozásnál ugrás keletkezik, és a jel energiája szétszóródik a többi vonalra: ez a spektrumszivárgás.
+
+\lepes{2. A periódusok száma.} $N$ minta $N/f_s$ ideig tart, ezalatt
+\[ M=\frac{N}{f_s}\,f_x=N\cdot\frac{\qty{440}{Hz}}{\qty{44100}{Hz}}=N\cdot\frac{22}{2205} \]
+periódus telik el. Ennek kell egésznek lennie. A tört már nem egyszerűsíthető, ezért $N$ csak a 2205 többszöröse lehet.
+
+\lepes{3. A lehetőségek.}
+\begin{center}
+\begin{igazsagtabla}{c|c|c}
+$N$ & $M$ & egész?\\\hline
+100 & $0{,}998$ & nem\\
+1000 & $9{,}977$ & nem\\
+10000 & $99{,}773$ & nem
+\end{igazsagtabla}
+\end{center}
+Egyik felsorolt pontszám sem megfelelő, a helyes válasz a \textbf{d)}. A legkisebb jó érték $N=2205$ volna (22 periódus, \qty{50}{ms}).
+\csapda{Az $M$ értékek nagyon közel vannak az egészhez (1, 10, 100), kerekítve mindhárom jónak látszik. A szivárgás ilyenkor kicsi, de fellép: csak a pontosan egész $M$ szünteti meg.}
+\end{megoldas}
+\end{feladat}

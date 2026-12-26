@@ -1,0 +1,25 @@
+% META {"id":"2020-jan-MT10","section":"spektrum","answer":"a","key":"ok"}
+\begin{feladat}{2020-jan}{Méréstechnika 10.}{1}
+Egy jelfeldolgozó rendszerben periodikus jelet diszkrét Fourier-transzformációval (DFT) analizálunk. A mintavételi frekvencia $f_s=\qty{65536}{Hz}$; a DFT pontszáma $N=8192$; a DFT-hez a jelet négyszögablakkal vágjuk ki. Jelölje a jel mintáit $x(n)$, a transzformált vektor elemeit pedig $X(k)$, ahol $n,k=0\ldots N-1$. Továbbá $X(k)\neq0$, ha $k=0,\,25,\,8167$. Válassza ki az alábbiak közül a jel egy lehetséges időfüggvényét! (A képletekben az időegység, $[t]=\qty{1}{sec}$.)
+\begin{tasks}(1)
+\task $x(t)=1+\sin(2\pi\cdot f_x\cdot t)\qquad f_x=\qty{200}{Hz}$
+\task $x(t)=\sin(2\pi\cdot f_x\cdot t)\qquad f_x=\qty{200}{Hz}$
+\task $x(t)=1+\sin(2\pi\cdot f_x\cdot t)\qquad f_x=\qty{25}{Hz}$
+\task $x(t)=\sin(2\pi\cdot f_x\cdot t)\qquad f_x=\qty{25}{Hz}$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\Delta f$ & a DFT frekvenciafelbontása: két szomszédos spektrumvonal távolsága & $[\unit{Hz}]$
+\end{jelolesek}
+\lepes{1. A sorszám átváltása frekvenciára.} A $k$-adik vonal a $k\,\Delta f$ frekvenciához tartozik, ahol
+\[ \Delta f=\frac{f_s}{N}=\frac{\qty{65536}{Hz}}{8192}=\qty{8}{Hz}. \]
+\lepes{2. A három nem nulla elem.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $k=0$ a nulla frekvencia: a jelnek van \emph{egyenösszetevője}.
+\item $k=25$: $f_x=25\cdot\qty{8}{Hz}=\qty{200}{Hz}$.
+\item $k=8167=8192-25$: a \qty{200}{Hz}-es összetevő tükörképe. Valós jel DFT-jében minden $k$ sorszámú vonalnak van párja az $N-k$ helyen, ez tehát nem új frekvencia.
+\end{itemize}
+\lepes{3. A jel.} Egyenösszetevő és egy \qty{200}{Hz}-es szinusz: $x(t)=1+\sin(2\pi\cdot\qty{200}{Hz}\cdot t)$, ez az \textbf{a)}. A feltétel szerint minden más elem nulla, ez is teljesül: a mintasorba pontosan 25 periódus fér, tehát nincs spektrumszivárgás.
+\csapda{A c) és a d) a $k=25$ sorszámot \qty{25}{Hz}-nek olvassa, a \qty{8}{Hz}-es lépésköz nélkül. A b)-ből (és a d)-ből is) hiányzik az egyenösszetevő, ott $X(0)=0$ volna.}
+\end{megoldas}
+\end{feladat}

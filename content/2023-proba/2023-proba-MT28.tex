@@ -1,0 +1,21 @@
+% META {"id":"2023-proba-MT28","section":"vezetekes","answer":"a","key":"ok"}
+\begin{feladat}{2023-proba}{Méréstechnika, 28. kérdés}{1}
+Miért alkalmaznak árnyékolt kábeleket impedanciamérés során?
+\begin{tasks}(1)
+\task A külső elektromágneses zavarok ellen.
+\task A szórt impedanciák kiküszöbölésére.
+\task Érintésvédelmi okokból.
+\task A vezetékellenállás csökkentése érdekében.
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. Mit csinál az árnyékolás?} Az árnyékolt kábelben a jelvezetéket vezető harisnya veszi körül, amelyet földelt (vagy ahhoz közeli) potenciálra kötnek. A környezet változó elektromos tere így az árnyékolásra kapcsolódik, és a zavaráram azon folyik el, nem a jelvezetéken. A mérővezetéken kis feszültségeket és áramokat mérünk, ezeket a hálózatból vagy más készülékből becsatolt zavar meghamisítaná. Ezért kell az árnyékolás: az \textbf{a)} a helyes.
+
+\lepes{2. Miért nem a többi?}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{b)} Az árnyékolás nem szünteti meg a szórt impedanciákat, sőt a jelvezeték és a harisnya között újabb szórt kapacitást hoz létre. A szórt impedanciák hatását a bekötés módja (a 3, illetve az 5 vezetékes mérés) csökkenti.
+\item \textbf{c)} Az érintésvédelem a veszélyes feszültségek elleni védelem. Az impedanciamérő kis mérőfeszültségénél nem ez az árnyékolás célja.
+\item \textbf{d)} A jelvezeték ellenállását az anyaga, a hossza és a keresztmetszete szabja meg, a harisnya ezen nem változtat. A vezetékellenállás hatását a 4 vagy az 5 vezetékes bekötés küszöböli ki.
+\end{itemize}
+\csapda{A b) azért csábító, mert a 3 és az 5 vezetékes mérésnél az árnyékolást is be szokták kötni a föld- (guard) pontba. A szórt impedancia hatását ilyenkor a földelt bekötés veszi ki a mérésből, nem maga az árnyékolt kábel.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,40 @@
+% META {"id":"2022-jan-MT22","section":"spektrum","answer":"c","key":"ok"}
+\begin{feladat}{2022-jan}{Méréstechnika, 22. kérdés}{1}
+Szinuszos jeleket vizsgálunk diszkrét Fourier-transzformációval (DFT). A mintavételi frekvencia $f_s=\qty{50}{kHz}$, a DFT pontszáma $N=1000$. Az egyik mérendő jel frekvenciája $f_1=\qty{105}{Hz}$, a másiké $f_2=\qty{125}{Hz}$. Melyik esetben nagyobb a tetőesés (a mérés amplitúdóhibája)?
+\begin{tasks}(1)
+\task Mindkét esetben nulla a hiba, mert a mintavételezés koherens.
+\task Azonos mértékű lesz a tetőesés.
+\task Az $f_2$ frekvenciájú szinuszos jel mérése esetén lesz nagyobb a tetőesés.
+\task Az $f_1$ frekvenciájú szinuszos jel mérése esetén lesz nagyobb a tetőesés.
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\Delta f$ & a DFT frekvenciafelbontása: két szomszédos spektrumvonal távolsága & $[\unit{Hz}]$\\
+$\delta$ & a jel távolsága a legközelebbi vonaltól, $\Delta f$ egységben & $[-]$\\
+$A,\ A_m$ & a szinusz valódi és a spektrumból leolvasott amplitúdója & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Mi a tetőesés?} A DFT csak a $\Delta f=f_s/N$ többszörösein ad értéket. Ha a jel frekvenciája két vonal közé esik, a spektrum valódi csúcsát nem látjuk, csak a mellette lévő, alacsonyabb értékeket. A hiba annál nagyobb, minél messzebb van a jel a legközelebbi vonaltól.
+
+\lepes{2. A két jel helye.}
+\[ \Delta f=\frac{\qty{50}{kHz}}{1000}=\qty{50}{Hz},\qquad \frac{f_1}{\Delta f}=\frac{105}{50}=2{,}1,\qquad \frac{f_2}{\Delta f}=\frac{125}{50}=2{,}5. \]
+Az $f_1$ a 2. vonaltól csak $\delta_1=0{,}1$ távolságra van (\qty{5}{Hz}). Az $f_2$ éppen félúton van a 2. és a 3. vonal között, $\delta_2=0{,}5$ (\qty{25}{Hz}): ez a legrosszabb eset. A tetőesés tehát az $f_2$-nél nagyobb: \textbf{c)}.
+
+\lepes{3. Mekkora a hiba?} Négyszögablaknál a leolvasott amplitúdó jó közelítéssel
+\[ \frac{A_m}{A}\approx\frac{\sin(\pi\delta)}{\pi\delta}:\qquad \delta_1=0{,}1\ \Rightarrow\ 0{,}98,\qquad \delta_2=0{,}5\ \Rightarrow\ 0{,}64. \]
+Az első esetben kb. \qty{2}{\percent}, a másodikban kb. \qty{36}{\percent} (\qty{3,9}{dB}) hiányzik. (A képlet a negatív frekvenciájú tükörkép hatását elhanyagolja, ez a kezdőfázistól függően néhány százalékkal módosítja a számokat, a sorrendet nem.)
+\begin{center}
+\begin{tikzpicture}[x=16mm,y=17mm,font=\small]
+\foreach \s/\f/\c/\n in {0/2.1/jo/{f_1=\qty{105}{Hz}},4.6/2.5/baj/{f_2=\qty{125}{Hz}}}{
+\begin{scope}[shift={(\s,0)}]
+\draw[-{Stealth}] (.7,0) -- (4.35,0) node[right]{$k$};
+\draw[szurke,densely dashed] plot[domain=.8:4.2,samples=70] (\x,{abs(\x-\f)<.001?1:abs(sin(180*(\x-\f))/(3.14159*(\x-\f)))});
+\foreach \k in {1,2,3,4}{\draw[fo,line width=1.6pt] (\k,0) -- (\k,{abs(sin(180*(\k-\f))/(3.14159*(\k-\f)))});\node[below] at (\k,0){\k};}
+\draw[\c,densely dotted,line width=1pt] (\f,0) -- (\f,1.08) node[above]{$\n$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+A kék vonalakat látjuk, a szaggatott görbe csúcsa a valódi amplitúdó.
+
+\lepes{4. Miért nem az a)?} A mintavételezés akkor koherens, ha $f/\Delta f$ egész. Itt sem 2,1, sem 2,5 nem az, ezért mindkét esetben van hiba, és a b)-vel ellentétben nem is egyforma.
+\end{megoldas}
+\end{feladat}

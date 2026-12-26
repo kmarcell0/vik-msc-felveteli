@@ -1,0 +1,24 @@
+% META {"id":"2021-jan-MT25","section":"spektrum","answer":"d","key":"ok"}
+\begin{feladat}{2021-jan}{Méréstechnika, 25. kérdés}{1}
+Egy jelfeldolgozó rendszerben a mintavételi frekvencia $f_s=\qty{50}{kHz}$ és $N=1000$ pontos diszkrét Fourier-transzformációt (DFT) végzünk, a transzformált vektor elemeit a $k=[0\ldots999]$ tartományban indexeljük. A rendszer bemenetére egy \qty{52}{kHz} frekvenciájú szinuszos jelet adunk.
+
+Mely eleme(i) lesz(nek) nullától különböző(ek) a transzformált vektornak?
+\begin{tasks}(4)
+\task $k=960$\task $k=40$\task $k=41,\ 959$\task $k=40,\ 960$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$f_x$ & a bemenő jel frekvenciája, \qty{52}{kHz} & $[\unit{Hz}]$\\
+$f_m$ & a mintákból látszó (átlapolódott) frekvencia & $[\unit{Hz}]$\\
+$\Delta f$ & a DFT frekvenciafelbontása: két szomszédos spektrumvonal távolsága & $[\unit{Hz}]$
+\end{jelolesek}
+\lepes{1. Átlapolódás.} A jel frekvenciája nagyobb $f_s/2=\qty{25}{kHz}$-nél, sőt $f_s$-nél is. A minták ezért egy kisebb frekvenciájú szinuszt írnak le:
+\[ f_m=|f_x-f_s|=\qty{52}{kHz}-\qty{50}{kHz}=\qty{2}{kHz}. \]
+\lepes{2. Melyik spektrumvonal ez?} A vonalak távolsága és a \qty{2}{kHz} sorszáma
+\[ \Delta f=\frac{f_s}{N}=\frac{\qty{50}{kHz}}{1000}=\qty{50}{Hz},\qquad k=\frac{f_m}{\Delta f}=\frac{\qty{2000}{Hz}}{\qty{50}{Hz}}=40. \]
+A $k$ egész, tehát nincs spektrumszivárgás, a többi vonal valóban nulla.
+
+\lepes{3. A tükörkép.} A valós szinusz egy pozitív és egy negatív frekvenciájú komplex exponenciális összege. A negatív frekvenciájú rész a $k=-40$ vonal, amely a $0\ldots999$ indexelésben a $-40+1000=960$ helyre kerül. Nullától különböző tehát a $k=40$ és a $k=960$: \textbf{d)}.
+\csapda{Az a) és a b) a két vonalból csak az egyiket említi. Egyetlen vonala csak komplex exponenciális jelnek volna. A c)-ben a 41 akkor jön ki, ha a sorszámozást 1-től kezdjük, de a feladat szerint $k$ nullától indul.}
+\end{megoldas}
+\end{feladat}

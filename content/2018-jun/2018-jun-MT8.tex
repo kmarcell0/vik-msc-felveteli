@@ -1,0 +1,29 @@
+% META {"id":"2018-jun-MT8","section":"spektrum","answer":"a","key":"ok"}
+\begin{feladat}{2018-jun}{Méréstechnika 8.}{1}
+Egy mintavételezett szinuszos jel spektrumában komponensek találhatók az $f=\ldots\,5$, 25, 35, 55, 65, 85, 95\,\ldots\,\unit{kHz} frekvencián. A jelre vonatkozóan a mintavételi tételt betartjuk. Adja meg a mintavételi frekvenciát ($f_s$) és a jel frekvenciáját ($f_x$)!
+\begin{tasks}(1)
+\task $f_s=\qty{30}{kHz},\quad f_x=\qty{5}{kHz}$
+\task $f_s=\qty{30}{kHz},\quad f_x=\qty{25}{kHz}$
+\task $f_s=\qty{30}{kHz},\quad f_x=\qty{5}{kHz}$ vagy \qty{25}{kHz}
+\task $f_s=\qty{90}{kHz},\quad f_x=\qty{5}{kHz}$
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. Milyen a mintavételezett jel spektruma?} A mintavételezés a jel spektrumát $f_s$ minden egész számú többszöröse körül megismétli. Egy $f_x$ frekvenciájú szinuszból ezért a
+\[ k f_s\pm f_x,\qquad k=0,1,2,\ldots \]
+frekvenciákon keletkezik összetevő.
+
+\lepes{2. A mintavételi frekvencia.} Az összetevők párokba rendezhetők, mindegyik pár közepe $f_s$ egy többszöröse:
+\begin{center}
+\begin{tikzpicture}[x=1.05mm,y=9mm,font=\small]
+\draw[-{Stealth}] (-3,0) -- (106,0) node[right]{$f\ [\unit{kHz}]$};
+\foreach \x in {5,25,35,55,65,85,95}{\draw[fo,line width=1.4pt] (\x,0) -- (\x,1);\node[below] at (\x,0){\x};}
+\foreach \x/\t in {0/0,30/f_s,60/2f_s,90/3f_s}{\draw[baj,densely dashed] (\x,-.1) -- (\x,1.3) node[above]{$\t$};}
+\draw[jo,densely dotted,line width=.9pt] (15,0) -- (15,1.3) node[above]{$f_s/2$};
+\end{tikzpicture}
+\end{center}
+A 25 és a 35 közepe \qty{30}{kHz}, az 55 és a 65 közepe \qty{60}{kHz}, a 85 és a 95 közepe \qty{90}{kHz}. Tehát $f_s=\qty{30}{kHz}$, és az összetevők ettől \qty{5}{kHz}-re vannak.
+
+\lepes{3. A jel frekvenciája.} Az \qty{5}{kHz}-es és a \qty{25}{kHz}-es szinusz \emph{ugyanezt} a spektrumot adná. A mintavételi tétel dönti el, melyik a valódi: $f_x<f_s/2=\qty{15}{kHz}$, ezért $f_x=\qty{5}{kHz}$. A helyes válasz az \textbf{a)}.
+\csapda{A c) akkor volna jó, ha nem tudnánk, hogy betartottuk a mintavételi tételt. A b)-ben a \qty{25}{kHz} sérti a tételt, mert nagyobb $f_s/2$-nél. A d)-nél az \qty{5}{kHz} után a következő összetevő csak \qty{85}{kHz}-en volna, a 25, 35, 55 és \qty{65}{kHz} hiányozna.}
+\end{megoldas}
+\end{feladat}

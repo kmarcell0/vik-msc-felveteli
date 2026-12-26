@@ -1,0 +1,21 @@
+% META {"id":"2022-jan-MT21","section":"oszcilloszkop","answer":"b","key":"ok"}
+\begin{feladat}{2022-jan}{Méréstechnika, 21. kérdés}{1}
+Mintavételezés előtt egy analóg jel sávszélességét egyszerű aluláteresztő RC-taggal korlátozzuk. Az RC-tag törésponti frekvenciája $f_c=\qty{1}{kHz}$. Adja meg az alkalmazható legkisebb mintavételi frekvencia értékét, ha az \qty{1}{\percent}-nál jobban csillapított jelkomponenseket már elhanyagoljuk!
+\begin{tasks}(4)
+\task \qty{100}{kHz}\task \qty{200}{kHz}\task \qty{20}{kHz}\task \qty{10}{kHz}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$|H(f)|$ & az RC-tag amplitúdóátvitele $f$ frekvencián & $[-]$\\
+$f_{\max}$ & a legnagyobb frekvencia, amelyet még figyelembe veszünk & $[\unit{Hz}]$\\
+$f_s$ & mintavételi frekvencia & $[\unit{Hz}]$
+\end{jelolesek}
+\lepes{1. Hol csökken a jel az 1\,\%-ára?} Az „\qty{1}{\percent}-nál jobban csillapított” azt jelenti, hogy az összetevőnek kevesebb mint \qty{1}{\percent}-a jut át. Az elsőfokú RC-tag amplitúdóátvitele
+\[ |H(f)|=\frac{1}{\sqrt{1+(f/f_c)^2}}=0{,}01\;\Rightarrow\;\frac{f}{f_c}=\sqrt{100^2-1}\approx 100. \]
+(Fejben: a töréspont fölött az átvitel dekádonként a tizedére csökken, az \qty{1}{\percent}-hoz tehát két dekád kell.) Vagyis
+\[ f_{\max}=100 f_c=\qty{100}{kHz}. \]
+\lepes{2. Mintavételi tétel.} Az $f_{\max}$ alatti összetevőket nem hanyagoljuk el, ezért a jel sávszélességét \qty{100}{kHz}-nek kell tekinteni:
+\[ f_s=2f_{\max}=\qty{200}{kHz}. \]
+\csapda{A \qty{100}{kHz} (a) maga az $f_{\max}$, a kettes szorzó nélkül. A \qty{20}{kHz} (c) akkor jön ki, ha az \qty{1}{\percent}-ot teljesítményre értjük: az amplitúdó ekkor a tizedére csökken, ehhez elég $f\approx10f_c=\qty{10}{kHz}$, és ennek a kétszerese \qty{20}{kHz}. A \qty{10}{kHz} (d) mindkét hibát tartalmazza.}
+\end{megoldas}
+\end{feladat}

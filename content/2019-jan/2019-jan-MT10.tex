@@ -1,0 +1,26 @@
+% META {"id":"2019-jan-MT10","section":"spektrum","answer":"b","key":"ok"}
+\begin{feladat}{2019-jan}{Méréstechnika 10.}{1}
+Egy $f_x=\qty{1800}{Hz}$ frekvenciájú szinuszos jelet diszkrét Fourier-transzformációval (DFT) analizálunk. A mintavételi frekvencia $f_s=\qty{102400}{Hz}$, a DFT pontszáma $N=1024$, a DFT-hez a jelet négyszögablakkal vágjuk ki. Ezzel a beállítással nem tapasztalunk spektrumszivárgást (leakage-et), és a valós frekvenciában skálázott spektrumban a csúcs $f_m=\qty{1800}{Hz}$-nél jelenik meg. Mi történik, ha a DFT pontszámát felére csökkentjük?
+\begin{tasks}(1)
+\task Továbbra is egyetlen csúcsot látunk, de $f_m'=\qty{900}{Hz}$-en.
+\task Továbbra is egyetlen csúcsot látunk, és továbbra is $f_m=\qty{1800}{Hz}$-en.
+\task Spektrumszivárgás lép fel, de a csúcs továbbra is $f_m=\qty{1800}{Hz}$-en látható.
+\task Spektrumszivárgás lép fel, és a csúcs $f_m'=\qty{900}{Hz}$-en látható.
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$\Delta f,\ \Delta f'$ & a DFT frekvenciafelbontása az eredeti és a felezett pontszámnál & $[\unit{Hz}]$\\
+$k,\ k'$ & a csúcs sorszáma a két spektrumban & $[-]$
+\end{jelolesek}
+\lepes{1. Eredeti beállítás.} A DFT a spektrumot $\Delta f=f_s/N$ lépésekben számítja ki. A csúcs sorszáma
+\[ \Delta f=\frac{\qty{102400}{Hz}}{1024}=\qty{100}{Hz},\qquad k=\frac{f_x}{\Delta f}=\frac{1800}{100}=18. \]
+Ez egész, a mintasorba pontosan 18 periódus fér, ezért nincs szivárgás.
+
+\lepes{2. Felezett pontszám.} $N'=512$ mellett
+\[ \Delta f'=\frac{\qty{102400}{Hz}}{512}=\qty{200}{Hz},\qquad k'=\frac{1800}{200}=9. \]
+Ez is egész, fele annyi minta alatt éppen 9 periódus telik el. Szivárgás tehát most sincs.
+
+\lepes{3. Hol van a csúcs?} A csúcs a 9. vonalon jelenik meg, de a vonalak kétszer olyan messze vannak egymástól: $9\cdot\qty{200}{Hz}=\qty{1800}{Hz}$. A leolvasott frekvencia nem változik, a helyes válasz a \textbf{b)}.
+\csapda{A \qty{900}{Hz} (a és d) akkor jön ki, ha az új $k'=9$ sorszámot a régi \qty{100}{Hz}-es lépésközzel szorozzuk. A felezés nem okoz mindig ilyen szerencsés esetet: ha $k$ páratlan volna, a felezés után $k'$ nem lenne egész, és a szivárgás fellépne.}
+\end{megoldas}
+\end{feladat}

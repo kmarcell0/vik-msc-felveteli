@@ -1,0 +1,25 @@
+% META {"id":"2021-jan-MT27","section":"oszcilloszkop","answer":"d","key":"ok"}
+\begin{feladat}{2021-jan}{Méréstechnika, 27. kérdés}{1}
+Oszcilloszkópok triggerüzemmódja lehet \emph{normal} vagy \emph{auto}. Az alábbiakban ezt a két üzemmódot összehasonlító állítások olvashatók. Válassza ki a helyes állítást!
+\begin{tasks}(1)
+\task \emph{Auto} üzemmód esetén a triggerfeltételt a jel szolgáltatja, \emph{normal} üzemmód esetén az oszcilloszkóp \emph{external} bemenetére adott külső jel.
+\task Egy jel vagy \emph{normal}, vagy \emph{auto} üzemmódban jeleníthető meg, egyszerre mindkettőben nem.
+\task Konstans jel (pl. tápfeszültség) csak \emph{normal} üzemmódban jeleníthető meg, \emph{auto} üzemmódban nem.
+\task Konstans jel (pl. tápfeszültség) csak \emph{auto} üzemmódban jeleníthető meg, \emph{normal} üzemmódban nem.
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. A két üzemmód.} A trigger az az esemény, amelynél a rajzolás elindul: a triggerjel átlépi a beállított szintet a beállított irányban.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{Normal}: a rajzolás csak triggereseményre indul. Ha nincs esemény, nincs új kép.
+\item \emph{Auto}: ha egy bizonyos ideig nem jön esemény, az oszcilloszkóp magától elindítja a rajzolást.
+\end{itemize}
+\lepes{2. Konstans jel.} Az állandó feszültség soha nem lépi át a triggerszintet, ezért \emph{normal} üzemmódban nem indul rajzolás. \emph{Auto} üzemmódban viszont vízszintes vonalként látszik. Ez a \textbf{d)}, a c) ennek a fordítottja.
+
+\lepes{3. Miért nem a többi?}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{a)} Az, hogy a triggerjelet a mért jel vagy külső jel adja-e, a trigger \emph{forrásának} beállítása. Ez független a \emph{normal} és az \emph{auto} üzemmódtól.
+\item \textbf{b)} Egy szokásos periodikus jel, amely rendszeresen átlépi a triggerszintet, mindkét üzemmódban ugyanúgy megjelenik.
+\end{itemize}
+\csapda{A d) arra a szokásos esetre érvényes, amikor a triggert maga a mért jel adja. Külső, változó triggerjellel a konstans jel \emph{normal} üzemmódban is kirajzolódna, de a felsorolt állítások közül így is csak a d) lehet a helyes.}
+\end{megoldas}
+\end{feladat}

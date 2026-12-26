@@ -1,0 +1,20 @@
+% META {"id":"2020-jan-MT8","section":"oszcilloszkop","answer":"b","key":"ok"}
+\begin{feladat}{2020-jan}{Méréstechnika 8.}{1}
+Egy digitális oszcilloszkóp a mintavételezett jelből 1000 pontot jelez ki. Vízszintesen 10 osztás van, a műszer \qty{10}{ms}/osztás beállítás mellett mér. Az oszcilloszkóp bemenetére $f_x=\qty{120,1}{kHz}$ frekvenciájú szinuszos jelet kapcsolunk. Az oszcilloszkópon látható ábra alapján milyen frekvenciájúnak mérjük a jelet?
+\begin{tasks}(4)
+\task $f_m=\qty{120,1}{kHz}$\task $f_m=\qty{100}{Hz}$\task $f_m=\qty{10}{Hz}$\task $f_m=\qty{1}{Hz}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$T_s,\ f_s$ & mintavételi időköz és mintavételi frekvencia & $[\unit{s}],\ [\unit{Hz}]$
+\end{jelolesek}
+\lepes{1. Mintavételi frekvencia.} A képernyő $10\cdot\qty{10}{ms}=\qty{100}{ms}$ időt fog át, ezt 1000 minta tölti ki:
+\[ T_s=\frac{\qty{100}{ms}}{1000}=\qty{0,1}{ms}\;\Rightarrow\; f_s=\frac{1}{T_s}=\qty{10}{kHz}. \]
+\lepes{2. Átlapolódás.} A minták legfeljebb $f_s/2=\qty{5}{kHz}$-ig írják le helyesen a jelet, a \qty{120,1}{kHz} ennél sokkal nagyobb. A mintákból csak az látszik, mennyire tér el a jel frekvenciája $f_s$ legközelebbi egész számú többszörösétől, mert az egész periódusok két minta között nem vehetők észre. A legközelebbi többszörös a $12 f_s=\qty{120}{kHz}$:
+\[ f_m=|f_x-12f_s|=\qty{120,1}{kHz}-\qty{120}{kHz}=\qty{0,1}{kHz}=\qty{100}{Hz}. \]
+Ez $f_s/2$ alatt van, tehát valóban ezt látjuk: \textbf{b)}.
+
+\lepes{3. Ellenőrzés a képernyőn.} A \qty{100}{Hz}-es jel periódusideje \qty{10}{ms}, azaz éppen egy osztás. A képernyőn 10 periódus látszik. \qty{10}{Hz}-nél (c) csak egyetlen periódus férne ki, \qty{1}{Hz}-nél (d) egy tizednyi.
+\csapda{A \qty{120,1}{kHz} (a) a jel valódi frekvenciája. Ezt csak akkor mérnénk, ha $f_s$ nagyobb volna \qty{240,2}{kHz}-nél, ehhez gyorsabb időalapot kellene beállítani.}
+\end{megoldas}
+\end{feladat}

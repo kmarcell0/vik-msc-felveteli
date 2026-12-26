@@ -1,0 +1,39 @@
+% META {"id":"2019-jan-MT9","section":"oszcilloszkop","answer":"d","key":"ok"}
+\begin{feladat}{2019-jan}{Méréstechnika 9.}{1}
+Mire alkalmas a digitális oszcilloszkópok \emph{peak detect} funkciója?
+\begin{tasks}(1)
+\task Kis kitöltési tényezőjű impulzussorozat esetén a triggerfeltétel helyes beállítására.
+\task Egy perióduson belül a triggerfeltételt többször teljesítő impulzussorozat helyes megjelenítésére.
+\task Periodikus jelek csúcsértékének mérésére.
+\task Kis kitöltési tényezőjű impulzussorozat helyes megjelenítésére.
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Mi a gond a keskeny impulzusokkal?} Lassú időalapnál a képernyő hosszú időt fog át, de csak korlátozott számú pontot tud kirajzolni. Normál üzemmódban ezért a mintavétel ritka, és a két minta közé eső keskeny impulzus egyszerűen kimarad.
+
+\lepes{2. Mit tesz a peak detect?} Az átalakító ilyenkor is a legnagyobb sebességével vesz mintát. Az oszcilloszkóp minden képernyőponthoz tartozó időszakaszból a \emph{legkisebb és a legnagyobb} mintát tárolja és rajzolja ki, így a keskeny impulzus is megjelenik.
+\begin{center}
+\begin{tikzpicture}[x=9mm,y=8mm,font=\small]
+\draw[fo,line width=1pt] (0,0) \foreach \k in {0,3,6}{ -- (\k+.44,0) -- (\k+.44,1) -- (\k+.56,1) -- (\k+.56,0)} -- (9,0);
+\foreach \x in {0,...,9}{\fill (\x,0) circle (2pt);}
+\node[left] at (-.3,.4){a jel és a ritka minták};
+\begin{scope}[shift={(0,-1.6)}]
+\draw[baj,line width=1pt] (0,0) -- (9,0);
+\node[left] at (-.3,.3){normál üzemmód képe};
+\end{scope}
+\begin{scope}[shift={(0,-3.2)}]
+\draw[jo,line width=1pt] (0,0) -- (9,0);
+\foreach \x in {.5,3.5,6.5}{\draw[jo,line width=1.4pt] (\x,0) -- (\x,1);}
+\node[left] at (-.3,.4){peak detect képe};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+A funkció tehát kis kitöltési tényezőjű (a periódushoz képest rövid) impulzusok helyes megjelenítésére való: \textbf{d)}.
+
+\lepes{3. Miért nem a többi?}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{a)} A peak detect a mintatárolás módja, a triggerfeltételre nincs hatása.
+\item \textbf{b)} Erre a \emph{hold off} funkció szolgál, amely egy ideig letiltja az újabb triggerelést.
+\item \textbf{c)} A nevéből erre gondolnánk, de ez megjelenítési mód. A csúcsértéket az automatikus mérések (\emph{measure}) között vagy kurzorral olvassuk le.
+\end{itemize}
+\end{megoldas}
+\end{feladat}

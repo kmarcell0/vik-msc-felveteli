@@ -1,0 +1,23 @@
+% META {"id":"2023-proba-MT29","section":"oszcilloszkop","answer":"c","key":"ok"}
+\begin{feladat}{2023-proba}{Méréstechnika, 29. kérdés}{1}
+Egy jelfeldolgozó rendszerben olyan műveletvégző egység működik, amely a bemenetére érkező jelek szorzatát képezi.
+
+Milyen mintavételi frekvenciával kell mintavételezni a kimeneti jelet, ha a bemenetekre szinuszos jeleket kapcsolunk, amelyek frekvenciája rendre $f_1=\qty{10}{kHz}$ és $f_2=\qty{5}{kHz}$? Válassza ki az alábbiak közül a legkisebb még megfelelő frekvenciát!
+\begin{tasks}(4)
+\task \qty{12}{kHz}\task \qty{16}{kHz}\task \qty{32}{kHz}\task \qty{22}{kHz}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$f_s$ & mintavételi frekvencia & $[\unit{Hz}]$\\
+$f_{\max}$ & a kimeneti jel legnagyobb frekvenciájú összetevője & $[\unit{Hz}]$
+\end{jelolesek}
+\lepes{1. Milyen frekvenciák vannak a kimeneten?} A szorzás nem lineáris művelet, új frekvenciákat hoz létre. A trigonometrikus azonosság szerint két szinusz szorzata egy különbségi és egy összegfrekvenciájú összetevőből áll:
+\[ \sin(2\pi f_1t)\sin(2\pi f_2t)=\tfrac12\cos\bigl(2\pi(f_1-f_2)t\bigr)-\tfrac12\cos\bigl(2\pi(f_1+f_2)t\bigr). \]
+A két frekvencia $f_1-f_2=\qty{5}{kHz}$ és $f_1+f_2=\qty{15}{kHz}$, a nagyobbik $f_{\max}=\qty{15}{kHz}$.
+
+\lepes{2. Mintavételi tétel.}
+\[ f_s>2f_{\max}=2\cdot\qty{15}{kHz}=\qty{30}{kHz}. \]
+A felsoroltak közül egyedül a \qty{32}{kHz} nagyobb ennél: \textbf{c)}.
+\csapda{A \qty{22}{kHz} (d) akkor tűnik elégnek, ha csak a bemenő jelek legnagyobb frekvenciáját nézzük ($2\cdot\qty{10}{kHz}=\qty{20}{kHz}$). Összeadásnál vagy kivonásnál ez jó volna, szorzásnál nem. A \qty{16}{kHz} (b) nagyobb ugyan $f_{\max}=\qty{15}{kHz}$-nél, de a kétszeresénél nem. A \qty{12}{kHz} (a) csak a különbségi \qty{5}{kHz}-hez volna elég.}
+\end{megoldas}
+\end{feladat}

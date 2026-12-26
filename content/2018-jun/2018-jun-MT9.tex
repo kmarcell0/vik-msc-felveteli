@@ -1,0 +1,21 @@
+% META {"id":"2018-jun-MT9","section":"oszcilloszkop","answer":"b","key":"ok"}
+\begin{feladat}{2018-jun}{Méréstechnika 9.}{1}
+Az alábbiak közül mi a szükséges feltétele annak, hogy egy digitális oszcilloszkóp átlagolás (averaging) funkciója jól használható legyen?
+\begin{tasks}(1)
+\task A mérendő jel jel-zaj viszonya jó legyen.
+\task A triggerjel jel-zaj viszonya jó legyen.
+\task Belső triggert kell használni.
+\task Külső triggert kell használni.
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Hogyan működik az átlagolás?} Az oszcilloszkóp a periodikus jelet sokszor egymás után felveszi, és a felvételek azonos sorszámú mintáit átlagolja. A hasznos jel minden felvételen ugyanaz, ezért az átlagban megmarad. A zaj felvételenként más, ezért nagyrészt kiátlagolódik: $M$ független felvételnél a zaj effektív értéke $\sqrt M$-ed részére csökken.
+
+\lepes{2. Mi kell ehhez?} Az, hogy a hasznos jel minden felvételen pontosan ugyanott kezdődjön. A kezdőpontot a triggeresemény jelöli ki. Ha a triggerjel zajos, a zaj hol előbb, hol később lépteti át a triggerszintet, a felvételek vízszintesen elcsúsznak egymáshoz képest (jitter). Az átlagolás ekkor a hasznos jelet is elkeni: a meredek élek ellaposodnak, az amplitúdó csökken. A triggerjelnek tehát tisztának kell lennie, ez a \textbf{b)}.
+
+\lepes{3. Miért nem a többi?}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{a)} Az átlagolást éppen zajos jelhez használjuk. Ha a mérendő jel eleve tiszta volna, nem lenne rá szükség.
+\item \textbf{c), d)} Belső és külső trigger is jó lehet, ha a triggerjel tiszta. Zajos mérendő jelnél gyakran a külső trigger a jobb választás, mert a mért jelből nem lehet tiszta triggert nyerni, de ez nem általános feltétel.
+\end{itemize}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,31 @@
+% META {"id":"2018-jun-MT10","section":"spektrum","answer":"c","key":"ok"}
+\begin{feladat}{2018-jun}{Méréstechnika 10.}{1}
+Egy $f_x=\qty{1550}{Hz}$ frekvenciájú szinuszos jelet diszkrét Fourier-transzformációval (DFT) analizálunk. A mintavételi frekvencia $f_s=\qty{102400}{Hz}$, a DFT pontszáma $N=1024$. Ezzel a beállítással jelentős spektrumszivárgást tapasztalunk. Az alábbiak közül melyik megoldást válasszuk, hogy a spektrumszivárgás teljesen megszűnjön?
+\begin{tasks}(1)
+\task A jelet Hann-ablakkal kell szorozni transzformáció előtt.
+\task A DFT $N$ pontszámát legalább felére kell csökkenteni.
+\task A DFT $N$ pontszámát legalább kétszeresére kell növelni.
+\task A feladat nem oldható meg.
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\Delta f$ & a DFT frekvenciafelbontása: két szomszédos spektrumvonal távolsága & $[\unit{Hz}]$\\
+$M$ & az $N$ mintába eső periódusok száma, $M=f_x/\Delta f$ & $[-]$
+\end{jelolesek}
+\lepes{1. Miért van szivárgás?} A felbontás és a mintasorba eső periódusok száma
+\[ \Delta f=\frac{f_s}{N}=\frac{\qty{102400}{Hz}}{1024}=\qty{100}{Hz},\qquad M=\frac{f_x}{\Delta f}=\frac{1550}{100}=15{,}5. \]
+Spektrumszivárgás akkor nincs, ha $M$ egész, vagyis a jel frekvenciája pontosan egy spektrumvonalra esik. Itt éppen két vonal közé, félúton esik: ez a legrosszabb eset.
+
+\lepes{2. A pontszám kétszerezése.} $N=2048$ mellett
+\[ \Delta f=\frac{\qty{102400}{Hz}}{2048}=\qty{50}{Hz},\qquad M=\frac{1550}{50}=31. \]
+Ez egész, a szivárgás teljesen megszűnik: \textbf{c)}. (Szemléletesen: a kétszer hosszabb mintasorba kétszer annyi, 15,5 helyett 31 periódus fér.)
+
+\lepes{3. Miért nem a többi?}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{a)} A Hann-ablak a mintasor két szélét nullára simítja. Ez a távolabbi vonalakon erősen csökkenti a szivárgást, de a csúcs több vonalra szétterül, tehát teljesen nem szűnik meg.
+\item \textbf{b)} $N=512$-nél $\Delta f=\qty{200}{Hz}$ és $M=7{,}75$, ez sem egész. Kisebb pontszámmal nem is lehet jó: $M=31\,N/2048$ csak akkor egész, ha $N$ a 2048 többszöröse.
+\item \textbf{d)} A c) mutat megoldást.
+\end{itemize}
+\csapda{A „legalább kétszeresére” pontatlan. Nem minden nagyobb $N$ jó, csak a 2048 többszörösei: háromszoros pontszámnál ($N=3072$) $M=46{,}5$, és a szivárgás megmarad.}
+\end{megoldas}
+\end{feladat}

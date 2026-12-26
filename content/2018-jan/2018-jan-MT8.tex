@@ -1,0 +1,31 @@
+% META {"id":"2018-jan-MT8","section":"oszcilloszkop","answer":"b","key":"ok"}
+\begin{feladat}{2018-jan}{Méréstechnika 8.}{1}
+Kétcsatornás analóg oszcilloszkópon \emph{XY} üzemmódot választunk ki, a két csatornára azonos frekvenciájú szinuszos jelet kapcsolunk. Az oszcilloszkóp képernyőjén egy kört látunk. Mekkora fázistolás van a két szinuszos jel között?
+\begin{tasks}(2)
+\task $\varphi=0^\circ$\task $\varphi=90^\circ$\task $\varphi=180^\circ$\task A jelek amplitúdójától függ.
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$x(t),\ y(t)$ & a fénypont vízszintes és függőleges kitérése & [osztás]\\
+$A,\ B$ & a két kitérés amplitúdója & [osztás]
+\end{jelolesek}
+\lepes{1. Mit rajzol az oszcilloszkóp?} \emph{XY} üzemmódban nincs időalap: az egyik csatorna vízszintesen, a másik függőlegesen téríti el a fénypontot. A pont helye minden pillanatban
+\[ x(t)=A\sin\omega t,\qquad y(t)=B\sin(\omega t+\varphi). \]
+\lepes{2. Mikor kör ez a görbe?} A kör egyenlete $x^2+y^2=\text{állandó}$. A $\sin^2\alpha+\cos^2\alpha=1$ azonosság miatt ez akkor teljesül, ha az egyik jel szinusz, a másik ugyanakkora kitérésű koszinusz. A koszinusz a szinuszhoz képest $90^\circ$-kal siet:
+\[ \varphi=90^\circ,\ A=B:\qquad x^2+y^2=A^2\sin^2\omega t+A^2\cos^2\omega t=A^2. \]
+A helyes válasz tehát a \textbf{b)}. A kör $-90^\circ$-nál is kör, csak a fénypont az ellenkező irányban járja be.
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=8mm,font=\small]
+\foreach \i/\f/\b/\t in {0/0/1/{$\varphi=0^\circ$},1/45/1/{$\varphi=45^\circ$},2/90/1/{$\varphi=90^\circ$},3/90/.55/{$\varphi=90^\circ$, $B<A$},4/180/1/{$\varphi=180^\circ$}}{
+\begin{scope}[shift={(3.3*\i,0)}]
+\draw[szurke,-{Stealth}] (-1.3,0) -- (1.4,0) node[right,inner sep=1pt]{\scriptsize$x$};
+\draw[szurke,-{Stealth}] (0,-1.3) -- (0,1.4) node[above,inner sep=1pt]{\scriptsize$y$};
+\draw[fo,line width=1.1pt] plot[domain=0:360,samples=73] ({sin(\x)},{\b*sin(\x+\f)});
+\node[below] at (0,-1.4){\t};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\lepes{3. Miért nem a többi?} Ha $\varphi=0^\circ$ vagy $180^\circ$, akkor $y=\pm(B/A)\,x$: a képernyőn egy ferde egyenes szakasz látszik, az a) és a c) ezért kiesik. Az amplitúdó a kör méretét, illetve eltérő kitéréseknél az ellipszis tengelyeit szabja meg. Ha viszont a kép kör, a fáziskülönbség biztosan $90^\circ$ nagyságú, ezért a d) is hamis.
+\csapda{A fordított állítás nem igaz: $90^\circ$-os fázistolásnál csak akkor látunk kört, ha a két kitérés egyforma. Különben a tengelyekkel párhuzamos ellipszis jelenik meg.}
+\end{megoldas}
+\end{feladat}

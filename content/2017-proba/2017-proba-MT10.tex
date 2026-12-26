@@ -1,0 +1,19 @@
+% META {"id":"2017-proba-MT10","section":"spektrum","answer":"a","key":"ok"}
+\begin{feladat}{2017-proba}{Méréstechnika 10.}{1}
+Egy spektrumanalizátor diszkrét Fourier-transzformációt (DFT) alkalmaz. Egy beállításban a mintavételi frekvencia $f_s=\qty{48}{kHz}$, a DFT pontszáma $N=8000$. Milyen frekvenciájúnak mérjük ezzel az analizátorral a hálózati feszültséget? (Feltételezhetjük, hogy a hálózati frekvencia pontosan \qty{50}{Hz}, továbbá a mért frekvencia a leolvasott spektrumcsúcs helye.)
+\begin{tasks}(4)
+\task \qty{48}{Hz}\task \qty{50}{Hz}\task \qty{52}{Hz}\task \qty{54}{Hz}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\Delta f$ & a DFT frekvenciafelbontása: két szomszédos spektrumvonal távolsága & $[\unit{Hz}]$\\
+$k$ & a spektrumvonal sorszáma (egész) & $[-]$
+\end{jelolesek}
+\lepes{1. Frekvenciafelbontás.} A DFT a spektrumot nem minden frekvencián, hanem csak a $\Delta f$ egész számú többszörösein számítja ki:
+\[ \Delta f=\frac{f_s}{N}=\frac{\qty{48000}{Hz}}{8000}=\qty{6}{Hz}. \]
+\lepes{2. Hová esik az 50 Hz?} A hálózati frekvencia a $k=50/6\approx8{,}33$ helyre esne, ilyen spektrumvonal azonban nincs. A két szomszédos vonal
+\[ k=8:\ 8\cdot\qty{6}{Hz}=\qty{48}{Hz},\qquad k=9:\ 9\cdot\qty{6}{Hz}=\qty{54}{Hz}. \]
+\lepes{3. Melyik a nagyobb?} A legnagyobb érték a valódi frekvenciához legközelebbi vonalon jelenik meg. A \qty{48}{Hz} csak \qty{2}{Hz}-re, az \qty{54}{Hz} viszont \qty{4}{Hz}-re van az \qty{50}{Hz}-től, a csúcsot tehát \qty{48}{Hz}-en olvassuk le: \textbf{a)}.
+\csapda{Az \qty{50}{Hz} (b) és az \qty{52}{Hz} (c) nem osztható \qty{6}{Hz}-cel, ezért ott egyáltalán nincs spektrumvonal. Az \qty{54}{Hz}-en (d) van, de az a távolabbi szomszéd.}
+\end{megoldas}
+\end{feladat}

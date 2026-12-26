@@ -1,0 +1,27 @@
+% META {"id":"2019-maj-MT10","section":"spektrum","answer":"c","key":"ok"}
+\begin{feladat}{2019-maj}{Méréstechnika 10.}{1}
+Egy jelfeldolgozó rendszerben szinuszos jelet diszkrét Fourier-transzformációval (DFT) analizálunk. A mintavételi frekvencia $f_s=\qty{48}{kHz}$, a DFT pontszáma $N=8000$, a DFT-hez a jelet négyszögablakkal vágjuk ki. Szeretnénk megállapítani a jel frekvenciáját, ehhez megnézzük, milyen frekvencián van a mért spektrumban csúcs. Milyen pontossággal tudjuk ezzel a módszerrel a jel frekvenciáját megmérni?
+\begin{tasks}(4)
+\task $\Delta f=\pm\dfrac16\,\unit{Hz}$\task $\Delta f=\pm\qty{1}{Hz}$\task $\Delta f=\pm\qty{3}{Hz}$\task $\Delta f=\pm\qty{48}{Hz}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$f_{\mathrm b}$ & két szomszédos spektrumvonal távolsága & $[\unit{Hz}]$
+\end{jelolesek}
+\lepes{1. A spektrumvonalak távolsága.} A DFT a spektrumot csak egyenletes lépésekben, az $f_{\mathrm b}$ egész számú többszörösein számítja ki:
+\[ f_{\mathrm b}=\frac{f_s}{N}=\frac{\qty{48000}{Hz}}{8000}=\qty{6}{Hz}. \]
+\lepes{2. Mekkora lehet a tévedés?} Csúcsot csak ezeken a helyeken olvashatunk le ($0, 6, 12, 18,\ldots\unit{Hz}$). A legnagyobb érték a valódi frekvenciához legközelebbi vonalon jelenik meg, ezért a leolvasás olyan, mintha a frekvenciát \qty{6}{Hz}-re kerekítenénk. A legrosszabb esetben a jel két vonal között félúton van:
+\[ |\Delta f|_{\max}=\frac{f_{\mathrm b}}{2}=\frac{\qty{6}{Hz}}{2}=\qty{3}{Hz}. \]
+A pontosság $\pm\qty{3}{Hz}$, a helyes válasz a \textbf{c)}.
+\begin{center}
+\begin{tikzpicture}[x=5mm,y=8mm,font=\small]
+\fill[jo!20] (9,0) rectangle (15,1);
+\draw[-{Stealth}] (4,0) -- (21,0) node[right]{$f\ [\unit{Hz}]$};
+\foreach \x in {6,12,18}{\draw[fo,line width=1.4pt] (\x,0) -- (\x,1);\node[below] at (\x,0){\x};}
+\draw[{Stealth}-{Stealth}] (9,1.2) -- node[above]{$\pm\qty{3}{Hz}$} (15,1.2);
+\end{tikzpicture}
+\end{center}
+Az ábrán a zöld sávba eső valódi frekvenciákhoz tartozik a \qty{12}{Hz}-es csúcs.
+\csapda{Az $1/6$ (a) a hányados fordítva: $N/f_s=8000/\qty{48000}{Hz}=1/6\ \unit{s}$, ez a mérési idő, nem frekvencia.}
+\end{megoldas}
+\end{feladat}

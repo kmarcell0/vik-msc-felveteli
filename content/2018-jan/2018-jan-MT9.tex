@@ -1,0 +1,21 @@
+% META {"id":"2018-jan-MT9","section":"oszcilloszkop","answer":"a","key":"ok"}
+\begin{feladat}{2018-jan}{Méréstechnika 9.}{1}
+Digitális oszcilloszkópra kapcsolunk egy $f_x=\qty{500,5}{kHz}$ frekvenciájú szinuszos jelet. Az oszcilloszkóp \qty{200}{\micro s/div} állásban mér, a képernyőn vízszintesen 10 osztás van, felbontása 1000 pont. Milyen frekvenciájúnak mérjük a jelet ebben a beállításban?
+\begin{tasks}(4)
+\task \qty{0,5}{kHz}\task \qty{499,5}{kHz}\task $500\pm\qty{0,5}{kHz}$\task \qty{500,5}{kHz}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$T_s,\ f_s$ & mintavételi időköz és mintavételi frekvencia & $[\unit{s}],\ [\unit{Hz}]$\\
+$f_m$ & a képernyőn mért frekvencia & $[\unit{Hz}]$
+\end{jelolesek}
+\lepes{1. Mintavételi frekvencia.} A képernyő $10\cdot\qty{200}{\micro s}=\qty{2}{ms}$ hosszú, és ezt 1000 minta tölti ki:
+\[ T_s=\frac{\qty{2}{ms}}{1000}=\qty{2}{\micro s}\;\Rightarrow\; f_s=\frac{1}{T_s}=\qty{500}{kHz}. \]
+\lepes{2. Teljesül-e a mintavételi tétel?} A minták csak $f_s/2=\qty{250}{kHz}$-ig írják le helyesen a jelet. Az \qty{500,5}{kHz} ennél nagyobb, ezért átlapolódás történik: a jelet egy kisebb frekvenciájú szinusznak látjuk.
+
+\lepes{3. A látszólagos frekvencia.} A mintákban az $|f_x-k f_s|$ frekvenciák nem különböztethetők meg egymástól, a képernyőn pedig a $0\ldots f_s/2$ sávba eső látszik. Itt $k=1$:
+\[ f_m=|f_x-f_s|=\qty{500,5}{kHz}-\qty{500}{kHz}=\qty{0,5}{kHz}. \]
+Szemléletesen: két minta között a jel 1,001 periódust tesz meg. Az egész periódus nem látszik, a megmaradó 0,001 periódusokból 1000 minta alatt gyűlik össze egyetlen teljes periódus, vagyis a \qty{2}{ms}-os képernyőn pontosan egy hullám látszik. A helyes válasz az \textbf{a)}.
+\csapda{A mintavételezett jel spektrumában az \qty{500,5}{kHz} (d) és a \qty{499,5}{kHz} (b) is jelen van, a c) ezt a kettőt sorolja fel együtt. Mindkettő $f_s/2$ fölött van, ezért a képernyőn nem ezeket mérjük.}
+\end{megoldas}
+\end{feladat}

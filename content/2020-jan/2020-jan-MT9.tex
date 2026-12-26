@@ -1,0 +1,22 @@
+% META {"id":"2020-jan-MT9","section":"oszcilloszkop","answer":"c","key":"ok"}
+\begin{feladat}{2020-jan}{Méréstechnika 9.}{1}
+Az alábbiak közül mire alkalmas az oszcilloszkópok \emph{auto trigger} funkciója?
+\begin{tasks}(1)
+\task Triggerfeltétel teljesülése előtti jelrészlet megjelenítésére.
+\task Egy perióduson belül a triggerfeltételt többször teljesítő periodikus jel helyes megjelenítésére.
+\task Konstans jel megjelenítésére.
+\task Kis kitöltési tényezőjű impulzussorozat helyes megjelenítésére.
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. Mit vár a trigger?} Az oszcilloszkóp akkor kezd rajzolni, amikor a triggerjel átlépi a beállított szintet a beállított irányban. Egy konstans jel (például egy tápfeszültség) soha nem lép át semmilyen szintet, ezért trigger sem keletkezik. \emph{Normal} üzemmódban ilyenkor nem indul el a rajzolás.
+
+\lepes{2. Mit tesz az auto?} Ha egy bizonyos ideig nem jön triggeresemény, az oszcilloszkóp magától elindítja a rajzolást. A konstans jel így vízszintes vonalként megjelenik, a szintje leolvasható. A helyes válasz a \textbf{c)}.
+
+\lepes{3. Miért nem a többi?}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{a)} Ez a \emph{pre trigger}: a digitális oszcilloszkóp folyamatosan tárol, ezért a triggeresemény előtti mintákat is ki tudja rajzolni.
+\item \textbf{b)} Erre a \emph{hold off} való: a triggeresemény után egy ideig letiltja az újabb triggerelést, így a rajzolás minden periódusban ugyanannál az élnél indul.
+\item \textbf{d)} Ez a \emph{peak detect}, amely a ritkán megjelenített pontok közé eső keskeny impulzust is megtartja.
+\end{itemize}
+\end{megoldas}
+\end{feladat}

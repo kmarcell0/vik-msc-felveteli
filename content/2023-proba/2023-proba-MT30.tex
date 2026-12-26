@@ -1,0 +1,22 @@
+% META {"id":"2023-proba-MT30","section":"oszcilloszkop","answer":"a, d","key":"ok"}
+\begin{feladat}{2023-proba}{Méréstechnika, 30. kérdés}{1}
+Válassza ki az alábbi állítások közül azokat, amelyek csak digitális oszcilloszkópra jellemzőek! Több helyes állítás is lehetséges!
+\begin{tasks}(1)
+\task Tranziens jelek is vizsgálhatók.
+\task Elérhető a \emph{holdoff} funkció.
+\task Elérhető az \emph{XY} üzemmód.
+\task Elérhető a \emph{pre trigger} funkció.
+\end{tasks}
+\begin{megoldas}{a), d)}
+\lepes{1. Mi a lényegi különbség?} Az analóg oszcilloszkóp a jelet azonnal a képernyőre rajzolja, és nem jegyzi meg. A digitális oszcilloszkóp mintákat vesz, és \emph{memóriában tárolja} őket. Az a kérdés tehát, melyik funkcióhoz kell tárolás.
+
+\lepes{2. Végigmenve az állításokon:}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{a)} \textbf{Csak digitális.} A tranziens egyszer lezajló jel. Az analóg képernyőn egyetlen pillanatra felvillan, és eltűnik; állóképet csak ismétlődő jelről kapunk. A digitális műszer eltárolja az egyetlen lefutást, utána tetszőleges ideig vizsgálható.
+\item \textbf{b)} \textbf{Nem csak digitális.} A \emph{holdoff} a triggeresemény után egy ideig letiltja az újabb triggerelést. Ehhez csak időzítés kell, ezért analóg oszcilloszkópokon is megtalálható.
+\item \textbf{c)} \textbf{Nem csak digitális.} \emph{XY} üzemmódban az egyik csatorna a vízszintes, a másik a függőleges eltérítést vezérli. Ezt az analóg oszcilloszkóp is tudja.
+\item \textbf{d)} \textbf{Csak digitális.} A \emph{pre trigger} a triggeresemény \emph{előtti} jelrészletet mutatja. Ehhez a jelet már az esemény előtt is folyamatosan tárolni kell.
+\end{itemize}
+\csapda{A kérdés a szokásos, tároló nélküli analóg oszcilloszkópra gondol. Léteztek tárolócsöves analóg műszerek is, ezek egy tranzienst is meg tudtak őrizni a képernyőn.}
+\end{megoldas}
+\end{feladat}
