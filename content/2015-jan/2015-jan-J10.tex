@@ -1,7 +1,20 @@
 % META {"id":"2015-jan-J10","section":"energia","answer":"c","key":"ok"}
 \begin{feladat}{2015-jan}{Jelek és rendszerek 10.}{1}
 Egy elektronikus készülék a $\qty{230}{V}_{\text{eff}}$ névleges fázisfeszültségű hálózatra csatlakozik. Tegyük fel, hogy a készülék stand-by (készenléti) üzemben az alábbi ábrán feltüntetett áramot veszi fel. Határozza meg a készenléti fogyasztás éves villamosenergia-költségét, ha a készülék az év \qty{70}{\percent}-ában stand-by üzemben van! (A villamos energia ára \qty{40}{\Ft/kWh}.)
-\begin{abra}\includegraphics[width=.74\linewidth]{2015-jan-J10.png}\end{abra}
+\begin{abra}
+\begin{tikzpicture}[x=.0105cm,y=.42cm]
+\foreach \y in {-4,...,4}{\draw[szurke!50] (-6,\y) -- (900,\y);}
+\draw[szurke] (0,-4) -- (0,4);
+\foreach \x in {180,360,540,720,900}{\draw[szurke] (\x,0) -- (\x,-.2);}
+\draw[fo,densely dashed,line width=1.2pt] plot[domain=0:720,samples=145] (\x,{3.27*sin(\x)});
+\draw[baj,line width=1.2pt] plot[domain=0:720,samples=145] (\x,{2.26*sin(\x+26)});
+\draw (154,3.7) -- (154,-1.7) (180,3.7) -- (180,-1.7);
+\node[draw,fill=white,minimum width=1.2cm,minimum height=.6cm] at (192,3.75){$-26^\circ$};
+\draw (424,2.26) -- (560,2.26) node[right,draw,fill=white,minimum width=1.6cm,minimum height=.6cm]{\qty{43}{mA}};
+\draw[fo,densely dashed,line width=1.2pt] (950,.6) -- (1030,.6) node[right,black]{$U$};
+\draw[baj,line width=1.2pt] (950,-.6) -- (1030,-.6) node[right,black]{$I$};
+\end{tikzpicture}
+\end{abra}
 \begin{tasks}(5)
 \task \qty{1541585}{\Ft}\task \qty{15420}{\Ft}\task \qty{1542}{\Ft}\task \qty{2180}{\Ft}\task \qty{218}{\Ft}
 \end{tasks}
@@ -16,10 +29,10 @@ $W$ & az éves energiafogyasztás & $[\unit{kWh}]$
 A két görbe nullátmenete között $26^\circ$ a különbség. Az áram siet, de ez a hatásos teljesítményt nem befolyásolja, mert $\cos(-26^\circ)=\cos26^\circ=0{,}899$.
 
 \lepes{2. Készenléti teljesítmény.} Csak a hatásos teljesítmény jelent energiafogyasztást, ezt méri a villanyóra:
-\[ P=UI\cos\varphi=\qty{230}{V}\cdot\qty{0,0304}{A}\cdot0{,}899\approx\qty{6,29}{W}. \]
+\[ P=UI\cos\varphi=\qty{230}{V}\cdot\qty{0,0304}{A}\cdot0{,}899\approx\qty{6,286}{W}. \]
 \lepes{3. Energia és költség.} Egy év $365\cdot24=\qty{8760}{h}$, ennek \qty{70}{\percent}-a $0{,}7\cdot\qty{8760}{h}=\qty{6132}{h}$.
-\[ W=\qty{6,29}{W}\cdot\qty{6132}{h}\approx\qty{38,55}{kWh},\qquad \text{költség}=\qty{38,55}{kWh}\cdot\qty{40}{\Ft/kWh}\approx\qty{1542}{\Ft}. \]
+\[ W=\qty{6,286}{W}\cdot\qty{6132}{h}\approx\qty{38,54}{kWh},\qquad \text{költség}=\qty{38,54}{kWh}\cdot\qty{40}{\Ft/kWh}\approx\qty{1542}{\Ft}. \]
 Ez a \textbf{c)} válasz.
-\csapda{A \qty{2180}{\Ft} (d) válasz) akkor jön ki, ha a \qty{43}{mA} csúcsértéket effektív értéknek vesszük. Az a) válasz az \unit{Wh} és a \unit{kWh} összekeverése: ezerszeres eltérés.}
+\csapda{A \qty{2180}{\Ft} (d) válasz) akkor jön ki, ha a \qty{43}{mA} csúcsértéket effektív értéknek vesszük. Az a) válasz az \unit{Wh} és a \unit{kWh} összekeverése: ezerszeres eltérés. A \qty{15420}{\Ft} (b) és a \qty{218}{\Ft} (e) a c), illetve a d) érték egy nagyságrenddel elcsúszva.}
 \end{megoldas}
 \end{feladat}
