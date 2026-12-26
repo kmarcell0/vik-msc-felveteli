@@ -9,7 +9,7 @@ Pozitív feszültséget előállító, műveleti erősítős, Zener-diódás ref
 $U_{\mathrm{ki}}$ & a kimenő feszültség & $[\unit{V}]$\\
 $U_-,U_+$ & az invertáló és a nem invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$
 \end{jelolesek}
-A feladat nem ad ábrát, ezért a kapcsolást kell felidézni. A Zener-dióda itt a kimenet és az invertáló bemenet között van, $R_3$ ad neki áramot. A nem invertáló bemenet az $R_1$--$R_2$ osztón át kapja vissza a kimenőfeszültség egy részét. A dióda a kimenet változását szinte teljes egészében visszavezeti az invertáló bemenetre, az osztó csak egy részét a másikra, ezért az eredő visszacsatolás negatív.
+A feladat nem ad ábrát, és nem írja meg, hol van a Zener-dióda. A bemeneteken mért $2U_{\mathrm{Z}}$ alapján (1. lépés) a kimenet és az invertáló bemenet között, az alábbi ábra szerint. A dióda árama $R_3$-on folyik a föld felé. A nem invertáló bemenet az $R_1$--$R_2$ osztón át kapja vissza a kimenőfeszültség egy részét. A dióda a kimenet változását szinte teljes egészében visszavezeti az invertáló bemenetre, az osztó csak egy részét a másikra, ezért az eredő visszacsatolás negatív.
 \begin{center}
 \begin{circuitikz}[scale=.9,transform shape]
 \node[op amp](O) at (0,0){};
@@ -28,6 +28,6 @@ A feladat nem ad ábrát, ezért a kapcsolást kell felidézni. A Zener-dióda i
 \lepes{3. A kimenet.} A dióda katódja a kimeneten, anódja az invertáló bemeneten van, letörésben $U_{\mathrm{Z}}$ esik rajta. A kimenet ennyivel van a bemenet fölött:
 \[ U_{\mathrm{ki}}=U_-+U_{\mathrm{Z}}=2U_{\mathrm{Z}}+U_{\mathrm{Z}}=3U_{\mathrm{Z}}. \]
 Ellenőrzés az osztóval: $U_+=U_{\mathrm{ki}}R_2/(R_1+R_2)=2U_{\mathrm{Z}}$, ha $R_2=2R_1$. Ez megvalósítható, a kapcsolás tehát ellentmondásmentes.
-\csapda{A $4U_{\mathrm{Z}}$ (a) akkor jönne ki, ha az osztó felezné a kimenetet. Ekkor azonban a diódára is $2U_{\mathrm{Z}}$ jutna, ami lehetetlen. A $2U_{\mathrm{Z}}$ (c) a bemenetek feszültsége, abból kimarad a diódán eső rész.}
+\csapda{A $4U_{\mathrm{Z}}$ (a) akkor jönne ki, ha az osztó felezné a kimenetet. Ekkor azonban a diódára is $2U_{\mathrm{Z}}$ jutna, ami lehetetlen. A $2U_{\mathrm{Z}}$ (c) a bemenetek feszültsége, abból kimarad a diódán eső rész. Az $U_{\mathrm{Z}}/2$ (d) a bemenetek feszültségénél is kisebb, pedig a kimenet a dióda miatt a bemenetek fölött van.}
 \end{megoldas}
 \end{feladat}

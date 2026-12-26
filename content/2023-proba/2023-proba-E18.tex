@@ -25,12 +25,12 @@ $\Delta I_L$ & a tekercsáram hullámossága (csúcstól csúcsig) & $[\unit{A}]
 \draw[nyil] (2.5,-.35) -- (3.2,-.35) node[midway,below]{$i_L$};
 \end{circuitikz}
 \end{center}
-\lepes{1. Kitöltési tényező.} Zárt kapcsolónál a kapcsoló és a tekercs közös pontján $U_{\mathrm{be}}$ van, nyitottnál a vezető dióda miatt nulla. A tekercs az átlagot engedi át, ezért $U_{\mathrm{ki}}=D\,U_{\mathrm{be}}$, és
+\lepes{1. Kitöltési tényező.} Zárt kapcsolónál a kapcsoló és a tekercs közös pontján $U_{\mathrm{be}}$ van, nyitottnál a vezető dióda miatt nulla. (Feltesszük, hogy a tekercsáram nem szakad meg, tehát a dióda a nyitott szakasz végéig vezet.) Állandósult állapotban a tekercs feszültségének átlaga nulla, ezért a kimeneten a közös pont feszültségének átlaga jelenik meg: $U_{\mathrm{ki}}=D\,U_{\mathrm{be}}$. Ebből
 \[ D=\frac{U_{\mathrm{ki}}}{U_{\mathrm{be}}}=\frac{\qty{12}{V}}{\qty{24}{V}}=0{,}5,\qquad t_{\mathrm{be}}=\frac{D}{f}=\frac{0{,}5}{\qty{10}{kHz}}=\qty{50}{\micro s}. \]
-\lepes{2. A megengedett hullámosság.} A tekercs a kimenettel sorban van, a kondenzátoron pedig nem folyik egyenáram, így a tekercsáram középértéke a terhelés árama. Ennek \qty{10}{\percent}-a a csúcstól csúcsig vett ingadozás:
+\lepes{2. A megengedett hullámosság.} A tekercs a kimenettel sorban van, a kondenzátoron pedig nem folyik egyenáram, így a tekercsáram középértéke a terhelés árama. A szöveg nem írja ki, mihez képest \qty{10}{\percent} a hullámosság. A szokásos értelmezés: a csúcstól csúcsig vett ingadozás a középérték \qty{10}{\percent}-a. A hivatalos válasz is ezt követi.
 \[ I_L=I_{\mathrm{ki}}=\frac{P_{\mathrm{ki}}}{U_{\mathrm{ki}}}=\frac{\qty{36}{W}}{\qty{12}{V}}=\qty{3}{A},\qquad \Delta I_L=0{,}1\cdot\qty{3}{A}=\qty{0,3}{A}. \]
 \lepes{3. Az induktivitás.} Bekapcsolt állapotban a tekercsre állandó $U_{\mathrm{be}}-U_{\mathrm{ki}}$ feszültség jut, az áram $t_{\mathrm{be}}$ alatt egyenletesen nő $\Delta I_L$-lel:
 \[ L=\frac{(U_{\mathrm{be}}-U_{\mathrm{ki}})\,t_{\mathrm{be}}}{\Delta I_L}=\frac{(\qty{24}{V}-\qty{12}{V})\cdot\qty{50}{\micro s}}{\qty{0,3}{A}}=\qty{2}{mH}. \]
-\csapda{A \qty{4}{mH} (b) a teljes, \qty{100}{\micro s}-os periódussal számol, abból kimarad a $D$. A \qty{8}{mH} (d) ezen felül a tekercsre is a teljes \qty{24}{V}-ot teszi. Az \qty{1}{mH} (a) akkor jön ki, ha a \qty{10}{\percent}-ot $\pm\qty{10}{\percent}$-nak, azaz $\Delta I_L=\qty{0,6}{A}$-nek értjük; a hullámosság itt a csúcstól csúcsig vett érték.}
+\csapda{A \qty{4}{mH} (b) a teljes, \qty{100}{\micro s}-os periódussal számol, abból kimarad a $D$. A \qty{8}{mH} (d) ezen felül a tekercsre is a teljes \qty{24}{V}-ot teszi. Az \qty{1}{mH} (a) akkor jön ki, ha a \qty{10}{\percent}-ot $\pm\qty{10}{\percent}$-nak, azaz $\Delta I_L=\qty{0,6}{A}$-nek értjük. A hullámosság azonban itt a teljes, csúcstól csúcsig vett ingadozás, nem a középértéktől mért eltérés.}
 \end{megoldas}
 \end{feladat}

@@ -22,7 +22,7 @@ $L,\ i_L$ & a tekercs induktivitása és árama & $[\unit{H}],\ [\unit{A}]$
 \draw[nyil] (2.5,-.35) -- (3.2,-.35) node[midway,below]{$i_L$};
 \end{circuitikz}
 \end{center}
-\lepes{1. Kitöltési tényező.} Zárt kapcsolónál a kapcsoló és a tekercs közös pontján $U_{\mathrm{be}}$ van, nyitottnál a vezető dióda miatt nulla. A tekercs az átlagot engedi át, ezért $U_{\mathrm{ki}}=D\,U_{\mathrm{be}}$, és
+\lepes{1. Kitöltési tényező.} Zárt kapcsolónál a kapcsoló és a tekercs közös pontján $U_{\mathrm{be}}$ van, nyitottnál a vezető dióda miatt nulla. (Feltesszük, hogy a tekercsáram nem szakad meg, tehát a dióda a nyitott szakasz végéig vezet.) Állandósult állapotban a tekercs feszültségének átlaga nulla, ezért a kimeneten a közös pont feszültségének átlaga jelenik meg: $U_{\mathrm{ki}}=D\,U_{\mathrm{be}}$. Ebből
 \[ D=\frac{U_{\mathrm{ki}}}{U_{\mathrm{be}}}=\frac{\qty{12}{V}}{\qty{24}{V}}=0{,}5,\qquad t_{\mathrm{be}}=\frac{D}{f}=\frac{0{,}5}{\qty{10}{kHz}}=\qty{50}{\micro s}. \]
 \lepes{2. Az induktivitás.} Bekapcsolt állapotban a tekercs egyik végén \qty{24}{V}, a másikon \qty{12}{V} van, a különbség állandó. Emiatt az áram egyenletesen nő, a teljes növekedés maga a hullámosság:
 \[ U_{\mathrm{be}}-U_{\mathrm{ki}}=L\,\frac{\Delta I_L}{t_{\mathrm{be}}}\;\Rightarrow\; L=\frac{(U_{\mathrm{be}}-U_{\mathrm{ki}})\,t_{\mathrm{be}}}{\Delta I_L}=\frac{\qty{12}{V}\cdot\qty{50}{\micro s}}{\qty{1}{A}}=\qty{0,6}{mH}. \]

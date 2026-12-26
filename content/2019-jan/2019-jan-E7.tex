@@ -13,7 +13,7 @@ $\Theta_{\mathrm{a}}$ & a környezet hőmérséklete & $[\unit{\celsius}]$
 \end{jelolesek}
 \lepes{1. Két teljesítmény.} A tranzisztor csak a periódus $D$ részében disszipál \qty{100}{W}-ot, az átlag
 \[ P_{\mathrm{átl}}=D\,P_{\mathrm{be}}=0{,}25\cdot\qty{100}{W}=\qty{25}{W}. \]
-A tok és a hűtőborda nagy hőkapacitású: \qty{1}{ms} periódusidő alatt nem tudják követni az impulzusokat, a hőmérsékletük gyakorlatilag állandó, és csak az átlagtól függ. A vékony szilíciumlapka viszont minden impulzusban felmelegszik, majd visszahűl. Ezt a hullámzást a tranziens termikus impedancia írja le: az \emph{impulzus} teljesítményével szorozva megadja, hogy a lapka az impulzus végén legfeljebb mennyivel melegebb a toknál.
+A tok és a hűtőborda nagy hőkapacitású: \qty{1}{ms} periódusidő alatt nem tudják követni az impulzusokat, a hőmérsékletük gyakorlatilag állandó, és csak az átlagtól függ. A vékony szilíciumlapka viszont minden impulzusban felmelegszik, majd visszahűl. Ezt a hullámzást a tranziens termikus impedancia írja le: az \emph{impulzus} teljesítményével szorozva megadja, hogy mennyivel melegebb a lapka a toknál az impulzus végén, amikor a legforróbb.
 \begin{center}
 \begin{circuitikz}[scale=.9,transform shape]
 \draw (0,0) to[R,l={$Z_{\mathrm{thb}}=\qty{0,1}{\celsius/W}$},*-*] (3,0) to[R,l={$R_{\mathrm{tha}}=\qty{0,4}{\celsius/W}$},-*] (6,0) to[R,l={$R_{\mathrm{thh}}=\qty{2}{\celsius/W}$},-*] (9,0);
