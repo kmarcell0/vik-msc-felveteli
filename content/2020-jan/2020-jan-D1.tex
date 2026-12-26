@@ -1,0 +1,28 @@
+% META {"id":"2020-jan-D1","section":"karnaugh","answer":"a","key":"ok"}
+\begin{feladat}{2020-jan}{Digitális technika 1.}{1}
+Válassza ki, hogy melyik alábbi Karnaugh-tábla felel meg pontosan a következő specifikációnak:
+Egy 4 bemenetű ($ABCD$), 1 kimenetű ($F$) kombinációs hálózatnak a kimenete 0, ha az $A$ és $B$ bemenet azonos értéke mellett a $C$ és $D$ bemenet közül csak az egyik egyezik meg az $A$ bemenet értékével. A hálózat bemenetén nem lehet minden bemenet azonos értékű!
+\begin{tasks}(4)
+\task \kmap{F}{--,0,1,0,1,1,1,1,1,0,--,0,1,1,1,1}
+\task \kmap{F}{--,1,0,1,0,0,0,0,0,1,--,1,0,0,0,0}
+\task \kmap{F}{1,0,1,0,1,1,1,1,1,0,1,0,1,1,1,1}
+\task \kmap{F}{0,1,0,1,0,0,0,0,0,1,0,1,0,0,0,0}
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. Közömbös helyek.} Az összes bemenet csak $ABCD=0000$ és $1111$ esetén azonos. Ezek sosem fordulnak elő, ezért ide „--” kerül. Ez a c) és a d) táblát már kizárja, mert azokban nincs közömbös cella.
+
+\lepes{2. Hol 0 a kimenet?} Két feltételnek kell egyszerre teljesülnie:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $A=B$: ez az $AB=00$ és az $AB=11$ sor.
+\item $C$ és $D$ közül pontosan az egyik egyezik $A$-val: ekkor a másik eltér tőle, tehát $C\neq D$. Ez a $CD=01$ és a $CD=10$ oszlop.
+\end{itemize}
+A 0-k helye így $ABCD=0001,\ 0010,\ 1101,\ 1110$. Minden más előforduló helyen $F=1$.
+
+\lepes{3. Beírás a táblába.} A vonal azt jelöli, hol 1 a változó. A sorok $AB=00,\,01,\,11,\,10$, az oszlopok $CD=00,\,01,\,11,\,10$ sorrendben követik egymást:
+\begin{center}
+\kmap{F}{--,0,1,0,1,1,1,1,1,0,--,0,1,1,1,1}
+\end{center}
+Ez pontosan az \textbf{a)} tábla.
+\csapda{A b) tábla ennek a negáltja: ott a feltétel teljesülésekor 1 a kimenet, pedig a szöveg 0-t ír elő. A c) minden 0-ja jó helyen van, de a két tiltott kombinációhoz 1-et ír közömbös helyett, a d) pedig a c) negáltja.}
+\end{megoldas}
+\end{feladat}

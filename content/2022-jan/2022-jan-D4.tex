@@ -1,0 +1,31 @@
+% META {"id":"2022-jan-D4","section":"karnaugh","answer":"1001","key":"ok"}
+\begin{feladat}{2022-jan}{Digitális technika, 4. kérdés}{1}
+Adott az alábbi elvi logikai rajz.
+\begin{abra}
+\begin{tikzpicture}
+\kapu{not}{NB}{1,1.7}{1}
+\kapu{not}{NA}{1,.6}{1}
+\kapu{not}{ND}{1,-1}{1}
+\kapu{nand}{G1}{2.9,-.2}{3}
+\kapu{nand}{G2}{5,0}{2}
+\draw (0,1.7) node[left]{$B$} -- (NB-1) (0,.6) node[left]{$A$} -- (NA-1) (0,-.2) node[left]{$C$} -- (G1-2) (0,-1) node[left]{$D$} -- (ND-1);
+\draw (NA-o) -| (1.9,.2) -- (G1-1) (ND-o) -| (1.9,-.6) -- (G1-3) (NB-o) -| (4,.2) -- (G2-1) (G1-o) -- (G2-2) (G2-o) -- +(.4,0) node[right]{$F$};
+\end{tikzpicture}
+\end{abra}
+Válassza ki, hogy az alábbi bemeneti kombinációk közül melyikre ad $F=0$ értéket!
+
+\medskip
+$ABCD=\underline{\hspace{1.5cm}}$\quad (legördülő lista, a többi választható érték a forrásban nem látható)
+\begin{megoldas}{$ABCD=1001$}
+\lepes{1. A függvény kiolvasása a rajzról.} Az „1” jelű, körrel lezárt kapu inverter, az „\&” jelű, körrel lezárt kapu NAND. A bal oldali NAND bemenetei $\overline{A}$, $C$ és $\overline{D}$, a kimeneti NAND bemenetei $\overline{B}$ és az előző kapu jele:
+\[ F=\overline{\,\overline{B}\cdot\overline{\overline{A}\,C\,\overline{D}}\,}=B+\overline{A}\,C\,\overline{D}. \]
+Az átírás a De~Morgan-szabály: a szorzat negáltja a negáltak összege.
+
+\lepes{2. Mikor 0 a kimenet?} Egy összeg csak akkor 0, ha minden tagja 0. Kell tehát, hogy $B=0$ legyen, és $\overline{A}C\overline{D}=0$ is teljesüljön, azaz a maradék három bemenet ne $A=0,\ C=1,\ D=0$ legyen. A $B=0$ melletti nyolc kombinációból így csak a $0010$ esik ki, $F=0$ az alábbiaknál:
+\[ ABCD=0000,\ 0001,\ 0011,\ 1000,\ \mathbf{1001},\ 1010,\ 1011. \]
+\lepes{3. A lista eleme.} Ezek közül a felkínált válaszok között az \textbf{1001} szerepelt. Ellenőrzés: $B=0$, és $A=1$ miatt $\overline{A}C\overline{D}=0$, tehát $F=0+0=0$.
+\csapda{A bemenetek a rajzon $B,\ A,\ C,\ D$ sorrendben követik egymást, a választ viszont $ABCD$ sorrendben kell megadni.}
+
+\emph{Megjegyzés az ábrához.} Az eredeti képernyőn a $C$ felirat elcsúszott: a harmadik, inverter nélküli vezeték fölött, $B$ és $A$ között állt. A négy felirat és a négy vezeték párosításából ez a vezeték csak a $C$ lehet, az ábra már így készült.
+\end{megoldas}
+\end{feladat}

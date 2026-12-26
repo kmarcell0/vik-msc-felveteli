@@ -1,0 +1,44 @@
+% META {"id":"2018-jun-D1","section":"karnaugh","answer":"a","key":"ok"}
+\begin{feladat}{2018-jun}{Digitális technika 1.}{1}
+Válassza ki, hogy melyik Karnaugh-tábla felel meg az alábbi hálózatnak:
+\begin{abra}
+\begin{tikzpicture}
+\kapu{nand}{G1}{2.6,1.4}{2}
+\kapu{not}{N}{1.1,0}{1}
+\kapu{nand}{G2}{2.6,-.4}{3}
+\kapu{nand}{G3}{4.9,.5}{3}
+\draw (-.5,1.6) node[left]{$A$} -- (G1-1) (-.1,1.6) |- (N-1) (N-o) -- (G2-1);
+\draw (-.5,1.2) node[left]{$B$} -- (G1-2) (.3,1.2) |- (G3-2);
+\pont{-.1,1.6}\pont{.3,1.2}
+\draw (-.5,-.4) node[left]{$C$} -- (G2-2);
+\draw (-.5,-.8) node[left]{$D$} -- (G2-3);
+\draw (G1-o) -| (3.8,1.1) |- (G3-1) (G2-o) -| (3.8,-.1) |- (G3-3) (G3-o) -- +(.4,0) node[right]{$F$};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(4)
+\task \kmap{F}{1,1,1,1,0,0,1,0,1,1,1,1,1,1,1,1}
+\task \kmap{F}{0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0}
+\task \kmap{F}{0,0,1,0,1,1,1,1,1,1,1,1,0,0,0,0}
+\task \kmap{F}{--,1,1,1,0,0,1,0,1,1,--,1,1,1,1,1}
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. A függvény kiolvasása a rajzról.} Mindhárom kapu NAND: a kimenete csak akkor 0, ha minden bemenete 1. A kimeneti kapu bemenetei a felső kapu jele ($\overline{AB}$), közvetlenül $B$, és az alsó kapu jele ($\overline{\overline{A}CD}$):
+\[ F=\overline{\,\overline{AB}\cdot B\cdot\overline{\overline{A}CD}\,}. \]
+\lepes{2. Átírás szorzatok összegére.} A De~Morgan-szabály szerint a szorzat negáltja a negáltak összege. Minden, ami a kimeneti kapura megy, negálva kerül az összegbe:
+\[ F=AB+\overline{B}+\overline{A}CD. \]
+A NAND--NAND hálózat tehát ÉS--VAGY hálózatként olvasható, de a közvetlenül a második szintre kötött $B$ \emph{negálva} jelenik meg.
+
+\lepes{3. Beírás a táblába.} A vonal azt jelöli, hol 1 a változó. A sorok így $AB=00,\,01,\,11,\,10$, az oszlopok $CD=00,\,01,\,11,\,10$.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $\overline{B}$: az első és az utolsó sor csupa 1.
+\item $AB$: a harmadik sor csupa 1.
+\item $\overline{A}CD$: a felső két sor $CD=11$ oszlopa, ez a második sorban egyetlen új 1-est ad.
+\end{itemize}
+\begin{center}
+\kmap[\hurok{4-1}{1-4}\hurok[jo]{3}{1-4}\hurok[baj]{1-2}{3}]{F}{1,1,1,1,0,0,1,0,1,1,1,1,1,1,1,1}
+\end{center}
+Csak a második sorban marad 0 (az $ABCD=0100$, $0101$ és $0110$ helyen), ez az \textbf{a)} tábla.
+
+\csapda{A c) tábla akkor jön ki, ha a kimeneti kapura kötött $B$-t nem negáljuk ($F=B+\overline{A}CD$). A b) az a) negáltja: ott a kimeneti kapu ÉS lenne NAND helyett. A d) azért nem jó, mert egy megépített hálózat kimenete minden bemenetre meghatározott 0 vagy 1. Közömbös érték („--”) csak specifikációban fordul elő.}
+\end{megoldas}
+\end{feladat}

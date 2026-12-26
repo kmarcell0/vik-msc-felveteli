@@ -1,0 +1,41 @@
+% META {"id":"2019-jan-D1","section":"karnaugh","answer":"b","key":"ok"}
+\begin{feladat}{2019-jan}{Digitális technika 1.}{1}
+Válassza ki, hogy melyik Karnaugh-tábla felel meg az alábbi hálózatnak:
+\begin{abra}
+\begin{tikzpicture}
+\kapu{nor}{G1}{2.6,1.4}{2}
+\kapu{not}{N}{1.1,0}{1}
+\kapu{nor}{G2}{2.6,-.4}{3}
+\kapu{nor}{G3}{4.9,.5}{3}
+\draw (-.5,1.6) node[left]{$A$} -- (G1-1) (-.1,1.6) |- (N-1) (N-o) -- (G2-1);
+\draw (-.5,1.2) node[left]{$B$} -- (G1-2) (.3,1.2) |- (G3-2);
+\pont{-.1,1.6}\pont{.3,1.2}
+\draw (-.5,-.4) node[left]{$C$} -- (G2-2);
+\draw (-.5,-.8) node[left]{$D$} -- (G2-3);
+\draw (G1-o) -| (3.8,1.1) |- (G3-1) (G2-o) -| (3.8,-.1) |- (G3-3) (G3-o) -- +(.4,0) node[right]{$F$};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(4)
+\task \kmap{F}{1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0}
+\task \kmap{F}{0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1}
+\task \kmap{F}{0,0,0,0,1,1,1,1,0,1,1,1,0,0,0,0}
+\task \kmap{F}{--,0,0,0,1,1,1,1,0,1,--,1,0,0,0,0}
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. A függvény kiolvasása a rajzról.} Mindhárom kapu NOR: a kimenete csak akkor 1, ha minden bemenete 0. A kimeneti kapu bemenetei a felső kapu jele ($\overline{A+B}$), közvetlenül $B$, és az alsó kapu jele ($\overline{\overline{A}+C+D}$):
+\[ F=\overline{\,\overline{A+B}+B+\overline{\overline{A}+C+D}\,}. \]
+\lepes{2. Egyszerűbb alak.} A De~Morgan-szabály szerint az összeg negáltja a negáltak szorzata. Minden, ami a kimeneti kapura megy, negálva kerül a szorzatba:
+\[ F=(A+B)\,\overline{B}\,(\overline{A}+C+D)=A\overline{B}\,(\overline{A}+C+D)=A\overline{B}\,(C+D). \]
+Közben kihasználtuk, hogy $B\overline{B}=0$ és $A\overline{A}=0$.
+
+\lepes{3. Beírás a táblába.} A vonal azt jelöli, hol 1 a változó. A sorok így $AB=00,\,01,\,11,\,10$, az oszlopok $CD=00,\,01,\,11,\,10$. Az $A\overline{B}=1$ feltétel csak az utolsó sorban ($AB=10$) teljesül, ezért a felső három sor csupa 0. Az utolsó sorban $F=C+D$, vagyis csak $CD=00$ esetén 0, a másik három helyen 1:
+\begin{center}
+\kmap[\hurok{4}{2-3}\hurok[jo]{4}{3-4}]{F}{0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1}
+\end{center}
+Ez a \textbf{b)} tábla.
+
+\csapda{A c) tábla akkor jön ki, ha a kimeneti kapura kötött $B$-t nem negáljuk ($F=B(\overline{A}+C+D)$). Az a) a b) negáltja: ott a kimeneti kapu VAGY lenne NOR helyett. A d) azért nem jó, mert egy megépített hálózat kimenete minden bemenetre meghatározott 0 vagy 1. Közömbös érték („--”) csak specifikációban fordul elő.}
+
+\emph{Megjegyzés az ábrához.} A vizsgalapon a kapuk régi, D alakú jellel szerepeltek, amelyben a bemeneti vonalak átfutnak a kapun az ívig. Ez a régi szabványban VAGY kaput jelöl, a kimeneti körrel együtt NOR-t. ÉS kapunál a vonalak az egyenes oldalnál véget érnek. Aki NAND-nak nézi, az $F=AB+\overline{B}+\overline{A}CD$ függvényt kapja, és ez egyik táblával sem egyezik.
+\end{megoldas}
+\end{feladat}
