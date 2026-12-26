@@ -13,3 +13,7 @@ You get one batch name from `content/batches.json`. Write every exercise in it, 
 
 Final report, under 200 words: how many done, ids with key wrong / unsure / none and one line why each, catalogue mistakes,
 missing macros. Nothing else.
+
+## Clarifications
+- 2010-jan has only an unofficial key: use `"key":"none"`, and say in your report if you disagree with it.
+- Moodle papers (2021 to 2023) print no option letters: use a), b), c) in the printed order.
