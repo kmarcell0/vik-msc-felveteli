@@ -1,0 +1,29 @@
+% META {"id":"2012-jan-J11","section":"dfrek","answer":"b","key":"ok"}
+\begin{feladat}{2012-jan}{Jelek és rendszerek 11.}{1}
+Egy $L=5$ periódusú, diszkrét idejű jel néhány értéke: $x[0]=-1$; $x[6]=0$; $x[7]=0$; $x[13]=2$; $x[19]=1$. Határozza meg a jel középértékét!
+\begin{tasks}(5)
+\task 2\task 0,4\task nincs elég adat\task $-2$\task 0
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$X_0$ & a jel középértéke &
+\end{jelolesek}
+\lepes{1. Mire van szükség?} Periodikus jel középértéke egy periódus átlaga. Ehhez az $x[0],\ldots,x[4]$ értékek kellenek. A megadott értékek más periódusokba esnek, de a jel 5 ütemenként ismétlődik, ezért az indexből 5 többszörösét el lehet venni.
+
+\lepes{2. Visszavezetés az első periódusra.}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l|ccccc}
+megadott érték & $x[0]$ & $x[6]$ & $x[7]$ & $x[13]$ & $x[19]$\\
+az index eltolása & $0$ & $6-5$ & $7-5$ & $13-10$ & $19-15$\\\hline
+az első periódusban & $x[0]$ & $x[1]$ & $x[2]$ & $x[3]$ & $x[4]$\\
+érték & $-1$ & $0$ & $0$ & $2$ & $1$
+\end{tabular}
+\end{center}
+Mind az öt érték megvan, és egyik sem szerepel kétszer.
+
+\lepes{3. Átlag.}
+\[ X_0=\frac1L\sum_{k=0}^{L-1}x[k]=\frac{-1+0+0+2+1}{5}=\frac25=0{,}4. \]
+\csapda{A 2 (a) csak az összeg, az 5-tel való osztás nélkül. A „nincs elég adat” (c) akkor tűnik igaznak, ha nem vesszük észre, hogy az öt index öttel osztva öt különböző maradékot ad, vagyis együtt egy teljes periódust fed le.}
+\end{megoldas}
+\end{feladat}

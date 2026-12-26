@@ -1,0 +1,22 @@
+% META {"id":"2012-maj-J12","section":"dfrek","answer":"e","key":"ok"}
+\begin{feladat}{2012-maj}{Jelek és rendszerek 12.}{1}
+Egy diszkrét idejű, lineáris invariáns rendszer $u[k]=2\cos(0{,}1\pi k+0{,}4)$ gerjesztéshez tartozó válasza $y[k]=0{,}6\cos(0{,}1\pi k-0{,}2)$. Határozza meg a rendszernek a $\vartheta=2{,}1\pi$ körfrekvenciára vonatkozó $\overline H$ komplex átviteli tényezőjét!
+\begin{tasks}(5)
+\task $2{,}751+j1{,}882$\task $0{,}3$\task $0{,}3+j0{,}2$\task nem lehetséges\task $0{,}248-j0{,}169$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$\overline U,\ \overline Y$ & a gerjesztés és a válasz komplex amplitúdója (fazora) & \\
+$H(e^{j\vartheta})$ & átviteli karakterisztika, $\overline H$ ennek értéke egy adott $\vartheta$-nál &
+\end{jelolesek}
+\lepes{1. Miért elég a $0{,}1\pi$-n mért adat?} A gerjesztés körfrekvenciája $0{,}1\pi$, a kérdés viszont $2{,}1\pi$-re szól. A kettő különbsége éppen $2\pi$. Diszkrét időben $k$ egész, ezért
+\[ \cos(2{,}1\pi k+\varphi)=\cos(0{,}1\pi k+2\pi k+\varphi)=\cos(0{,}1\pi k+\varphi). \]
+A két körfrekvenciájú jel minden mintája azonos, a rendszer sem tudja megkülönböztetni őket. Az átviteli karakterisztika ezért $2\pi$ szerint periodikus:
+\[ H(e^{j2{,}1\pi})=H(e^{j0{,}1\pi}). \]
+\lepes{2. Átviteli tényező $0{,}1\pi$-n.} A válasz és a gerjesztés komplex amplitúdójának hányadosa. Az abszolút értékeket osztjuk, a szögeket (radiánban) kivonjuk:
+\[ \overline H=\frac{\overline Y}{\overline U}=\frac{0{,}6e^{-j0{,}2}}{2e^{j0{,}4}}=0{,}3e^{-j0{,}6}. \]
+\lepes{3. Algebrai alak.}
+\[ \overline H=0{,}3\,(\cos0{,}6-j\sin0{,}6)=0{,}3\,(0{,}8253-j0{,}5646)\approx0{,}248-j0{,}169. \]
+\csapda{A „nem lehetséges” (d) akkor tűnik jónak, ha a $2\pi$ szerinti periodicitást elfelejtjük. Folytonos idejű rendszernél valóban az lenne a válasz. Az a) a fordított hányados: $\overline U/\overline Y=3{,}333e^{j0{,}6}\approx2{,}751+j1{,}882$. A 0,3 (b) csak az abszolút érték, a fázistolás hiányzik belőle.}
+\end{megoldas}
+\end{feladat}

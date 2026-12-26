@@ -1,0 +1,27 @@
+% META {"id":"2013-jan-J13","section":"dfrek","answer":"a","key":"ok"}
+\begin{feladat}{2013-jan}{Jelek és rendszerek 13.}{1}
+Egy diszkrét idejű rendszer átviteli függvénye $H(z)=\dfrac{3}{z^2}$. Adja meg a fáziskarakterisztikáját!
+\begin{tasks}(3)
+\task $\varphi(\vartheta)=-2\vartheta$
+\task $\varphi(\vartheta)=\cos(2\vartheta)$
+\task $\varphi(\vartheta)=\mathrm{arctg}(2)$
+\task $\varphi(\vartheta)=-2j\vartheta$
+\task $\varphi(\vartheta)=2\vartheta$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$H(e^{j\vartheta})$ & átviteli karakterisztika, $\vartheta$ a diszkrét idejű körfrekvencia & \\
+$K(\vartheta)$ & amplitúdókarakterisztika: $H(e^{j\vartheta})$ abszolút értéke & \\
+$\varphi(\vartheta)$ & fáziskarakterisztika: $H(e^{j\vartheta})$ szöge & $[\unit{rad}]$
+\end{jelolesek}
+\lepes{1. Átviteli karakterisztika.} A rendszer stabilis (mindkét pólusa az origóban van), ezért a $H(z)$-ből a $z=e^{j\vartheta}$ helyettesítéssel kapjuk az átviteli karakterisztikát:
+\[ H(e^{j\vartheta})=\frac{3}{(e^{j\vartheta})^2}=3e^{-j2\vartheta}. \]
+\lepes{2. Abszolút érték és szög.} Ez már $Ke^{j\varphi}$ alakú, csak le kell olvasni:
+\[ K(\vartheta)=3,\qquad \varphi(\vartheta)=-2\vartheta. \]
+A pozitív 3-as szorzó csak az amplitúdót változtatja meg, a fázist nem.
+
+\lepes{3. Szemléletesen.} A rendszer háromszorosára erősít és két ütemmel késleltet: $y[k]=3u[k-2]$. Ha $u[k]=\cos(\vartheta k)$, akkor $y[k]=3\cos(\vartheta k-2\vartheta)$, a fázis valóban $2\vartheta$-val csökken.
+
+\csapda{A $2\vartheta$ (e) a $3z^2$ átviteli függvényé volna, az siettet. A $-2j\vartheta$ (d) a teljes kitevő, a fázis viszont valós szám, a $j$ nem tartozik bele. A $\cos(2\vartheta)$ (b) az $e^{-j2\vartheta}$ valós része, nem a szöge. Az $\mathrm{arctg}(2)$ (c) állandó, nem függ a frekvenciától.}
+\end{megoldas}
+\end{feladat}

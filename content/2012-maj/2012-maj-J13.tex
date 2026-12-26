@@ -1,0 +1,32 @@
+% META {"id":"2012-maj-J13","section":"dfrek","answer":"c","key":"ok"}
+\begin{feladat}{2012-maj}{Jelek és rendszerek 13.}{1}
+Egy diszkrét idejű rendszer átviteli karakterisztikája $H(e^{j\vartheta})=2e^{j\vartheta}-1+3e^{-j\vartheta}+1{,}5e^{-j3\vartheta}$. Az alábbi tulajdonságok közül melyik az, amelyik \emph{biztosan nem} jellemzi a rendszert (azaz melyik tulajdonság hiányára következtethetünk)?
+\begin{tasks}(3)
+\task invariáns\task lineáris\task kauzális\task gerjesztés-válasz stabilis\task FIR-típusú
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$h[k]$ & impulzusválasz: az $u[k]=\delta[k]$ gerjesztésre adott válasz & \\
+$u[k],\ y[k]$ & a rendszer gerjesztése és válasza &
+\end{jelolesek}
+\lepes{1. Impulzusválasz.} Az átviteli karakterisztika az impulzusválasz Fourier-transzformáltja, $H(e^{j\vartheta})=\sum_k h[k]\,e^{-j\vartheta k}$. Az $e^{-j\vartheta k}$ tényezők együtthatói tehát maguk a $h[k]$ minták:
+\[ h[k]=2\delta[k+1]-\delta[k]+3\delta[k-1]+1{,}5\delta[k-3]. \]
+\begin{center}
+\begin{tengely}[xmin=-2.8,xmax=5,ymin=-1.6,ymax=3.6,xt={-2,-1,1,2,3,4},yt={},egyseg=9mm,yegyseg=5.5mm,xcim=$k$,ycim={$h[k]$}]
+\utem{-2/0,0/-1,1/3,2/0,3/1.5,4/0}
+\utem[baj]{-1/2}
+\node[felirat,anchor=south] at (-1,2.1){2};\node[felirat,anchor=west] at (.05,-1.1){$-1$};\node[felirat,anchor=south] at (1.2,3){3};\node[felirat,anchor=south] at (3,1.6){1,5};
+\end{tengely}
+\end{center}
+\lepes{2. Kauzalitás.} Kauzális rendszer válasza nem előzheti meg a gerjesztést, ezért $k<0$-ra $h[k]=0$ kell legyen. Itt viszont $h[-1]=2\ne0$: a $2e^{j\vartheta}$ tag egy ütemes \emph{siettetést} jelent. A rendszeregyenletben ez jól látszik, $y[k]$ kiszámításához a következő ütem gerjesztése is kell:
+\[ y[k]=2u[k+1]-u[k]+3u[k-1]+1{,}5u[k-3]. \]
+A rendszer tehát biztosan nem kauzális.
+
+\lepes{3. A többi tulajdonság teljesül.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a), b) Átviteli karakterisztikával lineáris, invariáns rendszereket írunk le.
+\item d) A minták abszolút értékeinek összege véges, $2+1+3+1{,}5=7{,}5$, ezért a rendszer gerjesztés-válasz stabilis.
+\item e) Az impulzusválasznak csak négy nullától különböző mintája van, tehát véges hosszúságú (FIR).
+\end{itemize}
+\end{megoldas}
+\end{feladat}

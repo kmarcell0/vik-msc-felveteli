@@ -1,0 +1,22 @@
+% META {"id":"2010-jan-J12","section":"dfrek","answer":"e","key":"none"}
+\begin{feladat}{2010-jan}{Jelek és rendszerek 12.}{2}
+Egy diszkrét idejű, valós, periodikus $x[k]$ jel periódusa $K=4$. Komplex Fourier-együtthatói: $\overline X_0=2$, $\overline X_1=3e^{-j\pi/6}$, $\overline X_2=1$. Mi lehet a hiányzó $\overline X_3$ együttható értéke?
+\begin{tasks}(5)
+\task $4$\task $12e^{-j\pi/6}$\task $1$\task $2$\task $3e^{j\pi/6}$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$\overline X_p$ & a $p$-edik komplex Fourier-együttható & \\
+$\overline X_p^{\,*}$ & $\overline X_p$ konjugáltja (azonos abszolút érték, ellentett szög) &
+\end{jelolesek}
+\lepes{1. Mi következik abból, hogy a jel valós?} Az együtthatók képlete
+\[ \overline X_p=\frac1K\sum_{k=0}^{K-1}x[k]\,e^{-jp\frac{2\pi}{K}k}. \]
+Írjunk $p$ helyére $K-p$-t. Mivel $e^{-jK\frac{2\pi}{K}k}=e^{-j2\pi k}=1$, a kitevőben csak az előjel fordul meg. Valós $x[k]$ esetén az összeg így éppen $\overline X_p$ konjugáltja lesz:
+\[ \overline X_{K-p}=\overline X_p^{\,*}. \]
+\lepes{2. Alkalmazás.} $K=4$ és $p=1$ esetén
+\[ \overline X_3=\overline X_1^{\,*}=\left(3e^{-j\pi/6}\right)^{*}=3e^{j\pi/6}. \]
+\lepes{3. Ellenőrzés.} A szabály szerint $\overline X_2$ önmaga konjugáltja, $\overline X_0$ pedig a jel középértéke. Mindkettőnek valósnak kell lennie, és a megadott 1 és 2 az is.
+
+\csapda{A 4 (a) a periódus hossza, a $12e^{-j\pi/6}$ (b) ennek és $\overline X_1$-nek a szorzata. Az 1 (c) az $\overline X_2$, a 2 (d) az $\overline X_0$ értéke. Az együtthatók $K$ szerint ismétlődnek ($\overline X_4=\overline X_0$), de ez $\overline X_3$-ról semmit sem mond.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,21 @@
+% META {"id":"2010-jan-J11","section":"dfrek","answer":"e","key":"none"}
+\begin{feladat}{2010-jan}{Jelek és rendszerek 11.}{2}
+Egy diszkrét idejű, lineáris, invariáns rendszer $u[k]=2\cos(0{,}1\pi k+0{,}4)$ gerjesztéséhez tartozó válasza $y[k]=0{,}6\cos(0{,}1\pi k-0{,}2)$. Mennyi a rendszer $\overline H$ átviteli tényezője a $\vartheta=0{,}1\pi$ körfrekvencián?
+\begin{tasks}(5)
+\task $0{,}5-j0{,}32$\task $1{,}2e^{j0{,}6}$\task $0{,}99+j0{,}68$\task $0{,}3-j0{,}6$\task $0{,}25-j0{,}17$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$\overline U,\ \overline Y$ & a gerjesztés és a válasz komplex amplitúdója (fazora) &
+\end{jelolesek}
+\lepes{1. Az átviteli tényező.} Szinuszos gerjesztésnél a rendszer az amplitúdót és a kezdőfázist változtatja meg, a frekvenciát nem. Az átviteli tényező ezt a két változást írja le egyetlen komplex számmal: a válasz komplex amplitúdója osztva a gerjesztésével.
+
+\lepes{2. Komplex amplitúdók.} Az $A\cos(\vartheta k+\varphi)$ jelhez $Ae^{j\varphi}$ tartozik, a szögek radiánban értendők:
+\[ \overline U=2e^{j0{,}4},\qquad \overline Y=0{,}6e^{-j0{,}2}. \]
+\lepes{3. Hányados.} Az abszolút értékeket osztjuk, a szögeket kivonjuk:
+\[ \overline H=\frac{\overline Y}{\overline U}=\frac{0{,}6}{2}\,e^{j(-0{,}2-0{,}4)}=0{,}3e^{-j0{,}6}. \]
+\lepes{4. Algebrai alak.} A válaszok többsége valós és képzetes résszel van megadva, ezért átszámoljuk:
+\[ \overline H=0{,}3\,(\cos0{,}6-j\sin0{,}6)=0{,}3\,(0{,}825-j0{,}565)\approx0{,}25-j0{,}17. \]
+\csapda{A b) és a c) ugyanaz a szám kétféle alakban: $1{,}2e^{j0{,}6}\approx0{,}99+j0{,}68$. Két hiba van bennük: az amplitúdókat osztás helyett összeszorozták ($2\cdot0{,}6$), és a fázisokat fordítva vonták ki ($0{,}4-(-0{,}2)$). A d) a helyes abszolút értéket és szöget írja be, de valós és képzetes résznek.}
+\end{megoldas}
+\end{feladat}

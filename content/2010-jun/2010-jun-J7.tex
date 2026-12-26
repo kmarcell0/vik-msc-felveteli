@@ -1,0 +1,31 @@
+% META {"id":"2010-jun-J7","section":"dfrek","answer":"d","key":"ok"}
+\begin{feladat}{2010-jun}{Jelek és rendszerek 7.}{2}
+Mit állíthatunk a diszkrét idejű, valós értékű, páros $x[k]$ jel spektrumáról, azaz $X(e^{j\vartheta})$-ról?
+\begin{tasks}(3)
+\task valós értékű,\newline nem periodikus
+\task komplex értékű,\newline nem periodikus
+\task képzetes értékű,\newline nem periodikus
+\task valós értékű,\newline periodikus
+\task képzetes értékű,\newline periodikus
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$\vartheta$ & diszkrét idejű körfrekvencia & $[\unit{rad}]$
+\end{jelolesek}
+\lepes{1. A spektrum definíciója.}
+\[ X(e^{j\vartheta})=\sum_{k=-\infty}^{\infty}x[k]\,e^{-j\vartheta k}. \]
+\lepes{2. Periodikus-e?} Növeljük a körfrekvenciát $2\pi$-vel. Mivel $k$ egész szám, $e^{-j2\pi k}=1$, ezért
+\[ e^{-j(\vartheta+2\pi)k}=e^{-j\vartheta k}\cdot e^{-j2\pi k}=e^{-j\vartheta k}. \]
+Az összeg egyik tagja sem változik. Diszkrét idejű jel spektruma tehát mindig periodikus $2\pi$ szerint, ehhez a jel párossága nem kell. Az a), a b) és a c) kiesik.
+
+\lepes{3. Valós vagy képzetes?} Páros jelnél $x[-k]=x[k]$, ezért a $k$ és a $-k$ ütem tagját össze lehet vonni:
+\[ x[k]\,e^{-j\vartheta k}+x[-k]\,e^{j\vartheta k}=x[k]\left(e^{-j\vartheta k}+e^{j\vartheta k}\right)=2x[k]\cos(\vartheta k). \]
+A képzetes részek kiesnek:
+\[ X(e^{j\vartheta})=x[0]+2\sum_{k=1}^{\infty}x[k]\cos(\vartheta k), \]
+és ez valós $x[k]$ esetén valós. A spektrum tehát valós értékű és periodikus.
+
+\lepes{4. Példa.} Az $x[k]=\delta[k+1]+\delta[k-1]$ páros jel spektruma $2\cos\vartheta$: valós, és $2\pi$ szerint ismétlődik.
+
+\csapda{Képzetes értékű (e) a valós, \emph{páratlan} jel spektruma. Például a $\delta[k+1]-\delta[k-1]$ jelé $2j\sin\vartheta$. A „nem periodikus” a folytonos idejű jelek spektrumára szokott igaz lenni, ott $t$ nem csak egész értéket vehet fel.}
+\end{megoldas}
+\end{feladat}

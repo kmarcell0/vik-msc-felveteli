@@ -1,0 +1,26 @@
+% META {"id":"2011-jan-J12","section":"dfrek","answer":"c","key":"ok"}
+\begin{feladat}{2011-jan}{Jelek és rendszerek 12.}{2}
+Egy periodikus DI jel négy egymást követő ütembeli értéke $x[0]=0$, $x[1]=1$, $x[2]=2$ és $x[3]=-1$. A periódushossz 4, tehát $x[k+4]=x[k]$ minden $k$-ra. Határozza meg a jel Fourier-sorában annak a harmonikus összetevőnek az időfüggvényét, amelynek DI körfrekvenciája $\vartheta=0$!
+\begin{tasks}(5)
+\task $0{,}5\cos(\pi k)$
+\task $\sin(\pi k)$
+\task $0{,}5$
+\task $2\cos\left(\dfrac{\pi}{2}k\right)$
+\task $\cos\left(\dfrac{\pi}{2}k-\dfrac{\pi}{4}\right)$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$X_0$ & a $\vartheta=0$-hoz tartozó Fourier-együttható, a jel középértéke & \\
+$K$ & periódushossz, itt 4 &
+\end{jelolesek}
+\lepes{1. Milyen az az összetevő, amelynek 0 a körfrekvenciája?} $\cos(0\cdot k)=1$ minden ütemben, tehát ez az összetevő \emph{állandó}. Az állandó összetevő a jel középértéke. Az a), a d) és az e) változik az ütemekkel, a körfrekvenciájuk $\pi$, illetve $\pi/2$, ezért nem jöhetnek szóba.
+
+\lepes{2. A középérték.} Egy periódus értékeinek átlaga:
+\[ X_0=\frac1K\sum_{k=0}^{K-1}x[k]=\frac{0+1+2+(-1)}{4}=\frac24=0{,}5. \]
+\lepes{3. A teljes felbontás ellenőrzésként.} A 4 periódusú jelben a $0$, a $\pi/2$ és a $\pi$ körfrekvencia fordulhat elő:
+\[ x[k]=0{,}5+\sqrt2\cos\left(\frac{\pi}{2}k-\frac{3\pi}{4}\right)+0{,}5\cos(\pi k). \]
+Például $k=0$-ra $0{,}5-1+0{,}5=0$, $k=1$-re $0{,}5+1-0{,}5=1$, ahogy kell.
+
+\csapda{Az a) valóban összetevője a jelnek, de a $\vartheta=\pi$ körfrekvenciájú. A b) minden egész $k$-ra nulla, mert $\sin(\pi k)=0$.}
+\end{megoldas}
+\end{feladat}

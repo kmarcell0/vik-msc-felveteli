@@ -1,0 +1,23 @@
+% META {"id":"2011-jan-J13","section":"dfrek","answer":"d","key":"ok"}
+\begin{feladat}{2011-jan}{Jelek és rendszerek 13.}{2}
+Határozza meg az $x[k]=-\delta[k+1]+\delta[k-1]$ jel spektrumát!
+\begin{tasks}(3)
+\task $2\cos\vartheta$\task $2\delta(\vartheta)$\task $2$
+\task $X(e^{j\vartheta})=-2j\sin\vartheta$\task $2\varepsilon(\vartheta)$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$X(e^{j\vartheta})$ & az $x[k]$ jel spektruma (Fourier-transzformáltja) & \\
+$\vartheta$ & diszkrét idejű körfrekvencia & $[\unit{rad}]$
+\end{jelolesek}
+\lepes{1. Definíció.}
+\[ X(e^{j\vartheta})=\sum_{k=-\infty}^{\infty}x[k]\,e^{-j\vartheta k}. \]
+\lepes{2. Mely tagok maradnak?} A $\delta[k+1]$ csak $k=-1$-ben, a $\delta[k-1]$ csak $k=1$-ben 1. A jel két mintából áll: $x[-1]=-1$ és $x[1]=1$. Ezért
+\[ X(e^{j\vartheta})=-1\cdot e^{-j\vartheta(-1)}+1\cdot e^{-j\vartheta\cdot1}=-e^{j\vartheta}+e^{-j\vartheta}. \]
+\lepes{3. Euler-összefüggés.} Az $e^{\pm j\vartheta}=\cos\vartheta\pm j\sin\vartheta$ helyettesítéssel a valós részek esnek ki:
+\[ X(e^{j\vartheta})=-(\cos\vartheta+j\sin\vartheta)+(\cos\vartheta-j\sin\vartheta)=-2j\sin\vartheta. \]
+Ez összhangban van azzal, hogy a jel valós és páratlan ($x[-k]=-x[k]$): az ilyen jel spektruma tisztán képzetes és páratlan.
+
+\csapda{A $2\cos\vartheta$ (a) a $+\delta[k+1]+\delta[k-1]$ páros jelé, itt az első tag előjele elveszett. Az állandó 2 (c) a $2\delta[k]$ jel spektruma. A két minta összege nulla, ezért $\vartheta=0$-ban a spektrumnak nullának kell lennie: ezt az a) és a c) sem teljesíti. A b) és az e) nem periodikus $2\pi$ szerint, tehát diszkrét idejű jel spektruma nem lehet.}
+\end{megoldas}
+\end{feladat}

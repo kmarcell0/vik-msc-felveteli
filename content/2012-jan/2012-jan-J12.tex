@@ -1,0 +1,27 @@
+% META {"id":"2012-jan-J12","section":"dfrek","answer":"e","key":"ok"}
+\begin{feladat}{2012-jan}{Jelek és rendszerek 12.}{1}
+Egy diszkrét idejű késleltető kimenetén mérhető $v[k]$ jel Fourier-transzformáltja $V\left(e^{j\vartheta}\right)$. Adja meg a késleltető bemeneti jelének Fourier-transzformáltját!
+\begin{tasks}(5)
+\task $V\left(e^{j(\vartheta-1)}\right)$
+\task $z\cdot V\left(e^{j\vartheta}\right)$
+\task nem létezik
+\task $V\left(e^{j(\vartheta+1)}\right)$
+\task $e^{j\vartheta}\cdot V\left(e^{j\vartheta}\right)$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$x[k],\ X(e^{j\vartheta})$ & a késleltető bemeneti jele és ennek Fourier-transzformáltja &
+\end{jelolesek}
+\lepes{1. Mit csinál a késleltető?} A jelfolyamhálózatok késleltetője egy ütemmel késleltet, a kimenetén az előző ütem bemenete jelenik meg:
+\[ v[k]=x[k-1]. \]
+\lepes{2. A késleltetés a frekvenciatartományban.} A Fourier-transzformált definíciójába írva, az $m=k-1$ helyettesítéssel
+\[ V(e^{j\vartheta})=\sum_{k=-\infty}^{\infty}x[k-1]\,e^{-j\vartheta k}=\sum_{m=-\infty}^{\infty}x[m]\,e^{-j\vartheta(m+1)}=e^{-j\vartheta}\,X(e^{j\vartheta}). \]
+A késleltető tehát $e^{-j\vartheta}$-val szoroz.
+
+\lepes{3. A bemenet kifejezése.} A kérdés fordított irányú: a kimenet ismert, a bemenet kell. Mindkét oldalt $e^{j\vartheta}$-val szorozva
+\[ X(e^{j\vartheta})=e^{j\vartheta}\cdot V(e^{j\vartheta}). \]
+Szemléletesen: a bemenet egy ütemmel siet a kimenethez képest, $x[k]=v[k+1]$, a sietéshez pedig $e^{+j\vartheta}$ tartozik.
+
+\csapda{Az a) és a d) a \emph{körfrekvenciát} tolja el, nem az időt: a $V(e^{j(\vartheta-1)})$ a $v[k]\,e^{jk}$ jel spektruma. A b) a $z$-transzformáció szorzóját keveri a Fourier-transzformálttal. A helyes alak $z=e^{j\vartheta}$ helyettesítéssel adódik belőle, de a spektrum a $\vartheta$ függvénye, $z$ nem szerepelhet benne. A c) sem igaz: ha $V$ létezik, akkor az $e^{j\vartheta}$-szorosa is.}
+\end{megoldas}
+\end{feladat}
