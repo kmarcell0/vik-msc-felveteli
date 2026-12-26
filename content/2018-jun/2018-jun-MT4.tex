@@ -1,0 +1,20 @@
+% META {"id":"2018-jun-MT4","section":"jelzaj","answer":"b","key":"ok"}
+\begin{feladat}{2018-jun}{Méréstechnika 4.}{1}
+Egy jelfeldolgozó rendszerben a hasznos jel effektív értéke $U_x=\qty{0,1}{V}$. Ehhez adódik hozzá $U_z=\qty{0,1}{V}$ effektív értékű \qty{50}{Hz}-es zavarjel, továbbá $\sigma_n=\qty{0,05}{V}$ szórású fehérzaj. Utóbbi kettőt zajnak tekintve, adja meg a jel-zaj viszonyt!
+\begin{tasks}(4)
+\task \qty{-3}{dB}\task \qty{-1}{dB}\task \qty{1}{dB}\task \qty{3}{dB}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$P_x$ & a hasznos jel teljesítménye, vagyis az effektív értékének négyzete & $[\unit{V^2}]$\\
+$P_{\mathrm n}$ & a zavarjel és a fehérzaj együttes teljesítménye & $[\unit{V^2}]$\\
+$\mathrm{SNR}$ & jel-zaj viszony, a két teljesítmény aránya & $[\unit{dB}]$
+\end{jelolesek}
+\lepes{1. A zaj teljesítménye.} A zavarjel és a fehérzaj független, ezért a teljesítményük adódik össze. Mindkettőt effektív értékkel adták meg (a nulla átlagú zaj szórása egyben az effektív értéke), így elég négyzetre emelni:
+\[ P_{\mathrm n}=U_z^2+\sigma_n^2=(\qty{0,1}{V})^2+(\qty{0,05}{V})^2=\qty{0,01}{V^2}+\qty{0,0025}{V^2}=\qty{0,0125}{V^2}. \]
+\lepes{2. Jel-zaj viszony.} A hasznos jel teljesítménye $P_x=U_x^2=\qty{0,01}{V^2}$, ezért
+\[ \mathrm{SNR}=10\lg\frac{P_x}{P_{\mathrm n}}=10\lg\frac{0{,}01}{0{,}0125}=10\lg0{,}8\approx\qty{-0,97}{dB}\approx\qty{-1}{dB}. \]
+\lepes{3. Ellenőrzés.} Már a zavarjel egyedül is akkora, mint a hasznos jel (ez \qty{0}{dB} volna), a fehérzaj ezen tovább ront. Az eredménynek tehát negatívnak kell lennie, a c) és a d) számolás nélkül kizárható.
+\csapda{Az \qty{1}{dB} (c) a fordított arány: $10\lg\frac{P_{\mathrm n}}{P_x}$. A számlálóban a hasznos jelnek kell állnia.}
+\end{megoldas}
+\end{feladat}

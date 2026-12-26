@@ -1,0 +1,19 @@
+% META {"id":"2020-jan-MT4","section":"jelzaj","answer":"b","key":"ok"}
+\begin{feladat}{2020-jan}{Méréstechnika 4.}{1}
+Egy periodikus jel alapharmonikusa \qty{1}{V} amplitúdójú, egyenszintje zérus. Két felharmonikusa nem zérus, ezek amplitúdója \qty{0,1}{V} és \qty{0,05}{V}. Adja meg a periodikus jel torzítási tényezőjét!
+\begin{tasks}(4)
+\task $k=36{,}12\,\%$\task $k=11{,}1\,\%$\task $k=1{,}23\,\%$\task $k=0{,}11\,\%$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U_1$ & az alapharmonikus amplitúdója, \qty{1}{V} & $[\unit{V}]$\\
+$U_a,\ U_b$ & a két felharmonikus amplitúdója, \qty{0,1}{V} és \qty{0,05}{V} & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. A definíció.} A torzítási tényező azt mondja meg, hogy a jel effektív értékének mekkora részét adják a felharmonikusok. Különböző frekvenciájú összetevőknél a négyzetek adódnak össze. Az amplitúdó és az effektív érték közötti $\sqrt2$ minden tagban ugyanaz, ezért kiesik, számolhatunk az amplitúdókkal:
+\[ k=\sqrt{\frac{U_a^2+U_b^2}{U_1^2+U_a^2+U_b^2}}. \]
+\lepes{2. Behelyettesítés.}
+\[ k=\sqrt{\frac{0{,}1^2+0{,}05^2}{1^2+0{,}1^2+0{,}05^2}}=\sqrt{\frac{0{,}0125}{1{,}0125}}\approx0{,}111=11{,}1\,\%. \]
+\lepes{3. A másik definíció.} Szokás csak az alapharmonikushoz viszonyítani: $k=\sqrt{0{,}0125}\approx11{,}2\,\%$. Ilyen kis torzításnál a kettő alig különbözik, a válaszok közül mindkettő a \textbf{b)}-hez áll a legközelebb.
+\csapda{Az $1{,}23\,\%$ (c) a teljesítmények aránya ($0{,}0125/1{,}0125$), kimaradt a gyökvonás. A $36{,}12\,\%$ (a) akkor jön ki, ha az amplitúdókat nem emeljük négyzetre: $\sqrt{0{,}15/1{,}15}$. A $0{,}11\,\%$ (d) a $0{,}111$-es arányt százalékra váltás nélkül írja le.}
+\end{megoldas}
+\end{feladat}

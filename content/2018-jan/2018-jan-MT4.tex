@@ -1,0 +1,18 @@
+% META {"id":"2018-jan-MT4","section":"jelzaj","answer":"c","key":"ok"}
+\begin{feladat}{2018-jan}{Méréstechnika 4.}{1}
+Additív zajjal terhelt jelet mérünk, a jel-zaj viszony $\mathrm{SNR}=\qty{42}{dB}$. A feldolgozás során a zaj teljesítményének felét kiszűrjük, a hasznos jel nem változik. Mekkora lesz a feldolgozott jelre vonatkozó jel-zaj viszony?
+\begin{tasks}(4)
+\task $\mathrm{SNR}=\qty{36}{dB}$\task $\mathrm{SNR}=\qty{39}{dB}$\task $\mathrm{SNR}=\qty{45}{dB}$\task $\mathrm{SNR}=\qty{48}{dB}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$P_x,\ P_{\mathrm n}$ & a hasznos jel, illetve a zaj teljesítménye a feldolgozás előtt & $[\unit{W}]$\\
+$\mathrm{SNR}'$ & jel-zaj viszony a feldolgozás után & $[\unit{dB}]$
+\end{jelolesek}
+\lepes{1. Mi változik?} A jel-zaj viszony $10\lg(P_x/P_{\mathrm n})$. A számláló marad, a nevező a felére csökken, az arány tehát a kétszeresére nő.
+
+\lepes{2. Decibelben.} A kétszeres szorzó a logaritmus miatt összeadás:
+\[ \mathrm{SNR}'=10\lg\frac{P_x}{P_{\mathrm n}/2}=10\lg\frac{P_x}{P_{\mathrm n}}+10\lg2=\qty{42}{dB}+\qty{3}{dB}=\qty{45}{dB}. \]
+\csapda{A \qty{48}{dB} (d) akkor lenne jó, ha a zaj \emph{effektív értéke} feleződne ($20\lg2\approx\qty{6}{dB}$), de itt a teljesítménye feleződik. A \qty{39}{dB} (b) és a \qty{36}{dB} (a) ugyanezt a \qty{3}{dB}-t, illetve \qty{6}{dB}-t rossz irányban számolja: kevesebb zajtól a jel-zaj viszony nő.}
+\end{megoldas}
+\end{feladat}

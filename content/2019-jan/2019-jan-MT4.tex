@@ -1,0 +1,23 @@
+% META {"id":"2019-jan-MT4","section":"jelzaj","answer":"b","key":"ok"}
+\begin{feladat}{2019-jan}{Méréstechnika 4.}{1}
+Egy lineáris hálózat bemenetére \qty{50}{Hz} frekvenciájú szinuszos jelet kapcsolunk. A hálózat két pontján mérjük a feszültséget, és azt tapasztaljuk, hogy mindkét jel csúcsértéke $U_p=\qty{1}{V}$, a mért szinuszjelek egymással fázisban vannak. A szinuszjeleket külön-külön \qty{10}{mV} effektív értékű, független szélessávú zaj terheli. A mérési feladat szerint a két jel összegét kell vizsgálnunk. Mekkora lesz az összegzett jelre vonatkozó jel-zaj viszony?
+\begin{tasks}(4)
+\task $\mathrm{SNR}=\qty{37}{dB}$\task $\mathrm{SNR}=\qty{40}{dB}$\task $\mathrm{SNR}=\qty{74}{dB}$\task $\mathrm{SNR}=\qty{80}{dB}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$P_x$ & az összegzett szinuszjel teljesítménye, vagyis az effektív értékének négyzete & $[\unit{V^2}]$\\
+$P_{\mathrm n}$ & az összegzett zaj teljesítménye, vagyis az effektív értékének négyzete & $[\unit{V^2}]$
+\end{jelolesek}
+\lepes{1. A szinuszjelek összege.} A két szinusz azonos frekvenciájú és fázisban van, ezért a pillanatértékük minden időpontban azonos irányba mutat: az \emph{amplitúdók} adódnak össze. Az összeg csúcsértéke $2U_p=\qty{2}{V}$, a teljesítménye
+\[ P_x=\frac{(2U_p)^2}{2}=\frac{(\qty{2}{V})^2}{2}=\qty{2}{V^2}, \]
+vagyis négyszerese egyetlen jel teljesítményének.
+
+\lepes{2. A zajok összege.} A két zaj független, hol erősítik, hol gyengítik egymást, ezért csak a \emph{teljesítményük} adódik össze:
+\[ P_{\mathrm n}=(\qty{10}{mV})^2+(\qty{10}{mV})^2=\qty{2e-4}{V^2}. \]
+\lepes{3. Jel-zaj viszony.}
+\[ \mathrm{SNR}=10\lg\frac{\qty{2}{V^2}}{\qty{2e-4}{V^2}}=10\lg10^4=\qty{40}{dB}. \]
+Összegzés előtt egy jelre $10\lg\bigl(0{,}5/10^{-4}\bigr)\approx\qty{37}{dB}$ volt. Az összegzés tehát \qty{3}{dB}-t javított: a jel teljesítménye négyszeres, a zajé csak kétszeres lett. Ezen az elven javít a jel-zaj viszonyon az átlagolás is.
+\csapda{A \qty{37}{dB} (a) akkor jön ki, ha a szinuszok teljesítményét is egyszerűen összeadjuk, pedig ezek nem függetlenek. A \qty{74}{dB} (c) és a \qty{80}{dB} (d) teljesítményarányra $20\lg$-t használ.}
+\end{megoldas}
+\end{feladat}

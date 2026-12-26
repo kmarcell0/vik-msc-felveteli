@@ -1,0 +1,17 @@
+% META {"id":"2019-maj-MT4","section":"jelzaj","answer":"c","key":"ok"}
+\begin{feladat}{2019-maj}{Méréstechnika 4.}{1}
+Egy $A$ amplitúdójú szinuszos jelet additív zaj terhel, a jel-zaj viszony $\mathrm{SNR}=\qty{40}{dB}$. A jelforma megváltozik, szinuszos jel helyett szimmetrikus négyszögjel a hasznos jel. A négyszögjel amplitúdója továbbra is $A$, a zaj teljesítménye nem változik. Adja meg a négyszögjelre vonatkozó jel-zaj viszonyt!
+\begin{tasks}(4)
+\task $\mathrm{SNR}=\qty{37}{dB}$\task $\mathrm{SNR}=\qty{40}{dB}$\task $\mathrm{SNR}=\qty{43}{dB}$\task $\mathrm{SNR}=\qty{46}{dB}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$P_{\mathrm{sz}},\ P_{\text{négy}}$ & a szinuszjel, illetve a négyszögjel teljesítménye (az effektív érték négyzete) & $[\unit{V^2}]$
+\end{jelolesek}
+\lepes{1. A két jel teljesítménye.} A szinusz effektív értéke $A/\sqrt2$. A szimmetrikus négyszögjel értéke mindig $+A$ vagy $-A$, a négyzete állandóan $A^2$, ezért az effektív értéke maga az amplitúdó:
+\[ P_{\mathrm{sz}}=\frac{A^2}{2},\qquad P_{\text{négy}}=A^2=2P_{\mathrm{sz}}. \]
+\lepes{2. A jel-zaj viszony változása.} A zaj teljesítménye ugyanaz, a hasznos jelé kétszeres lett, ezért a jel-zaj viszony $10\lg2\approx\qty{3}{dB}$-lel nő:
+\[ \mathrm{SNR}=\qty{40}{dB}+\qty{3}{dB}=\qty{43}{dB}. \]
+\csapda{A \qty{40}{dB} (b) az amplitúdókat hasonlítja össze, pedig a jel-zaj viszonyt a teljesítmény szabja meg. A \qty{46}{dB} (d) a kétszeres teljesítményarányra $20\lg$-t használ. A \qty{37}{dB} (a) fordítva veszi a változást, mintha a négyszögjelnek volna kisebb teljesítménye.}
+\end{megoldas}
+\end{feladat}

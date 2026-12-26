@@ -1,0 +1,23 @@
+% META {"id":"2008-szept-MT4","section":"idofrek","answer":"c","key":"ok"}
+\begin{feladat}{2008-szept}{Méréstechnika 4.}{2}
+\qty{800}{Hz} névleges frekvenciájú periodikus jel frekvenciáját mérjük, állandó kapuidejű számlálós periódus\-idő-\hspace{0pt}mérővel. A beállított mérési idő \qty{0,5}{sec}. Mekkora a mérés relatív hibája, ha a műszer órajele \qty{1}{MHz} frekvenciájú, és ennek hibáját elhanyagoljuk?
+\begin{tasks}(4)
+\task $8\cdot10^{-4}$\task $6{,}25\cdot10^{-4}$\task $2\cdot10^{-6}$\task $1\cdot10^{-6}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$t_{\mathrm m}$ & mérési idő (kapuidő), \qty{0,5}{s} & $[\unit{s}]$\\
+$f_0$ & az órajel frekvenciája, \qty{1}{MHz} & $[\unit{Hz}]$\\
+$N$ & a kapuidő alatt megszámlált órajel-impulzusok száma & $[-]$\\
+$h$ & a mérés relatív hibája & $[-]$
+\end{jelolesek}
+\lepes{1. Hogyan működik a műszer?} A periódusidő-mérő nem a jel periódusait számolja egy pontos időablakban, hanem fordítva: a kaput a \emph{mérendő jel} nyitja és zárja, és közben a gyors órajelet számlálja. Az állandó kapuidejű változat nem egyetlen periódust mér, hanem annyi egész periódust, amennyi a beállított időbe belefér, itt $\qty{800}{Hz}\cdot\qty{0,5}{s}=400$ periódust. Az eredményt a periódusok ismert számával osztja.
+
+\lepes{2. A számlált impulzusok.}
+\[ N=f_0\,t_{\mathrm m}=\qty{1}{MHz}\cdot\qty{0,5}{s}=5\cdot10^5. \]
+\lepes{3. A kvantálási hiba.} A kapu nyitása és zárása nem az órajelhez igazodik, ezért a számláló legfeljebb $\pm1$ impulzust tévedhet. Az órajel hibáját elhanyagoljuk, így ez az egyetlen hibaforrás:
+\[ h=\frac{1}{N}=\frac{1}{f_0\,t_{\mathrm m}}=\frac{1}{5\cdot10^5}=2\cdot10^{-6}. \]
+A frekvencia a periódusidő reciproka, ezért a relatív hibája ugyanekkora nagyságú. A jel frekvenciája az eredményt nem befolyásolja.
+\csapda{A $8\cdot10^{-4}$ (a) egyetlen periódus mérésére vonatkozik: a \qty{800}{Hz}-es jel \qty{1,25}{ms}-os periódusa alatt csak 1250 órajel-impulzus érkezik, és $1/1250=8\cdot10^{-4}$. Az $1\cdot10^{-6}$ (d) az órajel periódusideje másodpercben (\qty{1}{\micro s}), vagyis abszolút hiba, amit még osztani kell a \qty{0,5}{s} mérési idővel.}
+\end{megoldas}
+\end{feladat}

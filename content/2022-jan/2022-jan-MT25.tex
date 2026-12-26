@@ -1,0 +1,23 @@
+% META {"id":"2022-jan-MT25","section":"jelzaj","answer":"a","key":"ok"}
+\begin{feladat}{2022-jan}{Méréstechnika, 25. kérdés}{1}
+Egy $U_p=\qty{2}{V}$ amplitúdójú szimmetrikus háromszögjelet $\sigma=\qty{0,2}{V}$ szórású zaj terhel. Adja meg a jel-zaj viszony (\emph{SNR}) értékét!
+\begin{tasks}(4)
+\task \qty{15,23}{dB}\task \qty{30,4}{dB}\task \qty{20}{dB}\task \qty{40}{dB}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$P_x$ & a hasznos jel teljesítménye, vagyis az effektív értékének négyzete & $[\unit{V^2}]$\\
+$P_{\mathrm n}$ & a zaj teljesítménye, vagyis az effektív értékének négyzete & $[\unit{V^2}]$\\
+$\mathrm{SNR}$ & jel-zaj viszony (signal-to-noise ratio), a két teljesítmény aránya & $[\unit{dB}]$
+\end{jelolesek}
+\lepes{1. A háromszögjel teljesítménye.} A háromszögjel egyenletesen halad nulla és a csúcsérték között. Elég egy negyedperiódust nézni, ahol a jel $U_p\,x$ alakú, miközben $x$ 0-tól 1-ig nő:
+\[ P_x=\int_0^1 (U_p\,x)^2\,\mathrm dx=\frac{U_p^2}{3}=\frac{(\qty{2}{V})^2}{3}\approx\qty{1,333}{V^2}. \]
+Az effektív érték tehát $U_p/\sqrt3$ (szinusznál $U_p/\sqrt2$ lenne).
+
+\lepes{2. A zaj teljesítménye.} A nulla átlagú zaj effektív értéke a szórása:
+\[ P_{\mathrm n}=\sigma^2=(\qty{0,2}{V})^2=\qty{0,04}{V^2}. \]
+\lepes{3. Jel-zaj viszony.}
+\[ \mathrm{SNR}=10\lg\frac{\qty{1,333}{V^2}}{\qty{0,04}{V^2}}=10\lg33{,}3\approx\qty{15,23}{dB}. \]
+\csapda{A \qty{20}{dB} (c) a csúcsértéket hasonlítja a szóráshoz: $20\lg(2/0{,}2)$. A csúcsértéket előbb effektív értékre kell váltani. A \qty{30,4}{dB} (b) a jó teljesítményarány $20\lg$-vel, a \qty{40}{dB} (d) pedig mindkét hibát elköveti.}
+\end{megoldas}
+\end{feladat}

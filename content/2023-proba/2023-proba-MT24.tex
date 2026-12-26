@@ -1,0 +1,17 @@
+% META {"id":"2023-proba-MT24","section":"jelzaj","answer":"b","key":"ok"}
+\begin{feladat}{2023-proba}{Méréstechnika, 24. kérdés}{1}
+$f_x=\qty{2}{kHz}$ névleges frekvenciájú szinuszos jelet mérünk. A jelet $B=\qty{1}{MHz}$ sávszélességű fehérzaj terheli, amelynek káros hatását úgy kívánjuk csökkenteni, hogy a zajos jelet aluláteresztő szűrővel szűrjük. A szűrőt ideálisnak tekinthetjük, azaz a szűrő átvitele egységnyi a $0\ldots f_c$ sávban, felette zérus.
+
+Milyen $f_c$ határfrekvenciát állítsunk be, ha \qty{10}{dB} jel-zaj viszony-növekedést szeretnénk elérni?
+\begin{tasks}(4)
+\task $f_c=\qty{707}{kHz}$\task $f_c=\qty{100}{kHz}$\task $f_c=\qty{50}{kHz}$\task $f_c=\qty{10}{kHz}$
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Hogyan függ a javulás a határfrekvenciától?} Ha $f_c>f_x$, a hasznos jel változatlanul átjut. A fehérzaj teljesítménye egyenletesen oszlik el a $0\ldots B$ sávban, ezért a szűrő után a zajteljesítmény $f_c/B$ hányada marad meg. A jel-zaj viszony ennek a reciprokával nő.
+
+\lepes{2. A 10 dB feltétel.} A jel-zaj viszony teljesítményarány, ezért $10\lg$ tartozik hozzá:
+\[ 10\lg\frac{B}{f_c}=\qty{10}{dB}\;\Rightarrow\;\frac{B}{f_c}=10\;\Rightarrow\; f_c=\frac{\qty{1}{MHz}}{10}=\qty{100}{kHz}. \]
+\lepes{3. Ellenőrzés.} A \qty{100}{kHz} jóval a \qty{2}{kHz}-es jel fölött van, a szűrő tehát valóban nem gyengíti a hasznos jelet.
+\csapda{A \qty{10}{kHz} (d) a zaj \emph{effektív értékét} csökkenti a tizedére, ehhez a teljesítménynek a századára kell csökkennie, ami már \qty{20}{dB} javulás. A \qty{707}{kHz} (a) a $B/\sqrt2$, ez csak $10\lg\sqrt2\approx\qty{1,5}{dB}$-t javít, az \qty{50}{kHz} (c) pedig \qty{13}{dB}-t.}
+\end{megoldas}
+\end{feladat}

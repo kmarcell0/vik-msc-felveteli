@@ -1,0 +1,21 @@
+% META {"id":"2020-jan-MT3","section":"jelzaj","answer":"c","key":"ok"}
+\begin{feladat}{2020-jan}{Méréstechnika 3.}{1}
+Két, egymástól független zajforrás \qty{0}{dB} szintű zajfeszültséget állít elő. A referenciaszint konkrét értéke közömbös, de azonos mindkét forrásra. A két zajfeszültséget összegezzük. Adja meg az eredő feszültség szintjét dB-ben!
+\begin{tasks}(4)
+\task \qty{-3}{dB}\task \qty{0}{dB}\task \qty{3}{dB}\task \qty{6}{dB}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{ref}}$ & a \qty{0}{dB}-hez tartozó effektív érték & $[\unit{V}]$\\
+$U_{\mathrm e}$ & az összegzett zaj effektív értéke & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. A két zaj nagysága.} A \qty{0}{dB} nem nulla feszültséget jelent, hanem a referenciával egyenlőt. Mindkét zaj effektív értéke tehát $U_{\mathrm{ref}}$.
+
+\lepes{2. Az eredő.} Független zajoknál a teljesítmények, vagyis az effektív értékek négyzetei adódnak össze, mert a két (nulla átlagú) zaj szorzatának átlaga nulla:
+\[ U_{\mathrm e}=\sqrt{U_{\mathrm{ref}}^2+U_{\mathrm{ref}}^2}=\sqrt2\,U_{\mathrm{ref}}. \]
+\lepes{3. Szint decibelben.} Feszültségarányra $20\lg$ való:
+\[ 20\lg\frac{U_{\mathrm e}}{U_{\mathrm{ref}}}=20\lg\sqrt2\approx\qty{3}{dB}. \]
+Teljesítménnyel ugyanez: a teljesítmény kétszeres, $10\lg2\approx\qty{3}{dB}$.
+\csapda{A \qty{6}{dB} (d) a feszültségek közvetlen összeadásából jön ($20\lg2$). Ez csak akkor lenne igaz, ha a két forrás ugyanazt a jelet adná. A \qty{0}{dB} (b) a decibelértékeket adja össze ($0+0$), ami a szorzásnak felelne meg, nem az összegzésnek.}
+\end{megoldas}
+\end{feladat}

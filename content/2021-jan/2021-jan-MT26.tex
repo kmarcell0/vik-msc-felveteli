@@ -1,0 +1,27 @@
+% META {"id":"2021-jan-MT26","section":"jelzaj","answer":"c, d","key":"ok"}
+\begin{feladat}{2021-jan}{Méréstechnika, 26. kérdés}{1}
+Két azonos amplitúdójú szinuszos jelet összegzünk. A jelek eredeti amplitúdója \qty{0}{dB} értékű. Hány dB lesz az összegzett jel amplitúdója? Több helyes állítás is lehetséges!
+\begin{tasks}(1)
+\task \qty{6}{dB}, ha a két jel frekvenciája azonos.
+\task A jelek frekvenciájától és kezdőfázisától függetlenül \qty{3}{dB}.
+\task \qty{6}{dB}, ha a két jel frekvenciája és kezdőfázisa azonos.
+\task \qty{3}{dB}, ha a két jel frekvenciája eltérő.
+\end{tasks}
+\begin{megoldas}{c), d)}
+\begin{jelolesek}
+$U_0$ & egy jel amplitúdója (ez a \qty{0}{dB}) & $[\unit{V}]$\\
+$U_{\mathrm e}$ & az összegzett jel amplitúdója & $[\unit{V}]$\\
+$\varphi$ & a két jel közötti fáziskülönbség & $[\unit{rad}]$
+\end{jelolesek}
+\lepes{1. Azonos frekvencia.} Ekkor az összeg is szinuszos, és az amplitúdója a két fazor összegének hossza:
+\[ U_{\mathrm e}=2U_0\left|\cos\frac{\varphi}{2}\right|. \]
+Az eredmény tehát a fáziskülönbségtől függ. Azonos kezdőfázisnál ($\varphi=0$) $U_{\mathrm e}=2U_0$, azaz $20\lg2\approx\qty{6}{dB}$: a \textbf{c)} igaz. Ellenfázisban ($\varphi=\pi$) viszont a két jel kioltja egymást. Az a) ezért hamis, mert a kezdőfázisról nem mond semmit.
+
+\lepes{2. Eltérő frekvencia.} A két jel fáziskülönbsége folyamatosan változik, hosszú időre átlagolva a szorzatuk átlaga nulla. Ezért a teljesítmények adódnak össze, a teljesítmény kétszeres:
+\[ 10\lg2\approx\qty{3}{dB}, \]
+az effektív érték tehát $\sqrt2$-szeres. A \textbf{d)} igaz.
+
+\lepes{3. A b) állítás.} Hamis: azonos frekvenciánál a fázistól függően a szint \qty{6}{dB} is lehet, de a jel el is tűnhet. (Éppen \qty{3}{dB} csak $\varphi=\pm90^\circ$-nál adódik.)
+\csapda{A d)-ben az „amplitúdó” pontatlan szóhasználat. Eltérő frekvenciáknál az összeg nem szinuszos, a \qty{3}{dB} az \emph{effektív értékére} vonatkozik. A pillanatnyi csúcsérték ilyenkor is megközelítheti a $2U_0$-t, amikor a két jel maximuma egybeesik.}
+\end{megoldas}
+\end{feladat}
