@@ -1,0 +1,48 @@
+% META {"id":"2012-jan-D3","section":"sorrendi","answer":"d","key":"ok"}
+\begin{feladat}{2012-jan}{Digitális technika 3.}{1}
+Felfutóél-vezérelt T flip-floppal az alábbi sorrendi hálózatot építettük:
+\begin{abra}
+\begin{tikzpicture}
+\kapu{nand}{G1}{1.2,0}{2}
+\kapu{nand}{G2}{3,.6}{2}
+\kapu{nand}{G3}{3,-.6}{2}
+\kapu{nand}{G4}{4.8,0}{2}
+\blokk{F}{7,-.45}{T,-,>C=~}{Q,-,-}
+\draw (-.4,-.8) node[left]{$X$} -- (G3-2) (.1,-.8) |- (G1-2);\pont{.1,-.8}
+\draw (F-Q) -- (8.8,0) node[right]{$Z$} (8.4,0) -- (8.4,1.4) -| (.1,.2) -- (G1-1) (.1,.8) -- (G2-1);\pont{8.4,0}\pont{.1,.8}
+\draw (G1-o) -- (2.1,0) (2.1,.4) -- (2.1,-.4) (2.1,.4) -- (G2-2) (2.1,-.4) -- (G3-1);\pont{2.1,0}
+\draw (G2-o) -| (3.9,.2) -- (G4-1) (G3-o) -| (3.9,-.2) -- (G4-2) (G4-o) -- (F-T);
+\draw (-.4,-1.4) node[left]{Órajel} -| (5.7,-.9) -- (F-C);
+\end{tikzpicture}
+\end{abra}
+Az alábbiak közül melyiket valósítja meg a hálózat?
+\begin{tasks}(2)
+\task Lefutóél-vezérelt T flip-flop.
+\task Felfutóél-vezérelt T flip-flop.
+\task Kétbites aszinkron felfelé számláló.
+\task Felfutóél-vezérelt D flip-flop.
+\task Data-lock-out T flip-flop.
+\task Egyik sem.
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. A négy NAND kapu.} Legyen $g$ a bal oldali kapu kimenete, $g=\overline{XQ}$. A két középső kapu kimenete $\overline{Qg}$ és $\overline{gX}$, ezeket fogadja a jobb oldali kapu. A De~Morgan-szabállyal:
+\[ T=\overline{\,\overline{Qg}\cdot\overline{gX}\,}=Qg+Xg=(Q+X)\,\overline{XQ}=(Q+X)(\overline{Q}+\overline{X})=X\overline{Q}+\overline{X}Q=X\oplus Q. \]
+Ez a négy kapu a KIZÁRÓ VAGY művelet szokásos NAND kapus megvalósítása: $T=1$, ha a bemenet és a tárolt érték \emph{különbözik}.
+
+\lepes{2. Mit tárol a flip-flop a következő él után?} A T flip-flop $T=0$ esetén tart, $T=1$ esetén átbillen, azaz $Q^{n+1}=T\oplus Q^n$:
+\begin{center}
+\begin{igazsagtabla}{cc|c|c|c}
+$X$ & $Q^n$ & $T=X\oplus Q^n$ & mi történik & $Q^{n+1}$\\\hline
+0 & 0 & 0 & tart & 0\\
+0 & 1 & 1 & billen & 0\\
+1 & 0 & 1 & billen & 1\\
+1 & 1 & 0 & tart & 1
+\end{igazsagtabla}
+\end{center}
+Az utolsó oszlop minden sorban megegyezik $X$-szel: $Q^{n+1}=X\oplus Q^n\oplus Q^n=X$. A flip-flop tehát csak akkor billen, ha a tárolt érték még nem egyezik a bemenettel. Ez a D flip-flop működése, ahol $D=X$.
+
+\lepes{3. Melyik élnél?} Az órajel változatlanul, negálás nélkül jut a felfutóél-vezérelt flip-flopra, ezért az egész hálózat is felfutó élre működik: \textbf{d)}, felfutóél-vezérelt D flip-flop.
+
+\csapda{A b) azért tűnhet jónak, mert a rajzon T flip-flop látszik. A hálózat bemenete viszont $X$, és $X=1$ esetén a kimenet nem billeg, hanem 1 lesz és 1 marad. Az a) és az e) ugyanezért esik ki, ezek is T flip-flopok. Számlálóhoz (c) két tároló kellene, itt csak egy van.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,41 @@
+% META {"id":"2013-jan-D2","section":"sorrendi","answer":"LM=00,01,11,10: 0-ból 1 1 0 0; 1-ből 0 1 1 0; Moore-modell","key":"ok"}
+\begin{feladat}{2013-jan}{Digitális technika 2.}{2}
+Állapotgráfjával adott az alábbi LM flip-flop. Adja meg az LM flip-flop állapottábláját! Milyen modell szerint működik az LM flip-flop? Indokolja a válaszát!
+\begin{abra}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\node[allapot](a) at (0,0){0};\node[allapot](b) at (2.6,0){1};
+\draw[atmenet] (a) to[bend left=35] node[above,align=center]{01\\00} (b);
+\draw[atmenet] (b) to[bend left=35] node[below,align=center]{10\\00} (a);
+\draw[atmenet] (a) to[hurokbal] node[left,align=center]{$\mathbf{LM}$\\10\\11} (a);
+\draw[atmenet] (b) to[hurokjobb] node[right,align=center]{01\\11} (b);
+\end{tikzpicture}\qquad\qquad
+\begin{allapottabla}{4}
+$y\backslash LM$ & 00 & 01 & 11 & 10\\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & 
+\end{allapottabla}
+\end{abra}
+\begin{megoldas}{állapottábla az 1. lépésben, Moore-modell}
+\lepes{1. A gráfból táblázat.} Az állapottábla sora a jelenlegi állapot ($y$), oszlopa a bemeneti kombináció, a cellában a \emph{következő} állapot áll. A nyilakat egyenként írjuk át:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a 0 állapotból $LM=00$ és $01$ hatására 1-be megy, $LM=10$ és $11$ hatására 0-ban marad;
+\item az 1 állapotból $LM=00$ és $10$ hatására 0-ba megy, $LM=01$ és $11$ hatására 1-ben marad.
+\end{itemize}
+\begin{center}
+\begin{allapottabla}{4}
+$y\backslash LM$ & 00 & 01 & 11 & 10\\\hline
+0 & 1 & 1 & 0 & 0\\\hline
+1 & 0 & 1 & 1 & 0
+\end{allapottabla}
+\end{center}
+A gráfnak két állapota van, ezért a táblából csak két sor kell, a többi üresen marad. Állapotonként mind a négy bemeneti kombináció pontosan egyszer szerepel, tehát a gráf teljes.
+
+\lepes{2. Mit csinál ez a flip-flop?} Az oszlopokból: $LM=00$ billenti, $01$ beírja az 1-et, $10$ beírja a 0-t, $11$ tartja az állapotot. Ez egy J-K flip-flop negált bemenetekkel: $J=\overline{L}$ és $K=\overline{M}$.
+
+\lepes{3. Melyik modell?} A flip-flop kimenete maga a tárolt állapot: $Z=y$. A kimenet tehát csak az állapottól függ, a bemenetektől közvetlenül nem, $Z=F(y)$. Ez a \textbf{Moore-modell}. A Mealy-modellben a kimenet a bemenetektől is függ, $Z=F(y,L,M)$. A gráfon ezt az jelezné, hogy a nyilakon a bemenet mellett kimeneti érték is áll. Itt a nyilakon csak $LM$ értékek vannak.
+
+\csapda{Az oszlopok sorrendje $00,\,01,\,11,\,10$, mint a Karnaugh-táblán. Ha valaki a megszokott $00,\,01,\,10,\,11$ sorrendben tölti ki, az 1 állapot sorában felcseréli az utolsó két értéket. A 0 állapotnál ez nem derül ki, mert ott mindkettő 0.}
+\end{megoldas}
+\end{feladat}
