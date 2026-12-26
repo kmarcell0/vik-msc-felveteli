@@ -26,3 +26,5 @@ missing macros. Nothing else.
 - No "always" or "only here" claims unless checked. Moodle options get letters even when they are numbers.
 - Old papers print adjacent overlines joined ("ABC" under one bar can mean three single negations): decide with the key, and say so.
 - Maxterm index convention in the papers: plain variable = 1, negated = 0, so index = 2^n − 1 − row number.
+- Fix "overfull" warnings from `check.sh`, although it still ends with OK. Split long equations.
+- Draw phasors of equal magnitude at equal length. If a term is ambiguous, show what the other reading would give.
