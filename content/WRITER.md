@@ -43,3 +43,5 @@ missing macros. Nothing else.
 - "Két lehetőség van" and similar needs the full list. An empty pin label in `\blokk` prints the pin id: write `>C={~}`.
 - Moodle dropdowns: say which items are visible and whether the page marks them correct.
 - State waveform assumptions (symmetric square wave, sine calibration). No label in a figure that the original does not have.
+- Compare the wording with the page once more, word by word, after writing: words were dropped in earlier batches.
+- `\qty` drops leading zeros of a display reading (035,24): type such readings as text.
