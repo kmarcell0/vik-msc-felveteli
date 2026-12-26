@@ -1,0 +1,22 @@
+% META {"id":"2010-jun-J14","section":"dido","answer":"b","key":"ok"}
+\begin{feladat}{2010-jun}{Jelek és rendszerek 14.}{2}
+Az alábbiak közül melyik a diszkrét idejű jelfolyamhálózatokban használt erősítő szimbóluma?
+\begin{tasks}(5)
+\task \begin{tikzpicture}[baseline=-.6ex]\node[forrasjel,minimum size=4mm](a) at (0,0){};\draw (a) -- (1.4,0);\end{tikzpicture}
+\task \begin{tikzpicture}[baseline=-.6ex]\node[erosito](a) at (0,0){};\draw (-.8,0) -- (a) -- (.8,0);\end{tikzpicture}
+\task \begin{tikzpicture}[baseline=-.6ex]\node[kesleltet](a) at (0,0){};\draw (-.8,0) -- (a) -- (.8,0);\end{tikzpicture}
+\task \begin{tikzpicture}[baseline=-.6ex]\draw (-.8,0) -- (-.12,0) (.12,0) -- (.8,0) (-.12,-.32) -- (-.12,.32) (.12,-.32) -- (.12,.32);\end{tikzpicture}
+\task \begin{tikzpicture}[baseline=-.6ex]\node[forrasjel,minimum size=4mm](a) at (0,0){};\draw (-1.4,0) -- (a);\end{tikzpicture}
+\end{tasks}
+\begin{megoldas}{b)}
+A jelfolyamhálózat a rendszer számítási menetét rajzolja le: a vonalak jeleket, a szimbólumok műveleteket jelentenek.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) \emph{Forrás:} innen indul a gerjesztés, $u[k]$. Csak kimenete van.
+\item b) \emph{Erősítő:} a háromszög a bemenetét egy állandóval szorozza, $y[k]=K\,u[k]$. A $K$ értéket a háromszög mellé írjuk, a csúcsa a jel haladási irányába mutat. \textbf{Ez a keresett szimbólum.}
+\item c) \emph{Késleltető:} a kimenete a bemenet egy ütemmel korábbi értéke, $y[k]=u[k-1]$. Ez a rendszer memóriája.
+\item d) \emph{Kondenzátor:} áramköri rajzok kétpólusa, jelfolyamhálózatban nem szerepel.
+\item e) \emph{Nyelő:} ide érkezik a válasz, $y[k]$. Csak bemenete van.
+\end{itemize}
+A felsoroltakon kívül még az \emph{összegző} kell (kör, benne $+$ jellel), ezekből minden lineáris, invariáns, véges rendű diszkrét idejű rendszer felépíthető.
+\end{megoldas}
+\end{feladat}

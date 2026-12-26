@@ -1,0 +1,26 @@
+% META {"id":"2010-jan-J10","section":"dido","answer":"c","key":"none"}
+\begin{feladat}{2010-jan}{Jelek és rendszerek 10.}{2}
+Egy diszkrét idejű, lineáris, invariáns rendszer $A$ rendszermátrixának minden sajátértéke a komplex számsík egységsugarú körén belül van. Gerjesztés-válasz (G-V) stabilis, illetve aszimptotikusan \mbox{stabilis-e} a rendszer?
+\begin{tasks}(1)
+\task G-V stabil, de az aszimptotikus stabilitás nem dönthető el.
+\task Csupán a fentiek ismeretében egyik sem dönthető el.
+\task Gerjesztés-válasz stabilis, és aszimptotikusan stabilis.
+\task Egyik értelemben sem stabilis.
+\task Aszimptotikusan stabil, de a G-V stabilitás nem dönthető el.
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\mathbf{x}[k]$ & az állapotváltozók vektora, $\mathbf{x}[k+1]=A\,\mathbf{x}[k]+B\,\mathbf{u}[k]$ & \\
+$\lambda_i$ & az $A$ rendszermátrix sajátértékei & \\
+$h[k]$ & impulzusválasz &
+\end{jelolesek}
+\lepes{1. Aszimptotikus stabilitás.} Azt jelenti, hogy gerjesztés nélkül, bármilyen kezdeti állapotból az állapotváltozók nullához tartanak. Gerjesztés nélkül $\mathbf{x}[k]=A^k\mathbf{x}[0]$, ennek összetevői $\lambda_i^k$ jellegűek (többszörös sajátértéknél $k\lambda_i^k$, $k^2\lambda_i^k$ stb. is lehet). Ha minden $|\lambda_i|<1$, ezek mind nullához tartanak. A feltétel szükséges és elégséges is, tehát a rendszer aszimptotikusan stabilis.
+
+\lepes{2. Gerjesztés-válasz stabilitás.} Azt jelenti, hogy minden korlátos gerjesztésre korlátos a válasz. Ennek feltétele, hogy az impulzusválasz abszolút összegezhető legyen:
+\[ \sum_{k}|h[k]|<\infty. \]
+A $h[k]$ ugyanezekből a lecsengő $\lambda_i^k$ jellegű tagokból áll (és legfeljebb egy $\delta[k]$-s tagból), ezért az összeg véges. A G-V stabilitás tehát következik az aszimptotikus stabilitásból.
+
+Mindkét stabilitás teljesül, a helyes válasz a \textbf{c)}. A közzétett, nem hivatalos megoldás is ez.
+\csapda{Fordítva nem igaz: egy G-V stabilis rendszer nem biztosan aszimptotikusan stabilis. Előfordulhat, hogy egy egységkörön kívüli sajátértékhez tartozó tag a válaszban nem jelenik meg, mert nem gerjeszthető vagy nem figyelhető meg. Az a) akkor lenne helyes, ha csak a G-V stabilitást ismernénk, a sajátértékeket nem.}
+\end{megoldas}
+\end{feladat}

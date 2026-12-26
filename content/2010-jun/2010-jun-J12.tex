@@ -1,0 +1,23 @@
+% META {"id":"2010-jun-J12","section":"dido","answer":"d","key":"ok"}
+\begin{feladat}{2010-jun}{Jelek és rendszerek 12.}{2}
+Egy diszkrét idejű rendszer rendszeregyenlete $y[k]=2u[k]-u[k-1]+5u[k-2]$. Az alábbi tulajdonságok közül melyik \emph{nem} jellemzi a rendszert?
+\begin{tasks}(3)
+\task gerjesztés-válasz stabilis\task kauzális\task FIR típusú\task variáns\task lineáris
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$h[k]$ & impulzusválasz: az $u[k]=\delta[k]$ gerjesztésre adott válasz &
+\end{jelolesek}
+Az impulzusválaszt a rendszeregyenletből közvetlenül leolvassuk, $u$ helyére $\delta$-t írva:
+\[ h[k]=2\delta[k]-\delta[k-1]+5\delta[k-2]. \]
+Nézzük sorra a tulajdonságokat:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) \emph{Gerjesztés-válasz stabilis:} igaz. Az impulzusválasz abszolút értékeinek összege véges: ${2+1+5=8}$. Ha $|u[k]|\le U$, akkor $|y[k]|\le8U$.
+\item b) \emph{Kauzális:} igaz. A válasz csak a jelenlegi ($u[k]$) és korábbi ($u[k-1]$, $u[k-2]$) gerjesztésektől függ, jövőbelitől nem.
+\item c) \emph{FIR típusú} (véges impulzusválaszú): igaz. $h[k]$ csak a $k=0,1,2$ ütemben nem nulla.
+\item d) \emph{Variáns} (időben változó): \textbf{nem igaz}. Az együtthatók ($2$, $-1$, $5$) állandók, nem függnek $k$-tól. Ha a gerjesztést eltoljuk, a válasz ugyanannyival tolódik el, a rendszer tehát invariáns.
+\item e) \emph{Lineáris:} igaz. A válasz a gerjesztés értékeinek súlyozott összege, állandó tag és hatvány nélkül, ezért érvényes a szuperpozíció.
+\end{itemize}
+\csapda{A kérdés tagadó: azt keressük, ami \emph{nem} jellemzi a rendszert. Variáns lenne például az $y[k]=k\cdot u[k]$ rendszer, mert ott a szorzó ütemről ütemre változik.}
+\end{megoldas}
+\end{feladat}

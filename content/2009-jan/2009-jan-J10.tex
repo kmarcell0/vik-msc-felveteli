@@ -1,0 +1,15 @@
+% META {"id":"2009-jan-J10","section":"dido","answer":"c","key":"ok"}
+\begin{feladat}{2009-jan}{Jelek és rendszerek 10.}{2}
+Egy \emph{diszkrét idejű} rendszer rendszeregyenlete $y[k]=0{,}8y[k-1]+u[k-1]$, a gerjesztés $u[k]=2\varepsilon[k-1]$. Határozza meg a rendszer válaszának értékét a $k=1$ ütemre!
+\begin{tasks}(5)
+\task 1\task 2\task 0\task 1,8\task 0,8
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. Mikor indul a gerjesztés?} Az $\varepsilon[k-1]$ egy ütemmel késleltetett egységugrás: $k=1$-től 1, előtte 0. Ezért $u[0]=0$, és $u[1]=u[2]=\ldots=2$.
+
+\lepes{2. Mikor indul a válasz?} A rendszer kauzális, a gerjesztés előtt a válasz nulla, tehát $y[0]=0$. A $k=1$ ütemre felírva a rendszeregyenletet:
+\[ y[1]=0{,}8\,y[0]+u[0]=0{,}8\cdot0+0=0. \]
+Két együtemes késleltetés adódik össze: az egyik a gerjesztésben ($\varepsilon[k-1]$), a másik a rendszerben ($u[k-1]$) van. A válasz ezért csak $k=2$-ben indul: $y[2]=0{,}8\,y[1]+u[1]=0+2=2$.
+\csapda{A 2 (b) akkor jön ki, ha a két késleltetés egyikét elfelejtjük, például $u[0]=2$-vel számolunk. Ez az érték valójában $y[2]$.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,24 @@
+% META {"id":"2008-szept-J12","section":"dido","answer":"c","key":"ok"}
+\begin{feladat}{2008-szept}{Jelek és rendszerek 12.}{2}
+Egy D.I. rendszer rendszeregyenlete: $y[k]=0{,}8y[k-1]+u[k-1]$. Határozza meg a rendszer impulzusválaszának értékét a $k=2$ ütemre!
+\begin{tasks}(5)
+\task 0\task 1\task 0,8\task 1,8\task 2
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$h[k]$ & impulzusválasz: az $u[k]=\delta[k]$ gerjesztésre adott válasz &
+\end{jelolesek}
+\lepes{1. Mit helyettesítünk be?} Az impulzusválasznál a gerjesztés $\delta[k]$, amely csak $k=0$-ban 1, minden más ütemben 0. A rendszeregyenletben $u$ helyére $\delta$-t, $y$ helyére $h$-t írunk:
+\[ h[k]=0{,}8\,h[k-1]+\delta[k-1]. \]
+A rendszer kauzális, ezért a gerjesztés előtt nincs válasz: $h[-1]=0$.
+
+\lepes{2. Lépésenként.}
+\begin{align*}
+h[0]&=0{,}8\,h[-1]+\delta[-1]=0{,}8\cdot0+0=0,\\
+h[1]&=0{,}8\,h[0]+\delta[0]=0{,}8\cdot0+1=1,\\
+h[2]&=0{,}8\,h[1]+\delta[1]=0{,}8\cdot1+0=0{,}8.
+\end{align*}
+Az impulzus egy ütem késéssel jut a kimenetre, utána az érték ütemenként 0,8-szeresére csökken. Zárt alakban $h[k]=\varepsilon[k-1]\cdot0{,}8^{k-1}$.
+\csapda{A 0 (a) a $h[0]$, az 1 (b) a $h[1]$ értéke. Az 1,8 (d) az \emph{ugrásválasz} értéke $k=2$-nél: ott $u[1]=1$, ezért $0{,}8\cdot1+1=1{,}8$.}
+\end{megoldas}
+\end{feladat}

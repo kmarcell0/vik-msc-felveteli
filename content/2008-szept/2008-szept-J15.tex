@@ -1,0 +1,29 @@
+% META {"id":"2008-szept-J15","section":"dido","answer":"c (az a is igaz)","key":"ok"}
+\begin{feladat}{2008-szept}{Jelek és rendszerek 15.}{2}
+Valamely D.I. rendszer rendszeregyenlete $y[k]=2u[k]+0{,}5u[k-1]-u[k-2]$. Melyik állítás igaz a rendszerre?
+\begin{tasks}(3)
+\task minimálfázisú\task nem stabilis\task véges impulzusválaszú\task mindentáteresztő\task nem kauzális
+\end{tasks}
+\begin{megoldas}{c), de az a) is igaz}
+\begin{jelolesek}
+$h[k]$ & impulzusválasz: az $u[k]=\delta[k]$ gerjesztésre adott válasz & \\
+$H(z)$ & átviteli függvény & \\
+$z_{1,2}$ & az átviteli függvény zérusai & \\
+$H(e^{j\vartheta})$ & átviteli karakterisztika, $\vartheta$ a diszkrét idejű körfrekvencia &
+\end{jelolesek}
+\lepes{1. Impulzusválasz.} A jobb oldalon csak a gerjesztés szerepel, a válasz korábbi értékei nem. Nincs tehát visszacsatolás. $u[k]=\delta[k]$-val
+\[ h[k]=2\delta[k]+0{,}5\delta[k-1]-\delta[k-2]. \]
+Ez csak a $k=0,1,2$ ütemben nem nulla, vagyis a rendszer \textbf{véges impulzusválaszú} (FIR). Ez a \textbf{c)} válasz, és ez az egyenletből számolás nélkül is látszik.
+
+\lepes{2. A biztosan hamis állítások.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item b) A véges sok véges értékből álló impulzusválasz abszolút összegezhető ($2+0{,}5+1=3{,}5$), ezért a rendszer gerjesztés-válasz stabilis.
+\item d) A mindentáteresztő rendszer minden frekvencián ugyanannyira erősít. Itt $\vartheta=0$-nál $|H|=2+0{,}5-1=1{,}5$, de $\vartheta=\pi$-nél $|H|=2-0{,}5-1=0{,}5$.
+\item e) A válasz csak a jelenlegi és korábbi gerjesztéstől függ, ezért a rendszer kauzális.
+\end{itemize}
+\lepes{3. Mi a helyzet az a)-val?} Diszkrét időben az a rendszer minimálfázisú, amely stabilis, és a zérusai sincsenek az egységkörön kívül. Az átviteli függvény:
+\[ H(z)=2+0{,}5z^{-1}-z^{-2}=\frac{2z^2+0{,}5z-1}{z^2},\qquad z_{1,2}=\frac{-0{,}5\pm\sqrt{0{,}25+8}}{4}\approx\begin{cases}0{,}593\\-0{,}843\end{cases} \]
+A két pólus az origóban, mindkét zérus az egységkörön belül van, ezért a rendszer minimálfázisú is.
+A feladatnak tehát két igaz válasza van. A megoldókulcs csak a c)-t jelöli, indoklása: az egyenletben csak a gerjesztés értékei szerepelnek. A vizsgán a c)-t kellett megjelölni.
+\end{megoldas}
+\end{feladat}

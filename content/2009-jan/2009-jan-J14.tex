@@ -1,0 +1,24 @@
+% META {"id":"2009-jan-J14","section":"dido","answer":"a","key":"ok"}
+\begin{feladat}{2009-jan}{Jelek és rendszerek 14.}{2}
+Adott egy diszkrét idejű rendszer állapotváltozós leírása: $x[k+1]=0{,}5\,x[k]-u[k]$, $y[k]=0{,}5\,x[k]$. Melyik állítás igaz a rendszer stabilitására vonatkozóan?
+\begin{tasks}(3)
+\task Aszimptotikusan stabilis\task Nem G-V stabilis\task Kauzális\task Nem stabilis\task Nem kauzális
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\lambda$ & sajátérték: az állapotegyenletben $x[k]$ szorzója (több állapotváltozónál a rendszermátrix sajátértékei) &
+\end{jelolesek}
+\lepes{1. Az aszimptotikus stabilitás.} Akkor áll fenn, ha gerjesztés nélkül, bármilyen kezdeti állapotból indulva az állapotváltozó nullához tart. Itt $u[k]=0$ mellett
+\[ x[k+1]=0{,}5\,x[k]\;\Rightarrow\;x[k]=x[0]\cdot0{,}5^k\to0. \]
+Általában: diszkrét időben az a feltétel, hogy minden sajátérték az egységkörön belül legyen, ${|\lambda|<1}$. Itt az egyetlen sajátérték $\lambda=0{,}5$, a rendszer tehát aszimptotikusan stabilis.
+
+\lepes{2. A többi válasz.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item b) Hamis. Az aszimptotikus stabilitásból következik a gerjesztés-válasz (G-V) stabilitás: korlátos gerjesztésre a válasz is korlátos.
+\item c) Önmagában igaz, mert az állapot és a válasz csak korábbi gerjesztésektől függ. A kérdés viszont a \emph{stabilitásra} vonatkozik, a kauzalitás pedig más tulajdonság.
+\item d) Hamis, az 1. lépés miatt.
+\item e) Hamis, a rendszer kauzális.
+\end{itemize}
+\csapda{A folytonos idejű feltétel (a sajátérték valós része negatív) itt nem érvényes. Azzal a $\lambda=0{,}5$ tévesen labilisnak látszana (d).}
+\end{megoldas}
+\end{feladat}

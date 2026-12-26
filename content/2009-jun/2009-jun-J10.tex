@@ -1,0 +1,18 @@
+% META {"id":"2009-jun-J10","section":"dido","answer":"b","key":"ok"}
+\begin{feladat}{2009-jun}{Jelek és rendszerek 10.}{2}
+Adja meg az $x[k]=X\cdot\sin(0{,}12\pi k-\pi/4)$ diszkrét idejű jel periódusát!
+\begin{tasks}(4)
+\task Nem periodikus\task 50\task 16,6\task 25
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$\vartheta$ & a jel (diszkrét idejű) körfrekvenciája, itt $0{,}12\pi$ & $[\unit{rad}]$\\
+$K$ & a periódus hossza ütemekben: a legkisebb pozitív egész, amelyre $x[k+K]=x[k]$ & \\
+$m$ & pozitív egész szám, a körbefordulások száma egy periódus alatt &
+\end{jelolesek}
+\lepes{1. Feltétel.} A szinusz akkor ismétlődik, ha az argumentuma $2\pi$ egész számú többszörösével nő. Diszkrét időben $K$ csak egész lehet, mert $k$ is csak egész értékeket vesz fel:
+\[ \vartheta K=m\cdot2\pi\;\Rightarrow\;K=m\,\frac{2\pi}{0{,}12\pi}=m\,\frac{2}{0{,}12}=m\,\frac{50}{3}. \]
+\lepes{2. A legkisebb egész megoldás.} Az $50/3$ nem egyszerűsíthető, ezért $m$-nek 3-mal oszthatónak kell lennie. A legkisebb ilyen az $m=3$, ekkor $K=50$. A jel 50 ütemenként ismétlődik, ezalatt a szinusz háromszor fordul körbe. A $-\pi/4$ kezdőfázis és az $X$ amplitúdó nem számít.
+\csapda{A 16,6 (c) az $50/3$ levágott értéke, vagyis az azonos körfrekvenciájú folytonos jel periódusa. Ez nem egész, így a diszkrét idejű jelnek nem lehet periódusa. A 25 (d) alatt az argumentum $0{,}12\pi\cdot25=3\pi$-vel nő: ez páratlan többszöröse $\pi$-nek, ezért a jel ellentétes előjellel tér vissza, $x[k+25]=-x[k]$. Nem periodikus (a) akkor lenne a jel, ha $2\pi/\vartheta$ irracionális volna.}
+\end{megoldas}
+\end{feladat}

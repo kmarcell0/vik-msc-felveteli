@@ -1,0 +1,24 @@
+% META {"id":"2008-szept-J10","section":"dido","answer":"e","key":"ok"}
+\begin{feladat}{2008-szept}{Jelek és rendszerek 10.}{2}
+Egy D.I. rendszer impulzusválasza: $h[k]=\delta[k]-\varepsilon[k]\,2\cdot0{,}5^k$, a rendszer gerjesztése: $u[k]=2\varepsilon[k]$. Adja meg a válasz értékét a $k=1$ ütemre!
+\begin{tasks}(5)
+\task 2\task 1\task 4\task 0\task $-4$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$y[k]$ & a rendszer válasza a $k$-adik ütemben & \\
+$n$ & összegző index &
+\end{jelolesek}
+\lepes{1. Konvolúció.} Lineáris, invariáns rendszer válasza a gerjesztés és az impulzusválasz konvolúciója. Itt $h[k]$ és $u[k]$ is belépő (negatív $k$-ra nulla), ezért az összegben csak a $0\le n\le k$ tagok maradnak:
+\[ y[k]=\sum_{n=0}^{k}h[n]\,u[k-n]\;\Rightarrow\;y[1]=h[0]\,u[1]+h[1]\,u[0]. \]
+\lepes{2. A szükséges értékek.} A $\delta[k]$ csak $k=0$-ban 1, máshol 0. Az $\varepsilon[k]$ a $k=0$ ütemben is 1:
+\begin{align*}
+h[0]&=1-2\cdot0{,}5^0=1-2=-1,\\
+h[1]&=0-2\cdot0{,}5^1=-1,\\
+u[0]&=u[1]=2.
+\end{align*}
+\lepes{3. Behelyettesítés.}
+\[ y[1]=(-1)\cdot2+(-1)\cdot2=-4. \]
+\csapda{A 0 (d) akkor jön ki, ha $h[0]$-ból kimarad az $\varepsilon[k]$-s tag, és $h[0]=1$-gyel számolunk: $1\cdot2+(-1)\cdot2=0$. A 4 (c) a helyes eredmény, de az előjele elveszett.}
+\end{megoldas}
+\end{feladat}

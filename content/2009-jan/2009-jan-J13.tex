@@ -1,0 +1,19 @@
+% META {"id":"2009-jan-J13","section":"dido","answer":"d","key":"ok"}
+\begin{feladat}{2009-jan}{Jelek és rendszerek 13.}{2}
+Egy diszkrét idejű rendszer rendszeregyenlete $y[k]=0{,}5y[k-1]-u[k-1]$. Határozza meg $u[k]=2\varepsilon[k]$ esetén a rendszer válaszának gerjesztett összetevőjét!
+\begin{tasks}(5)
+\task 10\task $-9$\task 0\task $-4$\task 1
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$y_{\mathrm{g}}[k]$ & a válasz gerjesztett összetevője & \\
+$Y$ & a gerjesztett összetevő állandó értéke & \\
+$M$ & a szabad összetevő együtthatója &
+\end{jelolesek}
+\lepes{1. Mi a gerjesztett összetevő?} A válasz két részből áll. A \emph{szabad} összetevő alakját a rendszer sajátértéke adja meg, itt $M\cdot0{,}5^k$. A \emph{gerjesztett} összetevő alakja a gerjesztéséhez hasonló. Stabilis rendszernél a szabad összetevő lecseng, és a gerjesztett marad meg.
+
+\lepes{2. Próbafüggvény.} A gerjesztés $k\ge0$-ra állandó, ezért a gerjesztett összetevőt is állandónak keressük: $y_{\mathrm{g}}[k]=Y$. Ekkor az előző ütemben is $Y$ az értéke, és $u[k-1]=2$:
+\[ Y=0{,}5\,Y-2\;\Rightarrow\;0{,}5\,Y=-2\;\Rightarrow\;Y=-4. \]
+\lepes{3. Ellenőrzés.} Az átviteli függvény $H(z)=-z^{-1}/(1-0{,}5z^{-1})$, az állandó jelhez $z=1$ tartozik: $H(1)=-1/0{,}5=-2$, és $2\cdot(-2)=-4$. Lépésenként számolva is ide tart a válasz: $y[0]=0$, $y[1]=-2$, $y[2]=-3$, $y[3]=-3{,}5$, \ldots
+\end{megoldas}
+\end{feladat}
