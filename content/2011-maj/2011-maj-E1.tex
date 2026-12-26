@@ -1,0 +1,50 @@
+% META {"id":"2011-maj-E1","section":"tranzisztor","answer":"(i) d, (ii) d","key":"ok"}
+\begin{feladat}{2011-maj}{Elektronika 1. (i)--(ii)}{4}
+Adott az alábbi kapcsolás. A tranzisztor adatai: $\alpha=1$, $U_{\mathrm{BE0}}=\qty{600}{mV}$, $U_{\mathrm{T}}=\qty{26}{mV}$, $C_{\mathrm{BC}}=\qty{5}{pF}$. A két csatolókondenzátor végtelen nagy.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn,rotate=90,yscale=-1](T) at (0,0){};
+\draw (T.B) node[ground]{};
+\coordinate (e) at (-1.1,0 |- T.E);\coordinate (c) at (1.1,0 |- T.C);
+\draw (T.E) -- (e) to[R,l_={$R_{\mathrm{E}}=\qty{21,97}{\kilo\ohm}$},*-o] ++(0,2) node[right=2pt]{$-U_{\mathrm{t}}=\qty{-12}{V}$};
+\draw (e) to[C,l_=$\infty$] ++(-1.4,0) to[R,l_={$R_{\mathrm{g}}=\qty{50}{\ohm}$}] ++(-2,0) coordinate(g) to[sV] ++(0,-1.9) node[ground]{};
+\draw[nyil] ($(g)+(-.65,-.4)$) -- ++(0,-1.1) node[midway,left]{$U_{\mathrm{g}}$};
+\draw (T.C) -- (c) to[R,l={$R_{\mathrm{C}}=\qty{2}{\kilo\ohm}$},*-o] ++(2.2,0) node[right]{$+U_{\mathrm{t}}=+\qty{12}{V}$};
+\draw (c) to[C,l_=$\infty$] ++(0,-1.4) coordinate(k) to[R,l_={$R_{\mathrm{t}}=\qty{2}{\kilo\ohm}$},*-] ++(0,-1.8) node[ground]{};
+\draw (k) to[short,-o] ++(1.6,0) coordinate(o);
+\draw ($(o)+(0,-1.8)$) node[ground]{} to[short,-o] ++(0,.4);
+\draw[nyil] ($(o)+(.25,-.15)$) -- ++(0,-1.2) node[midway,right]{$U_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{abra}
+\resz{i} Mekkora az erősítés ($A_U=U_{\mathrm{ki}}/U_{\mathrm{g}}$) közepes frekvencián?
+\begin{tasks}(5)
+\task $2$\task $-2$\task $-10$\task $10$\task $20$
+\end{tasks}
+\resz{ii} Mekkora a \qty{3}{dB}-es felső határfrekvencia?
+\begin{tasks}(5)
+\task \qty{381,1}{MHz}\task \qty{15,91}{Mrad/s}\task \qty{15,91}{MHz}\task \qty{31,81}{MHz}\task \qty{30,81}{Mrad/s}
+\end{tasks}
+\begin{megoldas}{(i) d), (ii) d)}
+\begin{jelolesek}
+$I_{\mathrm{E0}}$ & munkaponti emitteráram & $[\unit{A}]$\\
+$r_{\mathrm{e}}=U_{\mathrm{T}}/I_{\mathrm{E0}}$ & a tranzisztor kisjelű ellenállása az emitter felől nézve & $[\unit{\ohm}]$\\
+$i_{\mathrm{e}}$ & az emitteren befolyó jeláram & $[\unit{A}]$\\
+$f_{\mathrm{f}}$ & felső határfrekvencia & $[\unit{Hz}]$
+\end{jelolesek}
+A bázis a földön van, a jel az emitterre érkezik, a kimenet a kollektoron van: ez földelt bázisú fokozat.
+
+\lepes{(i) Munkapont, abból $r_{\mathrm{e}}$.} Az emitter $U_{\mathrm{BE0}}$-val van a földelt bázis alatt, azaz $\qty{-0,6}{V}$-on. Egyenáramon a csatolókondenzátor szakadás, így csak $R_{\mathrm{E}}$ árama számít:
+\[ I_{\mathrm{E0}}=\frac{\qty{-0,6}{V}-(\qty{-12}{V})}{\qty{21,97}{\kilo\ohm}}\approx\qty{0,519}{mA},\qquad r_{\mathrm{e}}=\frac{\qty{26}{mV}}{\qty{0,519}{mA}}\approx\qty{50}{\ohm}. \]
+\lepes{Erősítés.} Közepes frekvencián a csatolókondenzátorok rövidzárak, a tápfeszültségek váltakozó áramon a földet jelentik. $R_{\mathrm{E}}$ (\qty{22}{\kilo\ohm}) párhuzamosan van az \qty{50}{\ohm}-os $r_{\mathrm{e}}$-vel, ezért elhanyagolható. A generátor árama tehát $R_{\mathrm{g}}$-n és $r_{\mathrm{e}}$-n folyik át. Mivel $\alpha=1$, ugyanez az áram folyik ki a kollektoron, és az $R_{\mathrm{C}}\parallel R_{\mathrm{t}}$ ellenálláson hozza létre a kimeneti jelet:
+\[ i_{\mathrm{e}}=\frac{U_{\mathrm{g}}}{R_{\mathrm{g}}+r_{\mathrm{e}}},\qquad A_U=\frac{\alpha\,(R_{\mathrm{C}}\parallel R_{\mathrm{t}})}{R_{\mathrm{g}}+r_{\mathrm{e}}}=\frac{\qty{2}{\kilo\ohm}\parallel\qty{2}{\kilo\ohm}}{\qty{50}{\ohm}+\qty{50}{\ohm}}=\frac{\qty{1000}{\ohm}}{\qty{100}{\ohm}}=10. \]
+Az előjel pozitív: ha az emitter feszültsége nő, a tranzisztor árama csökken, $R_{\mathrm{C}}$-n kisebb feszültség esik, tehát a kollektor is feljebb kerül. A földelt bázisú fokozat nem fordít fázist.
+
+\csapda{Ha kimarad $R_{\mathrm{g}}$ vagy $R_{\mathrm{t}}$, 20 jön ki (e). A $-10$ (c) a földelt emitteres fokozatnál megszokott előjelet viszi át tévesen.}
+
+\lepes{(ii) Felső határfrekvencia.} Az egyetlen megadott kapacitás $C_{\mathrm{BC}}$ a kollektor és a bázis között van. A bázis a földön van, ezért $C_{\mathrm{BC}}$ egyszerűen a kimenet és a föld közé esik, párhuzamosan $R_{\mathrm{C}}$-vel és $R_{\mathrm{t}}$-vel. A kollektor felől a tranzisztor áramgenerátor, tehát nem ad további ellenállást. Így
+\[ f_{\mathrm{f}}=\frac{1}{2\pi\,(R_{\mathrm{C}}\parallel R_{\mathrm{t}})\,C_{\mathrm{BC}}}=\frac{1}{2\pi\cdot\qty{1}{\kilo\ohm}\cdot\qty{5}{pF}}\approx\qty{31,8}{MHz}. \]
+Ez a d) válasz. A Miller-hatás itt nem lép fel, mert $C_{\mathrm{BC}}$ egyik vége nem a bemeneten, hanem a földön van.
+
+\csapda{Ha a kondenzátorral csak $R_{\mathrm{C}}$-t (vagy csak $R_{\mathrm{t}}$-t) vesszük figyelembe, \qty{15,9}{MHz} jön ki (c).}
+\end{megoldas}
+\end{feladat}

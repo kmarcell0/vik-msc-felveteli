@@ -1,0 +1,46 @@
+% META {"id":"2008-szept-E2","section":"tranzisztor","answer":"U_ki2","key":"ok"}
+\begin{feladat}{2008-szept}{Elektronika 2.}{2}
+Az ábrán látható kapcsolást átlagos paraméterű tranzisztorokkal építjük meg. $R=\qty{1}{\kilo\ohm}$. A bemenetet \qty{1}{mV} amplitúdójú, közepes frekvenciájú harmonikus jellel hajtjuk meg. Jelölje be a kapcsolás két kimenete közül azt, amelyiken nagyobb jelfeszültség mérhető!
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](A) at (0,0){};
+\draw (A.C) -- (0,1.2) coordinate(c);
+\node[npn,anchor=B](B) at (1.5,1.2){};
+\coordinate (t) at (0,4.2);\coordinate (b) at (0,-3.2);
+\draw (c) to[R,l=$R$,*-] (t) (c) -- (B.B);
+\draw (B.C) -- ++(0,.2) coordinate(k1) to[R,l=$R$,*-*] (k1 |- t) (t) to[short,-o] ($(k1 |- t)+(.9,0)$) node[right]{$+\qty{10}{V}$};
+\draw (k1) to[short,-o] ++(.9,0) node[right]{$U_{\mathrm{ki1}}$};
+\draw (B.E) -- ++(0,-.3) coordinate(k2) to[R,l_=$2R$,*-*] (k2 |- b) (b) to[short,-o] ($(k2 |- b)+(.9,0)$) node[right]{\qty{-10}{V}};
+\draw (k2) to[short,-o] ++(.9,0) node[right]{$U_{\mathrm{ki2}}$};
+\draw (A.E) to[R,l_=$R$] (b);
+\draw (A.B) -- (-1.5,0) to[sV] (-1.5,-1.9) node[ground]{};
+\draw[nyil] (-2.15,-.4) -- (-2.15,-1.5) node[midway,left]{$U_{\mathrm{g}}$};
+\end{circuitikz}
+\end{abra}
+\begin{megoldas}{$U_{\mathrm{ki2}}$}
+\begin{jelolesek}
+$U_{\mathrm{BE}}$ & nyitott tranzisztor bázis--emitter feszültsége, kb. \qty{0,6}{V} & $[\unit{V}]$\\
+$U_{\mathrm{T}}$ & termikus feszültség, kb. \qty{26}{mV} & $[\unit{V}]$\\
+$I_{\mathrm{E1}},I_{\mathrm{E2}}$ & az első és a második tranzisztor munkaponti emitterárama & $[\unit{A}]$\\
+$r_{\mathrm{e}}=U_{\mathrm{T}}/I_{\mathrm{E}}$ & a tranzisztor kisjelű ellenállása az emitter felől nézve & $[\unit{\ohm}]$\\
+$u_1$ & jelfeszültség az első tranzisztor kollektorán (= a második bázisán) & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Működnek-e a tranzisztorok?} Csak akkor beszélhetünk erősítésről, ha mindkettő a normál aktív tartományban van. A bázisáramokat elhanyagoljuk. Az első bázisa egyenáramon a földön van, ezért
+\begin{align*}
+I_{\mathrm{E1}}&=\frac{\qty{-0,6}{V}-(\qty{-10}{V})}{\qty{1}{\kilo\ohm}}=\qty{9,4}{mA},& U_{\mathrm{C1}}&=\qty{10}{V}-\qty{9,4}{mA}\cdot\qty{1}{\kilo\ohm}=\qty{0,6}{V},\\
+I_{\mathrm{E2}}&=\frac{(\qty{0,6}{V}-\qty{0,6}{V})+\qty{10}{V}}{\qty{2}{\kilo\ohm}}=\qty{5}{mA},& U_{\mathrm{C2}}&=\qty{10}{V}-\qty{5}{mA}\cdot\qty{1}{\kilo\ohm}=\qty{5}{V}.
+\end{align*}
+Mindkét kollektor pozitívabb a saját bázisánál, tehát mindkét tranzisztor erősít. Az $r_{\mathrm{e}}$ értékek ($\qty{26}{mV}/\qty{9,4}{mA}\approx\qty{2,8}{\ohm}$ és $\qty{26}{mV}/\qty{5}{mA}=\qty{5,2}{\ohm}$) a kiloohmos ellenállások mellett elhanyagolhatók.
+
+\lepes{2. Az első fokozat.} Az emitter követi a bázis jelét, így $R$-en lényegében a teljes $u_{\mathrm{g}}$ megjelenik. Az ebből adódó $u_{\mathrm{g}}/R$ jeláram a kollektorkörben is ugyanakkora $R$ ellenálláson folyik át:
+\[ \frac{u_1}{u_{\mathrm{g}}}\approx-\frac{R}{R}=-1\quad\Rightarrow\quad |u_1|\approx\qty{1}{mV}. \]
+\lepes{3. A második fokozat két kimenete.} A bázisára $|u_1|\approx\qty{1}{mV}$ jut.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Az emitteren (emitterkövető) ugyanez a jel jelenik meg: $|u_{\mathrm{ki2}}|\approx|u_1|\approx\qty{1}{mV}$.
+\item A kollektoron az $u_1/(2R)$ jeláram $R$-en hoz létre feszültséget: $|u_{\mathrm{ki1}}|\approx\dfrac{R}{2R}\,|u_1|\approx\qty{0,5}{mV}$.
+\end{itemize}
+A nagyobb jel tehát az $\boldsymbol{U_{\mathrm{ki2}}}$ kimeneten mérhető, kb. kétszer akkora, mint a másikon.
+
+\csapda{A kollektorkimenet nem mindig erősít. Hidegítetlen emitter-ellenállásnál az erősítés a kollektor- és az emitterköri ellenállás hányadosa, ez itt csak $1/2$.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,52 @@
+% META {"id":"2012-jan-E1","section":"tranzisztor","answer":"(i) b, (ii) c","key":"ok"}
+\begin{feladat}{2012-jan}{Elektronika 1. (i)--(ii)}{2}
+Tápfeszültség: $U_{\mathrm{t}}=\qty{10}{V}$. Ellenállások: $R_{\mathrm{E}}=R_{\mathrm{C}}=R_{\mathrm{f}}=\qty{5}{\kilo\ohm}$, $R_1=\qty{10}{\kilo\ohm}$. Kondenzátorok: $C_1\to\infty$, $C_2\to\infty$. Tranzisztor áramerősítés: $A=1$ $(B=\infty)$, bázis--emitter nyitófeszültség: $U_{\mathrm{BE0}}=\qty{1}{V}$ (\emph{sajtóhiba, helyesen \qty{0,6}{V}}), kollektor--emitter maradékfeszültség: $U_{\mathrm{m}}=\qty{1}{V}$, emitteráram munkaponti értéke: $I_{\mathrm{E0}}=\qty{1}{mA}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\coordinate (t) at (0,3.1);\coordinate (b) at (0,-3.1);\coordinate (n) at (-1.5,0);
+\draw (T.C) -- (0,.95) coordinate(c) to[R,l=$R_{\mathrm{C}}$,*-*] (t);
+\draw (T.E) -- (0,-.95) coordinate(e) to[R,l_=$R_{\mathrm{E}}$,*-*] (b);
+\draw (T.B) -- (n) to[short,*-o] (-2.5,0) node[left]{$U_{\mathrm{be}}$};
+\draw (n) to[R,l=$R_2$] (n |- t) to[short,-o] (1.3,3.1) node[right]{$+U_{\mathrm{t}}$};
+\draw (n) to[R,l_=$R_1$] (n |- b) to[short,-o] (1.3,-3.1) node[right]{$-U_{\mathrm{t}}$};
+\draw (e) -- (1.3,-.95) to[C,l=$C_1$] (1.3,-2.1) node[ground]{};
+\draw (c) to[C,l=$C_2$] (2.4,.95) to[R,l_=$R_{\mathrm{f}}$] (2.4,-.75) node[ground]{};
+\draw[nyil] (2.85,.7) -- (2.85,-.5) node[midway,right]{$U_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{abra}
+\resz{i} Mekkora legyen $R_2$ értéke ahhoz, hogy a tranzisztor munkaponti árama \qty{1}{mA} legyen?
+\begin{tasks}(5)
+\task \qty{5,6}{\kilo\ohm}\task \qty{25,7}{\kilo\ohm}\task \qty{2,57}{\kilo\ohm}\task \qty{10}{\kilo\ohm}\task \qty{20}{\kilo\ohm}
+\end{tasks}
+\resz{ii} Középfrekvencián a kimeneti szinuszos jelnek mekkora lehet a maximális amplitúdója?
+\begin{tasks}(5)
+\task \qty{1}{V}\task \qty{2}{V}\task \qty{2,5}{V}\task \qty{5,5}{V}\task \qty{9}{V}
+\end{tasks}
+\begin{megoldas}{(i) b), (ii) c)}
+\begin{jelolesek}
+$U_{\mathrm{E0}},U_{\mathrm{B0}},U_{\mathrm{C0}}$ & az emitter, a bázis és a kollektor egyenszintje a földhöz képest & $[\unit{V}]$\\
+$I_{\mathrm{o}}$ & a bázisosztó ($R_1$, $R_2$) árama & $[\unit{A}]$\\
+$\hat U_{\mathrm{ki}}$ & a kimeneti szinusz amplitúdója & $[\unit{V}]$
+\end{jelolesek}
+\lepes{(i) Bázisosztó.} Az emitteráramból haladunk visszafelé: először az emitter, abból a bázis feszültsége, végül az osztó.
+\begin{align*}
+U_{\mathrm{E0}}&=-U_{\mathrm{t}}+I_{\mathrm{E0}}R_{\mathrm{E}}=\qty{-10}{V}+\qty{1}{mA}\cdot\qty{5}{\kilo\ohm}=\qty{-5}{V},\\
+U_{\mathrm{B0}}&=U_{\mathrm{E0}}+U_{\mathrm{BE0}}=\qty{-5}{V}+\qty{0,6}{V}=\qty{-4,4}{V}.
+\end{align*}
+$B=\infty$ miatt a bázisba nem folyik áram, ezért $R_1$ és $R_2$ árama azonos:
+\[ I_{\mathrm{o}}=\frac{U_{\mathrm{B0}}-(-U_{\mathrm{t}})}{R_1}=\frac{\qty{5,6}{V}}{\qty{10}{\kilo\ohm}}=\qty{0,56}{mA},\qquad R_2=\frac{U_{\mathrm{t}}-U_{\mathrm{B0}}}{I_{\mathrm{o}}}=\frac{\qty{14,4}{V}}{\qty{0,56}{mA}}\approx\qty{25,7}{\kilo\ohm}. \]
+\textbf{Hiba a feladatlapon.} A kiadott lapon $U_{\mathrm{BE0}}=\qty{1}{V}$ áll. Azzal számolva $U_{\mathrm{B0}}=\qty{-4}{V}$, $I_{\mathrm{o}}=\qty{0,6}{mA}$ és $R_2=\qty{14}{V}/\qty{0,6}{mA}\approx\qty{23,3}{\kilo\ohm}$ jön ki, ez nincs a válaszok között. A hivatalos b) válasz $U_{\mathrm{BE0}}=\qty{0,6}{V}$-hoz tartozik, a VIK Wiki hibalistája is ezt írja.
+
+\lepes{(ii) Kivezérelhetőség.} A kimeneti jelet két dolog korlátozhatja: elfogy a tranzisztor árama (lezárás), vagy túl kicsi feszültség marad rajta (telítés). A kettő közül a kisebb dönt. Középfrekvencián a kondenzátorok rövidzárak: az emitter jel szempontjából a földön van, a kollektor jelárama pedig $R_{\mathrm{C}}$ és $R_{\mathrm{f}}$ párhuzamos eredőjén folyik.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{Lezárás.} A kollektoráram legfeljebb \qty{1}{mA}-t csökkenhet, vagyis nulláig:
+\[ \hat U_{\mathrm{ki}}\le I_{\mathrm{C0}}\,(R_{\mathrm{C}}\parallel R_{\mathrm{f}})=\qty{1}{mA}\cdot\qty{2,5}{\kilo\ohm}=\qty{2,5}{V}. \]
+\item \emph{Telítés.} $U_{\mathrm{C0}}=\qty{10}{V}-\qty{1}{mA}\cdot\qty{5}{\kilo\ohm}=\qty{5}{V}$, így a tranzisztoron $\qty{5}{V}-(\qty{-5}{V})=\qty{10}{V}$ esik. Ebből legalább $U_{\mathrm{m}}=\qty{1}{V}$-nak meg kell maradnia:
+\[ \hat U_{\mathrm{ki}}\le\qty{10}{V}-\qty{1}{V}=\qty{9}{V}. \]
+\end{itemize}
+A legnagyobb torzítatlan amplitúdó $\min(\qty{2,5}{V},\,\qty{9}{V})=\qty{2,5}{V}$.
+
+\csapda{A \qty{9}{V} (e) csak a telítési korlát. Aki $R_{\mathrm{f}}$-et kihagyja, \qty{5}{V}-ot kap a lezárási korlátra: a jeláram a terhelésen is folyik.}
+\end{megoldas}
+\end{feladat}

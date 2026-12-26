@@ -1,0 +1,49 @@
+% META {"id":"2011-jan-E1","section":"tranzisztor","answer":"(i) a, (ii) c","key":"ok"}
+\begin{feladat}{2011-jan}{Elektronika 1. (i)--(ii)}{4}
+Adott az alábbi kapcsolás. A tranzisztor adatai: $B=\beta=199$, $U_{\mathrm{T}}=\qty{26}{mV}$, $U_{\mathrm{BE0}}=\qty{0,6}{V}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\draw (T.C) to[R,l_={$R_{\mathrm{C}}=\qty{1}{\kilo\ohm}$},-o] ++(0,1.9) node[right=2pt]{$+U_{\mathrm{t}}=\qty{15}{V}$};
+\coordinate (e) at (0,-.9);
+\draw (T.E) -- (e) to[R,l_=$R_{\mathrm{E}}$,*-o] (0,-2.9) node[right=2pt]{$-U_{\mathrm{t}}=\qty{-5}{V}$};
+\draw (e) to[C,l={$C_1=\qty{2}{\micro F}$}] (2.8,-.9) to[R,l_={$R_{\mathrm{t}}=\qty{10}{\kilo\ohm}$}] (2.8,-2.7) node[ground]{};
+\draw[nyil] (3.3,-1.2) -- (3.3,-2.4) node[midway,right]{$U_{\mathrm{ki}}$};
+\draw (T.B) to[short,-o] (-1.8,0) to[sV] (-1.8,-1.9) node[ground]{};
+\draw[nyil] (-2.45,-.4) -- (-2.45,-1.5) node[midway,left]{$U_{\mathrm{be}}$};
+\end{circuitikz}
+\end{abra}
+\resz{i} $I_{\mathrm{E0}}=\qty{8,8}{mA}$ munkaponti áramhoz mekkora $R_{\mathrm{E}}$ ellenállás szükséges?
+\begin{tasks}(5)
+\task \qty{0,5}{\kilo\ohm}\task \qty{0,6}{\kilo\ohm}\task \qty{1}{\kilo\ohm}\task \qty{1,2}{\kilo\ohm}\task \qty{2,5}{\kilo\ohm}
+\end{tasks}
+\resz{ii} $R_{\mathrm{E}}=\qty{4,4}{\kilo\ohm}$ esetén az $I_{\mathrm{E0}}=\qty{1}{mA}$. Mekkora a \qty{3}{dB}-es alsó határfrekvencia?
+\begin{tasks}(5)
+\task \qty{3}{kHz}\task \qty{7,96}{rad/s}\task \qty{7,96}{Hz}\task \qty{14}{Hz}\task \qty{87,9}{rad/s}
+\end{tasks}
+\begin{megoldas}{(i) a), (ii) c)}
+\begin{jelolesek}
+$U_{\mathrm{E0}}$ & az emitter egyenszintje a földhöz képest & $[\unit{V}]$\\
+$r_{\mathrm{e}}=U_{\mathrm{T}}/I_{\mathrm{E0}}$ & a tranzisztor kisjelű ellenállása az emitter felől nézve & $[\unit{\ohm}]$\\
+$R_{C1}$ & az az ellenállás, amelyet $C_1$ a két kivezetése között lát & $[\unit{\ohm}]$\\
+$\omega_{\mathrm{a}},\ f_{\mathrm{a}}$ & alsó határ-körfrekvencia és határfrekvencia & $[\unit{rad/s}],\ [\unit{Hz}]$
+\end{jelolesek}
+A kapcsolás emitterkövető: a jel a bázisra érkezik, a kimenet az emitteren van.
+
+\lepes{(i) Munkapont.} Egyenáramon $U_{\mathrm{be}}=0$, tehát a bázis a földön van. A nyitott tranzisztor emittere $U_{\mathrm{BE0}}$-val van lejjebb, $U_{\mathrm{E0}}=\qty{-0,6}{V}$. A $C_1$ egyenáramot nem vezet, ezért a teljes emitteráram $R_{\mathrm{E}}$-n folyik a $\qty{-5}{V}$-os tápba:
+\[ R_{\mathrm{E}}=\frac{U_{\mathrm{E0}}-(-U_{\mathrm{t}})}{I_{\mathrm{E0}}}=\frac{\qty{-0,6}{V}+\qty{5}{V}}{\qty{8,8}{mA}}=\qty{0,5}{\kilo\ohm}. \]
+A kollektor szintje kb. $\qty{15}{V}-\qty{8,8}{mA}\cdot\qty{1}{\kilo\ohm}=\qty{6,2}{V}$, jóval a bázisé fölött van, tehát a tranzisztor normál aktív tartományban működik.
+
+\lepes{(ii) Alsó határfrekvencia.} Alacsony frekvencián a sorba kötött $C_1$ impedanciája megnő, és nem engedi át a jelet. A határ-körfrekvencia $1/(R_{C1}C_1)$. $R_{C1}$ meghatározásához a jelforrást rövidre zárjuk ($U_{\mathrm{be}}=0$), és megnézzük, mit lát a kondenzátor:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item jobbra $R_{\mathrm{t}}=\qty{10}{\kilo\ohm}$-ot;
+\item balra $R_{\mathrm{E}}$-t és vele párhuzamosan a tranzisztort az emitter felől. A bázis váltakozó áramon a földön van, ezért ez az ellenállás csak $r_{\mathrm{e}}=\qty{26}{mV}/\qty{1}{mA}=\qty{26}{\ohm}$.
+\end{itemize}
+A kettő sorba van kötve:
+\[ R_{C1}=R_{\mathrm{t}}+(R_{\mathrm{E}}\parallel r_{\mathrm{e}})=\qty{10}{\kilo\ohm}+(\qty{4,4}{\kilo\ohm}\parallel\qty{26}{\ohm})\approx\qty{10,03}{\kilo\ohm}\approx R_{\mathrm{t}}, \]
+\[ \omega_{\mathrm{a}}\approx\frac{1}{R_{\mathrm{t}}C_1}=\frac{1}{\qty{10}{\kilo\ohm}\cdot\qty{2}{\micro F}}=\qty{50}{rad/s},\qquad f_{\mathrm{a}}=\frac{\omega_{\mathrm{a}}}{2\pi}\approx\qty{7,96}{Hz}. \]
+(A \qty{26}{\ohm} figyelembevételével \qty{7,94}{Hz} jön ki, ez is a c) válasz.)
+
+\csapda{A b) ugyanez a szám, de hibás mértékegységgel: $1/(RC)$ adja a \unit{rad/s}-ot, a \unit{Hz}-hez még $2\pi$-vel osztani kell.}
+\end{megoldas}
+\end{feladat}

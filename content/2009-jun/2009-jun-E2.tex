@@ -1,0 +1,39 @@
+% META {"id":"2009-jun-E2","section":"tranzisztor","answer":"c","key":"ok"}
+\begin{feladat}{2009-jun}{Elektronika 2.}{2}
+Az ábrán látható kapcsolásban $U_{\mathrm{t}}=\qty{10}{V}$, a munkaponti áram $I_0=\qty{1}{mA}$ és $R=\qty{1}{\kilo\ohm}$. A tranzisztor maradékfeszültsége $U_{\mathrm{m}}=\qty{1}{V}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[npn](T) at (0,0){};
+\draw (T.C) -- (0,1.7) coordinate(k) to[L,l=$\infty$,*-] (0,3.5) node[ground,yscale=-1]{};
+\draw (k) to[short,-*] (1.3,1.7) coordinate(r) to[R,l_=$R$] (1.3,3.5) node[ground,yscale=-1]{};
+\draw (r) to[short,-o] (2.2,1.7) node[right]{$U_{\mathrm{ki}}$};
+\draw[nyil] (.3,1.45) -- (.3,.65) node[midway,right]{$I_0$};
+\draw (T.E) to[short,-o] (0,-1.2) node[right=2pt]{$-U_{\mathrm{t}}$};
+\draw (T.B) -- ++(-.7,0);
+\end{circuitikz}
+\end{abra}
+Mekkora amplitúdójú szinuszos (harmonikus) feszültség állítható elő a kapcsolás kimenetén?
+\begin{tasks}(5)
+\task $0$\task \qty{0,5}{V}\task \qty{1}{V}\task \qty{2}{V}\task \qty{9}{V}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$i_{\mathrm{C}}$ & a kollektoráram pillanatértéke & $[\unit{A}]$\\
+$U_{\mathrm{CE0}}$ & kollektor--emitter feszültség a munkapontban & $[\unit{V}]$\\
+$\hat U_{\mathrm{ki}}$ & a kimeneti szinusz amplitúdója & $[\unit{V}]$
+\end{jelolesek}
+A kimeneti jelet két dolog korlátozhatja: a tranzisztor elfogyó árama (lezárás) vagy a rajta maradó túl kis feszültség (telítés). Mindkét korlátot kiszámoljuk, és a kisebb számít.
+
+\lepes{1. Munkapont.} A végtelen induktivitás egyenáramon rövidzár, ezért a kollektor (és a kimenet) egyenszintje \qty{0}{V}, az $I_0$ áram teljes egészében a tekercsen folyik. A tranzisztoron $U_{\mathrm{CE0}}=\qty{0}{V}-(\qty{-10}{V})=\qty{10}{V}$ esik.
+
+\lepes{2. Mi történik jel hatására?} A tekercs áramát a végtelen induktivitás állandó $I_0$ értéken tartja, a kollektoráram változása tehát csak $R$-en folyhat át: $u_{\mathrm{ki}}=-(i_{\mathrm{C}}-I_0)\,R$.
+
+\lepes{3. Áramkorlát (pozitív félperiódus).} A kollektoráram legfeljebb nulláig csökkenhet. Ekkor a tekercs $I_0$ árama teljes egészében $R$-en folyik:
+\[ \hat U_{\mathrm{ki}}\le I_0R=\qty{1}{mA}\cdot\qty{1}{\kilo\ohm}=\qty{1}{V}. \]
+\lepes{4. Feszültségkorlát (negatív félperiódus).} A kollektor addig mehet lefelé, amíg a tranzisztoron legalább $U_{\mathrm{m}}$ marad:
+\[ \hat U_{\mathrm{ki}}\le U_{\mathrm{CE0}}-U_{\mathrm{m}}=\qty{10}{V}-\qty{1}{V}=\qty{9}{V}. \]
+Torzítatlan szinuszhoz mindkét félperiódusnak el kell férnie, ezért a kisebb korlát dönt: $\hat U_{\mathrm{ki}}=\min(\qty{1}{V},\,\qty{9}{V})=\qty{1}{V}$.
+
+\csapda{A \qty{9}{V} (e) csak a feszültségkorlát. Ekkora jelhez \qty{9}{mA} áramváltozás kellene, de a munkaponti áram csak \qty{1}{mA}.}
+\end{megoldas}
+\end{feladat}
