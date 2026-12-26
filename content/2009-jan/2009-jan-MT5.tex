@@ -19,7 +19,7 @@ A mért abszolút érték hibája $-4{,}6\,\%$, ez túl nagy.
 
 \lepes{2. A vezetékek hatása.} A két vezeték együtt \qty{0,1}{\ohm}, ez az \qty{1}{\kilo\ohm}-nak csak a $0{,}01\,\%$-a. Emiatt nem kell külön feszültségmérő vezeték.
 
-\lepes{3. Melyik bekötés jó?} Az, amelyik a földet is a műszerhez köti: ez a 3 és az 5 vezetékes. A 3 vezetékes mérésnél a harmadik vezeték a szórt elemek közös pontját (a földet) is a műszerhez köti. Az ábrán a bal oldali szórt elem így a generátorral kerül párhuzamosan: terheli, de a mért feszültséget nem változtatja meg. A jobb oldali az árammérővel párhuzamos, amelynek a feszültsége nulla (virtuális föld), ezért rajta gyakorlatilag nem folyik áram.\begin{center}
+\lepes{3. Melyik bekötés jó?} Az, amelyik a földet is a műszerhez köti: ez a 3 és az 5 vezetékes. A 3 vezetékes mérésnél a harmadik vezeték a kapacitások közös pontját (a földet) is a műszerhez köti. Az ábrán a bal oldali kapacitás így a generátorral kerül párhuzamosan: terheli, de a mért feszültséget nem változtatja meg. A jobb oldali az árammérővel párhuzamos, amelynek a feszültsége nulla (virtuális föld), ezért rajta gyakorlatilag nem folyik áram. (Az $R_{\mathrm{v}}$ vezeték-ellenállások miatt ez közelítés, de a kapacitások reaktanciája mellett az eltérés elhanyagolható.)\begin{center}
 \begin{circuitikz}[scale=.8,transform shape]
 \draw (0,0) node[ground]{} to[sV,l=$U$] (0,2) to[R,l=$R_{\mathrm{v}}$] (2.6,2) to[R,l=$R$] (5.4,2) to[R,l=$R_{\mathrm{v}}$] (8,2);
 \draw (2.6,2) to[C,l_=$C_{\mathrm{f}}$] (2.6,0) node[ground]{} (5.4,2) to[C,l=$C_{\mathrm{f}}$] (5.4,0) node[ground]{};
@@ -28,6 +28,6 @@ A mért abszolút érték hibája $-4{,}6\,\%$, ez túl nagy.
 \end{circuitikz}
 \end{center}
 A műszer a generátor $U$ feszültségéből és az A árammérő áramából számol. Az 5 vezetékes mérés ugyanez, külön feszültségmérő vezetékekkel, tehát a vezetékek ellenállását is kiküszöböli. Ez itt nem szükséges, de jó megoldás. A válasz b).
-\csapda{A többi párosításban szerepel a 2 vagy a 4 vezetékes mérés. A 4 vezetékes csak a vezetékek ellenállása ellen véd, amely itt úgyis elhanyagolható, a kapacitások hibája megmarad. Ha a műszer $|Z|$ helyett párhuzamos RC-képet számol, a kapacitás elvileg leválasztható lenne az ellenállásról, de akkor mind a négy bekötés jó volna, a feladat tehát nem erre gondol.}
+\csapda{A többi párosításban szerepel a 2 vagy a 4 vezetékes mérés. A 4 vezetékes csak a vezetékek ellenállása ellen véd, amely itt úgyis elhanyagolható, a kapacitások hibája megmarad. Ha a műszer $|Z|$ helyett párhuzamos RC-képet számolna, a kapacitás elvileg leválasztható lenne az ellenállásról, de akkor mind a négy bekötés jó volna, a feladat tehát nem erre gondol. A soros RC-kép ellenállása $R/(1+(R/X)^2)\approx\qty{910}{\ohm}$, ennek a hibája még nagyobb, $-9\,\%$.}
 \end{megoldas}
 \end{feladat}

@@ -9,7 +9,7 @@ Egy fémdobozba szerelt kapacitást mérünk 4 vezetékes módszerrel. A kapacit
 $C_{\mathrm{e}}$ & a két szórt kapacitás soros eredője & $[\unit{F}]$\\
 $C_{\mathrm{m}}$ & a műszer által mért kapacitás & $[\unit{F}]$
 \end{jelolesek}
-\lepes{1. Miben segít a 4 vezetékes mérés?} Két vezeték viszi az áramot, másik kettő méri a feszültséget a kapacitás kapcsain. Ez a \emph{vezetékek ellenállásának} hatását szünteti meg. A fémdoboz viszont nincs bekötve, ezért a két szórt kapacitás a dobozon át sorba kapcsolódik, és együtt párhuzamos $C$-vel. Az áramuk benne van a mért áramban:
+\lepes{1. Miben segít a 4 vezetékes mérés?} Két vezeték viszi az áramot, a másik kettő méri a feszültséget a kapacitás kapcsain. Ez a \emph{vezetékek ellenállásának} hatását szünteti meg. A fémdoboz viszont nincs bekötve, ezért a két szórt kapacitás a dobozon át sorba kapcsolódik, és együtt párhuzamos $C$-vel. Az áramuk benne van a mért áramban:
 \begin{center}
 \begin{circuitikz}[scale=.8,transform shape]
 \draw (-1.2,0) to[short,o-] (0,0) to[C,l=$C$] (5,0) to[short,-o] (6.2,0);
@@ -23,6 +23,6 @@ $C_{\mathrm{m}}$ & a műszer által mért kapacitás & $[\unit{F}]$
 \lepes{3. A hiba.} Párhuzamos kondenzátorok kapacitása összeadódik, $C_{\mathrm{m}}=C+C_{\mathrm{e}}$, ezért
 \[ \frac{C_{\mathrm{m}}-C}{C}=\frac{C_{\mathrm{e}}}{C}=\frac{\qty{10}{pF}}{\qty{1000}{pF}}=+1\,\%. \]
 A műszer a valódinál nagyobb kapacitást mutat.
-\csapda{A 2\,\% (b) csak az egyik szórt kapacitást veszi figyelembe: $20/1000$. A 4\,\% (c) összeadja a kettőt ($40/1000$), mintha párhuzamosan kapcsolódnának, pedig sorba vannak kötve. A 0\,\% (d) az 5 vezetékes mérésre volna igaz, ahol a dobozt is a műszerhez kötjük. A 4 vezetékes mérés a szórt kapacitás ellen nem véd.}
+\csapda{A 2\,\% (b) csak az egyik szórt kapacitást veszi figyelembe: $20/1000$. A 4\,\% (c) összeadja a kettőt ($40/1000$), mintha párhuzamosan kapcsolódnának, pedig sorba vannak kötve. A 0\,\% (d) a 3 vagy az 5 vezetékes mérésre volna igaz, ahol a dobozt is a műszerhez kötjük. A 4 vezetékes mérés a szórt kapacitás ellen nem véd.}
 \end{megoldas}
 \end{feladat}

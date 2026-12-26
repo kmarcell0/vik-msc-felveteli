@@ -16,7 +16,7 @@ $U$ & a műszer generátorának feszültsége & $[\unit{V}]$
 \end{jelolesek}
 \lepes{1. Véletlen vagy rendszeres?} A vezetékek ellenállása és a szórt impedancia állandó érték. Ha hibát okoz, minden megismételt mérésnél ugyanakkorát és ugyanolyan irányút. Ez rendszeres hiba, tehát az a) és a d) kiesik.
 
-\lepes{2. A szórt impedanciák nem okoznak hibát.} A 3 vezetékes mérésnél a harmadik vezeték a szórt elemek közös pontját (a földet) is a műszerhez köti. Az ábrán a bal oldali szórt elem így a generátorral kerül párhuzamosan: terheli, de a mért feszültséget nem változtatja meg. A jobb oldali az árammérővel párhuzamos, amelynek a feszültsége nulla (virtuális föld), ezért rajta gyakorlatilag nem folyik áram.\begin{center}
+\lepes{2. A szórt impedanciák nem okoznak hibát.} A 3 vezetékes mérésnél a harmadik vezeték a szórt elemek közös pontját (a földet) is a műszerhez köti. Az ábrán a bal oldali szórt elem így a generátorral kerül párhuzamosan: terheli, de a mért feszültséget nem változtatja meg. A jobb oldali az árammérővel párhuzamos, amelynek a feszültsége nulla (virtuális föld), ezért rajta gyakorlatilag nem folyik áram. (Az $R_{\mathrm{v}}$ vezeték-ellenállások miatt ez közelítés, de $R_{\mathrm{v}}\ll|Z_{\mathrm{f}}|$ esetén az eltérés elhanyagolható.)\begin{center}
 \begin{circuitikz}[scale=.8,transform shape]
 \draw (0,0) node[ground]{} to[sV,l=$U$] (0,2) to[R,l=$R_{\mathrm{v}}$] (2.6,2) to[generic,l=$Z_x$] (5.4,2) to[R,l=$R_{\mathrm{v}}$] (8,2);
 \draw (2.6,2) to[generic,l_=$Z_{\mathrm{f}}$] (2.6,0) node[ground]{} (5.4,2) to[generic,l=$Z_{\mathrm{f}}$] (5.4,0) node[ground]{};

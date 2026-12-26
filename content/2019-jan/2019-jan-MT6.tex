@@ -12,8 +12,8 @@ $Y$ & admittancia, az impedancia reciproka & $[\unit{S}]$
 \end{jelolesek}
 \lepes{1. A két kép ugyanazt az impedanciát írja le.} A soros kép admittanciáját a nevező konjugáltjával bővítjük, majd összevetjük a párhuzamos képével. $1/(\omega C_s)=R_s/D$, ezért
 \[ Y=\frac{1}{R_s-\mathrm{j}\dfrac{R_s}{D}}=\frac{1}{R_s}\cdot\frac{1+\mathrm{j}\frac1D}{1+\frac{1}{D^2}}\quad\text{legyen egyenlő ezzel:}\quad\frac{1}{R_p}+\mathrm{j}\omega C_p. \]
-\lepes{2. Az elemek összevetése.} A valós, illetve a képzetes részből:
-\[ R_p=R_s\left(1+\frac{1}{D^2}\right),\qquad C_p=\frac{C_s}{1+D^2}. \]
+\lepes{2. Az elemek összevetése.} A valós részből $R_p$, a képzetes részből $C_p$ adódik ($D/R_s=\omega C_s$ felhasználásával):
+\[ R_p=R_s\left(1+\frac{1}{D^2}\right),\qquad \omega C_p=\frac{1/D}{R_s\left(1+\frac{1}{D^2}\right)}=\frac{D}{R_s\,(1+D^2)}\;\Rightarrow\; C_p=\frac{C_s}{1+D^2}. \]
 \lepes{3. Kis veszteség, azaz $D\ll1$ esetén} $D^2$ elhanyagolható, $1/D^2$ viszont óriási, tehát $C_p\approx C_s$ és $R_p\gg R_s$. Például $D=0{,}01$-nél $C_p=0{,}9999\,C_s$, de $R_p=10\,001\,R_s$. Ez az a) válasz.
 
 \lepes{4. Szemléletesen.} Kis veszteséghez soros képben kis ellenállás kell (kevés feszültség essen rajta), párhuzamos képben nagy ellenállás (kevés áram folyjon rajta).

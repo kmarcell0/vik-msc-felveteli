@@ -21,7 +21,7 @@ Ez több a megengedett 1\,\%-nál, tehát ezt a hibát ki kell küszöbölni.
 \[ \frac{1}{2\pi\cdot\qty{1}{kHz}\cdot\qty{1}{nF}}\approx\qty{159}{\kilo\ohm}. \]
 Ehhez képest a két vezeték összesen \qty{0,1}{\ohm}-ja elhanyagolható. Emiatt nem kell külön feszültségmérő vezeték.
 
-\lepes{4. A megfelelő bekötés.} A 3 vezetékes mérésnél a harmadik vezeték a szórt elemek közös pontját (a földet) is a műszerhez köti. Az ábrán a bal oldali szórt elem így a generátorral kerül párhuzamosan: terheli, de a mért feszültséget nem változtatja meg. A jobb oldali az árammérővel párhuzamos, amelynek a feszültsége nulla (virtuális föld), ezért rajta gyakorlatilag nem folyik áram.\begin{center}
+\lepes{4. A megfelelő bekötés.} A 3 vezetékes mérésnél a harmadik vezeték a szórt elemek közös pontját (a földet) is a műszerhez köti. Az ábrán a bal oldali szórt elem így a generátorral kerül párhuzamosan: terheli, de a mért feszültséget nem változtatja meg. A jobb oldali az árammérővel párhuzamos, amelynek a feszültsége nulla (virtuális föld), ezért rajta gyakorlatilag nem folyik áram. (Az $R_{\mathrm{v}}$ vezeték-ellenállások miatt ez közelítés, de a szórt kapacitások reaktanciája mellett az eltérés elhanyagolható.)\begin{center}
 \begin{circuitikz}[scale=.8,transform shape]
 \draw (0,0) node[ground]{} to[sV,l=$U$] (0,2) to[R,l=$R_{\mathrm{v}}$] (2.6,2) to[C,l=$C$] (5.4,2) to[R,l=$R_{\mathrm{v}}$] (8,2);
 \draw (2.6,2) to[C,l_=$C_{\mathrm{sz}}$] (2.6,0) node[ground]{} (5.4,2) to[C,l=$C_{\mathrm{sz}}$] (5.4,0) node[ground]{};

@@ -9,7 +9,7 @@ Egy $R_x=\qty{100}{\ohm}$ névleges értékű ellenállást háromvezetékes mó
 $R_{\mathrm{m}}$ & a műszer által mért ellenállás & $[\unit{\ohm}]$\\
 $U$ & a műszer generátorának feszültsége & $[\unit{V}]$
 \end{jelolesek}
-\lepes{1. A parazita ellenállások nem okoznak hibát.} A 3 vezetékes mérésnél a harmadik vezeték a szórt elemek közös pontját (a földet) is a műszerhez köti. Az ábrán a bal oldali szórt elem így a generátorral kerül párhuzamosan: terheli, de a mért feszültséget nem változtatja meg. A jobb oldali az árammérővel párhuzamos, amelynek a feszültsége nulla (virtuális föld), ezért rajta gyakorlatilag nem folyik áram.\begin{center}
+\lepes{1. A földhöz kötő $R_f$ (parazita) ellenállások nem okoznak hibát.} A 3 vezetékes mérésnél a harmadik vezeték a parazita ellenállások közös pontját (a földet) is a műszerhez köti. Az ábrán a bal oldali $R_f$ így a generátorral kerül párhuzamosan: terheli, de a mért feszültséget nem változtatja meg. A jobb oldali az árammérővel párhuzamos, amelynek a feszültsége nulla (virtuális föld), ezért rajta gyakorlatilag nem folyik áram. (Az $R_s$ vezeték-ellenállások miatt ez közelítés, de $R_s\ll R_f$, ezért az eltérés elhanyagolható.)\begin{center}
 \begin{circuitikz}[scale=.8,transform shape]
 \draw (0,0) node[ground]{} to[sV,l=$U$] (0,2) to[R,l=$R_s$] (2.6,2) to[R,l=$R_x$] (5.4,2) to[R,l=$R_s$] (8,2);
 \draw (2.6,2) to[R,l_=$R_f$] (2.6,0) node[ground]{} (5.4,2) to[R,l=$R_f$] (5.4,0) node[ground]{};
