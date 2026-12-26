@@ -1,0 +1,26 @@
+% META {"id":"2016-jan-D1","section":"logfv","answer":"0, 2, 3, 4","key":"ok"}
+\begin{feladat}{2016-jan}{Digitális technika 1.}{1}
+Adja meg az alábbi logikai függvény maxterm indexeit!
+\[ F(A,B,C)=\overline{A}\,\overline{B}+B\overline{C} \]
+\begin{megoldas}{0, 2, 3, 4}
+\lepes{1. Hol 1 a függvény?} Az összeg akkor 1, ha legalább az egyik szorzat 1. A hiányzó változó értéke mindegy, ezért mindkét szorzat két kombinációt fed le. $A$ a legnagyobb helyiérték ($2^2$):
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $\overline{A}\,\overline{B}=1$, ha $A=0$ és $B=0$: ez $000=0$ és $001=1$.
+\item $B\overline{C}=1$, ha $B=1$ és $C=0$: ez $010=2$ és $110=6$.
+\end{itemize}
+\lepes{2. Hol 0 a függvény?} A többi négy helyen: 3, 4, 5, 7. Ezek mindegyikéhez egy \emph{maxterm} tartozik, vagyis egy olyan összeg, amely csak ott 0. Ahol a változó 0, ott egyenesen, ahol 1, ott negálva szerepel benne.
+
+\lepes{3. A maxterm indexe.} A tárgyban használt szabály szerint az indexben az egyenesen írt változó 1-et, a negált 0-t ér:
+\begin{center}
+\begin{igazsagtabla}{c|c|c}
+$F=0$ itt ($ABC$) & maxterm & index\\\hline
+$011=3$ & $A+\overline{B}+\overline{C}$ & $100=4$\\
+$100=4$ & $\overline{A}+B+C$ & $011=3$\\
+$101=5$ & $\overline{A}+B+\overline{C}$ & $010=2$\\
+$111=7$ & $\overline{A}+\overline{B}+\overline{C}$ & $000=0$
+\end{igazsagtabla}
+\end{center}
+A maxterm indexek tehát \textbf{0, 2, 3, 4}. Gyors ellenőrzés: a sorszám és az index összege mindig 7.
+\csapda{Sok más könyv a maxtermet annak a sornak a számával jelöli, ahol 0. Ott 3, 4, 5, 7 lenne a válasz. A hivatalos kulcs a tárgy szabályát követi.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,30 @@
+% META {"id":"2017-maj-D1","section":"logfv","answer":"minterm: 4, 5, 6, 7; maxterm: 7, 6, 5, 4","key":"ok"}
+\begin{feladat}{2017-maj}{Digitális technika 1.}{2}
+Adja meg az $F(A,B,C)=(A+B)(A+\overline{B}+\overline{C})(A+\overline{B}+C)$ logikai függvény minterm és maxterm indexeit! (Az $A$ változót tekintse a legmagasabb helyiértékűnek.)
+
+Minterm indexek:
+
+Maxterm indexek:
+\begin{megoldas}{minterm: 4, 5, 6, 7; maxterm: 7, 6, 5, 4}
+\lepes{1. Kiegészítés teljes maxtermekre.} \emph{Maxterm} az az összeg, amelyben mindhárom változó szerepel. Az $(A+B)$ tényezőből hiányzik $C$. Mivel $C\overline{C}=0$, hozzáadva semmi sem változik, és a tényező két maxtermre bontható:
+\[ A+B=A+B+C\overline{C}=(A+B+C)(A+B+\overline{C}). \]
+Így a függvény négy maxterm szorzata:
+\[ F=(A+B+C)(A+B+\overline{C})(A+\overline{B}+\overline{C})(A+\overline{B}+C). \]
+\lepes{2. Maxterm indexek.} A tárgyban használt szabály szerint az indexben az egyenesen írt változó 1-et, a negált 0-t ér. Az utolsó oszlop azt mutatja, melyik kombinációnál 0 az adott maxterm (ott, ahol minden tagja 0):
+\begin{center}
+\begin{igazsagtabla}{c|c|c}
+maxterm & index & itt 0 ($ABC$)\\\hline
+$A+B+C$ & $111=7$ & $000=0$\\
+$A+B+\overline{C}$ & $110=6$ & $001=1$\\
+$A+\overline{B}+C$ & $101=5$ & $010=2$\\
+$A+\overline{B}+\overline{C}$ & $100=4$ & $011=3$
+\end{igazsagtabla}
+\end{center}
+A maxterm indexek \textbf{7, 6, 5, 4}.
+
+\lepes{3. Minterm indexek.} A függvény a 0, 1, 2, 3 sorszámú helyeken 0, a többin 1. A minterm indexe annak a helynek a sorszáma, ahol a függvény 1, tehát a minterm indexek \textbf{4, 5, 6, 7}.
+
+Ellenőrzés: a 4--7 helyek éppen azok, ahol $A=1$, vagyis $F=A$. Valóban, ha $A=1$, minden tényező 1, ha pedig $A=0$, akkor $F=B(\overline{B}+\overline{C})(\overline{B}+C)=B\overline{B}=0$.
+\csapda{A két számsor csak ennél a függvénynél ugyanaz, általában különböznek. A maxterm indexe 7 mínusz a nulla helye ($7-0,\ 7-1,\ 7-2,\ 7-3$). Aki a maxtermet a nulla helyével jelöli, ahogy sok más könyv teszi, 0, 1, 2, 3-at kap. A hivatalos kulcs a tárgy szabályát követi.}
+\end{megoldas}
+\end{feladat}

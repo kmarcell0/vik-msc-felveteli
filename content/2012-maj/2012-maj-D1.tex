@@ -1,0 +1,24 @@
+% META {"id":"2012-maj-D1","section":"logfv","answer":"4, 5, 6","key":"ok"}
+\begin{feladat}{2012-maj}{Digitális technika 1.}{1}
+Adja meg az
+\[ F(A,B,C)=(A+B+C)(A+B+\overline{C})(A+\overline{B}+\overline{C})(A+\overline{B}+C)(\overline{A}+\overline{B}+\overline{C}) \]
+logikai függvény minterm indexeit!
+\begin{megoldas}{4, 5, 6}
+\lepes{1. Hol 0 a függvény?} A függvény összegek szorzata, és minden zárójelben mindhárom változó szerepel. Egy ilyen zárójel (maxterm) egyetlen kombinációnál 0: ott, ahol minden tagja 0. Az egyenesen írt változónak ehhez 0-nak, a negáltnak 1-nek kell lennie. $A$ a legnagyobb helyiérték ($2^2$):
+\begin{center}
+\begin{igazsagtabla}{c|c}
+tényező & itt lesz 0 ($ABC$)\\\hline
+$A+B+C$ & $000=0$\\
+$A+B+\overline{C}$ & $001=1$\\
+$A+\overline{B}+\overline{C}$ & $011=3$\\
+$A+\overline{B}+C$ & $010=2$\\
+$\overline{A}+\overline{B}+\overline{C}$ & $111=7$
+\end{igazsagtabla}
+\end{center}
+Ha egy tényező 0, a teljes szorzat is 0, tehát $F=0$ a 0, 1, 2, 3 és 7 sorszámú helyeken.
+
+\lepes{2. Hol 1 a függvény?} A maradék három helyen: $100=4$, $101=5$, $110=6$. A minterm indexe annak a kombinációnak a sorszáma, ahol a függvény 1, így a minterm indexek \textbf{4, 5, 6}:
+\[ F=A\overline{B}\,\overline{C}+A\overline{B}C+AB\overline{C}. \]
+\csapda{Itt nem a zárójelek indexét kérdezik. Az öt zárójel a függvény nulláit adja meg, a mintermek a többi helyhez tartoznak.}
+\end{megoldas}
+\end{feladat}

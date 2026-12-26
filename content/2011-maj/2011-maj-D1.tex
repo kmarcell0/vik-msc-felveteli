@@ -1,0 +1,24 @@
+% META {"id":"2011-maj-D1","section":"logfv","answer":"0, 1, 3, 4","key":"ok"}
+\begin{feladat}{2011-maj}{Digitális technika 1.}{2}
+Adja meg a maxterm indexeit az $F(A,B,C)=\overline{A}\,\overline{B}\,\overline{C}+\overline{A}\,\overline{B}C+\overline{A}B\overline{C}+A\overline{B}C$ logikai függvénynek!
+\begin{megoldas}{0, 1, 3, 4}
+\lepes{1. Hol 1 a függvény?} Az alak szorzatok összege, és minden szorzatban mindhárom változó szerepel, tehát mindegyik egy \emph{minterm}: a változók egyetlen kombinációjánál ad 1-et. Az egyenesen írt változó helyére 1-et, a negált helyére 0-t írva megkapjuk ezt a kombinációt. $A$ a legnagyobb helyiérték ($2^2$):
+\[ \overline{A}\,\overline{B}\,\overline{C}\to 000=0,\qquad \overline{A}\,\overline{B}C\to 001=1,\qquad \overline{A}B\overline{C}\to 010=2,\qquad A\overline{B}C\to 101=5. \]
+\lepes{2. Hol 0 a függvény?} A maradék négy helyen: 011, 100, 110 és 111. Ezekhez tartoznak a \emph{maxtermek}. Egy maxterm olyan összeg, amely pontosan egy kombinációnál 0, ezért ahol a változó 0, ott egyenesen, ahol 1, ott negálva szerepel benne.
+
+\lepes{3. A maxterm indexe.} A tárgyban használt szabály ugyanaz, mint a mintermnél: az egyenesen írt változó 1-et, a negált 0-t ér. Mivel a maxtermben minden változó éppen fordítva áll, mint a hozzá tartozó kombinációban, az index a sorszám 7-re kiegészítője:
+\begin{center}
+\begin{igazsagtabla}{c|c|c}
+$F=0$ itt ($ABC$) & maxterm & index\\\hline
+$011=3$ & $A+\overline{B}+\overline{C}$ & $100=4$\\
+$100=4$ & $\overline{A}+B+C$ & $011=3$\\
+$110=6$ & $\overline{A}+\overline{B}+C$ & $001=1$\\
+$111=7$ & $\overline{A}+\overline{B}+\overline{C}$ & $000=0$
+\end{igazsagtabla}
+\end{center}
+A maxterm indexek tehát \textbf{0, 1, 3, 4}.
+\csapda{Sok más könyv a maxtermet annak a sornak a számával jelöli, ahol 0. Ott 3, 4, 6, 7 lenne a válasz. A hivatalos kulcs a tárgy szabályát követi.}
+
+Megjegyzés: az eredeti lapon az $\overline{A}\,\overline{B}\,\overline{C}$ és az $\overline{A}\,\overline{B}$ fölött a vonal egybeér. A kulcsból látszik, hogy változónkénti negálásról van szó, nem a szorzat negáltjáról.
+\end{megoldas}
+\end{feladat}

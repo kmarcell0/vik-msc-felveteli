@@ -1,0 +1,22 @@
+% META {"id":"2015-maj-D1","section":"logfv","answer":"(i) 7, 6, 4; (ii) Karnaugh-tábla AB sorokkal, C oszlopokkal: 00 / 10 / 11 / 11","key":"ok"}
+\begin{feladat}{2015-maj}{Digitális technika 1. (i)--(ii)}{2}
+Legyen $F(A,B,C)$ az alábbi logikai függvény:
+\[ F(A,B,C)=(A+B+C)\,(A+B+\overline{C})\,(A+\overline{B}+\overline{C}) \]
+\resz{i} Adja meg $F(A,B,C)$ maxterm indexeit!
+
+\resz{ii} Töltse ki az $F(A,B,C)$ függvény Karnaugh-tábláját!
+\begin{abra}
+\kmapx[sor=4,oszlop=2,fent={C/2/2},lent={},bal={A/3/4},jobb={B/2/3}]{F}{,,,,,,,}
+\end{abra}
+\begin{megoldas}{(i) 7, 6, 4; (ii) lásd a kitöltött táblát}
+\lepes{(i) Maxterm indexek.} A függvény összegek szorzata, és minden zárójelben mindhárom változó szerepel, tehát mindegyik zárójel egy \emph{maxterm}. A tárgyban használt szabály szerint az indexben az egyenesen írt változó 1-et, a negált 0-t ér, és $A$ a legnagyobb helyiérték ($2^2$):
+\[ A+B+C\to 111=\mathbf{7},\qquad A+B+\overline{C}\to 110=\mathbf{6},\qquad A+\overline{B}+\overline{C}\to 100=\mathbf{4}. \]
+\lepes{(ii) Hol 0 a függvény?} A szorzat akkor 0, ha valamelyik zárójel 0, egy zárójel pedig akkor, ha minden tagja 0. Ehhez az egyenesen írt változónak 0-nak, a negáltnak 1-nek kell lennie:
+\[ A+B+C=0:\ ABC=000,\qquad A+B+\overline{C}=0:\ ABC=001,\qquad A+\overline{B}+\overline{C}=0:\ ABC=011. \]
+A táblában a vonal azt jelöli, hol 1 az adott változó. A sorok így $AB=00,\,01,\,11,\,10$, az oszlopok $C=0,\,1$. A három 0 az első sorba ($AB=00$, mindkét $C$) és a második sor jobb oldalára ($AB=01$, $C=1$) kerül, a többi cella 1:
+\begin{center}
+\kmapx[sor=4,oszlop=2,fent={C/2/2},lent={},bal={A/3/4},jobb={B/2/3}]{F}{0,0,1,0,1,1,1,1}
+\end{center}
+\csapda{Sok más könyv a maxtermet annak a sornak a számával jelöli, ahol 0. Ott 0, 1, 3 lenne az (i) válasza. A két szám összege mindig 7, a hivatalos kulcs a tárgy szabályát követi.}
+\end{megoldas}
+\end{feladat}

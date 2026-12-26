@@ -1,0 +1,29 @@
+% META {"id":"2011-jan-D1","section":"logfv","answer":"F=(A+B+C)(A+B+/C)(A+/B+C)(A+/B+/C)(/A+B+C)","key":"ok"}
+\begin{feladat}{2011-jan}{Digitális technika 1.}{2}
+Adja meg az $F(A,B,C)=AB+AC$ logikai függvény konjunktív kanonikus algebrai alakját!
+\begin{megoldas}{$F=(A+B+C)(A+B+\overline{C})(A+\overline{B}+C)(A+\overline{B}+\overline{C})(\overline{A}+B+C)$}
+\lepes{1. Mit kérnek?} A \emph{konjunktív kanonikus alak} összegek szorzata, ahol minden zárójelben \emph{minden} változó szerepel, egyenesen (ponáltan) vagy negálva. Egy ilyen zárójel neve maxterm. Egy maxterm a változók egyetlen kombinációjánál ad 0-t, ezért pontosan annyi maxterm kell, ahány helyen a függvény 0.
+
+\lepes{2. Hol 0 a függvény?} Kiemeléssel $F=A(B+C)$, tehát $F=1$, ha $A=1$, és $B$ és $C$ közül legalább az egyik 1. Minden más esetben $F=0$:
+\begin{center}
+\begin{igazsagtabla}{l|cccccccc}
+$ABC$ & 000 & 001 & 010 & 011 & 100 & 101 & 110 & 111\\\hline
+$F$ & \textbf{0} & \textbf{0} & \textbf{0} & \textbf{0} & \textbf{0} & 1 & 1 & 1
+\end{igazsagtabla}
+\end{center}
+\lepes{3. Maxtermek felírása.} Minden 0-hoz olyan összeget írunk, amely éppen ott 0. Egy összeg akkor 0, ha minden tagja 0. Ezért ahol a változó értéke 0, ott egyenesen írjuk, ahol 1, ott negálva:
+\begin{center}
+\begin{igazsagtabla}{c|c}
+$ABC$ & maxterm\\\hline
+000 & $A+B+C$\\
+001 & $A+B+\overline{C}$\\
+010 & $A+\overline{B}+C$\\
+011 & $A+\overline{B}+\overline{C}$\\
+100 & $\overline{A}+B+C$
+\end{igazsagtabla}
+\end{center}
+A függvény ezek szorzata, mert a szorzat akkor 0, ha bármelyik tényezője 0:
+\[ F=(A+B+C)(A+B+\overline{C})(A+\overline{B}+C)(A+\overline{B}+\overline{C})(\overline{A}+B+C). \]
+\csapda{Az $F=A(B+C)$ is összegek szorzata, de nem kanonikus, mert a tényezőiből hiányoznak változók.}
+\end{megoldas}
+\end{feladat}
