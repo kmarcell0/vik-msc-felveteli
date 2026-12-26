@@ -1,0 +1,19 @@
+% META {"id":"2013-maj-J1","section":"haromfazis","answer":"c","key":"ok"}
+\begin{feladat}{2013-maj}{Jelek és rendszerek 1.}{1}
+Egy háromfázisú, \qty{6}{kV} (vonali) feszültségű hálózatról táplált motor hatásos és meddő teljesítményfelvétele: $P=\qty{2}{MW}$, $Q=\qty{1}{Mvar}$. A motor állórésze delta kapcsolású. Számítsa ki állandósult üzemállapotban a motor teljesítménytényezőjét, a $\cos\varphi$ értékét!
+\begin{tasks}(5)
+\task $0{,}7$\task $0{,}8$\task $0{,}89$\task $0{,}9$\task $0{,}95$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$S$ & látszólagos teljesítmény & $[\unit{VA}]$
+\end{jelolesek}
+\lepes{1. Látszólagos teljesítmény.} A hatásos és a meddő teljesítmény derékszögű háromszög két befogója, az átfogó a látszólagos teljesítmény:
+\[ S=\sqrt{P^2+Q^2}=\sqrt{(\qty{2}{MW})^2+(\qty{1}{Mvar})^2}=\qty{2,236}{MVA}. \]
+\lepes{2. Teljesítménytényező.} $\cos\varphi$ megmutatja, hogy a látszólagos teljesítmény mekkora része hatásos:
+\[ \cos\varphi=\frac{P}{S}=\frac{\qty{2}{MW}}{\qty{2,236}{MVA}}=0{,}894\approx 0{,}89. \]
+A \qty{6}{kV} és a delta kapcsolás felesleges adat: a teljesítmények már a teljes háromfázisú motorra vonatkoznak, a hányadosból a feszültség és az áram kiesik.
+
+\csapda{A $0{,}9$ (d) válasz) csak durvább kerekítés, a pontosabb érték a $0{,}89$.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,34 @@
+% META {"id":"2011-maj-J2","section":"haromfazis","answer":"e","key":"ok"}
+\begin{feladat}{2011-maj}{Jelek és rendszerek 2.}{2}
+Adottak egy \qty{50}{Hz} üzemi frekvenciájú hálózatról táplált aszinkron motor névleges adatai és a hálózatból felvett háromfázisú hatásos és meddő teljesítmény. A motor állórésze $\Delta$ kapcsolású. Számítsa ki, hogy állandósult üzemállapotban a szinuszos időfüggvényű $U_A-U_B$ vonali feszültség nulla-átmenete és az $A$ fázisban mért áram nulla-átmenete között mennyi idő telik el, ha $U_{\mathrm{n}}=\qty{6}{kV}$ (vonali), $P=\qty{2}{MW}$ (3 fázisú), $Q=\qty{1}{Mvar}$ (3 fázisú)!
+\begin{tasks}(5)
+\task \qty{0,83}{ms}\task \qty{1}{ms}\task \qty{1,48}{ms}\task \qty{1,67}{ms}\task \qty{3,14}{ms}
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$\varphi$ & az $A$ fázis áramának késése az $U_A$ \emph{fázis}feszültséghez képest & $[{}^\circ]$\\
+$\Delta t$ & a két nullátmenet közötti idő & $[\unit{s}]$\\
+$T$ & periódusidő, \qty{50}{Hz}-en \qty{20}{ms} & $[\unit{s}]$
+\end{jelolesek}
+\lepes{1. Fázisszög a teljesítményekből.} Szimmetrikus fogyasztónál a teljesítményekből számolt $\varphi$ a \emph{fázisfeszültség} és a vonali áram közötti szög, akár csillag-, akár deltakapcsolású a motor:
+\[ \varphi=\arctan\frac{Q}{P}=\arctan\frac{\qty{1}{Mvar}}{\qty{2}{MW}}=26{,}6^\circ. \]
+A motor meddőt vesz fel, ezért az áram késik.
+
+\lepes{2. Áttérés a vonali feszültségre.} A kérdés az $U_{AB}=U_A-U_B$ feszültséghez viszonyít. Ez $30^\circ$-kal siet az $U_A$ fázisfeszültséghez képest:
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center)]
+\draw[nyil,fo,thick] (0,0) -- (0:2) node[right]{$U_A$};
+\draw[nyil,fo,thick] (0,0) -- (-120:1.15) node[left]{$U_B$};
+\draw[nyil,jo,thick] (0,0) -- (30:3.1) node[right]{$U_{AB}=U_A-U_B$};
+\draw[nyil,baj,thick] (0,0) -- (-26.6:2.4) node[right]{$I_A$};
+\draw (0:1.25) arc (0:30:1.25);\node[felirat] at (15:1.6){$30^\circ$};
+\draw (0:1.05) arc (0:-26.6:1.05);\node[felirat] at (-13.3:1.5){$26{,}6^\circ$};
+\end{tikzpicture}
+\end{center}
+Az $A$ fázis árama tehát $30^\circ+26{,}6^\circ=56{,}6^\circ$-kal késik $U_{AB}$ mögött.
+
+\lepes{3. Szögből idő.} Egy teljes periódus $360^\circ$, vagyis \qty{20}{ms}:
+\[ \Delta t=\frac{56{,}6^\circ}{360^\circ}\cdot T=\frac{56{,}6^\circ}{360^\circ}\cdot\qty{20}{ms}=\qty{3,14}{ms}. \]
+\csapda{Az \qty{1,48}{ms} (c) válasz) csak a $26{,}6^\circ$-nak felel meg: ez a fázisfeszültséghez mért késés. Az \qty{1,67}{ms} (d) válasz) pedig csak a $30^\circ$-os eltolásé.}
+\end{megoldas}
+\end{feladat}

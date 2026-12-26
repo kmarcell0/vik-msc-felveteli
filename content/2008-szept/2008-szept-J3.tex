@@ -1,0 +1,20 @@
+% META {"id":"2008-szept-J3","section":"haromfazis","answer":"c","key":"ok"}
+\begin{feladat}{2008-szept}{Jelek és rendszerek 3.}{2}
+A $\overline{Z}=(4+3\mathrm{j})\ \unit{\ohm}$ fázis-impedanciájú csillagkapcsolású, szimmetrikus 3-fázisú fogyasztót $U_{\mathrm{v}}=\qty{400}{V}$ vonali feszültségű szimmetrikus 3-fázisú generátor táplálja. Adja meg a vonali áramok effektív értékét!
+\begin{tasks}(5)
+\task \qty{25}{A}\task \qty{8}{A}\task \qty{46,2}{A}\task \qty{33}{kA}\task \qty{33}{A}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{f}}$ & fázisfeszültség: egy fázisvezető és a csillagpont közötti feszültség & $[\unit{V}]$\\
+$I_{\mathrm{v}},\ I_{\mathrm{f}}$ & a vonali, ill. az impedancián folyó áram effektív értéke & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. Feszültség egy impedancián.} Csillagkapcsolásnál mindegyik impedancia egy fázisvezető és a csillagpont közé van kötve, ezért a fázisfeszültség jut rá. Ez a vonali feszültség $\sqrt3$-ad része:
+\[ U_{\mathrm{f}}=\frac{U_{\mathrm{v}}}{\sqrt3}=\frac{\qty{400}{V}}{\sqrt3}=\qty{231}{V}. \]
+\lepes{2. Az impedancia nagysága.} Az ohmos és az induktív rész merőleges egymásra a komplex síkon, ezért Pitagorasz-tétellel összegezzük őket:
+\[ |Z|=\sqrt{(\qty{4}{\ohm})^2+(\qty{3}{\ohm})^2}=\qty{5}{\ohm}. \]
+\lepes{3. Áram.} Csillagkapcsolásnál a vezeték és az impedancia sorban van, tehát a vonali áram megegyezik az impedancia áramával:
+\[ I_{\mathrm{v}}=I_{\mathrm{f}}=\frac{U_{\mathrm{f}}}{|Z|}=\frac{\qty{231}{V}}{\qty{5}{\ohm}}=\qty{46,2}{A}. \]
+\csapda{Ha $|Z|$ helyett a $4+3=\qty{7}{\ohm}$ sima összeggel osztunk, \qty{33}{A} jön ki (e) válasz).}
+\end{megoldas}
+\end{feladat}

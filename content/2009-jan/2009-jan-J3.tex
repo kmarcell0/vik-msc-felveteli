@@ -1,0 +1,49 @@
+% META {"id":"2009-jan-J3","section":"haromfazis","answer":"c","key":"ok"}
+\begin{feladat}{2009-jan}{Jelek és rendszerek 3.}{2}
+A 3-fázisú fogyasztót $U_{\mathrm{v}}=\qty{400}{V}$ effektív értékű, vonali feszültségű szimmetrikus 3-fázisú generátor táplálja. $R=\qty{10}{\ohm}$, $\omega L=\qty{20}{\ohm}$, $1/\omega C=\qty{10}{\ohm}$. Adja meg az $I_1$ vonali áram effektív értékét!
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,3.4) to[short,*-*] (1.8,3.4) to[C,l=$C$] (4.2,3.4) -- (4.2,0) to[short,-*] (0,0);
+\draw (1.8,3.4) to[R,l_=$R$,-*] (1.8,1.1);
+\draw (0,1.1) to[short,*-] (1.8,1.1) to[L,l=$L$,-*] (4.2,1.1);
+\draw[nyil] (.3,3.7) -- (1.3,3.7) node[midway,above]{$I_1$};
+\draw[nyil] (0,3.1) -- (0,1.4) node[midway,right]{$U_1$};
+\draw[nyil] (0,.9) -- (0,.2) node[midway,right]{$U_2$};
+\draw[nyil] (-.7,.1) -- (-.7,3.3) node[midway,left]{$U_3$};
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(5)
+\task \qty{10}{A}\task \qty{40}{A}\task \qty{77,3}{A}\task \qty{27,3}{A}\task \qty{80}{A}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\overline{U}_1,\overline{U}_2,\overline{U}_3$ & a három vonali feszültség fazora, effektív értékkel & $[\unit{V}]$\\
+$\overline{I}_R,\ \overline{I}_C$ & az 1. kapocsból az ellenálláson, ill. a kondenzátoron át elfolyó áram & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. Mi mire van kötve?} Mindhárom elem két fázisvezető között van, ez tehát delta kapcsolás, három különböző impedanciával. Mindegyik elemre a teljes \qty{400}{V} jut: az ellenállásra $U_1$, a tekercsre $U_2$, a kondenzátorra $U_3$. Az $I_1$ áram az ellenállás és a kondenzátor között oszlik meg. A tekercs nem csatlakozik az 1. kapocshoz, itt nincs szerepe.
+
+\lepes{2. A feszültségek fazorai.} A szimmetrikus feszültségek egyenlő nagyok, és egymáshoz képest $120^\circ$-kal vannak eltolva. A szokásos (pozitív) fázissorrenddel:
+\[ \overline{U}_1=\qty{400}{V}\,\angle 0^\circ,\qquad \overline{U}_2=\qty{400}{V}\,\angle{-120^\circ},\qquad \overline{U}_3=\qty{400}{V}\,\angle 120^\circ. \]
+\lepes{3. A két ágáram.} $U_3$ nyila a 3. kapocstól az 1. felé mutat, az áramot viszont az 1.-től a 3. felé keressük. Ezért a kondenzátornál $-\overline{U}_3=\qty{400}{V}\,\angle{-60^\circ}$-kal kell számolni. A kondenzátor árama $90^\circ$-kal siet a feszültségéhez képest:
+\[ \overline{I}_R=\frac{\overline{U}_1}{R}=\frac{\qty{400}{V}\,\angle 0^\circ}{\qty{10}{\ohm}}=\qty{40}{A}\,\angle 0^\circ,\qquad
+\overline{I}_C=\frac{-\overline{U}_3}{-\mathrm{j}/\omega C}=\frac{\qty{400}{V}\,\angle{-60^\circ}}{\qty{10}{\ohm}\,\angle{-90^\circ}}=\qty{40}{A}\,\angle 30^\circ. \]
+\lepes{4. Összegzés fazorosan.} Az 1. csomópontra $\overline{I}_1=\overline{I}_R+\overline{I}_C$. Valós és képzetes részre bontva:
+\begin{center}
+\begin{tikzpicture}[x=.055cm,y=.055cm,baseline=(current bounding box.center)]
+\draw[nyil,fo,thick] (0,0) -- (40,0) node[midway,below]{$\overline{I}_R$};
+\draw[nyil,jo,thick] (40,0) -- (74.64,20) node[pos=.9,below right=1pt]{$\overline{I}_C$};
+\draw[nyil,baj,thick] (0,0) -- (74.64,20) node[midway,above left=-1pt]{$\overline{I}_1$};
+\draw[densely dashed,szurke] (40,0) -- (62,0);
+\draw (52,0) arc (0:30:12);\node[felirat] at (58,4.2){$30^\circ$};
+\end{tikzpicture}
+\qquad
+$\begin{aligned}
+\overline{I}_1&=\qty{40}{A}+(\qty{40}{A}\cos30^\circ+\mathrm{j}\,\qty{40}{A}\sin30^\circ)\\&=(74{,}6+20\,\mathrm{j})\ \unit{A},\\
+I_1&=\sqrt{74{,}6^2+20^2}\ \unit{A}=\qty{77,3}{A}.
+\end{aligned}$
+\end{center}
+\csapda{A \qty{80}{A} (e) válasz) a két áram sima összege. Ez csak akkor lenne igaz, ha azonos fázisban lennének, itt viszont $30^\circ$ van köztük.}
+
+\emph{Megjegyzés:} aszimmetrikus fogyasztónál az eredmény függ a fázissorrendtől. Fordított sorrenddel \qty{20,7}{A} jönne ki, ez nincs a válaszok között.
+\end{megoldas}
+\end{feladat}

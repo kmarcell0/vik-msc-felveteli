@@ -1,0 +1,22 @@
+% META {"id":"2015-jan-J11","section":"haromfazis","answer":"c","key":"ok"}
+\begin{feladat}{2015-jan}{Jelek és rendszerek 11.}{1}
+Egy delta kapcsolású, háromfázisú villamos motor csatlakozási pontján a vonali feszültségek komplex effektív értékei: $U_{ab}=400\cdot \mathrm{e}^{\mathrm{j}30^\circ}$, $U_{bc}=400\cdot \mathrm{e}^{-\mathrm{j}90^\circ}$, $U_{ca}=400\cdot \mathrm{e}^{\mathrm{j}150^\circ}$ $[\unit{V}]$, a vonali áramok pozitív sorrendű összetevőjének komplex effektív értéke: $I_1=10\cdot \mathrm{e}^{-\mathrm{j}30^\circ}$ $[\unit{A}]$. Számítsa ki a motor $P^{3\mathrm{F}}$ háromfázisú hatásos teljesítményfelvételét!
+\begin{tasks}(5)
+\task \qty{3,46}{kW}\task \qty{4}{kW}\task \qty{6}{kW}\task \qty{6,93}{kW}\task \qty{12}{kW}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\overline{U}_a$ & az $a$ fázis fázisfeszültségének fazora & $[\unit{V}]$\\
+$\varphi$ & a fázisfeszültség és a vonali áram közötti szög & $[{}^\circ]$
+\end{jelolesek}
+\lepes{1. Miért elég a pozitív sorrendű áram?} A megadott három vonali feszültség egyenlő nagy, és $120^\circ$-onként követi egymást $a$, $b$, $c$ sorrendben: tisztán pozitív sorrendű rendszer. Ilyen feszültséggel csak az áram pozitív sorrendű része ad háromfázisú hatásos teljesítményt. Így a képlet ugyanaz, mint szimmetrikus fogyasztónál.
+
+\lepes{2. A fázisszög.} A teljesítményhez a \emph{fázisfeszültség} és a vonali áram közötti szög kell. Pozitív sorrendben $\overline{U}_{ab}$ $30^\circ$-kal siet $\overline{U}_a$-hoz képest, a nagysága pedig a $\sqrt3$-szorosa:
+\[ \overline{U}_a=\frac{\qty{400}{V}}{\sqrt3}\,\mathrm{e}^{\mathrm{j}(30^\circ-30^\circ)}=\qty{231}{V}\,\mathrm{e}^{\mathrm{j}0^\circ},\qquad \varphi=0^\circ-(-30^\circ)=30^\circ. \]
+\lepes{3. Teljesítmény.}
+\[ P^{3\mathrm{F}}=3\,U_aI_1\cos\varphi=3\cdot\qty{231}{V}\cdot\qty{10}{A}\cdot\cos30^\circ\approx\qty{6}{kW}. \]
+Ugyanezt adja a $\sqrt3\,U_{\mathrm{v}}I_{\mathrm{v}}\cos\varphi=\sqrt3\cdot\qty{400}{V}\cdot\qty{10}{A}\cdot\cos30^\circ$ képlet. A motor delta kapcsolása nem számít, mert a hálózat felőli (vonali) áramot ismerjük.
+
+\csapda{Ha $\varphi$-t $\overline{U}_{ab}$ és $\overline{I}_1$ között mérjük ($60^\circ$), \qty{3,46}{kW} jön ki (a) válasz). Ha a $\cos\varphi$ kimarad, \qty{6,93}{kW} (d) válasz).}
+\end{megoldas}
+\end{feladat}

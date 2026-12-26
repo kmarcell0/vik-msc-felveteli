@@ -1,0 +1,36 @@
+% META {"id":"2009-jun-J3","section":"haromfazis","answer":"d","key":"ok"}
+\begin{feladat}{2009-jun}{Jelek és rendszerek 3.}{2}
+A 3-fázisú fogyasztót $U_{\mathrm{v}}=\qty{400}{V}$ effektív értékű, vonali feszültségű szimmetrikus 3-fázisú generátor táplálja. $R=\qty{10}{\ohm}$, $\omega L=\qty{20}{\ohm}$, $1/\omega C=\qty{10}{\ohm}$. Adja meg a 3-fázisú fogyasztó meddő teljesítményét!
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\draw (0,3.4) to[short,*-*] (1.8,3.4) to[C,l=$C$] (4.2,3.4) -- (4.2,0) to[short,-*] (0,0);
+\draw (1.8,3.4) to[R,l_=$R$,-*] (1.8,1.1);
+\draw (0,1.1) to[short,*-] (1.8,1.1) to[L,l=$L$,-*] (4.2,1.1);
+\draw[nyil] (.3,3.7) -- (1.3,3.7) node[midway,above]{$I_1$};
+\draw[nyil] (0,3.1) -- (0,1.4) node[midway,right]{$U_1$};
+\draw[nyil] (0,.9) -- (0,.2) node[midway,right]{$U_2$};
+\draw[nyil] (-.7,.1) -- (-.7,3.3) node[midway,left]{$U_3$};
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(4)
+\task \qty{10}{kvar}\task \qty{40}{VA}\task \qty{77,3}{W}\task \qty{-8}{kvar}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$Q_L,\ Q_C$ & a tekercs, ill. a kondenzátor meddő teljesítménye (felvett, előjeles) & $[\unit{\var}]$\\
+$Q$ & a teljes fogyasztó meddő teljesítménye & $[\unit{\var}]$
+\end{jelolesek}
+\lepes{1. Feszültség az elemeken.} Mindhárom elem két fázisvezető közé van kötve (delta kapcsolás), ezért mindegyikre a teljes vonali feszültség, \qty{400}{V} jut. A meddő teljesítményhez a feszültségek fázisszöge nem kell, így elemenként számolhatunk.
+
+\lepes{2. Az egyes elemek meddő teljesítménye.} Az ellenállásé nulla. A tekercs meddőt vesz fel (pozitív), a kondenzátor meddőt ad le (negatív előjel):
+\begin{align*}
+Q_L&=\frac{U_{\mathrm{v}}^2}{\omega L}=\frac{(\qty{400}{V})^2}{\qty{20}{\ohm}}=\qty{8}{kvar},\\
+Q_C&=-\frac{U_{\mathrm{v}}^2}{1/\omega C}=-\frac{(\qty{400}{V})^2}{\qty{10}{\ohm}}=\qty{-16}{kvar}.
+\end{align*}
+\lepes{3. Összeg.}
+\[ Q=Q_L+Q_C=\qty{8}{kvar}-\qty{16}{kvar}=\qty{-8}{kvar}. \]
+A negatív előjel szerint a fogyasztó eredőben kapacitív.
+
+A b) és a c) válasz már a mértékegysége alapján kizárható: a VA a látszólagos, a W a hatásos teljesítmény egysége, a meddőé a var.
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,22 @@
+% META {"id":"2012-jan-J2","section":"haromfazis","answer":"c","key":"ok"}
+\begin{feladat}{2012-jan}{Jelek és rendszerek 2.}{1}
+Egy \qty{6}{kV}-os névleges vonali feszültségű, \qty{50}{Hz} frekvenciájú hálózatról táplált szinkron motor hálózatból felvett háromfázisú hatásos és meddő teljesítménye $P=\qty{1}{MW}$, $Q=\qty{700}{kvar}$. A motor állórésze Y kapcsolású. Számítsa ki állandósult üzemállapotban a fázisfeszültség és a motor árama közötti fázisszöget!
+\begin{tasks}(5)
+\task $25^\circ$\task $30^\circ$\task $35^\circ$\task $55^\circ$\task $60^\circ$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{f}},\ I$ & a fázisfeszültség és a motoráram effektív értéke & $[\unit{V}],\ [\unit{A}]$\\
+$\varphi$ & a fázisfeszültség és a motoráram közötti szög & $[{}^\circ]$
+\end{jelolesek}
+\lepes{1. Kapcsolat a teljesítmények és a szög között.} Szimmetrikus háromfázisú fogyasztónál a három fázis teljesítménye egyforma:
+\[ P=3\,U_{\mathrm{f}}I\cos\varphi,\qquad Q=3\,U_{\mathrm{f}}I\sin\varphi. \]
+A kettőt elosztva a feszültség és az áram kiesik, ezért a \qty{6}{kV}-ra nincs szükség.
+
+\lepes{2. A szög.}
+\[ \tan\varphi=\frac{Q}{P}=\frac{\qty{700}{kvar}}{\qty{1000}{kW}}=0{,}7\quad\Rightarrow\quad\varphi=\arctan 0{,}7\approx 35^\circ. \]
+A motor meddőt vesz fel ($Q>0$), ezért az áram $35^\circ$-kal késik a fázisfeszültséghez képest.
+
+\csapda{Fordított hányadossal ($P/Q$) az $55^\circ$-os pótszög adódik (d) válasz).}
+\end{megoldas}
+\end{feladat}
