@@ -1,0 +1,155 @@
+\def\URLa{https://vik.hk/wp-content/uploads/2019/12/2019-jun-vill.pdf}
+\def\URLb{https://vik.hk/wp-content/uploads/2018/11/2013-maj-vill.pdf}
+\chapter{Digitális technika}
+\section{Kombinációs hálózatok, Karnaugh-tábla}
+\begin{feladat}{2019. május 28.}{Digitális technika 1.}{1}{\URLa}
+Válassza ki, hogy melyik alábbi Karnaugh-tábla felel meg pontosan a következő specifikációnak:
+Egy 4 bemenetű ($ABCD$), 1 kimenetű ($F$) kombinációs hálózatnak a kimenete 0, ha az $ABCD$ bemenetre kapcsolt BCD szám maradék nélkül osztható 3-mal. A bemeneten kizárólag BCD ábrázolású számok fordulhatnak elő!
+\begin{tasks}(4)
+\task \kmap{F}{0,1,0,1,1,1,1,0,0,1,0,1,1,0,1,1}
+\task \kmap{F}{1,0,1,0,0,0,0,1,1,0,1,0,0,1,0,0}
+\task \kmap{F}{--,1,0,1,1,1,1,0,0,1,--,1,1,0,1,1}
+\task \kmap{F}{0,1,0,1,1,1,1,0,--,--,--,--,1,0,--,--}
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Mely számok fordulhatnak elő?} A BCD kód egy decimális számjegyet ír le, ezért a bemenet csak $0\ldots 9$ lehet. A $10\ldots 15$ kombinációk sosem jelennek meg, így ott a kimenet közömbös: a táblában „--” áll. Közömbös cellának tehát pontosan a 10, 11, 12, 13, 14, 15 helyén kell lennie.
+
+\lepes{2. Hol lesz 0 a kimenet?} A $0\ldots 9$ tartományban 3-mal osztható a 0, 3, 6 és 9 (a 0 is, mert $0 = 3\cdot 0$). Itt $F=0$, a többi érvényes számnál (1, 2, 4, 5, 7, 8) $F=1$.
+
+\lepes{3. Beírás a táblába.} $A$ a legnagyobb ($2^3=8$), $D$ a legkisebb ($2^0=1$) helyiérték. A sorok $AB = 00, 01, 11, 10$, az oszlopok $CD = 00, 01, 11, 10$ sorrendben követik egymást, ezért a 3. és a 4. oszlop „fel van cserélve” a növekvő sorrendhez képest:
+\begin{center}
+\begin{tikzpicture}[x=9mm,y=6.5mm,font=\small]
+\foreach \v [count=\i from 0] in {0,1,3,2,4,5,7,6,12,13,15,14,8,9,11,10}{\pgfmathtruncatemacro\r{\i/4}\pgfmathtruncatemacro\c{mod(\i,4)}
+ \pgfmathtruncatemacro\z{(\v<10 && mod(\v,3)==0)?1:0}\pgfmathtruncatemacro\x{\v>9?1:0}
+ \ifnum\z=1 \fill[jo!25] (\c,-\r) rectangle +(1,-1);\fi \ifnum\x=1 \fill[black!9] (\c,-\r) rectangle +(1,-1);\fi
+ \node at (\c+.5,-\r-.5){\v};}
+\draw[step=1] (0,0) grid (4,-4);
+\foreach \l [count=\i from 0] in {00,01,11,10}{\node[above] at (\i+.5,0){\footnotesize\l};\node[left] at (0,-\i-.5){\footnotesize\l};}
+\node[left] at (0,.5){\footnotesize$AB\backslash CD$};
+\fill[jo!25] (5,-1) rectangle +(.5,-.6);\node[right] at (5.6,-1.3){3-mal osztható: $F=0$};
+\fill[black!9] (5,-2) rectangle +(.5,-.6);\node[right] at (5.6,-2.3){nem BCD szám: közömbös};
+\draw (5,-3) rectangle +(.5,-.6);\node[right] at (5.6,-3.3){a többi: $F=1$};
+\end{tikzpicture}
+\end{center}
+Ez pontosan a \textbf{d)} tábla. Az a) nem használja ki a közömbös helyeket, a b) ennek a negáltja, a c) pedig a 0-nál és a 15-nél jelöl közömböst, pedig a 0 érvényes BCD szám.
+\end{megoldas}
+\end{feladat}
+
+\chapter{Elektronika}
+\section{Tranzisztoros kapcsolások analízise}
+\begin{feladat}{2019. május 28.}{Elektronika 1. (i)--(iv)}{4}{\URLa}
+Adott az alábbi kapcsolás. Tápfeszültség: $U_{\mathrm t}=\qty{10}{V}$. Ellenállások: $R_{\mathrm{S}}={?}$, $R_{\mathrm{D}}=\qty{3,5}{\kilo\ohm}$, $R_{\mathrm{g}}=\qty{5}{\kilo\ohm}$. A növekményes MOSFET transzfer karakterisztikája elzáródásos tartományban
+\[ i_{\mathrm{D}}=I_{\mathrm{D00}}\left(\frac{u_{\mathrm{GS}}-U_{\mathrm{p}}}{U_{\mathrm{p}}}\right)^{2},\qquad U_{\mathrm{p}}=\qty{2}{V},\quad I_{\mathrm{D00}}=\qty{2}{mA}. \]
+A további, nem specifikált paraméterek alapértelmezés szerinti (extrém) értékűek. A MOSFET munkaponti árama $I_{\mathrm{D0}}=\qty{2}{mA}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[nigfete](M) at (0,0){};
+\draw (M.D) to[short] (0,1) coordinate(d) to[R,l=$R_{\mathrm{D}}$,*-o] (0,3) node[right=2pt]{$+U_{\mathrm t}$};
+\draw (d) to[short,-o] (1.3,1) node[right]{$U_0+u_{\mathrm{ki}}$};
+\draw (M.S) to[short] (0,-1) coordinate(s) to[R,l=$R_{\mathrm{S}}$,*-o] (0,-3) node[right=2pt]{$-U_{\mathrm t}$};
+\draw (s) to[C,l_=$C_{\mathrm{S}}$] (-1.7,-1) node[ground]{};
+\draw (M.G) to[R,l_=$R_{\mathrm{g}}$] (-3.2,0 |- M.G) coordinate(g);
+\draw (g) to[sV] (-3.2,-2.4) node[ground]{};
+\draw[-{Stealth}] (-3.85,-.8)--(-3.85,-1.9) node[midway,left]{$u_{\mathrm{be}}$};
+\end{circuitikz}
+\end{abra}
+\resz{i} Mekkorára válasszuk $R_{\mathrm{S}}$ értékét ahhoz, hogy a tranzisztor munkaponti árama \qty{2}{mA} legyen?
+\begin{tasks}(6)
+\task \qty{1}{\kilo\ohm}\task \qty{2}{\kilo\ohm}\task \qty{3}{\kilo\ohm}\task \qty{4}{\kilo\ohm}\task \qty{5}{\kilo\ohm}\task \qty{8}{\kilo\ohm}
+\end{tasks}
+\resz{ii} Mekkora a tranzisztor munkaponti ($u_{\mathrm{be}}=0$) disszipációja?
+\begin{tasks}(6)
+\task \qty{5}{mW}\task \qty{7}{mW}\task \qty{10}{mW}\task \qty{14}{mW}\task \qty{20}{mW}\task \qty{40}{mW}
+\end{tasks}
+\resz{iii} Határozza meg az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségerősítés középfrekvenciás értékét, ha a tranzisztor munkaponti meredeksége \qty{2}{mS}, és $C_{\mathrm{S}}\to\infty$!
+\begin{tasks}(8)
+\task $1{,}75$\task $-1{,}75$\task $3{,}5$\task $-3{,}5$\task $7$\task $-7$\task $4$\task $-4$
+\end{tasks}
+\resz{iv} Milyen jellegű az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségátvitel töréspontos Bode amplitúdódiagramja, ha $C_{\mathrm{S}}=\qty{10}{\micro F}$?
+\begin{tasks}(5)
+\task \bode{(.2,.6)--(1.7,.6)--(3.3,-1)}{1.7}
+\task \bode{(.1,-1)--(1.3,.3)--(2.4,.3)--(3.6,-1)}{1.3,2.4}
+\task \bode{(.2,-.6)--(1,-.6)--(2.2,.6)--(3.7,.6)}{1,2.2}
+\task \bode{(.1,.6)--(.9,.6)--(2.1,-.6)--(3.6,-.6)}{.9,2.1}
+\task \bode{(.3,-1)--(1.9,.6)--(3.5,.6)}{1.9}
+\end{tasks}
+\begin{megoldas}{(i) c), (ii) d), (iii) f), (iv) c)}
+\begin{jelolesek}
+$U_{\mathrm{GS0}}$ & gate--source feszültség a munkapontban & $[\unit{V}]$\\
+$U_{\mathrm{G0}},U_{\mathrm{S0}},U_{\mathrm{D0}}$ & a gate, a source és a drain egyenszintje a földhöz képest & $[\unit{V}]$\\
+$P_{\mathrm{D}}$ & a tranzisztoron hővé alakuló teljesítmény & $[\unit{W}]$\\
+$g_{\mathrm{m}}$ & meredekség: a drain-áram változása egységnyi $u_{\mathrm{GS}}$ változásra & $[\unit{S}=\unit{A/V}]$
+\end{jelolesek}
+\lepes{(i) Először $U_{\mathrm{GS0}}$, abból $R_{\mathrm{S}}$.} A karakterisztika megmondja, mekkora gate--source feszültség kell a \qty{2}{mA}-hez:
+\[ \qty{2}{mA}=\qty{2}{mA}\left(\frac{U_{\mathrm{GS0}}-\qty{2}{V}}{\qty{2}{V}}\right)^2 \;\Rightarrow\; \frac{U_{\mathrm{GS0}}-\qty{2}{V}}{\qty{2}{V}}=1 \;\Rightarrow\; U_{\mathrm{GS0}}=\qty{4}{V}. \]
+(A $-1$ gyök $U_{\mathrm{GS0}}=\qty{0}{V}<U_{\mathrm{p}}$-t adna, ott a tranzisztor zárva van.) A gate-en nem folyik egyenáram, ezért $R_{\mathrm{g}}$-n nem esik feszültség: $U_{\mathrm{G0}}=\qty{0}{V}$. A source tehát \qty{4}{V}-tal van a föld alatt, $U_{\mathrm{S0}}=\qty{-4}{V}$. $R_{\mathrm{S}}$ ezen pont és a $\qty{-10}{V}$-os táp között van, rajta a drain-áram folyik:
+\[ R_{\mathrm{S}}=\frac{U_{\mathrm{S0}}-(-U_{\mathrm t})}{I_{\mathrm{D0}}}=\frac{\qty{-4}{V}+\qty{10}{V}}{\qty{2}{mA}}=\qty{3}{\kilo\ohm}. \]
+\lepes{(ii) Feszültség a tranzisztoron, szorozva az áramával.} A drain szintje a pozitív tápnál $R_{\mathrm{D}}$ feszültségével kisebb:
+\begin{align*}
+U_{\mathrm{D0}}&=U_{\mathrm t}-I_{\mathrm{D0}}R_{\mathrm{D}}=\qty{10}{V}-\qty{2}{mA}\cdot\qty{3,5}{\kilo\ohm}=\qty{3}{V},\\
+P_{\mathrm{D}}&=(U_{\mathrm{D0}}-U_{\mathrm{S0}})\,I_{\mathrm{D0}}=\bigl(\qty{3}{V}-(\qty{-4}{V})\bigr)\cdot\qty{2}{mA}=\qty{14}{mW}.
+\end{align*}
+Mivel $U_{\mathrm{DS0}}=\qty{7}{V}>U_{\mathrm{GS0}}-U_{\mathrm{p}}=\qty{2}{V}$, a tranzisztor valóban elzáródásos tartományban van, a képlet használható.
+
+\lepes{(iii) Kisjelű erősítés.} $C_{\mathrm{S}}\to\infty$ váltakozó áramú szempontból rövidzár, a source a földön van. Így a teljes bemenőjel a gate és a source közé jut, a $g_{\mathrm{m}} u_{\mathrm{be}}$ áram pedig $R_{\mathrm{D}}$-n hoz létre feszültséget. A negatív előjel oka: nagyobb áram $\to$ nagyobb esés $R_{\mathrm{D}}$-n $\to$ alacsonyabb drain-szint.
+\[ \frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}=-g_{\mathrm{m}}R_{\mathrm{D}}=-\qty{2}{mS}\cdot\qty{3,5}{\kilo\ohm}=-7. \]
+\lepes{(iv) Mit csinál a véges $C_{\mathrm{S}}$?} Nézzük a két szélső esetet, és kössük össze őket.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Nagyfrekvencián $C_{\mathrm{S}}$ rövidzár: az erősítés nagysága 7, mint az előbb.
+\item Kisfrekvencián $C_{\mathrm{S}}$ szakadás: $R_{\mathrm{S}}$ visszacsatol, ez csökkenti az erősítést, de nem nullára:
+\[ \left|\frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}\right|=\frac{g_{\mathrm{m}}R_D}{1+g_{\mathrm{m}}R_{\mathrm{S}}}=\frac{7}{1+\qty{2}{mS}\cdot\qty{3}{\kilo\ohm}}=1. \]
+\end{itemize}
+Vízszintes szakasz, emelkedés, majd egy magasabb vízszintes szakasz: ez a \textbf{c)} ábra. A két töréspont:
+\[ \omega_{\mathrm{z}}=\frac{1}{R_{\mathrm{S}}C_{\mathrm{S}}}=\frac{1}{\qty{3}{\kilo\ohm}\cdot\qty{10}{\micro F}}\approx\qty{33}{rad/s},\qquad \omega_{\mathrm{p}}=(1+g_{\mathrm{m}}R_{\mathrm{S}})\,\omega_{\mathrm{z}}=7\,\omega_{\mathrm{z}}\approx\qty{233}{rad/s}. \]
+\csapda{Az e) ábra a sorba kötött csatolókondenzátoré: ott kisfrekvencián az erősítés nullára csökken. Itt a jel egyenáramon is átjut.}
+\end{megoldas}
+\end{feladat}
+
+\chapter{Méréstechnika}
+\section{Hibaszámítás}
+\begin{feladat}{2013. május 28.}{Méréstechnika 1.}{1}{\URLb}
+Egy impedanciamérés során a keresett kapacitás értéke így fejezhető ki: $C=\dfrac{\sin\varphi}{|Z|\,\omega}$. Az impedancia abszolút értéke és a körfrekvencia mérésének relatív hibája \qty{0,1}{\percent}, a fázismérés abszolút hibája $\Delta\varphi=\qty{0,01}{rad}$. Az impedancia fázisa $\varphi=\qty{1,46}{rad}$. Adja meg a kapacitás mérése relatív hibájának legvalószínűbb értékét!
+\begin{tasks}(4)
+\task \qty{0,1}{\percent}\task \qty{0,18}{\percent}\task \qty{0,3}{\percent}\task \qty{0,31}{\percent}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$\Delta C/C$ & a kapacitás relatív hibája & $[-]$ vagy $[\unit{\percent}]$\\
+$h_\varphi$ & a fázismérés hibájának hozzájárulása $\Delta C/C$-hez & $[-]$ vagy $[\unit{\percent}]$
+\end{jelolesek}
+\lepes{1. Az egyes hibák hatása.} $|Z|$ és $\omega$ szorzótényezőként, első hatványon szerepel a képletben, ezért relatív hibájuk egy az egyben jelenik meg: \qty{0,1}{\percent} és \qty{0,1}{\percent}. A fázis a szinuszon belül van, ott deriválni kell:
+\[ h_\varphi=\frac{1}{C}\,\frac{\partial C}{\partial\varphi}\,\Delta\varphi=\frac{\cos\varphi}{\sin\varphi}\,\Delta\varphi=\cot(\qty{1,46}{rad})\cdot\qty{0,01}{rad}=0{,}1113\cdot 0{,}01\approx\qty{0,11}{\percent}. \]
+\lepes{2. Összegzés.} A „legvalószínűbb” érték a valószínűségi (négyzetes) összegzést jelenti: a független hibák ritkán adódnak össze mind a legrosszabb irányban.
+\[ \frac{\Delta C}{C}=\sqrt{h_\varphi^2+\left(\frac{\Delta|Z|}{|Z|}\right)^{2}+\left(\frac{\Delta\omega}{\omega}\right)^{2}}=\sqrt{0{,}11^2+0{,}1^2+0{,}1^2}\;\unit{\percent}\approx\qty{0,18}{\percent}. \]
+\csapda{A sima összeadás ($0{,}11+0{,}1+0{,}1=\qty{0,31}{\percent}$, d) válasz) a legrosszabb eset, nem a legvalószínűbb.}
+\kulcshiba{A közzétett megoldókulcs c)-t jelöl. A számítás b)-t ad, és a VIK Wiki hibalistája is b)-re javítja.}
+\end{megoldas}
+\end{feladat}
+
+\chapter{Villamos energetika}
+\section{Háromfázisú teljesítményszámítás}
+\begin{feladat}{2019. május 28.}{Jelek és rendszerek 8.}{1}{\URLa}
+Egy \qty{50}{Hz}-es, $\qty{400}{V}_{\text{eff}}$ vonali feszültségű hálózatról táplált szimmetrikus, háromfázisú fogyasztó L1--N feszültségét és L1 áramát az oszcilloszkóp az alábbi ábra szerint jeleníti meg. Határozza meg a fogyasztó 1 éves (365 nap) folyamatos üzemeltetésének villamosenergia-költségét, ha az energia egységára: \qty{38}{\Ft/kWh}!
+\begin{abra}\includegraphics[width=.74\linewidth]{2019-maj-J8.png}\end{abra}
+\begin{tasks}(5)
+\task 433 eFt\task 500 eFt\task 1,3 MFt\task 1,5 MFt\task 3 MFt
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm{f}},\ I_{\mathrm{f}}$ & fázisfeszültség és fázisáram effektív értéke & $[\unit{V}],\ [\unit{A}]$\\
+$\Delta t$ & az áram késése a feszültséghez képest & $[\unit{s}]$\\
+$T$ & periódusidő, \qty{50}{Hz}-en \qty{20}{ms} & $[\unit{s}]$\\
+$P_{\mathrm{3f}}$ & háromfázisú hatásos teljesítmény & $[\unit{W}]$\\
+$W$ & éves energiafogyasztás & $[\unit{kWh}]$
+\end{jelolesek}
+\lepes{1. Leolvasás az ábráról.} Az ábra \emph{csúcsértékeket} mutat, a teljesítményhez effektív érték kell, ezért $\sqrt2$-vel osztunk:
+\[ U_{\mathrm{f}}=\frac{\qty{326,6}{V}}{\sqrt2}\approx\qty{231}{V},\qquad I_{\mathrm{f}}=\frac{\qty{9,19}{A}}{\sqrt2}\approx\qty{6,5}{A}. \]
+Az áram $\Delta t=\qty{1,67}{ms}$-mal később megy át nullán, mint a feszültség. Egy teljes periódus $360^\circ$, így
+\[ \varphi=\frac{\Delta t}{T}\cdot 360^\circ=\frac{\qty{1,67}{ms}}{\qty{20}{ms}}\cdot 360^\circ\approx 30^\circ. \]
+\lepes{2. Teljesítmény.} Szimmetrikus fogyasztónál mindhárom fázis ugyanannyit vesz fel, ezért egy fázis teljesítményét hárommal szorozzuk:
+\[ P_{\mathrm{3f}}=3\,U_{\mathrm{f}}I_{\mathrm{f}}\cos\varphi=3\cdot\qty{231}{V}\cdot\qty{6,5}{A}\cdot\cos 30^\circ\approx\qty{3,9}{kW}. \]
+\lepes{3. Energia és költség.} Egy év $365\cdot 24=\qty{8760}{h}$:
+\[ W=\qty{3,9}{kW}\cdot\qty{8760}{h}\approx\qty{34160}{kWh},\qquad \text{költség}=\qty{34160}{kWh}\cdot\qty{38}{\Ft/kWh}\approx 1{,}3\ \text{MFt}. \]
+\csapda{A 433 eFt (a) akkor jön ki, ha csak egy fázissal számolunk, az 1,5 MFt (d) pedig akkor, ha kimarad a $\cos\varphi$.}
+\end{megoldas}
+\end{feladat}
