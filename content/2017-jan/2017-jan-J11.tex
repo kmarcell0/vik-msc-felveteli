@@ -1,0 +1,31 @@
+% META {"id":"2017-jan-J11","section":"fazor","answer":"1. c, 2. a","key":"ok"}
+\begin{feladat}{2017-jan}{Jelek és rendszerek 11.}{2}
+Egy párhuzamos RLC kétpólus szinuszos eredő árama: $i(t)=[4\cos\omega_0t+3\sin(\omega_0t+30^\circ)]\,\unit{mA}$, amelyben $\omega_0=\qty{4}{krad/s}$. A kétpólus paraméterei: $R=\qty{10}{\kilo\ohm}$, $C=\qty{0,05}{mF}$ és $L=\qty{0,2}{H}$.
+
+\resz{1} Adja meg a kondenzátoron és a tekercsen eső feszültség kezdőfázisának különbségét!
+\begin{tasks}(5)
+\task $-\pi$\task $-\pi/2$\task $0^\circ$\task $\pi/2$\task $\pi$
+\end{tasks}
+\resz{2} Adja meg a fenti kétpólussal sorba kapcsolt \qty{8}{\kilo\ohm}-os ellenállás teljesítményét!
+\begin{tasks}(5)
+\task \qty{148}{mW}\task \qty{148}{m\var}\task \qty{74}{mVA}\task \qty{296}{mVA}\task \qty{296}{mW}
+\end{tasks}
+\begin{megoldas}{1. c), 2. a)}
+\begin{jelolesek}
+$\overline{I}$ & az eredő áram komplex amplitúdója (csúcsértékkel) & $[\unit{A}]$\\
+$P$ & a soros ellenállás hatásos teljesítménye & $[\unit{W}]$
+\end{jelolesek}
+\resz{1} Párhuzamos kapcsolásban minden elemnek \emph{ugyanaz} a feszültsége. A kondenzátor és a tekercs feszültsége tehát azonos időfüggvény, a kezdőfázisuk különbsége $0^\circ$. Számolni sem kell.
+\csapda{A $\pm\pi$ a két elem \emph{áramának} fáziskülönbsége: a kondenzátoré $90^\circ$-kal siet, a tekercsé $90^\circ$-kal késik a közös feszültséghez képest. A két feszültség \emph{soros} kapcsolásban volna ellentétes fázisú.}
+
+\resz{2} A sorba kapcsolt ellenálláson a kétpólus teljes $i(t)$ árama folyik, így csak ennek a nagysága kell.
+
+\lepes{1. A két tag összegzése.} Mindkét tag $\omega_0$ körfrekvenciájú, ezért egyetlen szinuszos jelet adnak. A csúcsértékük nem adható össze egyszerűen, komplex számként kell összegezni. Előbb a szinuszt koszinusszá írjuk át: $\sin(\omega_0t+30^\circ)=\cos(\omega_0t-60^\circ)$. Így
+\[ \overline{I}=\bigl[4+3e^{-j60^\circ}\bigr]\,\unit{mA}=\bigl[4+(1{,}5-j2{,}598)\bigr]\,\unit{mA}=(5{,}5-j2{,}598)\,\unit{mA}. \]
+\[ |\overline{I}|^2=(5{,}5^2+2{,}598^2)\,\unit{mA^2}=\qty{37}{mA^2}. \]
+\lepes{2. A teljesítmény.} $|\overline{I}|$ csúcsérték, ezért 2-vel osztunk. Mivel $\unit{mA^2}\cdot\unit{\kilo\ohm}=\unit{mW}$:
+\[ P=\frac{|\overline{I}|^2}{2}\,R_{\mathrm{soros}}=\frac{\qty{37}{mA^2}}{2}\cdot\qty{8}{\kilo\ohm}=\qty{148}{mW}. \]
+Az ellenállás csak hatásos teljesítményt vesz fel, ennek egysége \unit{W}, ezért a \unit{\var} (b) és a \unit{VA} (c, d) nem jó.
+\csapda{Az e) válaszból a 2-vel való osztás maradt ki. Aki a két tagot különböző frekvenciájúnak kezeli, $(4^2+3^2)/2\cdot 8=\qty{100}{mW}$-ot kap: a négyzetek összeadása csak eltérő frekvenciákra igaz.}
+\end{megoldas}
+\end{feladat}

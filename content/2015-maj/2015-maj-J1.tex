@@ -1,0 +1,25 @@
+% META {"id":"2015-maj-J1","section":"fazor","answer":"c","key":"ok"}
+\begin{feladat}{2015-maj}{Jelek és rendszerek 1.}{1}
+Egy feszültséggenerátor belső impedanciája $\omega=\qty{50}{Mrad/s}$ körfrekvencián $(50+100j)\,\unit{\ohm}$. A generátorra egy \emph{soros} RC-tag csatlakozik. Milyen $R$ és $C$ értékek mellett maximális ennek a kétpólusnak a hatásos teljesítménye?
+\begin{tasks}(3)
+\task $R=\qty{50}{\ohm}$, $C=\qty{318,3}{nF}$
+\task $R=\qty{-50}{\ohm}$, $C=\qty{200}{nF}$
+\task $R=\qty{50}{\ohm}$, $C=\qty{200}{pF}$
+\task $R=\qty{-50}{\ohm}$, $C=\qty{31,83}{pF}$
+\task $R=\qty{50}{\ohm}$, $C$ tetszőleges
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$\overline{Z}_{\mathrm{b}}$ & a generátor belső impedanciája, $R_{\mathrm{b}}+jX_{\mathrm{b}}=(50+j100)\,\unit{\ohm}$ & $[\unit{\ohm}]$\\
+$\overline{Z}_{\mathrm{t}}$ & a terhelés (az RC-tag) impedanciája, $R+jX_{\mathrm{t}}$ & $[\unit{\ohm}]$\\
+$U_{\mathrm{g}}$ & a generátor forrásfeszültségének effektív értéke & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Mikor maximális a teljesítmény?} Hatásos teljesítményt csak $R$ vesz fel, az áram pedig a teljes körimpedanciától függ:
+\[ P=I^2R=\frac{U_{\mathrm{g}}^2\,R}{(R_{\mathrm{b}}+R)^2+(X_{\mathrm{b}}+X_{\mathrm{t}})^2}. \]
+A nevező akkor a legkisebb, ha a reaktanciák kiejtik egymást: $X_{\mathrm{t}}=-X_{\mathrm{b}}$. A megmaradó $U_{\mathrm{g}}^2R/(R_{\mathrm{b}}+R)^2$ kifejezésnek $R=R_{\mathrm{b}}$-nél van maximuma. A kettő együtt a \emph{teljesítményillesztés} feltétele: a terhelés a belső impedancia konjugáltja,
+\[ \overline{Z}_{\mathrm{t}}=\overline{Z}_{\mathrm{b}}^{\,*}=(50-j100)\,\unit{\ohm}. \]
+\lepes{2. Az elemek.} A soros RC-tag impedanciája $R-j\frac{1}{\omega C}$, a negatív képzetes részt éppen a kondenzátor adja. Összehasonlítva:
+\[ R=\qty{50}{\ohm},\qquad \frac{1}{\omega C}=\qty{100}{\ohm}\;\Rightarrow\; C=\frac{1}{\qty{50e6}{rad/s}\cdot\qty{100}{\ohm}}=\qty{200e-12}{F}=\qty{200}{pF}. \]
+\csapda{A b) és a d) negatív ellenállást ír, ilyen passzív elem nincs: a konjugálás csak a képzetes rész előjelét fordítja meg. A \qty{31,83}{pF} abból jön, ha a megadott \emph{kör}frekvenciát frekvenciának nézzük, és még egyszer osztunk $2\pi$-vel. Az e) azért rossz, mert a kondenzátornak kell kiejtenie a belső impedancia induktív részét.}
+\end{megoldas}
+\end{feladat}

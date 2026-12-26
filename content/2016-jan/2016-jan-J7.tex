@@ -1,0 +1,39 @@
+% META {"id":"2016-jan-J7","section":"fazor","answer":"(i) a, (ii) b","key":"ok"}
+\begin{feladat}{2016-jan}{Jelek és rendszerek 7. (i)--(ii)}{2}
+Egy soros RC-tagon átfolyó áram $i(t)=(5\cos\omega t+2\cos3\omega t+\sin5\omega t)\,\unit{A}$, $f=\qty{50}{Hz}$, és $C=\qty{35,63}{\micro F}$.
+
+\resz{i} Határozzuk meg $R$ értékét úgy, hogy a felvett hatásos teljesítmény \qty{900}{W} legyen! (A kapocsfeszültség egyenösszetevőt nem tartalmazhat.)
+\begin{tasks}(5)
+\task $R=\qty{60}{\ohm}$\task $R=\qty{-60}{\ohm}$\task $R=\qty{84,85}{\ohm}$\task $R=\qty{-84,85}{\ohm}$\task $R=\qty{42,43}{\ohm}$
+\end{tasks}
+\resz{ii} Mekkora a kondenzátor kapcsain a feszültség effektív értéke?
+\begin{tasks}(5)
+\task \qty{22,98}{V}\task \qty{318,9}{V}\task \qty{454,3}{V}\task \qty{227,2}{V}\task \qty{380}{V}
+\end{tasks}
+\begin{megoldas}{(i) a), (ii) b)}
+\begin{jelolesek}
+$I_{\mathrm{eff}}$ & az áram effektív értéke & $[\unit{A}]$\\
+$I_k,\ U_{C,k}$ & az áram, ill. a kondenzátorfeszültség $k\omega$ körfrekvenciájú összetevőjének csúcsértéke & $[\unit{A}],\ [\unit{V}]$\\
+$X_1$ & a kondenzátor reaktanciája az alapfrekvencián, $1/(\omega C)$ & $[\unit{\ohm}]$\\
+$U_{C,\mathrm{eff}}$ & a kondenzátorfeszültség effektív értéke & $[\unit{V}]$
+\end{jelolesek}
+\lepes{(i) Az ellenállás a teljesítményből.} Hatásos teljesítményt csak az ellenállás vesz fel, a kondenzátoré átlagban nulla, ezért $P=I_{\mathrm{eff}}^2R$. Az áram három, különböző frekvenciájú összetevőből áll. Ezek négyzetes átlaga összeadódik, a fázisuk (koszinusz vagy szinusz) nem számít:
+\begin{align*}
+I_{\mathrm{eff}}^2&=\frac{I_1^2+I_3^2+I_5^2}{2}=\frac{(\qty{5}{A})^2+(\qty{2}{A})^2+(\qty{1}{A})^2}{2}=\qty{15}{A^2},\\
+R&=\frac{P}{I_{\mathrm{eff}}^2}=\frac{\qty{900}{W}}{\qty{15}{A^2}}=\qty{60}{\ohm}.
+\end{align*}
+\lepes{(ii) A kondenzátor feszültsége frekvenciánként.} A reaktancia függ a frekvenciától, ezért az összetevőket külön kell kiszámolni. A $k$-adik harmonikuson a reaktancia $X_1/k$:
+\[ X_1=\frac{1}{2\pi f C}=\frac{1}{2\pi\cdot\qty{50}{Hz}\cdot\qty{35,63e-6}{F}}=\qty{89,34}{\ohm}. \]
+\begin{center}
+\begin{igazsagtabla}{l|ccc}
+körfrekvencia & $\omega$ & $3\omega$ & $5\omega$\\\hline
+$I_k$ & \qty{5}{A} & \qty{2}{A} & \qty{1}{A}\\
+$X_1/k$ & \qty{89,34}{\ohm} & \qty{29,78}{\ohm} & \qty{17,87}{\ohm}\\
+$U_{C,k}=I_kX_1/k$ & \qty{446,7}{V} & \qty{59,6}{V} & \qty{17,9}{V}
+\end{igazsagtabla}
+\end{center}
+A feltétel szerint nincs egyenösszetevő, így a kondenzátoron sincs állandó feszültség. Az effektív érték:
+\[ U_{C,\mathrm{eff}}=\sqrt{\frac{U_{C,1}^2+U_{C,3}^2+U_{C,5}^2}{2}}=\sqrt{\frac{446{,}7^2+59{,}6^2+17{,}9^2}{2}}\,\unit{V}=\qty{318,9}{V}. \]
+\csapda{Nem szabad a teljes áram effektív értékét egyetlen reaktanciával szorozni: $\sqrt{15}\cdot 89{,}34=346$, ez hibás, mert a felharmonikusokon a kondenzátor reaktanciája kisebb. A negatív ellenállás leadott teljesítményt jelentene.}
+\end{megoldas}
+\end{feladat}

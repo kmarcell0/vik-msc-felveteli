@@ -1,0 +1,22 @@
+% META {"id":"2014-maj-J8","section":"fazor","answer":"d","key":"ok"}
+\begin{feladat}{2014-maj}{Jelek és rendszerek 8.}{1}
+Sorosan kapcsolunk egy \qty{100}{\ohm} rezisztenciájú ellenállást, egy \qty{40}{mH} induktivitású tekercset és egy \qty{490}{nF} kapacitású kondenzátort. E kétpóluson szinuszos időfüggésű, ismeretlen körfrekvenciájú áram folyik. A tekercsen \qty{36}{V}, míg a kondenzátoron \qty{4}{V} effektív értékű feszültséget mérünk. Mekkora a körfrekvencia?
+\begin{tasks}(5)
+\task \qty{1,51}{krad/s}\task \qty{5,03}{krad/s}\task \qty{17,8}{krad/s}\task \qty{21,4}{krad/s}\task \qty{44,4}{krad/s}
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$I$ & az áram effektív értéke, soros körben minden elemen ugyanaz & $[\unit{A}]$\\
+$U_L,\ U_C$ & a tekercs, ill. a kondenzátor feszültségének effektív értéke & $[\unit{V}]$\\
+$\omega$ & a keresett körfrekvencia & $[\unit{rad/s}]$
+\end{jelolesek}
+\lepes{1. A két mért feszültség.} A tekercs reaktanciája $\omega L$, a kondenzátoré $1/(\omega C)$:
+\[ U_L=I\,\omega L,\qquad U_C=\frac{I}{\omega C}. \]
+Két ismeretlen van, $I$ és $\omega$. Ha a két egyenletet elosztjuk egymással, az áram kiesik.
+
+\lepes{2. A hányados.}
+\[ \frac{U_L}{U_C}=\omega^2LC=\frac{\qty{36}{V}}{\qty{4}{V}}=9, \]
+\[ \omega=\frac{\sqrt9}{\sqrt{LC}}=\frac{3}{\sqrt{\qty{40e-3}{H}\cdot\qty{490e-9}{F}}}=\frac{3}{\qty{1,4e-4}{s}}=\qty{21,4}{krad/s}. \]
+\lepes{3. Ellenőrzés.} Ezen a frekvencián $\omega L=\qty{857}{\ohm}$ és $1/(\omega C)=\qty{95,2}{\ohm}$, az arányuk valóban 9. A rezonancia-körfrekvencia $1/\sqrt{LC}=\qty{7,14}{krad/s}$. Mivel a tekercs feszültsége a nagyobb, a keresett érték csak e fölött lehet, tehát az a) és a b) eleve kiesik. Az ellenállás értéke felesleges adat.
+\end{megoldas}
+\end{feladat}

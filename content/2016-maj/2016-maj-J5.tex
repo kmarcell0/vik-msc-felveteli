@@ -1,0 +1,34 @@
+% META {"id":"2016-maj-J5","section":"fazor","answer":"(i) a, (ii) d","key":"ok"}
+\begin{feladat}{2016-maj}{Jelek és rendszerek 5. (i)--(ii)}{2}
+Egy nulla középértékű periodikus feszültségre kapcsolt soros RC-tagon átfolyó áram $i(t)=(5\cos\omega t+2\cos3\omega t+\sin5\omega t)\,\unit{A}$, $f=\qty{50}{Hz}$, és $C=\qty{35,63}{\micro F}$.
+
+\resz{i} Határozza meg az $R$ értékét úgy, hogy a felvett hatásos teljesítmény \qty{900}{W} legyen!
+\begin{tasks}(5)
+\task $R=\qty{60}{\ohm}$\task $R=\qty{-60}{\ohm}$\task $R=\qty{84,85}{\ohm}$\task $R=\qty{-84,85}{\ohm}$\task $R=\qty{42,43}{\ohm}$
+\end{tasks}
+\resz{ii} Mekkora a kondenzátor feszültségének effektív értéke?
+\begin{tasks}(5)
+\task \qty{451}{V}\task \qty{380}{V}\task \qty{22,9}{V}\task \qty{318,9}{V}\task \qty{225,5}{V}
+\end{tasks}
+\begin{megoldas}{(i) a), (ii) d)}
+\begin{jelolesek}
+$I_{\mathrm{eff}}$ & az áram effektív értéke & $[\unit{A}]$\\
+$I_k$ & az áram $k\omega$ körfrekvenciájú összetevőjének csúcsértéke & $[\unit{A}]$\\
+$U_{C,k}$ & ugyanez a kondenzátor feszültségére & $[\unit{V}]$\\
+$U_{C,\mathrm{eff}}$ & a kondenzátorfeszültség effektív értéke & $[\unit{V}]$
+\end{jelolesek}
+\lepes{(i) Az ellenállás.} A kondenzátor átlagos teljesítménye nulla, az egész \qty{900}{W} az ellenállásé: $P=I_{\mathrm{eff}}^2R$. A különböző frekvenciájú összetevők négyzetes átlaga összeadódik, mindegyiké a csúcsérték négyzetének fele:
+\[ I_{\mathrm{eff}}^2=\frac{(\qty{5}{A})^2+(\qty{2}{A})^2+(\qty{1}{A})^2}{2}=\qty{15}{A^2}\;\Rightarrow\; R=\frac{\qty{900}{W}}{\qty{15}{A^2}}=\qty{60}{\ohm}. \]
+\lepes{(ii) A kondenzátor feszültsége.} A kondenzátor reaktanciája $1/(k\omega C)$, vagyis minden összetevőre más. Az alapfrekvencián
+\[ \frac{1}{\omega C}=\frac{1}{2\pi\cdot\qty{50}{Hz}\cdot\qty{35,63e-6}{F}}=\qty{89,34}{\ohm}, \]
+a harmadik harmonikuson ennek harmada, az ötödiken ötöde. A feszültségösszetevők csúcsértékei:
+\begin{align*}
+U_{C,1}&=\qty{5}{A}\cdot\qty{89,34}{\ohm}=\qty{446,7}{V},\\
+U_{C,3}&=\qty{2}{A}\cdot\qty{89,34}{\ohm}/3=\qty{59,6}{V},\\
+U_{C,5}&=\qty{1}{A}\cdot\qty{89,34}{\ohm}/5=\qty{17,9}{V}.
+\end{align*}
+A kapcsolt feszültség középértéke nulla, ezért a kondenzátoron sincs egyenösszetevő. Az effektív érték:
+\[ U_{C,\mathrm{eff}}=\sqrt{\frac{446{,}7^2+59{,}6^2+17{,}9^2}{2}}\,\unit{V}=\frac{\qty{451}{V}}{\sqrt2}=\qty{318,9}{V}. \]
+\csapda{Az a) válaszból a $\sqrt2$ maradt ki, az e)-ben pedig $\sqrt2$ helyett 2-vel osztottak. A felező osztás a gyökjel alatt van.}
+\end{megoldas}
+\end{feladat}
