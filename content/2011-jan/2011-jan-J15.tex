@@ -1,0 +1,28 @@
+% META {"id":"2011-jan-J15","section":"mintavetel","answer":"a","key":"ok"}
+\begin{feladat}{2011-jan}{Jelek és rendszerek 15.}{2}
+Az $x(t)=5\cos(2\pi t)$ jelet $T=0{,}75$ periódussal mintavételezzük. Adja meg a mintákból alkotott DI jel időfüggvényét!
+\begin{tasks}(3)
+\task $x[k]=5\cos\left(\dfrac{3\pi}{2}k\right)$
+\task $x[k]=5\cos(\pi k)$
+\task $x[k]=5\cdot(-1)^k$
+\task $x[k]=5\cos\left(\dfrac{3\pi}{4}k\right)$
+\task nem lehet, mert a mintavételi tétel kritériuma nem teljesül
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. Mit jelent a mintavétel?} A $k$-adik minta a jel értéke a $t=kT$ időpontban, ezért $x[k]=x(kT)$. A $t$ helyére $kT$-t írunk (a feladat $T$-t mértékegység nélkül adja meg, ugyanabban az egységben, mint $t$-t):
+\[ x[k]=x(kT)=5\cos(2\pi\cdot0{,}75\,k)=5\cos\left(\frac{3\pi}{2}k\right). \]
+Az első értékek: $5;\ 0;\ -5;\ 0;\ 5;\ \ldots$
+
+\lepes{2. Számít-e a mintavételi tétel?} A jel körfrekvenciája $2\pi$, a mintavételi körfrekvencia $2\pi/T=2\pi/0{,}75\approx8{,}38$. A tétel legalább $2\cdot2\pi\approx12{,}57$-et kívánna, tehát a feltétel valóban nem teljesül. Ez azonban nem akadálya annak, hogy a jelből mintát vegyünk. Csak azt jelenti, hogy a mintákból az eredeti jel nem állítható vissza egyértelműen.
+\begin{center}
+\begin{tengely}[xmin=-0.3,xmax=4.2,ymin=-6.5,ymax=7,xt={1,2,3},yt={-5,5},egyseg=22mm,yegyseg=2.4mm,xcim=$t$,ycim={$x$}]
+\draw[fo,line width=1pt] plot[domain=0:3.9,samples=160] (\x,{5*cos(360*\x)});
+\draw[baj,densely dashed,line width=1pt] plot[domain=0:3.9,samples=80] (\x,{5*cos(120*\x)});
+\foreach \k in {0,...,5}{\fill (.75*\k,{5*cos(270*\k)}) circle (1.8pt);}
+\end{tengely}
+\end{center}
+A kék görbe az eredeti jel, a pontok a minták. A piros, szaggatott $5\cos\left(\frac{2\pi}{3}t\right)$ jel pontosan ugyanezeket a mintákat adja, mert $\cos\frac{3\pi}{2}k=\cos\frac{\pi}{2}k$ minden egész $k$-ra.
+
+\csapda{Az e) a mintavételt keveri össze a rekonstrukcióval. A b) és a c) ugyanaz a jel, mert $\cos(\pi k)=(-1)^k$, ezt $T=0{,}5$-tel kapnánk. A d)-ben a helyes szög fele áll: ez akkor jön ki, ha $2\pi$ helyett $\pi$-vel számolunk.}
+\end{megoldas}
+\end{feladat}

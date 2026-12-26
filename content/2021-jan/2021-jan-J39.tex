@@ -1,0 +1,26 @@
+% META {"id":"2021-jan-J39","section":"ztranszf","answer":"e","key":"ok"}
+\begin{feladat}{2021-jan}{Jelek és rendszerek, 39. kérdés}{1}
+Az $x[k]$ diszkrét idejű jel z-transzformáltja:
+
+$X(z)=(0{,}2z+0{,}7)/(z-1)$
+
+Adja meg az $x[k]$ jel értékét a $k=1$ ütemben.
+\begin{tasks}(5)
+\task $0{,}2$\task $-0{,}5$\task $0$\task $0{,}7$\task $0{,}9$
+\end{tasks}
+\begin{megoldas}{e)}
+\lepes{1. Mit jelentenek az együtthatók?} A z-transzformált definíciója szerint
+\[ X(z)=\sum_{k=0}^{\infty}x[k]z^{-k}=x[0]+x[1]z^{-1}+x[2]z^{-2}+\ldots \]
+Ha tehát $X(z)$-t $z^{-1}$ hatványai szerint sorba fejtjük, akkor $x[1]$ a $z^{-1}$ együtthatója.
+
+\lepes{2. Polinomosztás.} A számlálót úgy bontjuk szét, hogy a $z-1$ nevező kiemelhető legyen:
+\[ X(z)=\frac{0{,}2z+0{,}7}{z-1}=\frac{0{,}2(z-1)+0{,}2+0{,}7}{z-1}=0{,}2+\frac{0{,}9}{z-1}. \]
+A második tagban
+\[ \frac{1}{z-1}=\frac{z^{-1}}{1-z^{-1}}=z^{-1}+z^{-2}+z^{-3}+\ldots, \]
+ezért
+\[ X(z)=0{,}2+0{,}9\,z^{-1}+0{,}9\,z^{-2}+\ldots\;\Rightarrow\;x[0]=0{,}2,\quad x[1]=0{,}9. \]
+\lepes{3. A teljes jel.} Zárt alakban $x[k]=0{,}2\,\delta[k]+0{,}9\,\varepsilon[k-1]$: a $k=1$ ütemtől kezdve állandó 0,9. Ellenőrzés rekurzióval: a $(z-1)X(z)=0{,}2z+0{,}7$ egyenletből $x[1]=x[0]+0{,}7=0{,}2+0{,}7=0{,}9$.
+
+\csapda{A $0{,}2$ (a) az $x[0]$ értéke, vagyis egy ütemmel korábbi. A $0{,}7$ (d) a számláló konstans tagja: ez csak akkor volna $x[1]$, ha a nevező egyszerűen $z$ lenne. A $z-1$ nevező miatt azonban az $x[0]=0{,}2$ érték is továbbadódik az $x[1]$-be. A $-0{,}5$ (b) előjelhiba: $0{,}2-0{,}7$.}
+\end{megoldas}
+\end{feladat}

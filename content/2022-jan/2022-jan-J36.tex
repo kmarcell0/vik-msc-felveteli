@@ -1,0 +1,26 @@
+% META {"id":"2022-jan-J36","section":"ztranszf","answer":"a","key":"ok"}
+\begin{feladat}{2022-jan}{Jelek és rendszerek, 36. kérdés}{1}
+Az $x[k]$ diszkrét idejű jel z-transzformáltja:
+
+$X(z)=(0{,}5z+0{,}7)/(z-1)$
+
+Adja meg az $x[k]$ jel értékét a $k=1$ ütemben.
+\begin{tasks}(5)
+\task $1{,}2$\task $0{,}7$\task $0$\task $0{,}5$\task $-0{,}2$
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. Mit jelentenek az együtthatók?} A z-transzformált definíciója szerint
+\[ X(z)=\sum_{k=0}^{\infty}x[k]z^{-k}=x[0]+x[1]z^{-1}+x[2]z^{-2}+\ldots \]
+Ha tehát $X(z)$-t $z^{-1}$ hatványai szerint sorba fejtjük, akkor $x[1]$ a $z^{-1}$ együtthatója.
+
+\lepes{2. Polinomosztás.} A számlálót úgy bontjuk szét, hogy a $z-1$ nevező kiemelhető legyen:
+\[ X(z)=\frac{0{,}5z+0{,}7}{z-1}=\frac{0{,}5(z-1)+0{,}5+0{,}7}{z-1}=0{,}5+\frac{1{,}2}{z-1}. \]
+A második tagban
+\[ \frac{1}{z-1}=\frac{z^{-1}}{1-z^{-1}}=z^{-1}+z^{-2}+z^{-3}+\ldots, \]
+ezért
+\[ X(z)=0{,}5+1{,}2\,z^{-1}+1{,}2\,z^{-2}+\ldots\;\Rightarrow\;x[0]=0{,}5,\quad x[1]=1{,}2. \]
+\lepes{3. A teljes jel.} Zárt alakban $x[k]=0{,}5\,\delta[k]+1{,}2\,\varepsilon[k-1]$: a $k=1$ ütemtől kezdve állandó 1,2. Ellenőrzés rekurzióval: a $(z-1)X(z)=0{,}5z+0{,}7$ egyenletből $x[1]=x[0]+0{,}7=0{,}5+0{,}7=1{,}2$.
+
+\csapda{A $0{,}5$ (d) az $x[0]$ értéke, vagyis egy ütemmel korábbi. A $0{,}7$ (b) a számláló konstans tagja: ez csak akkor volna $x[1]$, ha a nevező egyszerűen $z$ lenne. A $z-1$ nevező miatt azonban az $x[0]=0{,}5$ érték is továbbadódik az $x[1]$-be. A $-0{,}2$ (e) előjelhiba: $0{,}5-0{,}7$.}
+\end{megoldas}
+\end{feladat}

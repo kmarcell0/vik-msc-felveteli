@@ -1,0 +1,37 @@
+% META {"id":"2012-jan-J14","section":"mintavetel","answer":"a","key":"ok"}
+\begin{feladat}{2012-jan}{Jelek és rendszerek 14.}{1}
+Egy folytonos idejű jel sávkorlátja $f_B=\qty{12}{MHz}$. Legfeljebb mekkora periódusidővel mintavételezhetjük a jelet, hogy az a mintáiból még rekonstruálható legyen?
+\begin{tasks}(5)
+\task \qty{41,7}{ns}\task \qty{83,3}{ns}\task \qty{0,167}{\micro s}\task \qty{12,4}{\micro s}\task \qty{60,8}{ms}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$f_{\mathrm{s}}$ & mintavételi frekvencia, $f_{\mathrm{s}}=1/T$ & $[\unit{Hz}]$\\
+$T$ & mintavételi periódusidő & $[\unit{s}]$
+\end{jelolesek}
+\lepes{1. Mit tesz a mintavétel a spektrummal?} A sávkorlát azt jelenti, hogy a jelben nincs $f_B$-nél nagyobb frekvenciájú összetevő, a spektruma tehát a $-f_B\ldots f_B$ sávban van. Mintavételkor ez a spektrum $f_{\mathrm{s}}$-enként megismétlődik. Az eredeti jelet egy aluláteresztő szűrő akkor tudja visszaadni, ha a másolatok nem lógnak bele az eredeti sávba (az ábra spektrumalakja csak példa):
+\begin{center}
+\begin{tikzpicture}[x=6.2mm,y=9mm,font=\footnotesize]
+\draw[nyil] (-5.6,0) -- (6.1,0) node[below]{$f$};
+\foreach \c in {-3.9,3.9}{\draw[szurke,densely dashed,line width=1pt] (\c-1.5,0) -- (\c,1) -- (\c+1.5,0);}
+\draw[fo,line width=1.2pt] (-1.5,0) -- (0,1) -- (1.5,0);
+\foreach \x/\t in {-1.5/$-f_B$,1.5/$f_B$,3.9/$f_{\mathrm{s}}$}{\draw (\x,.08) -- (\x,-.08) node[below]{\t};}
+\node at (0,1.45){$f_{\mathrm{s}}>2f_B$: visszaállítható};
+\begin{scope}[xshift=7.7cm]
+\draw[nyil] (-5.6,0) -- (5.8,0) node[below]{$f$};
+\foreach \c in {-2.2,2.2}{\draw[baj,densely dashed,line width=1pt] (\c-1.5,0) -- (\c,1) -- (\c+1.5,0);}
+\draw[fo,line width=1.2pt] (-1.5,0) -- (0,1) -- (1.5,0);
+\foreach \x/\t in {-1.5/$-f_B$,1.4/$f_B$,2.4/$f_{\mathrm{s}}$}{\node[below] at (\x,-.08){\t};}
+\foreach \x in {-1.5,1.5,2.2}{\draw (\x,.08) -- (\x,-.08);}
+\node at (0,1.45){$f_{\mathrm{s}}<2f_B$: átlapolódás};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+A legközelebbi másolat alsó széle $f_{\mathrm{s}}-f_B$. Ennek legalább $f_B$-nek kell lennie, ezért $f_{\mathrm{s}}\ge2f_B$. Ez a mintavételi tétel.
+
+\lepes{2. Átírás periódusidőre.} A sávkorlát itt \emph{frekvencia} (MHz), nem körfrekvencia, ezért nem kell $2\pi$-vel számolni:
+\[ \frac{1}{T}\ge2f_B\;\Rightarrow\;T\le\frac{1}{2f_B}=\frac{1}{2\cdot\qty{12}{MHz}}\approx\qty{41,7}{ns}. \]
+(Szigorúan véve az egyenlőség csak akkor elég, ha pontosan $f_B$-nél nincs szinuszos összetevő. A feladat a határértéket kérdezi.)
+\csapda{A \qty{83,3}{ns} (b) az $1/f_B$: kimaradt a 2-es szorzó. A \qty{0,167}{\micro s} (c) a $2/f_B$: a 2-es rossz helyre, a számlálóba került. Ezekkel a periódusidőkkel a spektrum másolatai átlapolódnak.}
+\end{megoldas}
+\end{feladat}

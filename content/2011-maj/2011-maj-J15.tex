@@ -1,0 +1,26 @@
+% META {"id":"2011-maj-J15","section":"mintavetel","answer":"e","key":"ok"}
+\begin{feladat}{2011-maj}{Jelek és rendszerek 15.}{2}
+Határozza meg a $H_C(s)=1/(s+1)$ átviteli függvényű, folytonos idejű rendszer diszkrét idejű szimulátorának átviteli függvényét a bilineáris transzformáció segítségével, $T=0{,}1$ mintavételi periódusidő és $p=2$ paraméterérték mellett!
+\begin{tasks}(5)
+\task $\dfrac{1}{z+1}$
+\task $\dfrac{z-1}{z+1}$
+\task $\dfrac{z-1}{3z+5}$
+\task nem létezik
+\task $\dfrac{z+1}{21z-19}$
+\end{tasks}
+\begin{megoldas}{e)}
+\lepes{1. Az ötlet.} A folytonos rendszert olyan diszkrét rendszerrel utánozzuk, amelyet számítógép is meg tud valósítani. Az $s$ változó az idő szerinti deriválást jelenti, ezt kell a mintákból közelíteni. A bilineáris transzformáció az
+\[ s\;\to\;\frac{p}{T}\cdot\frac{z-1}{z+1} \]
+helyettesítést használja. A $p=2$ érték a trapézszabállyal végzett numerikus integrálásnak felel meg.
+
+\lepes{2. A szorzó.} Itt $p/T=2/0{,}1=20$, vagyis $s\to20\,\dfrac{z-1}{z+1}$. (A feladat $T$-t mértékegység nélkül adja meg, ezért $s$-et is számértékként kezeljük.)
+
+\lepes{3. Behelyettesítés.} Az emeletes törtet $(z+1)$-gyel bővítjük:
+\[ H_D(z)=\frac{1}{20\,\dfrac{z-1}{z+1}+1}=\frac{z+1}{20(z-1)+(z+1)}=\frac{z+1}{21z-19}, \]
+ahol $H_D(z)$ a szimulátor átviteli függvénye.
+
+\lepes{4. Ellenőrzés.} Állandó jelre a két rendszernek egyformán kell erősítenie. A folytonosnál ez az $s=0$, a diszkrétnél a $z=1$ hely: $H_C(0)=1$, és $H_D(1)=2/2=1$. A pólus $19/21\approx0{,}905$, ez három jegyre egyezik a pontos $e^{-T}=e^{-0{,}1}\approx0{,}905$ értékkel, és az egységkörön belül van.
+
+\csapda{Az a)-ban $s$ helyére egyszerűen $z$ került. A b) maga a helyettesítő tört, a 20-as szorzó nélkül és $H_C$-be még be nem írva. A b) és a c) az állandó jelet el is nyomná ($z=1$-nél nulla), pedig $H_C(0)=1$. A d) azért téves, mert a helyettesítés racionális törtből ismét racionális törtet ad, kiszámítható eredménnyel.}
+\end{megoldas}
+\end{feladat}

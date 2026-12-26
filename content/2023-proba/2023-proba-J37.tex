@@ -1,0 +1,23 @@
+% META {"id":"2023-proba-J37","section":"ztranszf","answer":"c","key":"ok"}
+\begin{feladat}{2023-proba}{Jelek és rendszerek, 37. kérdés}{1}
+Határozza meg az $x[k]=\delta[k]+\varepsilon[k-2]0{,}5^{k-2}$ diszkrét idejű jel z-transzformáltját.
+\begin{tasks}(5)
+\task $\dfrac{z^2+0{,}5z-1}{z^2-0{,}5z}$
+\task $\dfrac{1}{z^2-0{,}5z}$
+\task $\dfrac{z^2-0{,}5z+1}{z^2-0{,}5z}$
+\task $\dfrac{z+0{,}5}{z^2-0{,}5z}$
+\task $\dfrac{z^2-0{,}5z-1}{z^2+0{,}5z}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$X(z)$ & az $x[k]$ jel z-transzformáltja &
+\end{jelolesek}
+\lepes{1. A két tag külön.} A transzformáció lineáris, ezért tagonként számolunk. Az egységimpulzusra $\delta[k]\to1$. A második tag az $\varepsilon[k]\,0{,}5^k$ jel \emph{két ütemmel késleltetett} változata, mert $k$ helyén mindenhol $k-2$ áll. A késleltetés $z^{-2}$-nel való szorzást jelent:
+\[ \varepsilon[k]\,0{,}5^k\to\frac{z}{z-0{,}5}\quad\Rightarrow\quad\varepsilon[k-2]\,0{,}5^{k-2}\to z^{-2}\,\frac{z}{z-0{,}5}=\frac{1}{z(z-0{,}5)}=\frac{1}{z^2-0{,}5z}. \]
+\lepes{2. Közös nevező.}
+\[ X(z)=1+\frac{1}{z^2-0{,}5z}=\frac{z^2-0{,}5z+1}{z^2-0{,}5z}. \]
+\lepes{3. Próba.} A jel első értékei $x[0]=1$, $x[1]=0$, $x[2]=0{,}5^0=1$. A kapott alakot sorba fejtve ugyanez látszik: $1/(z^2-0{,}5z)=z^{-2}+0{,}5z^{-3}+\ldots$, tehát $X(z)=1+0\cdot z^{-1}+z^{-2}+\ldots$
+
+\csapda{A b)-ből hiányzik a $\delta[k]$ transzformáltja, az 1. A d) akkor jön ki, ha $\delta[k]$ helyett $\delta[k-1]$-et transzformálunk: $z^{-1}+1/(z^2-0{,}5z)=(z+0{,}5)/(z^2-0{,}5z)$. Az a) és az e) előjelhibás: az a)-ból $x[1]=1$, az e)-ből $x[1]=-1$ adódna, pedig $x[1]=0$.}
+\end{megoldas}
+\end{feladat}

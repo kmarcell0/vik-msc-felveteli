@@ -1,0 +1,37 @@
+% META {"id":"2010-jun-J8","section":"mintavetel","answer":"e","key":"ok"}
+\begin{feladat}{2010-jun}{Jelek és rendszerek 8.}{2}
+Legalább mekkora frekvenciával kell mintavételezni az $\Omega=\qty{8}{krad/s}$ sávkorlátú, folytonos idejű jelet, hogy az a mintáiból egyértelműen rekonstruálható legyen?
+\begin{tasks}(5)
+\task \qty{1,52}{kHz}\task \qty{2,01}{MHz}\task \qty{0,55}{MHz}\task \qty{21}{kHz}\task \qty{2,55}{kHz}
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$\omega_{\mathrm{s}}$ & mintavételi körfrekvencia & $[\unit{rad/s}]$\\
+$f_{\mathrm{s}}$ & mintavételi frekvencia, $f_{\mathrm{s}}=\omega_{\mathrm{s}}/2\pi$ & $[\unit{Hz}]$
+\end{jelolesek}
+\lepes{1. Mit tesz a mintavétel a spektrummal?} A sávkorlát azt jelenti, hogy a jelben nincs $\Omega$-nál nagyobb körfrekvenciájú összetevő, a spektruma tehát a $-\Omega\ldots\Omega$ sávban van. Mintavételkor ez a spektrum $\omega_{\mathrm{s}}$-enként megismétlődik. Az eredeti jelet egy aluláteresztő szűrő akkor tudja visszaadni, ha a másolatok nem lógnak bele az eredeti sávba (az ábra spektrumalakja csak példa):
+\begin{center}
+\begin{tikzpicture}[x=6.2mm,y=9mm,font=\footnotesize]
+\draw[nyil] (-5.6,0) -- (6.1,0) node[below]{$\omega$};
+\foreach \c in {-3.9,3.9}{\draw[szurke,densely dashed,line width=1pt] (\c-1.5,0) -- (\c,1) -- (\c+1.5,0);}
+\draw[fo,line width=1.2pt] (-1.5,0) -- (0,1) -- (1.5,0);
+\foreach \x/\t in {-1.5/$-\Omega$,1.5/$\Omega$,3.9/$\omega_{\mathrm{s}}$}{\draw (\x,.08) -- (\x,-.08) node[below]{\t};}
+\node at (0,1.45){$\omega_{\mathrm{s}}>2\Omega$: visszaállítható};
+\begin{scope}[xshift=7.7cm]
+\draw[nyil] (-5.6,0) -- (5.8,0) node[below]{$\omega$};
+\foreach \c in {-2.2,2.2}{\draw[baj,densely dashed,line width=1pt] (\c-1.5,0) -- (\c,1) -- (\c+1.5,0);}
+\draw[fo,line width=1.2pt] (-1.5,0) -- (0,1) -- (1.5,0);
+\foreach \x/\t in {-1.5/$-\Omega$,1.4/$\Omega$,2.4/$\omega_{\mathrm{s}}$}{\node[below] at (\x,-.08){\t};}
+\foreach \x in {-1.5,1.5,2.2}{\draw (\x,.08) -- (\x,-.08);}
+\node at (0,1.45){$\omega_{\mathrm{s}}<2\Omega$: átlapolódás};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+A legközelebbi másolat alsó széle $\omega_{\mathrm{s}}-\Omega$. Ennek legalább $\Omega$-nak kell lennie, ezért $\omega_{\mathrm{s}}\ge2\Omega$. Ez a mintavételi tétel.
+
+\lepes{2. Átírás frekvenciára.} A sávkorlát \emph{körfrekvencia} (krad/s), a válaszok viszont frekvenciák (kHz), ezért $2\pi$-vel osztani kell:
+\[ f_{\mathrm{s}}=\frac{\omega_{\mathrm{s}}}{2\pi}\ge\frac{2\Omega}{2\pi}=\frac{\Omega}{\pi}=\frac{\qty{8000}{rad/s}}{\pi}\approx\qty{2546}{Hz}\approx\qty{2,55}{kHz}. \]
+(Szigorúan véve az egyenlőség csak akkor elég, ha pontosan $\Omega$-nál nincs szinuszos összetevő. A feladat a határértéket kérdezi.)
+\csapda{A b), a c) és a d) frekvenciával is visszaállítható lenne a jel, de ezek a szükségesnél jóval nagyobbak, a kérdés pedig a \emph{legkisebb}. Az a) kevés: a jel legnagyobb frekvenciája $\Omega/2\pi\approx\qty{1,27}{kHz}$, ennek a kétszerese kell. Ha elmarad a $2\pi$-vel való osztás, \qty{16}{kHz} jönne ki, ez nem is szerepel a válaszok között.}
+\end{megoldas}
+\end{feladat}

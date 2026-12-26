@@ -1,0 +1,34 @@
+% META {"id":"2022-jan-J30","section":"ztranszf","answer":"e","key":"ok"}
+\begin{feladat}{2022-jan}{Jelek és rendszerek, 30. kérdés}{1}
+Válassza ki azt az egy tulajdonságot, amely \textbf{nem} igaz az alábbi átviteli függvénnyel rendelkező diszkrét idejű rendszerre.
+\[ H(z)=3\,\frac{z-2}{z-0{,}5} \]
+\begin{tasks}(3)
+\task létezik impulzusválasza
+\task kauzális
+\task GV stabilis
+\task mindentáteresztő
+\task véges impulzusválaszú (FIR)
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$h[k]$ & a rendszer impulzusválasza &
+\end{jelolesek}
+Az átviteli függvényből két dolgot olvasunk ki: a pólus $z=0{,}5$, a zérus $z=2$. Ebből és az impulzusválaszból minden állítás eldönthető.
+\begin{center}
+\polzer[kor,egyseg=11mm,xmin=-1.5,xmax=2.8,ymin=-1.3,ymax=1.4,xt={},yt={}]{0.5/0/{$0{,}5$}}{2/0/{$2$}}
+\end{center}
+\lepes{1. Impulzusválasz.} Leválasztjuk az állandó részt, és visszatranszformálunk ($\frac{1}{z-q}$ az $\varepsilon[k-1]q^{k-1}$ jel transzformáltja):
+\[ H(z)=3\,\frac{(z-0{,}5)-1{,}5}{z-0{,}5}=3-\frac{4{,}5}{z-0{,}5}\;\Rightarrow\;h[k]=3\delta[k]-4{,}5\,\varepsilon[k-1]\,0{,}5^{k-1}. \]
+Az értékei: $3;\ -4{,}5;\ -2{,}25;\ -1{,}125;\ \ldots$ A $k=1$ ütemtől kezdve ütemenként feleződik, de \emph{soha nem lesz pontosan nulla}. Az impulzusválasz tehát végtelen hosszú, a rendszer IIR, nem FIR. A hamis állítás az \textbf{e)}.
+
+\lepes{2. A többi állítás igaz.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) Az impulzusválaszt az előbb felírtuk, tehát létezik.
+\item b) $h[k]=0$ minden $k<0$-ra, ezért a rendszer kauzális. (Az átviteli függvényen ez úgy látszik, hogy a számláló foka nem nagyobb a nevezőénél.)
+\item c) Az egyetlen pólus az egységkörön belül van, $|0{,}5|<1$, ezért a rendszer GV stabilis.
+\item d) A zérus a pólus reciproka, $2=1/0{,}5$. Ilyenkor az amplitúdókarakterisztika állandó. Két ponton ellenőrizve:
+\[ z=1:\ |H|=3\cdot\left|\frac{-1}{0{,}5}\right|=6,\qquad z=-1:\ |H|=3\cdot\left|\frac{-3}{-1{,}5}\right|=6. \]
+\end{itemize}
+\csapda{A stabilitást a pólus dönti el, nem a zérus. Az egységkörön kívüli zérus ($z=2$) miatt a rendszer nem minimálfázisú, de stabilis. FIR rendszernek csak a $z=0$ helyen lehet pólusa.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,24 @@
+% META {"id":"2012-jan-J15","section":"mintavetel","answer":"d","key":"ok"}
+\begin{feladat}{2012-jan}{Jelek és rendszerek 15.}{1}
+Egy folytonos idejű rendszer átviteli függvénye $H_c(s)=\dfrac{s}{s+4}$. Határozza meg a rendszer bilineáris transzformációval előállított diszkrét szimulátorának $H_d(z)$ átviteli függvényét, ha a mintavételi periódusidő $T=0{,}1$, és a transzformáció paraméterének értéke, $p=2$!
+\begin{tasks}(5)
+\task $\dfrac{z}{z+4}$
+\task $\dfrac{z+1}{21z-19}$
+\task nem létezik
+\task $\dfrac{5z-5}{6z-4}$
+\task $\dfrac{z+1}{z-1}$
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Az ötlet.} A folytonos rendszert olyan diszkrét rendszerrel utánozzuk, amelyet számítógép is meg tud valósítani. Az $s$ változó az idő szerinti deriválást jelenti, ezt kell a mintákból közelíteni. A bilineáris transzformáció az
+\[ s\;\to\;\frac{p}{T}\cdot\frac{z-1}{z+1} \]
+helyettesítést használja. A $p=2$ érték a trapézszabállyal végzett numerikus integrálásnak felel meg.
+
+\lepes{2. A szorzó.} Itt $p/T=2/0{,}1=20$, vagyis $s\to20\,\dfrac{z-1}{z+1}$. (A feladat $T$-t mértékegység nélkül adja meg, ezért $s$-et is számértékként kezeljük.)
+
+\lepes{3. Behelyettesítés.} Az emeletes törtet $(z+1)$-gyel bővítjük:
+\[ H_d(z)=\frac{20\,\dfrac{z-1}{z+1}}{20\,\dfrac{z-1}{z+1}+4}=\frac{20(z-1)}{20(z-1)+4(z+1)}=\frac{20z-20}{24z-16}=\frac{5z-5}{6z-4}. \]
+\lepes{4. Ellenőrzés.} Az eredeti rendszer felüláteresztő: $H_c(0)=0$, nagyfrekvencián pedig $H_c\to1$. A szimulátornál az állandó jelnek $z=1$, a leggyorsabban változó jelnek $z=-1$ felel meg: $H_d(1)=0$ és $H_d(-1)=(-10)/(-10)=1$. A pólus $4/6\approx0{,}667$, közel a pontos $e^{-4T}=e^{-0{,}4}\approx0{,}670$ értékhez.
+
+\csapda{Az a)-ban $s$ helyére egyszerűen $z$ került. A b) egy másik rendszer, az $1/(s+1)$ szimulátora ugyanekkora $T$-vel és $p$-vel. Az e) a szorzó nélküli $(z-1)/(z+1)$ helyettesítő tört reciproka. A c) azért téves, mert a helyettesítés racionális törtből ismét racionális törtet ad.}
+\end{megoldas}
+\end{feladat}

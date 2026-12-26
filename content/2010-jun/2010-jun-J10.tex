@@ -1,0 +1,24 @@
+% META {"id":"2010-jun-J10","section":"mintavetel","answer":"a","key":"ok"}
+\begin{feladat}{2010-jun}{Jelek és rendszerek 10.}{2}
+Egy folytonos idejű rendszer átviteli függvénye $H_C(s)=\dfrac{3}{s+2}$ és a mintavételi periódusidő $T=0{,}1$. Határozza meg a rendszer bilineáris transzformációval előállított, diszkrét szimulátorának $H_D(z)$ átviteli függvényét! (A transzformáció $p$ paraméterének értéke 2.)
+\begin{tasks}(5)
+\task $\dfrac{3z+3}{22z-18}$
+\task $\dfrac{3}{z+2}$
+\task $20\dfrac{z-1}{z+1}$
+\task $\dfrac{2z+4}{20z+18}$
+\task $22\dfrac{z+1}{z-1}$
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. Az ötlet.} A folytonos rendszert olyan diszkrét rendszerrel utánozzuk, amelyet számítógép is meg tud valósítani. Az $s$ változó az idő szerinti deriválást jelenti, ezt kell a mintákból közelíteni. A bilineáris transzformáció az
+\[ s\;\to\;\frac{p}{T}\cdot\frac{z-1}{z+1} \]
+helyettesítést használja. A $p=2$ érték a trapézszabállyal végzett numerikus integrálásnak felel meg.
+
+\lepes{2. A szorzó.} Itt $p/T=2/0{,}1=20$, vagyis $s\to20\,\dfrac{z-1}{z+1}$. (A feladat $T$-t mértékegység nélkül adja meg, ezért $s$-et is számértékként kezeljük.)
+
+\lepes{3. Behelyettesítés.} Az emeletes törtet $(z+1)$-gyel bővítjük:
+\[ H_D(z)=\frac{3}{20\,\dfrac{z-1}{z+1}+2}=\frac{3(z+1)}{20(z-1)+2(z+1)}=\frac{3z+3}{22z-18}. \]
+\lepes{4. Ellenőrzés.} Állandó jelre a két rendszernek egyformán kell erősítenie. A folytonosnál ez az $s=0$, a diszkrétnél a $z=1$ hely: $H_C(0)=3/2=1{,}5$, és $H_D(1)=6/4=1{,}5$. A pólus $18/22\approx0{,}818$, ez jól közelíti a pontos $e^{-2T}=e^{-0{,}2}\approx0{,}819$ értéket, és az egységkörön belül van.
+
+\csapda{A b)-ben $s$ helyére egyszerűen $z$ került. Annak a pólusa $-2$, vagyis nem is volna stabilis, holott az eredeti rendszer az. A c) csak a helyettesítő kifejezés, $H_C$-be még nem írtuk be. A d) és az e) már az állandó jelre is rossz: a d) $z=1$-nél $6/38$, az e)-nek pedig ott pólusa van.}
+\end{megoldas}
+\end{feladat}
