@@ -28,3 +28,6 @@ missing macros. Nothing else.
 - Maxterm index convention in the papers: plain variable = 1, negated = 0, so index = 2^n − 1 − row number.
 - Fix "overfull" warnings from `check.sh`, although it still ends with OK. Split long equations.
 - Draw phasors of equal magnitude at equal length. If a term is ambiguous, show what the other reading would give.
+- `jelolesek`: only symbols the question did not define, and all new ones the solution uses.
+- Explain every wrong option that has an easy cause. Mind a/az before numbers. Keep printed italics.
+- The source label (second argument of `feladat`) is exactly the catalogue's `label`.
