@@ -1,0 +1,38 @@
+% META {"id":"2016-jan-E3","section":"muverosito","answer":"c","key":"ok"}
+\begin{feladat}{2016-jan}{Elektronika 3.}{1}
+Adott az alábbi kapcsolás: $R_1=\qty{10}{\kilo\ohm}$, $R_2=\qty{20}{\kilo\ohm}$, $R_3=\qty{10}{\kilo\ohm}$, $R_4=\qty{20}{\kilo\ohm}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\draw (O.-) -- ++(-.7,0) coordinate(m) to[R,l_=$R_1$,-o] ++(-2,0) node[left]{$u_{\mathrm{be}}$};
+\draw (m) -- ++(0,1.1) coordinate(f);
+\coordinate (o) at ($(O.out)+(.3,0)$);
+\draw (f) to[R,l=$R_2$] (f -| o) -- (o) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (O.out) -- (o);
+\pont{m}\pont{o}
+\draw (m) to[R,l_=$R_3$] ++(0,-1.6) coordinate(n) -- ++(0,-.3) node[ground]{};
+\pont{n}
+\draw (O.+) -- ++(-.2,0) |- (n);
+\draw (o) to[R,l=$R_4$] ++(0,-1.6) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora a bemeneti $R_{\mathrm{be}}=u_{\mathrm{be}}/i_{\mathrm{be}}$ ellenállás?
+\begin{tasks}(5)
+\task \qty{30}{\kilo\ohm}\task \qty{18}{\kilo\ohm}\task \qty{10}{\kilo\ohm}\task \qty{40}{\kilo\ohm}\task \qty{5}{\kilo\ohm}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$i_{\mathrm{be}}$ & a bemeneten, $R_1$-en át befolyó áram & $[\unit{A}]$\\
+$u_-$ & az invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$
+\end{jelolesek}
+
+A bemenő ellenálláshoz azt kell tudni, mekkora áram folyik be, ha a bemenetre $u_{\mathrm{be}}$ feszültséget adunk.
+
+\lepes{1. $R_1$ jobb vége.} Az ideális műveleti erősítő negatív visszacsatolást kap $R_2$-n át, ezért a két bemenete azonos feszültségen van. A nem invertáló bemenet a földön van, tehát $u_-=0$: az invertáló bemenet virtuális föld.
+
+\lepes{2. A bemenőáram.} $R_1$-en ezért a teljes $u_{\mathrm{be}}$ feszültség esik:
+\[ i_{\mathrm{be}}=\frac{u_{\mathrm{be}}-u_-}{R_1}=\frac{u_{\mathrm{be}}}{R_1}\;\Rightarrow\;R_{\mathrm{be}}=\frac{u_{\mathrm{be}}}{i_{\mathrm{be}}}=R_1=\qty{10}{\kilo\ohm}. \]
+Hogy ez az áram a csomópontból merre megy tovább, az a bemenet felől nem látszik. (Az egész $R_2$-n folyik el, mert $R_3$ mindkét végén \qty{0}{V} van.)
+\csapda{Az erősítőt nem szabad „kivenni”, és a maradék ellenállásokat összevonni. Úgy a \qty{18}{\kilo\ohm} (b) jönne ki: $R_1+R_3\times(R_2+R_4)$, ahol $\times$ a párhuzamos eredőt jelöli. A \qty{30}{\kilo\ohm} (a) az $R_1+R_2$, a \qty{40}{\kilo\ohm} (d) az $R_1+R_2+R_3$ összeg, az \qty{5}{\kilo\ohm} (e) pedig az $R_1\times R_3$ párhuzamos eredő.}
+\end{megoldas}
+\end{feladat}

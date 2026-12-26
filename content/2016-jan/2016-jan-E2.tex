@@ -1,0 +1,41 @@
+% META {"id":"2016-jan-E2","section":"muverosito","answer":"a","key":"ok"}
+\begin{feladat}{2016-jan}{Elektronika 2.}{1}
+Adott az alábbi kapcsolás: $R_1=\qty{10}{\kilo\ohm}$, $R_2=\qty{20}{\kilo\ohm}$, $R_3=\qty{10}{\kilo\ohm}$, $R_4=\qty{20}{\kilo\ohm}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\draw (O.-) -- ++(-.7,0) coordinate(m) to[R,l_=$R_1$,-o] ++(-2,0) node[left]{$u_{\mathrm{be}}$};
+\draw (m) -- ++(0,1.1) coordinate(f);
+\coordinate (o) at ($(O.out)+(.3,0)$);
+\draw (f) to[R,l=$R_2$] (f -| o) -- (o) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (O.out) -- (o);
+\pont{m}\pont{o}
+\draw (m) to[R,l_=$R_3$] ++(0,-1.6) coordinate(n) -- ++(0,-.3) node[ground]{};
+\pont{n}
+\draw (O.+) -- ++(-.2,0) |- (n);
+\draw (o) to[R,l=$R_4$] ++(0,-1.6) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora a nullponti kimeneti hibafeszültség abszolút értéke ($|u_{\mathrm{ki\,hiba}}|$), ha a műveleti erősítő bemeneti ofszetfeszültsége \qty{10}{mV}? ($u_{\mathrm{be}}=0$, $U_{\mathrm{beoffset}}=\qty{10}{mV}$)
+\begin{tasks}(5)
+\task \qty{50}{mV}\task \qty{10}{mV}\task \qty{20}{mV}\task \qty{2}{V}\task \qty{1}{V}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$u_-$ & az invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$\\
+$I_1,\ I_2,\ I_3$ & az $R_1$, $R_2$, $R_3$ ellenállás árama & $[\unit{A}]$
+\end{jelolesek}
+
+\lepes{1. Mit csinál az ofszet?} Az ofszetes műveleti erősítő olyan, mintha az ideális erősítő egyik bemenetével sorba egy $U_{\mathrm{beoffset}}$ feszültségű generátort kötnénk. A visszacsatolás ezért nem nullára, hanem $U_{\mathrm{beoffset}}$-ra állítja be a két bemenet közti feszültséget. A nem invertáló bemenet a földön van, így
+\[ |u_-|=U_{\mathrm{beoffset}}=\qty{10}{mV}. \]
+Az ofszet előjele nem ismert, számoljunk pozitív értékkel.
+
+\lepes{2. Mekkora áram folyik el az invertáló bemenet csomópontjából?} $u_{\mathrm{be}}=0$ miatt $R_1$ bal vége a földön van, $R_3$ alsó vége szintén. Mindkettőn \qty{10}{mV} esik:
+\[ I_1=\frac{\qty{10}{mV}}{R_1}=\frac{\qty{10}{mV}}{\qty{10}{\kilo\ohm}}=\qty{1}{\micro A},\qquad I_3=\frac{\qty{10}{mV}}{R_3}=\frac{\qty{10}{mV}}{\qty{10}{\kilo\ohm}}=\qty{1}{\micro A}. \]
+\lepes{3. A kimenet.} Az erősítő bemenete nem ad áramot, ezért a két áram összege csak a kimenetről, $R_2$-n át érkezhet: $I_2=I_1+I_3=\qty{2}{\micro A}$.
+\[ |u_{\mathrm{ki\,hiba}}|=u_-+I_2R_2=\qty{10}{mV}+\qty{2}{\micro A}\cdot\qty{20}{\kilo\ohm}=\qty{50}{mV}. \]
+Ugyanez egy képlettel, a nem invertáló erősítéssel: $R_1$ és $R_3$ az ofszet szempontjából párhuzamos, $R_1\times R_3=\qty{5}{\kilo\ohm}$, így
+\[ |u_{\mathrm{ki\,hiba}}|=\left(1+\frac{R_2}{R_1\times R_3}\right)U_{\mathrm{beoffset}}=\left(1+\frac{20}{5}\right)\cdot\qty{10}{mV}=\qty{50}{mV}. \]
+\csapda{A \qty{20}{mV} (c) a jelerősítés nagyságával, $R_2/R_1=2$-vel szoroz. Az ofszet azonban nem a kapcsolás bemenetén, hanem a műveleti erősítő két bemenete között hat. $R_3$ a jelerősítésbe nem szól bele, az ofszet erősítését viszont megnöveli: nélküle \qty{30}{mV} jönne ki. A \qty{10}{mV} (b) maga a bemeneti ofszet.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,40 @@
+% META {"id":"2016-jan-E1","section":"muverosito","answer":"d","key":"ok"}
+\begin{feladat}{2016-jan}{Elektronika 1.}{1}
+Adott az alábbi kapcsolás: $R_1=\qty{10}{\kilo\ohm}$, $R_2=\qty{20}{\kilo\ohm}$, $R_3=\qty{10}{\kilo\ohm}$, $R_4=\qty{20}{\kilo\ohm}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\draw (O.-) -- ++(-.7,0) coordinate(m) to[R,l_=$R_1$,-o] ++(-2,0) node[left]{$u_{\mathrm{be}}$};
+\draw (m) -- ++(0,1.1) coordinate(f);
+\coordinate (o) at ($(O.out)+(.3,0)$);
+\draw (f) to[R,l=$R_2$] (f -| o) -- (o) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (O.out) -- (o);
+\pont{m}\pont{o}
+\draw (m) to[R,l_=$R_3$] ++(0,-1.6) coordinate(n) -- ++(0,-.3) node[ground]{};
+\pont{n}
+\draw (O.+) -- ++(-.2,0) |- (n);
+\draw (o) to[R,l=$R_4$] ++(0,-1.6) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségerősítés?
+\begin{tasks}(5)
+\task $2$\task $-0{,}25$\task $-4$\task $-2$\task $-0{,}5$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$u_-$ & az invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$\\
+$i_1,\ i_2$ & az $R_1$-en, illetve az $R_2$-n balról jobbra folyó áram & $[\unit{A}]$
+\end{jelolesek}
+
+\lepes{1. Az invertáló bemenet virtuális föld.} A műveleti erősítő ideális (erősítése $\infty$), és negatív visszacsatolást kap $R_2$-n át, ezért a két bemenete azonos feszültségen van. A nem invertáló bemenet a földön van, tehát $u_-=0$.
+
+\lepes{2. $R_3$ szerepe.} $R_3$ az invertáló bemenet és a föld közé kapcsolódik. Mindkét végén \qty{0}{V} van, ezért nem folyik rajta áram, és a jelerősítésbe nem szól bele.
+
+\lepes{3. Az áramok.} Az erősítő bemenete sem vesz fel áramot, így az $R_1$-en érkező áram teljes egészében $R_2$-n megy tovább:
+\[ i_1=\frac{u_{\mathrm{be}}-0}{R_1},\qquad i_2=\frac{0-u_{\mathrm{ki}}}{R_2},\qquad i_1=i_2. \]
+Ebből
+\[ \frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}=-\frac{R_2}{R_1}=-\frac{\qty{20}{\kilo\ohm}}{\qty{10}{\kilo\ohm}}=-2. \]
+$R_4$ csak terheli a kimenetet, az ideális erősítő kimeneti feszültségét ez nem változtatja meg.
+\csapda{A $-4$ (c) úgy jön ki, ha $R_3$-at tévesen párhuzamosan kapcsoljuk $R_1$-gyel: $-20/5$. A $-0{,}25$ (b) ennek a reciproka. A $-0{,}5$ (e) a fordított hányados, $-R_1/R_2$. A $2$ (a) előjelhibás.}
+\end{megoldas}
+\end{feladat}

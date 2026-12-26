@@ -1,0 +1,42 @@
+% META {"id":"2010-jun-E5","section":"muverosito","answer":"d","key":"ok"}
+\begin{feladat}{2010-jun}{Elektronika 5.}{2}
+A kapcsolásban látható műveleti erősítő nem definiált paraméterei ideálisak, $R=\qty{1}{\kilo\ohm}$. A kapcsoló az ábrán nyitott állásában látható.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){};
+\draw (O.-) -- ++(-.7,0) coordinate(m) to[R,l_=$R$] ++(-1.8,0) coordinate(b) to[short,*-o] ++(-.8,0) coordinate(be) node[above left]{$U_{\mathrm{be}}$};
+\draw (m) -- ++(0,1.1) coordinate(f) to[R,l=$R$] (f -| O.out) -- (O.out) to[short,*-o] ++(.8,0) node[right]{$U_{\mathrm{ki}}$};
+\pont{m}
+\draw (O.+) -- ++(-.3,0) |- (m |- 0,-1.15) coordinate(p) to[R,l=$R$] (b |- p) -- (b);
+\pont{p}
+\draw (p) to[R,l=$R$,-o] ++(0,-1.4) coordinate(k);
+\draw (k) ++(0,-.6) coordinate(l) to[short,o-] ++(0,-.3) node[ground]{};
+\draw[line width=1pt] ($(l)+(.06,.09)$) -- ++(.24,.38);
+\draw[densely dashed] ($(be)+(.4,.25)$) -- ++(0,-2);
+\draw[nyil] ($(be)+(-.35,-1)$) -- ++(.65,0) node[pos=0,left]{$R_{\mathrm{be}}$};
+\end{circuitikz}
+\end{abra}
+A műveleti erősítő bemeneti ofszetfeszültsége $U_{\mathrm{o}}=\qty{1}{mV}$, a kapcsoló \emph{zárt} állásban van. Mekkora a kapcsolás kimenetén az ofszetfeszültség $|U_{\mathrm{kio}}|$ abszolút értéke?
+\begin{tasks}(5)
+\task $0$\task \qty{0,5}{mV}\task \qty{1}{mV}\task \qty{2}{mV}\task $\infty$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$U_+,\ U_-$ & a nem invertáló és az invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$\\
+$I$ & a két felső ellenálláson átfolyó áram & $[\unit{A}]$
+\end{jelolesek}
+
+\lepes{1. Mit csinál az ofszet?} Az ofszetes műveleti erősítő olyan, mintha az ideális erősítő egyik bemenetével sorba egy $U_{\mathrm{o}}$ feszültségű generátort kötnénk. A visszacsatolás ezért nem nullára, hanem $U_{\mathrm{o}}$-ra állítja be a két bemenet közti feszültséget.
+
+\lepes{2. A bemenőjel nem számít.} Zárt kapcsolónál a kapcsolás $U_{\mathrm{be}}$-t nem erősíti: az invertáló ágon $-1$-szeres, a másikon $(1+R/R)/2=1$-szeres a hatása, a kettő kioltja egymást. Az egyszerűség kedvéért legyen $U_{\mathrm{be}}=0$. Ekkor az alsó ellenállásokon nem folyik áram, $U_+=0$, és így
+\[ |U_-|=U_{\mathrm{o}}=\qty{1}{mV}. \]
+Az ofszet előjele nem ismert, számoljunk pozitív értékkel.
+
+\lepes{3. A kimenet.} A bal felső $R$ a \qty{0}{V}-os bemenet és az \qty{1}{mV}-os $U_-$ pont között van, árama
+\[ I=\frac{U_-}{R}=\frac{\qty{1}{mV}}{\qty{1}{\kilo\ohm}}=\qty{1}{\micro A}. \]
+Ez az áram csak a visszacsatoló ellenálláson át, a kimenetről érkezhet:
+\[ |U_{\mathrm{kio}}|=U_-+I\,R=\qty{1}{mV}+\qty{1}{\micro A}\cdot\qty{1}{\kilo\ohm}=\qty{2}{mV}. \]
+Ez ugyanaz, mintha $U_{\mathrm{o}}$-t a nem invertáló erősítéssel szoroznánk: $U_{\mathrm{o}}(1+R/R)=2U_{\mathrm{o}}$. Az ofszet tehát kétszeres erősítéssel jut a kimenetre, pedig a jel erősítése nulla.
+\csapda{A $0$ (a) onnan jön, hogy a kapcsolás jelerősítése nulla. Az ofszet azonban a két bemenet \emph{között} hat, ezért nem oltja ki magát. Az \qty{1}{mV} (c) az erősítő saját adata, még a kétszeres erősítés nélkül.}
+\end{megoldas}
+\end{feladat}

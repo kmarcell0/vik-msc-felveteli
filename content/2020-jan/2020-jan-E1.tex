@@ -1,0 +1,49 @@
+% META {"id":"2020-jan-E1","section":"muverosito","answer":"(i) d, (ii) e","key":"ok"}
+\begin{feladat}{2020-jan}{Elektronika 1. (i)--(ii)}{2}
+Tekintsük az alábbi kapcsolást: $R_1=R_2=\qty{5}{\kilo\ohm}$, $R_3=R_4=\qty{5}{\kilo\ohm}$, $R_5=\qty{10}{\kilo\ohm}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp,noinv input up](O) at (0,0){$A$};
+\draw (O.+) -- ++(-.4,0) coordinate(p) to[R,l_=$R_1$,-o] ++(-2,0) coordinate(b);
+\draw (p) to[R,l_=$R_2$] ++(0,1.6) node[ground,rotate=180]{};
+\pont{p}
+\draw (b) ++(0,-1.1) to[short,o-] ++(0,-.3) node[ground]{};
+\draw[nyil] ($(b)+(0,-.15)$) -- ++(0,-.8) node[midway,left]{$u_{\mathrm{be}}$};
+\draw (O.-) -- (p |- O.-) -- (p |- 0,-1.1) coordinate(m) to[R,l_=$R_3$] ++(0,-1.6) node[ground]{};
+\coordinate (o) at ($(O.out)+(.4,0)$);
+\draw (m) to[R,l_=$R_4$] (o |- m) coordinate(q) to[R,l_=$R_5$] ++(0,-1.6) node[ground]{};
+\draw (O.out) -- (o) -- (q);
+\pont{m}\pont{q}
+\draw[nyil] ($(q)+(.45,-.25)$) -- ++(0,-1.05) node[midway,right]{$u_{\mathrm{ki}}$};
+\end{circuitikz}
+\end{abra}
+\resz{i} Mekkora az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségerősítés, ha a műveleti erősítő erősítése végtelen ($A=\infty$), de differenciális bemenő ellenállása véges ($R_{\mathrm{be}}=\qty{10}{\mega\ohm}$)?
+\begin{tasks}(7)
+\task $2$\task $1/2$\task $-1/2$\task $1$\task $-2$\task $-1$\task $0{,}99$
+\end{tasks}
+\resz{ii} Mekkora a kimeneti hibafeszültség abszolút értéke, ha a műveleti erősítő bemeneti offset-\hspace{0pt}feszültsége $U_{\mathrm{off}}=\qty{10}{mV}$? ($U_{\mathrm{be}}=\qty{0}{V}$, $A=\infty$, $R_{\mathrm{be}}=\infty$)
+\begin{tasks}(5)
+\task \qty{2}{mV}\task \qty{5}{mV}\task \qty{10}{mV}\task \qty{12,4}{mV}\task \qty{20}{mV}
+\end{tasks}
+\begin{megoldas}{(i) d), (ii) e)}
+\begin{jelolesek}
+$u_+,\ u_-$ & a nem invertáló és az invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$
+\end{jelolesek}
+
+\lepes{(i) Számít-e a véges bemenő ellenállás?} $R_{\mathrm{be}}$ a műveleti erősítő két bemenete között van. Végtelen erősítésnél a kimenet véges feszültségéhez nulla különbségi feszültség tartozik, vagyis $u_+=u_-$. Az $R_{\mathrm{be}}$ ellenálláson így nem esik feszültség, tehát áram sem folyik rajta, bármekkora az értéke. Az erősítőt ideálisként kezelhetjük.
+
+A kapcsolás két lépésből áll. Először az $R_1$--$R_2$ osztó leosztja a bemenőjelet:
+\[ u_+=\frac{R_2}{R_1+R_2}\,u_{\mathrm{be}}=\frac{\qty{5}{\kilo\ohm}}{\qty{10}{\kilo\ohm}}\,u_{\mathrm{be}}=\frac{u_{\mathrm{be}}}{2}. \]
+Ezután a nem invertáló erősítő felerősíti. Az invertáló bemenetre a kimenet az $R_4$--$R_3$ osztón át jut vissza, $u_-=u_{\mathrm{ki}}\,R_3/(R_3+R_4)$, ezért $u_-=u_+$-ból
+\[ u_{\mathrm{ki}}=\left(1+\frac{R_4}{R_3}\right)u_+=2\,u_+. \]
+A két lépés együtt:
+\[ \frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}=\frac12\cdot2=1. \]
+$R_5$ csak terheli a kimenetet. Az ideális erősítő kimenő ellenállása nulla, ezért a feszültséget $R_5$ nem változtatja meg.
+
+\lepes{(ii) Ofszet.} Az ofszetes műveleti erősítő olyan, mintha az ideális erősítő egyik bemenetével sorba egy $U_{\mathrm{off}}$ feszültségű generátort kötnénk. A visszacsatolás ezért nem nullára, hanem $U_{\mathrm{off}}$-ra állítja be a két bemenet közti feszültséget. Mivel $U_{\mathrm{be}}=0$, a nem invertáló bemenet a földön van, így
+\[ |u_-|=U_{\mathrm{off}}=\qty{10}{mV}. \]
+Az $R_3$--$R_4$ osztó miatt ehhez a kimenetnek kétszer ekkorának kell lennie:
+\[ \left|U_{\mathrm{ki}}\right|=\left(1+\frac{R_4}{R_3}\right)U_{\mathrm{off}}=2\cdot\qty{10}{mV}=\qty{20}{mV}. \]
+\csapda{(i) A $2$ (a) úgy jön ki, ha kimarad az $R_1$--$R_2$ osztó, az $1/2$ (b) pedig csak az osztó, erősítés nélkül. A negatív válaszok invertáló erősítőhöz tartoznának, itt viszont a jel a $+$ bemenetre jut. A $0{,}99$ (g) azt sugallja, hogy a véges $R_{\mathrm{be}}$ kicsit terheli az osztót. Végtelen $A$ mellett ez a hatás pontosan nulla. (ii) A \qty{10}{mV} (c) az (i)-ben kapott egyszeres erősítéssel számol. Az ofszet azonban közvetlenül az erősítő bemenetén hat, az $R_1$--$R_2$ osztó nem felezi meg. Az \qty{5}{mV} (b) csak ezt a felezést tartalmazza, az erősítést nem.}
+\end{megoldas}
+\end{feladat}

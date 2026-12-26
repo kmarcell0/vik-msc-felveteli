@@ -1,0 +1,47 @@
+% META {"id":"2011-maj-E3","section":"muverosito","answer":"(i) b, (ii) c","key":"ok"}
+\begin{feladat}{2011-maj}{Elektronika 3. (i)--(ii)}{4}
+Adott az alábbi kapcsolás: $R_1=R_2=\qty{9}{\kilo\ohm}$, $R_3=R_4=\qty{5}{\kilo\ohm}$, $R_5=R_6=\qty{9}{\kilo\ohm}$. A műveleti erősítők ideálisak.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){};
+\draw (O.-) -- ++(-.4,0) coordinate(m) to[R,l_=$R_1$,-o] ++(-2,0) node[left]{$u_{\mathrm{be}}$};
+\draw (m) -- ++(0,1.1) coordinate(f) to[R,l=$R_2$] (f -| O.out) -- (O.out);
+\pont{m}\pont{O.out}
+\draw (O.out) node[below]{$u_1$} to[R,l=$R_3$] ++(1.8,0) coordinate(n);
+\node[op amp,anchor=-](P) at ($(n)+(.3,0)$){};
+\draw (n) -- (P.-) (n) -- ++(0,1.1) coordinate(h) to[R,l=$R_4$] (h -| P.out) -- (P.out) to[short,*-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
+\pont{n}
+\draw (P.+) -- ++(-.2,0) node[ground]{};
+\draw (O.+) -- ++(-.1,0) coordinate(e) |- (e |- 0,-2.1) coordinate(p) to[R,l=$R_6$] (P.out |- p) -- (P.out);
+\pont{p}
+\draw (p) to[R,l_=$R_5$] ++(-1.8,0) node[ground,rotate=-90]{};
+\end{circuitikz}
+\end{abra}
+\resz{i} Mekkora a feszültségerősítés ($U_{\mathrm{ki}}/U_{\mathrm{be}}$)?
+\begin{tasks}(5)
+\task $2$\task $1/2$\task $-1/2$\task $1$\task $-2$
+\end{tasks}
+\resz{ii} Mekkora a bemenő ellenállás ($U_{\mathrm{be}}/I_{\mathrm{be}}$)?
+\begin{tasks}(5)
+\task \qty{9}{\kilo\ohm}\task \qty{18}{\kilo\ohm}\task \qty{12}{\kilo\ohm}\task \qty{4,5}{\kilo\ohm}\task \qty{23}{\kilo\ohm}
+\end{tasks}
+\begin{megoldas}{(i) b), (ii) c)}
+\begin{jelolesek}
+$u_+,\ u_-$ & az \emph{első} erősítő nem invertáló és invertáló bemenetének feszültsége & $[\unit{V}]$\\
+$u_1$ & az első erősítő kimeneti feszültsége & $[\unit{V}]$\\
+$I_{\mathrm{be}}$ & a bemeneten, $R_1$-en át befolyó áram & $[\unit{A}]$
+\end{jelolesek}
+
+\lepes{(i) A második fokozat.} Ez egyszerű invertáló erősítő, mert a $+$ bemenete a földön van:
+\[ u_{\mathrm{ki}}=-\frac{R_4}{R_3}\,u_1=-\frac{\qty{5}{\kilo\ohm}}{\qty{5}{\kilo\ohm}}\,u_1=-u_1. \]
+\textbf{Az első fokozat.} A $+$ bemenete nem a földön van, hanem a kimenetről kap jelet az $R_5$--$R_6$ osztón át. A $-$ bemenete az egyforma $R_1$ és $R_2$ közös pontja, így a feszültsége a két végpont átlaga:
+\[ u_+=\frac{R_5}{R_5+R_6}\,u_{\mathrm{ki}}=\frac{u_{\mathrm{ki}}}{2},\qquad u_-=\frac{u_{\mathrm{be}}+u_1}{2}=\frac{u_{\mathrm{be}}-u_{\mathrm{ki}}}{2}. \]
+A visszacsatolás $R_6$-on át is negatív, mert a második fokozat fordít egyet az előjelen. Ezért $u_+=u_-$:
+\[ \frac{u_{\mathrm{ki}}}{2}=\frac{u_{\mathrm{be}}-u_{\mathrm{ki}}}{2}\;\Rightarrow\;2u_{\mathrm{ki}}=u_{\mathrm{be}}\;\Rightarrow\;\frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}=\frac12. \]
+\lepes{(ii) Bemenő ellenállás.} A bemenőáram $R_1$-en folyik. Ennek jobb vége most nem virtuális föld, hanem az előbbiek szerint
+\[ u_-=u_+=\frac{u_{\mathrm{ki}}}{2}=\frac{u_{\mathrm{be}}}{4}. \]
+$R_1$-re tehát a bemenőfeszültségnek csak a háromnegyede jut:
+\[ I_{\mathrm{be}}=\frac{u_{\mathrm{be}}-u_{\mathrm{be}}/4}{R_1}=\frac{3}{4}\cdot\frac{u_{\mathrm{be}}}{R_1}\;\Rightarrow\;\frac{u_{\mathrm{be}}}{I_{\mathrm{be}}}=\frac43R_1=\frac43\cdot\qty{9}{\kilo\ohm}=\qty{12}{\kilo\ohm}. \]
+\csapda{(i) Az $1$ (d) akkor jön ki, ha az $R_5$--$R_6$ visszacsatolást kihagyjuk: két invertáló fokozat, $(-1)\cdot(-1)$. A $-1/2$ (c) az első fokozat erősítése ($u_1/u_{\mathrm{be}}$), a második előjelfordítása nélkül. A $2$ (a) és a $-2$ (e) ezeknek a reciproka: a $2$ a helyes $1/2$-é, a $-2$ a $-1/2$-é. (ii) A \qty{9}{\kilo\ohm} (a) akkor lenne igaz, ha az első erősítő $+$ bemenete a földön volna. A \qty{18}{\kilo\ohm} (b) az $R_1+R_2$ soros eredő: ez akkor adódna, ha $u_1=0$ volna. A \qty{4,5}{\kilo\ohm} (d) $R_1$ és $R_2$ párhuzamos eredője, a \qty{23}{\kilo\ohm} (e) az $R_1+R_2+R_3$ összeg.}
+\end{megoldas}
+\end{feladat}

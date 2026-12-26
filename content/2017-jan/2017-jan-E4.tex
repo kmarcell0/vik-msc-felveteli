@@ -1,0 +1,39 @@
+% META {"id":"2017-jan-E4","section":"muverosito","answer":"d","key":"ok"}
+\begin{feladat}{2017-jan}{Elektronika 4.}{1}
+Adott az alábbi kapcsolás: $R_1=\qty{10}{\kilo\ohm}$, $R_2=\qty{20}{\kilo\ohm}$, $R_3=\qty{10}{\kilo\ohm}$, $R_4=\qty{20}{\kilo\ohm}$, $R_5=\qty{10}{\kilo\ohm}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\draw (O.-) -- ++(-.7,0) coordinate(m) to[R,l_=$R_1$,-o] ++(-2,0) node[left]{$u_{\mathrm{be}}$};
+\draw (m) -- ++(0,1.1) coordinate(f);
+\coordinate (o) at ($(O.out)+(.3,0)$);
+\draw (f) to[R,l=$R_2$] (f -| o) -- (o) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (O.out) -- (o);
+\pont{m}\pont{o}
+\draw (m) to[R,l_=$R_3$] ++(0,-1.6) coordinate(n) to[R,l_=$R_4$] ++(0,-1.6) node[ground]{};
+\pont{n}
+\draw (O.+) -- ++(-.2,0) |- (n);
+\draw (o) to[R,l_=$R_5$] ++(0,-1.6) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségerősítés?
+\begin{tasks}(6)
+\task $2$\task $-0{,}75$\task $-0{,}375$\task $-2$\task $0{,}75$\task $0{,}375$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$u_+,\ u_-$ & a nem invertáló és az invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$\\
+$i_1,\ i_2$ & az $R_1$-en, illetve az $R_2$-n balról jobbra folyó áram & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. Az $R_3$--$R_4$ ág.} A műveleti erősítő negatív visszacsatolást kap $R_2$-n át, ezért a két bemenete azonos feszültségen van: $u_+=u_-$. $R_3$ éppen a két bemenet közé van kötve, így nem esik rajta feszültség, és nem folyik rajta áram. Az erősítő bemenete sem vesz fel áramot, ezért $R_4$ is árammentes, nem esik rajta feszültség. A nem invertáló bemenet tehát a föld szintjén van, és vele együtt az invertáló is:
+\[ u_-=u_+=\qty{0}{V}. \]
+Az invertáló bemenet virtuális föld.
+
+\lepes{2. Az áramok.} Az $R_1$-en érkező áram $R_3$ felé és az erősítő bemenetébe sem tud elfolyni, ezért teljes egészében $R_2$-n megy tovább:
+\[ i_1=\frac{u_{\mathrm{be}}-0}{R_1},\qquad i_2=\frac{0-u_{\mathrm{ki}}}{R_2},\qquad i_1=i_2. \]
+\lepes{3. Az erősítés.}
+\[ \frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}=-\frac{R_2}{R_1}=-\frac{\qty{20}{\kilo\ohm}}{\qty{10}{\kilo\ohm}}=-2. \]
+Ez a közönséges invertáló erősítő képlete. $R_3$ és $R_4$ ideális erősítőnél nem szól bele, $R_5$ pedig csak terheli a kimenetet, a feszültségét nem változtatja meg.
+\csapda{A $0{,}75$ (e) az $R_1$ és $R_3+R_4$ alkotta feszültségosztó: $30/(10+30)$. Ez csak akkor lenne igaz az invertáló bemenetre, ha az $R_2$ visszacsatolás nem volna ott. A $-0{,}75$ (b) ugyanez fordított előjellel, a $2$ (a) pedig a helyes érték előjelhibával.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,94 @@
+% META {"id":"2008-szept-E4","section":"muvfrek","answer":"a megoldásban rajzolt karakterisztikák","key":"ok"}
+\begin{feladat}{2008-szept}{Elektronika 4a--4b}{4}
+Adott egy műveleti erősítő transzfer karakterisztikája, egyéb paraméterei ideálisak:
+\begin{abra}
+\raisebox{16mm}{\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp,noinv input up](O) at (0,0){};
+\draw (O.+) to[short,-o] ++(-.8,0) coordinate(a) (O.-) to[short,-o] ++(-.8,0) coordinate(b) (O.out) to[short,-o] ++(.6,0) node[right]{$U_{\mathrm{ki}}$};
+\draw[nyil] ($(a)+(-.3,.1)$) -- ($(b)+(-.3,-.1)$) node[midway,left]{$U$};
+\end{circuitikz}}\qquad\qquad
+\begin{tikzpicture}[x=5mm,y=5mm]
+\foreach \i in {-4,-3,-2,-1,1,2,3,4}{\draw[densely dashed,szurke!70] (\i,-4.5) -- (\i,4.5) (-4.5,\i) -- (4.5,\i);}
+\draw[nyil] (-5.2,0) -- (5.7,0) node[below]{$U$};
+\draw[nyil] (0,-5) -- (0,5.4) node[left]{$U_{\mathrm{ki}}$};
+\draw[line width=1.6pt] (-5.2,-3) -- (0,-3) -- (0,3) -- (5.2,3);
+\end{tikzpicture}
+\end{abra}
+Rajzolja meg az alább látható két kapcsolás transzfer karakterisztikáját! $R=\qty{1}{\kilo\ohm}$.
+\begin{abra}
+\begin{tabular}{@{}c@{\qquad\qquad}c@{}}
+\textbf{4a.} & \textbf{4b.}\\[1mm]
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){};
+\draw (O.-) -- ++(-.3,0) coordinate(m) to[R,l_=$R$,-o] ++(-2,0) node[left]{$U_{\mathrm{be}}$};
+\draw (m) -- ++(0,1.1) coordinate(f) to[R,l=$R$] (f -| O.out) -- (O.out) to[short,*-o] ++(.8,0) node[right]{$U_{\mathrm{ki}}$};
+\pont{m}
+\draw (O.+) -- ++(-.3,0) node[ground]{};
+\end{circuitikz}
+&
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp,noinv input up](O) at (0,0){};
+\draw (O.+) -- ++(-.3,0) coordinate(m) to[R,l_=$R$,-o] ++(-2,0) node[left]{$U_{\mathrm{be}}$};
+\draw (m) -- ++(0,1.1) coordinate(f) to[R,l=$R$] (f -| O.out) -- (O.out) to[short,*-o] ++(.8,0) node[right]{$U_{\mathrm{ki}}$};
+\pont{m}
+\draw (O.-) -- ++(-.3,0) node[ground]{};
+\end{circuitikz}\\[2mm]
+\begin{tikzpicture}[x=5mm,y=5mm]
+\foreach \i in {-4,-3,-2,-1,1,2,3,4}{\draw[densely dashed,szurke!70] (\i,-4.5) -- (\i,4.5) (-4.5,\i) -- (4.5,\i);}
+\draw[nyil] (-5.2,0) -- (5.7,0) node[below]{$U_{\mathrm{be}}$};
+\draw[nyil] (0,-5) -- (0,5.4) node[left]{$U_{\mathrm{ki}}$};
+\end{tikzpicture}
+&
+\begin{tikzpicture}[x=5mm,y=5mm]
+\foreach \i in {-4,-3,-2,-1,1,2,3,4}{\draw[densely dashed,szurke!70] (\i,-4.5) -- (\i,4.5) (-4.5,\i) -- (4.5,\i);}
+\draw[nyil] (-5.2,0) -- (5.7,0) node[below]{$U_{\mathrm{be}}$};
+\draw[nyil] (0,-5) -- (0,5.4) node[left]{$U_{\mathrm{ki}}$};
+\end{tikzpicture}
+\end{tabular}
+\end{abra}
+\begin{megoldas}{ábra}
+\begin{jelolesek}
+$U$ & a két bemenet közti feszültség: a $+$ bemenet mínusz a $-$ bemenet & $[\unit{V}]$\\
+$U_+,\ U_-$ & a $+$ és a $-$ bemenet feszültsége a földhöz képest & $[\unit{V}]$\\
+$U_{\mathrm{m}}$ & a kimenet legnagyobb feszültsége, az ábrán 3 osztás & $[\unit{V}]$
+\end{jelolesek}
+
+\lepes{1. Mit mond a megadott karakterisztika?} A függőleges szakasz végtelen erősítést jelent: ha a kimenet $-U_{\mathrm{m}}$ és $+U_{\mathrm{m}}$ között van, akkor $U=0$. Ha $U>0$, a kimenet a felső határon ül, $U_{\mathrm{ki}}=+U_{\mathrm{m}}$. Ha $U<0$, akkor az alsón, $U_{\mathrm{ki}}=-U_{\mathrm{m}}$.
+
+A két kapcsolásban az egyik bemenet a földön van. A másik a két egyforma $R$ közös pontja, ezért a feszültsége $(U_{\mathrm{be}}+U_{\mathrm{ki}})/2$, mert az erősítő bemenete nem vesz fel áramot. ($R$ értéke így nem számít, csak az, hogy a két ellenállás egyforma.)
+
+\lepes{2. 4a: negatív visszacsatolás.} Most $U_+=0$ és $U_-=(U_{\mathrm{be}}+U_{\mathrm{ki}})/2$. A lineáris szakaszon $U=0$, azaz
+\[ \frac{U_{\mathrm{be}}+U_{\mathrm{ki}}}{2}=0\;\Rightarrow\;U_{\mathrm{ki}}=-U_{\mathrm{be}}. \]
+Ez az origón átmenő, $-1$ meredekségű egyenes: a szokásos invertáló erősítő. Addig érvényes, amíg a kimenet el nem éri a határát, vagyis $U_{\mathrm{be}}=\pm U_{\mathrm{m}}$-ig (3 osztás). Azon túl a kimenet telítésben van: nagy pozitív bemenőfeszültségnél $U_{\mathrm{ki}}=-U_{\mathrm{m}}$, nagy negatívnál $U_{\mathrm{ki}}=+U_{\mathrm{m}}$.
+
+\lepes{3. 4b: pozitív visszacsatolás.} A két bemenet szerepet cserélt: $U_-=0$ és $U=U_+=(U_{\mathrm{be}}+U_{\mathrm{ki}})/2$. Ha a kimenet egy kicsit nő, $U$ is nő, és ez még feljebb hajtja a kimenetet. Köztes állapot ezért nem marad fenn, a kimenet valamelyik határon ül. Megnézzük, meddig maradhat ott.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Ha $U_{\mathrm{ki}}=+U_{\mathrm{m}}$, ehhez $U=(U_{\mathrm{be}}+U_{\mathrm{m}})/2>0$ kell, vagyis $U_{\mathrm{be}}>-U_{\mathrm{m}}$. A kimenet tehát akkor billen le, amikor $U_{\mathrm{be}}$ csökkenve eléri a $-U_{\mathrm{m}}$ értéket.
+\item Ha $U_{\mathrm{ki}}=-U_{\mathrm{m}}$, ehhez $U=(U_{\mathrm{be}}-U_{\mathrm{m}})/2<0$ kell, vagyis $U_{\mathrm{be}}<+U_{\mathrm{m}}$. A kimenet akkor billen fel, amikor $U_{\mathrm{be}}$ növekedve eléri a $+U_{\mathrm{m}}$ értéket.
+\end{itemize}
+A két billenési szint különböző, ezért a karakterisztika hurok: ez a hiszterézises komparátor. $-U_{\mathrm{m}}$ és $+U_{\mathrm{m}}$ között mindkét kimeneti érték lehetséges, és az előzmény dönti el, melyik áll fenn. 
+\lepes{4. A két rajz.} A 4b ábrán a hurok bejárási irányát a nyilak mutatják.
+\begin{center}
+\begin{tabular}{@{}c@{\qquad}c@{}}
+\textbf{4a.} & \textbf{4b.}\\[1mm]
+\begin{tikzpicture}[x=5mm,y=5mm]
+\foreach \i in {-4,-3,-2,-1,1,2,3,4}{\draw[densely dashed,szurke!70] (\i,-4.5) -- (\i,4.5) (-4.5,\i) -- (4.5,\i);}
+\draw[nyil] (-5.2,0) -- (5.7,0) node[below]{$U_{\mathrm{be}}$};
+\draw[nyil] (0,-5) -- (0,5.4) node[left]{$U_{\mathrm{ki}}$};
+\draw[fo,line width=1.6pt] (-5.2,3) -- (-3,3) -- (3,-3) -- (5.2,-3);
+\end{tikzpicture}
+&
+\begin{tikzpicture}[x=5mm,y=5mm]
+\foreach \i in {-4,-3,-2,-1,1,2,3,4}{\draw[densely dashed,szurke!70] (\i,-4.5) -- (\i,4.5) (-4.5,\i) -- (4.5,\i);}
+\draw[nyil] (-5.2,0) -- (5.7,0) node[below]{$U_{\mathrm{be}}$};
+\draw[nyil] (0,-5) -- (0,5.4) node[left]{$U_{\mathrm{ki}}$};
+\draw[fo,line width=1.6pt] (5.2,3) -- (-3,3) -- (-3,-3) (-5.2,-3) -- (3,-3) -- (3,3);
+\draw[fo,line width=1.6pt,-{Stealth[length=3mm]}] (-3,.5) -- (-3,-.6);
+\draw[fo,line width=1.6pt,-{Stealth[length=3mm]}] (3,-.5) -- (3,.6);
+\draw[baj,nyil] (-1.6,3.5) -- (-2.9,3.5);\draw[baj,nyil] (1.6,-3.5) -- (2.9,-3.5);
+\end{tikzpicture}
+\end{tabular}
+\end{center}
+\csapda{A 4b kapcsolásra is fel lehet írni az $U=0$ feltételt, és abból megint $U_{\mathrm{ki}}=-U_{\mathrm{be}}$ jön ki. Ez az egyensúly azonban pozitív visszacsatolásnál nem stabil, a kimenet a legkisebb zavarra elugrik róla. Az $U_+=U_-$ szabályt csak akkor szabad használni, ha a negatív visszacsatolás érvényesül.}
+\end{megoldas}
+\end{feladat}

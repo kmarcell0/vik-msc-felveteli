@@ -1,0 +1,39 @@
+% META {"id":"2010-jun-E2","section":"muverosito","answer":"c","key":"ok"}
+\begin{feladat}{2010-jun}{Elektronika 2.}{2}
+A kapcsolásban látható műveleti erősítő nem definiált paraméterei ideálisak, $R=\qty{1}{\kilo\ohm}$. A kapcsoló az ábrán nyitott állásában látható.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){};
+\draw (O.-) -- ++(-.7,0) coordinate(m) to[R,l_=$R$] ++(-1.8,0) coordinate(b) to[short,*-o] ++(-.8,0) coordinate(be) node[above left]{$U_{\mathrm{be}}$};
+\draw (m) -- ++(0,1.1) coordinate(f) to[R,l=$R$] (f -| O.out) -- (O.out) to[short,*-o] ++(.8,0) node[right]{$U_{\mathrm{ki}}$};
+\pont{m}
+\draw (O.+) -- ++(-.3,0) |- (m |- 0,-1.15) coordinate(p) to[R,l=$R$] (b |- p) -- (b);
+\pont{p}
+\draw (p) to[R,l=$R$,-o] ++(0,-1.4) coordinate(k);
+\draw (k) ++(0,-.6) coordinate(l) to[short,o-] ++(0,-.3) node[ground]{};
+\draw[line width=1pt] ($(l)+(.06,.09)$) -- ++(.24,.38);
+\draw[densely dashed] ($(be)+(.4,.25)$) -- ++(0,-2);
+\draw[nyil] ($(be)+(-.35,-1)$) -- ++(.65,0) node[pos=0,left]{$R_{\mathrm{be}}$};
+\end{circuitikz}
+\end{abra}
+A kapcsoló \emph{zárt} állásában mekkora az $\dfrac{U_{\mathrm{ki}}}{U_{\mathrm{be}}}$ feszültségerősítés?
+\begin{tasks}(5)
+\task $-2$\task $-1$\task $0$\task $1$\task $2$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_+,\ U_-$ & a nem invertáló és az invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$
+\end{jelolesek}
+
+Az ideális műveleti erősítő bemenetein nem folyik áram, és a negatív visszacsatolás a két bemenetet azonos feszültségre állítja: $U_+=U_-$. Mindkét bemenet feszültségét felírjuk, és egyenlővé tesszük őket.
+
+\lepes{1. A nem invertáló bemenet.} A zárt kapcsoló a függőleges ellenállást a földre köti. A két alsó, egyforma ellenállás feszültségosztót alkot:
+\[ U_+=\frac{R}{R+R}\,U_{\mathrm{be}}=\frac{U_{\mathrm{be}}}{2}. \]
+\lepes{2. Az invertáló bemenet.} Ez a két felső ellenállás közös pontja, $U_{\mathrm{be}}$ és $U_{\mathrm{ki}}$ között. Az ellenállások egyformák, ezért a feszültsége a két végpont átlaga:
+\[ U_-=\frac{U_{\mathrm{be}}+U_{\mathrm{ki}}}{2}. \]
+\lepes{3. Egyenlővé tesszük.}
+\[ \frac{U_{\mathrm{be}}}{2}=\frac{U_{\mathrm{be}}+U_{\mathrm{ki}}}{2}\;\Rightarrow\;U_{\mathrm{ki}}=0\;\Rightarrow\;\frac{U_{\mathrm{ki}}}{U_{\mathrm{be}}}=0. \]
+Szemléletesen: ez egy kivonó kapcsolás, amelynek mindkét bemenetére ugyanazt a jelet adjuk. A jel az invertáló ágon $-1$-szeres, a másik ágon $(1+R/R)/2=1$-szeres erősítéssel jut a kimenetre, a kettő kioltja egymást.
+\csapda{A $-1$ (b) csak az invertáló ág hatása. Az $1$ (d) csak a nem invertáló ágé, de ennyi a teljes erősítés is, ha a kapcsoló \emph{nyitott}: ekkor $U_+=U_{\mathrm{be}}$. A $2$ (e) az $1+R/R$ nem invertáló erősítés, a bemeneti feszültségosztó nélkül.}
+\end{megoldas}
+\end{feladat}

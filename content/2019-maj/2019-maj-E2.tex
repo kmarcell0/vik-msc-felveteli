@@ -1,0 +1,39 @@
+% META {"id":"2019-maj-E2","section":"muverosito","answer":"f","key":"ok"}
+\begin{feladat}{2019-maj}{Elektronika 2.}{1}
+Mekkora az $u_{\mathrm{ki}}/u_{\mathrm{be}}$ feszültségerősítés egyenáramú értéke az alábbi kapcsolásban? A műveleti erősítő ideális. $R_1=\qty{10}{\kilo\ohm}$, $R_2=\qty{10}{\kilo\ohm}$, $R_3=\qty{10}{\kilo\ohm}$, $R_4=\qty{5}{\kilo\ohm}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\draw (O.-) -- ++(-.4,0) coordinate(m) to[R,l_=$R_1$,-o] ++(-2,0) node[left]{$u_{\mathrm{be}}$};
+\coordinate (o) at ($(O.out)+(.3,0)$);
+\draw (m) -- ++(0,1.1) coordinate(f) to[R,l=$R_2$] (f -| o) -- (o) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (O.out) -- (o);
+\pont{m}\pont{o}
+\draw (O.+) -- ++(-.1,0) coordinate(e) -- (e |- 0,-1.5) coordinate(p);
+\draw (p) to[R,l=$R_3$] (p -| o) -- (o);
+\pont{p}
+\draw (p) to[R,l_=$R_4$] ++(-1.8,0) -- ++(0,-.3) node[ground]{};
+\end{circuitikz}
+\end{abra}
+\begin{tasks}(6)
+\task $1$\task $-1$\task $2$\task $-2$\task $3$\task $-3$
+\end{tasks}
+\begin{megoldas}{f)}
+\begin{jelolesek}
+$u_+,\ u_-$ & a nem invertáló és az invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$
+\end{jelolesek}
+
+Itt a kimenet \emph{mindkét} bemenetre vissza van kötve: $R_2$ negatív, $R_3$ pozitív visszacsatolást ad.
+
+\lepes{1. A két bemenet feszültsége.} A műveleti erősítő bemenetein nem folyik áram. A $+$ bemenet az $R_4$--$R_3$ osztó közepe:
+\[ u_+=\frac{R_4}{R_3+R_4}\,u_{\mathrm{ki}}=\frac{\qty{5}{\kilo\ohm}}{\qty{15}{\kilo\ohm}}\,u_{\mathrm{ki}}=\frac{u_{\mathrm{ki}}}{3}. \]
+A $-$ bemenet az egyforma $R_1$ és $R_2$ közös pontja, ezért a feszültsége a két végpont átlaga:
+\[ u_-=\frac{u_{\mathrm{be}}+u_{\mathrm{ki}}}{2}. \]
+\lepes{2. Stabil-e a kapcsolás?} A kimenet a $-$ bemenetre $1/2$, a $+$ bemenetre csak $1/3$ súllyal hat vissza. A negatív visszacsatolás az erősebb, ezért az erősítő a lineáris tartományban marad, és a két bemenete azonos feszültségre áll be.
+
+\lepes{3. Az $u_+=u_-$ egyenlet.}
+\[ \frac{u_{\mathrm{ki}}}{3}=\frac{u_{\mathrm{be}}+u_{\mathrm{ki}}}{2}\;\Rightarrow\;2u_{\mathrm{ki}}=3u_{\mathrm{be}}+3u_{\mathrm{ki}}\;\Rightarrow\;\frac{u_{\mathrm{ki}}}{u_{\mathrm{be}}}=-3. \]
+A pozitív visszacsatolás tehát megnövelte az erősítés nagyságát: nélküle csak $-R_2/R_1=-1$ volna.
+\csapda{A $-1$ (b) éppen az egyszerű invertáló erősítő képlete. Az csak akkor érvényes, ha a $+$ bemenet a földön van. Az $1$ (a) ezen felül előjelhibás. A $3$ (e) és a $2$ (c) a nem invertáló képletből jön ki, $1+R_3/R_4$, illetve $1+R_2/R_1$ alakban, de a bemenőjel itt nem a $+$ bemenetre jut. A $-2$ (d) a $-R_3/R_4$ hányados, pedig ezek nem az invertáló ág ellenállásai.}
+\end{megoldas}
+\end{feladat}

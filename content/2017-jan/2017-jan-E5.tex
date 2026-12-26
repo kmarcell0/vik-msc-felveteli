@@ -1,0 +1,40 @@
+% META {"id":"2017-jan-E5","section":"muverosito","answer":"e","key":"ok"}
+\begin{feladat}{2017-jan}{Elektronika 5.}{1}
+Adott az alábbi kapcsolás: $R_1=\qty{10}{\kilo\ohm}$, $R_2=\qty{20}{\kilo\ohm}$, $R_3=\qty{10}{\kilo\ohm}$, $R_4=\qty{20}{\kilo\ohm}$, $R_5=\qty{10}{\kilo\ohm}$.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\draw (O.-) -- ++(-.7,0) coordinate(m) to[R,l_=$R_1$,-o] ++(-2,0) node[left]{$u_{\mathrm{be}}$};
+\draw (m) -- ++(0,1.1) coordinate(f);
+\coordinate (o) at ($(O.out)+(.3,0)$);
+\draw (f) to[R,l=$R_2$] (f -| o) -- (o) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (O.out) -- (o);
+\pont{m}\pont{o}
+\draw (m) to[R,l_=$R_3$] ++(0,-1.6) coordinate(n) to[R,l_=$R_4$] ++(0,-1.6) node[ground]{};
+\pont{n}
+\draw (O.+) -- ++(-.2,0) |- (n);
+\draw (o) to[R,l_=$R_5$] ++(0,-1.6) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora az $R_{\mathrm{be}}=u_{\mathrm{be}}/i_{\mathrm{be}}$ bemeneti ellenállás?
+\begin{tasks}(5)
+\task \qty{50}{\kilo\ohm}\task \qty{25}{\kilo\ohm}\task \qty{30}{\kilo\ohm}\task \qty{40}{\kilo\ohm}\task \qty{10}{\kilo\ohm}
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$u_+,\ u_-$ & a nem invertáló és az invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$\\
+$i_{\mathrm{be}}$ & a bemeneten, $R_1$-en át befolyó áram & $[\unit{A}]$
+\end{jelolesek}
+
+A bemenő ellenálláshoz azt kell tudni, mekkora áram folyik be, ha a bemenetre $u_{\mathrm{be}}$ feszültséget adunk. Ehhez az $R_1$ jobb végének feszültsége kell.
+
+\lepes{1. Az $R_3$--$R_4$ ág.} A műveleti erősítő negatív visszacsatolást kap $R_2$-n át, ezért a két bemenete azonos feszültségen van: $u_+=u_-$. $R_3$ éppen a két bemenet közé van kötve, így nem esik rajta feszültség, és nem folyik rajta áram. Az erősítő bemenete sem vesz fel áramot, ezért $R_4$ is árammentes, nem esik rajta feszültség. A nem invertáló bemenet tehát a föld szintjén van, és vele együtt az invertáló is:
+\[ u_-=u_+=\qty{0}{V}. \]
+Az invertáló bemenet virtuális föld.
+
+\lepes{2. A bemenőáram.} $R_1$-en ezért a teljes $u_{\mathrm{be}}$ feszültség esik:
+\[ i_{\mathrm{be}}=\frac{u_{\mathrm{be}}-u_-}{R_1}=\frac{u_{\mathrm{be}}}{R_1}\;\Rightarrow\;R_{\mathrm{be}}=\frac{u_{\mathrm{be}}}{i_{\mathrm{be}}}=R_1=\qty{10}{\kilo\ohm}. \]
+Ez az áram $R_2$-n át a kimenet felé folyik tovább, a bemenet felől azonban csak $R_1$ látszik.
+\csapda{A \qty{40}{\kilo\ohm} (d) az $R_1+R_3+R_4$ soros eredő, mintha a bemenőáram az $R_3$--$R_4$ ágon menne a földbe. Az a két ellenállás azonban árammentes. A \qty{25}{\kilo\ohm} (b) akkor jön ki, ha az erősítőt kihagyjuk, és a maradék ellenállásokat vonjuk össze: $10+30\cdot30/(30+30)$, ahol $R_3+R_4$ és $R_2+R_5$ egyaránt \qty{30}{\kilo\ohm}. A \qty{30}{\kilo\ohm} (c) az $R_1+R_2$ összeg.}
+\end{megoldas}
+\end{feladat}

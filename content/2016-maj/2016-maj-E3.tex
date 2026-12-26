@@ -1,0 +1,43 @@
+% META {"id":"2016-maj-E3","section":"muverosito","answer":"a","key":"ok"}
+\begin{feladat}{2016-maj}{Elektronika 3.}{1}
+Adott az alábbi kapcsolás: $R_1=\qty{10}{\kilo\ohm}$, $R_2=\qty{40}{\kilo\ohm}$, $R_3=\qty{10}{\kilo\ohm}$, $R_4=\qty{8}{\kilo\ohm}$, $R_5=\qty{4}{\kilo\ohm}$, $C=\qty{10}{nF}$. A műveleti erősítő ideális.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\draw (O.-) -- ++(-.4,0) coordinate(m) to[R,l_=$R_1$,-o] ++(-2,0) node[left]{$u_{\mathrm{be}}$};
+\coordinate (o) at ($(O.out)+(.4,0)$);
+\draw (m) -- ++(0,1.1) coordinate(f) to[R,l_=$R_2$] (f -| o) coordinate(g) -- (o) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (f) -- ++(0,1) coordinate(h) to[C] ($(h)!.45!(h -| o)$) to[R,l=$R_3$] (h -| o) -- (g);
+\draw (O.out) -- (o) to[R,l=$R_5$] ++(0,-1.7) node[ground]{};
+\pont{m}\pont{f}\pont{g}\pont{o}
+\draw (O.+) to[R,l=$R_4$] ++(-1.9,0) -- ++(0,-.5) node[ground]{};
+\end{circuitikz}
+\end{abra}
+Mekkora a nullponti kimeneti hibafeszültség abszolút értéke, ha a műveleti erősítő bemeneti ofszetfeszültsége \qty{10}{mV}? ($u_{\mathrm{be}}=0$, $U_{\mathrm{beoffset}}=\qty{10}{mV}$, $|U_{\mathrm{ki\,hiba}}|={?}$)
+\begin{tasks}(5)
+\task \qty{50}{mV}\task \qty{40}{mV}\task \qty{20}{mV}\task \qty{2}{V}\task \qty{1}{V}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$U_+,\ U_-$ & a nem invertáló és az invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$\\
+$I$ & az $R_1$-en és az $R_2$-n átfolyó áram & $[\unit{A}]$
+\end{jelolesek}
+
+\lepes{1. Mely elemek számítanak?} Az ofszet állandó feszültség, ezért egyenáramú képet nézünk.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $C$ egyenáramon szakadás, így a vele sorba kötött $R_3$-on nem folyik áram: ez az ág kiesik.
+\item Az ideális erősítő bemenetén nem folyik áram, ezért $R_4$-en nem esik feszültség: $U_+=0$.
+\item $R_5$ csak terheli a kimenetet, az ideális erősítő feszültségét nem változtatja meg.
+\end{itemize}
+Marad $R_1$ és $R_2$.
+
+\lepes{2. Mit csinál az ofszet?} Az ofszetes műveleti erősítő olyan, mintha az ideális erősítő egyik bemenetével sorba egy $U_{\mathrm{beoffset}}$ feszültségű generátort kötnénk. A visszacsatolás ezért nem nullára, hanem $U_{\mathrm{beoffset}}$-ra állítja be a két bemenet közti feszültséget. Mivel $U_+=0$,
+\[ |U_-|=U_{\mathrm{beoffset}}=\qty{10}{mV}. \]
+Az ofszet előjele nem ismert, számoljunk pozitív értékkel.
+
+\lepes{3. A kimenet.} $u_{\mathrm{be}}=0$, ezért $R_1$-en a teljes $U_-$ esik. Az áramát a kimenet adja $R_2$-n át:
+\[ I=\frac{U_-}{R_1}=\frac{\qty{10}{mV}}{\qty{10}{\kilo\ohm}}=\qty{1}{\micro A},\qquad |U_{\mathrm{ki\,hiba}}|=U_-+I\,R_2=\qty{10}{mV}+\qty{1}{\micro A}\cdot\qty{40}{\kilo\ohm}=\qty{50}{mV}. \]
+Képlettel: $|U_{\mathrm{ki\,hiba}}|=(1+R_2/R_1)\,U_{\mathrm{beoffset}}=5\cdot\qty{10}{mV}$. Az ofszetre tehát a nem invertáló erősítés érvényes.
+\csapda{A \qty{40}{mV} (b) a jelerősítés nagyságával, $R_2/R_1=4$-gyel szoroz, és kimarad belőle magának az $U_-$-nak a \qty{10}{mV}-ja. A \qty{20}{mV} (c) akkor jön ki, ha $R_2$ helyett $R_3$-at tekintjük visszacsatoló ellenállásnak: $1+10/10=2$.}
+\end{megoldas}
+\end{feladat}

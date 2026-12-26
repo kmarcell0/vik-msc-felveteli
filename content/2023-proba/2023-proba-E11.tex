@@ -1,0 +1,40 @@
+% META {"id":"2023-proba-E11","section":"muverosito","answer":"a","key":"ok"}
+\begin{feladat}{2023-proba}{Elektronika, 11. kérdés}{1}
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){$\infty$};
+\draw (O.-) -- ++(-.7,0) coordinate(m) to[R,l_=$R_1$,-o] ++(-2,0) node[left]{$u_{\mathrm{be}}$};
+\draw (m) -- ++(0,1.1) coordinate(f);
+\coordinate (o) at ($(O.out)+(.3,0)$);
+\draw (f) to[R,l=$R_2$] (f -| o) -- (o) to[short,-o] ++(.8,0) node[right]{$u_{\mathrm{ki}}$};
+\draw (O.out) -- (o);
+\pont{m}\pont{o}
+\draw (m) to[R,l_=$R_3$] ++(0,-1.6) coordinate(n) to[R,l_=$R_4$] ++(0,-1.6) node[ground]{};
+\pont{n}
+\draw (O.+) -- ++(-.2,0) |- (n);
+\draw (o) to[R,l_=$R_5$] ++(0,-1.6) node[ground]{};
+\draw[nyil] ($(f)!.5!(f -| o)+(-.45,-.35)$) -- ++(.9,0);
+\draw[nyil] ($(o)+(.35,-.4)$) -- ++(0,-.8);
+\end{circuitikz}
+\end{abra}
+A fenti erősítős kapcsolásban $R_1=\qty{10}{\kilo\ohm}$, $R_2=\qty{40}{\kilo\ohm}$, $R_3=\qty{10}{\kilo\ohm}$, $R_4=\qty{40}{\kilo\ohm}$, $R_5=\qty{10}{\kilo\ohm}$. Mekkora az $R_2$ ellenálláson, az adott mérőirányban folyó áram értéke, ha $u_{\mathrm{be}}=\qty{2}{V}$?
+\begin{tasks}(6)
+\task $+$\qty{0,2}{mA}\task $+$\qty{0,04}{mA}\task $-$\qty{0,2}{mA}\task $-$\qty{0,1}{mA}\task $-$\qty{0,04}{mA}\task $+$\qty{0,1}{mA}
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$u_+,\ u_-$ & a nem invertáló és az invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$\\
+$i_1,\ i_2$ & az $R_1$-en, illetve az $R_2$-n balról jobbra folyó áram & $[\unit{A}]$
+\end{jelolesek}
+\lepes{1. Az $R_3$--$R_4$ ág.} A műveleti erősítő negatív visszacsatolást kap $R_2$-n át, ezért a két bemenete azonos feszültségen van: $u_+=u_-$. $R_3$ éppen a két bemenet közé van kötve, így nem esik rajta feszültség, és nem folyik rajta áram. Az erősítő bemenete sem vesz fel áramot, ezért $R_4$ is árammentes, nem esik rajta feszültség. A nem invertáló bemenet tehát a föld szintjén van, és vele együtt az invertáló is:
+\[ u_-=u_+=\qty{0}{V}. \]
+Az invertáló bemenet virtuális föld.
+
+\lepes{2. Az $R_1$ árama.} $R_1$ a bemenet és a virtuális föld között van:
+\[ i_1=\frac{u_{\mathrm{be}}-u_-}{R_1}=\frac{\qty{2}{V}-\qty{0}{V}}{\qty{10}{\kilo\ohm}}=\qty{0,2}{mA}. \]
+\lepes{3. Az $R_2$ árama.} Az invertáló bemenet csomópontjából az áram sem $R_3$ felé, sem az erősítő bemenetébe nem tud elfolyni. Teljes egészében $R_2$-n megy tovább, balról jobbra, vagyis éppen a nyíl irányában:
+\[ i_2=i_1=+\qty{0,2}{mA}. \]
+$R_2$ értéke ebbe nem szól bele, csak a kimeneti feszültséget szabja meg: $u_{\mathrm{ki}}=-i_2R_2=\qty{-8}{V}$.
+\csapda{A $+$\qty{0,04}{mA} (b) akkor jön ki, ha a \qty{2}{V}-ot az $R_1+R_2=\qty{50}{\kilo\ohm}$ összegre osztjuk, mintha a kimenet a földön volna. A $+$\qty{0,1}{mA} (f) az $R_1+R_3=\qty{20}{\kilo\ohm}$ összeggel adódna. A \qty{-0,2}{mA} (c) nagysága jó, de az iránya rossz: pozitív $u_{\mathrm{be}}$ mellett a kimenet negatív, az áram tehát a kimenet felé folyik. A \qty{-0,04}{mA} (e) és a \qty{-0,1}{mA} (d) mindkét hibát tartalmazza: az ellenállás és az irány is rossz.}
+\end{megoldas}
+\end{feladat}

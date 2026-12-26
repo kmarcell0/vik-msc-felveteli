@@ -1,0 +1,39 @@
+% META {"id":"2010-jun-E3","section":"muverosito","answer":"e","key":"ok"}
+\begin{feladat}{2010-jun}{Elektronika 3.}{2}
+A kapcsolásban látható műveleti erősítő nem definiált paraméterei ideálisak, $R=\qty{1}{\kilo\ohm}$. A kapcsoló az ábrán nyitott állásában látható.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){};
+\draw (O.-) -- ++(-.7,0) coordinate(m) to[R,l_=$R$] ++(-1.8,0) coordinate(b) to[short,*-o] ++(-.8,0) coordinate(be) node[above left]{$U_{\mathrm{be}}$};
+\draw (m) -- ++(0,1.1) coordinate(f) to[R,l=$R$] (f -| O.out) -- (O.out) to[short,*-o] ++(.8,0) node[right]{$U_{\mathrm{ki}}$};
+\pont{m}
+\draw (O.+) -- ++(-.3,0) |- (m |- 0,-1.15) coordinate(p) to[R,l=$R$] (b |- p) -- (b);
+\pont{p}
+\draw (p) to[R,l=$R$,-o] ++(0,-1.4) coordinate(k);
+\draw (k) ++(0,-.6) coordinate(l) to[short,o-] ++(0,-.3) node[ground]{};
+\draw[line width=1pt] ($(l)+(.06,.09)$) -- ++(.24,.38);
+\draw[densely dashed] ($(be)+(.4,.25)$) -- ++(0,-2);
+\draw[nyil] ($(be)+(-.35,-1)$) -- ++(.65,0) node[pos=0,left]{$R_{\mathrm{be}}$};
+\end{circuitikz}
+\end{abra}
+A kapcsoló \emph{nyitott} állásában mekkora a bemenő $R_{\mathrm{be}}$ ellenállás?
+\begin{tasks}(5)
+\task $0$\task $R/2$\task $R$\task $2R$\task $\infty$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$U_+,\ U_-$ & a nem invertáló és az invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$\\
+$I_1,\ I_2$ & a bemenetről a felső, illetve az alsó $R$ ellenálláson át befolyó áram & $[\unit{A}]$
+\end{jelolesek}
+
+A bemenő ellenállás $R_{\mathrm{be}}=U_{\mathrm{be}}/(I_1+I_2)$, tehát azt kell megnézni, mekkora áramot vesz fel a kapcsolás a bemenetre adott feszültségből.
+
+\lepes{1. Az alsó ág.} A nyitott kapcsoló miatt a függőleges ellenálláson nem folyik áram, és a műveleti erősítő bemenete sem vesz fel áramot. Az alsó $R$-en átfolyó áramnak nincs hová mennie, ezért $I_2=0$. Áram nélkül az ellenálláson feszültség sem esik, így $U_+=U_{\mathrm{be}}$.
+
+\lepes{2. A felső ág.} A negatív visszacsatolás a két bemenetet azonos feszültségre állítja: $U_-=U_+=U_{\mathrm{be}}$. A felső bemeneti $R$ mindkét végén $U_{\mathrm{be}}$ van, tehát
+\[ I_1=\frac{U_{\mathrm{be}}-U_-}{R}=\frac{U_{\mathrm{be}}-U_{\mathrm{be}}}{R}=0. \]
+\lepes{3. Eredmény.} A kapcsolás semennyi áramot nem vesz fel:
+\[ R_{\mathrm{be}}=\frac{U_{\mathrm{be}}}{I_1+I_2}=\frac{U_{\mathrm{be}}}{0}\to\infty. \]
+\csapda{Az $R$ (c) a szokásos invertáló erősítő bemenő ellenállása. Ott a $+$ bemenet a földön van, ezért az invertáló bemenet is nullán áll (virtuális föld). Itt az invertáló bemenet együtt mozog $U_{\mathrm{be}}$-vel. Az $R/2$ (b) akkor jönne ki, ha mindkét bemeneti ellenállás másik vége a földön lenne.}
+\end{megoldas}
+\end{feladat}

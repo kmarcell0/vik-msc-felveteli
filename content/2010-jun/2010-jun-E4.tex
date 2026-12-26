@@ -1,0 +1,39 @@
+% META {"id":"2010-jun-E4","section":"muverosito","answer":"c","key":"ok"}
+\begin{feladat}{2010-jun}{Elektronika 4.}{2}
+A kapcsolásban látható műveleti erősítő nem definiált paraméterei ideálisak, $R=\qty{1}{\kilo\ohm}$. A kapcsoló az ábrán nyitott állásában látható.
+\begin{abra}
+\begin{circuitikz}[scale=.9,transform shape]
+\node[op amp](O) at (0,0){};
+\draw (O.-) -- ++(-.7,0) coordinate(m) to[R,l_=$R$] ++(-1.8,0) coordinate(b) to[short,*-o] ++(-.8,0) coordinate(be) node[above left]{$U_{\mathrm{be}}$};
+\draw (m) -- ++(0,1.1) coordinate(f) to[R,l=$R$] (f -| O.out) -- (O.out) to[short,*-o] ++(.8,0) node[right]{$U_{\mathrm{ki}}$};
+\pont{m}
+\draw (O.+) -- ++(-.3,0) |- (m |- 0,-1.15) coordinate(p) to[R,l=$R$] (b |- p) -- (b);
+\pont{p}
+\draw (p) to[R,l=$R$,-o] ++(0,-1.4) coordinate(k);
+\draw (k) ++(0,-.6) coordinate(l) to[short,o-] ++(0,-.3) node[ground]{};
+\draw[line width=1pt] ($(l)+(.06,.09)$) -- ++(.24,.38);
+\draw[densely dashed] ($(be)+(.4,.25)$) -- ++(0,-2);
+\draw[nyil] ($(be)+(-.35,-1)$) -- ++(.65,0) node[pos=0,left]{$R_{\mathrm{be}}$};
+\end{circuitikz}
+\end{abra}
+A kapcsoló \emph{zárt} állásában mekkora a bemenő $R_{\mathrm{be}}$ ellenállás?
+\begin{tasks}(5)
+\task $0$\task $R/2$\task $R$\task $2R$\task $\infty$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_+,\ U_-$ & a nem invertáló és az invertáló bemenet feszültsége a földhöz képest & $[\unit{V}]$\\
+$I_1,\ I_2$ & a bemenetről a felső, illetve az alsó $R$ ellenálláson át befolyó áram & $[\unit{A}]$
+\end{jelolesek}
+
+A bemenő ellenállás $R_{\mathrm{be}}=U_{\mathrm{be}}/(I_1+I_2)$. Kiszámoljuk a két ág áramát, és összeadjuk őket.
+
+\lepes{1. Az alsó ág.} A zárt kapcsoló a függőleges ellenállást a földre köti. A műveleti erősítő bemenete nem vesz fel áramot, ezért a két alsó ellenálláson ugyanaz az áram folyik:
+\[ I_2=\frac{U_{\mathrm{be}}}{R+R}=\frac{U_{\mathrm{be}}}{2R},\qquad U_+=I_2R=\frac{U_{\mathrm{be}}}{2}. \]
+\lepes{2. A felső ág.} A negatív visszacsatolás miatt $U_-=U_+=U_{\mathrm{be}}/2$. A felső bemeneti ellenálláson tehát $U_{\mathrm{be}}$ fele esik:
+\[ I_1=\frac{U_{\mathrm{be}}-U_-}{R}=\frac{U_{\mathrm{be}}-U_{\mathrm{be}}/2}{R}=\frac{U_{\mathrm{be}}}{2R}. \]
+\lepes{3. Összegzés.}
+\[ R_{\mathrm{be}}=\frac{U_{\mathrm{be}}}{I_1+I_2}=\frac{U_{\mathrm{be}}}{\dfrac{U_{\mathrm{be}}}{2R}+\dfrac{U_{\mathrm{be}}}{2R}}=R=\qty{1}{\kilo\ohm}. \]
+\csapda{A $2R$ (d) csak az egyik ág, a másik kimaradt. A $\infty$ (e) a \emph{nyitott} kapcsoló esete: ott $U_+=U_-=U_{\mathrm{be}}$, és egyik ágban sem folyik áram. Az $R/2$ (b) úgy jön ki, ha mindkét bemeneti ellenállás másik végét a földön képzeljük, pedig azok $U_{\mathrm{be}}/2$-n vannak.}
+\end{megoldas}
+\end{feladat}
