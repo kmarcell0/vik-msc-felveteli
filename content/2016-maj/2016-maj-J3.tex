@@ -1,0 +1,24 @@
+% META {"id":"2016-maj-J3","section":"atvkar","answer":"c","key":"ok"}
+\begin{feladat}{2016-maj}{Jelek és rendszerek 3.}{1}
+Egy folytonos idejű mindentáteresztő rendszer pólusa $\qty{-2}{ms^{-1}}$, az átviteli tényező $f=0$ frekvencián $A=+2$. Mekkora a rendszer fáziskarakterisztikája az $\omega=\qty{2}{krad/s}$ körfrekvencián?
+\begin{tasks}(5)
+\task $0$\task $\dfrac{\pi}{2}$\task $-\dfrac{\pi}{2}$\task $-\pi$\task $\dfrac{\pi}{4}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$H(s),\ H(j\omega)$ & átviteli függvény, ill. az $s=j\omega$ helyen vett átviteli karakterisztika & $[-]$\\
+$\varphi(\omega)$ & fáziskarakterisztika, a $H(j\omega)$ szöge & $[\unit{rad}]$\\
+$K$ & egyelőre ismeretlen konstans szorzó & $[-]$
+\end{jelolesek}
+\lepes{1. A mindentáteresztő rendszer alakja.} Az ilyen rendszer minden frekvenciát ugyanakkora erősítéssel visz át, csak a fázist változtatja. Ehhez minden pólusnak kell egy párja: egy zérus, amely a pólus tükörképe a képzetes tengelyre. A $-2$ pólushoz tehát $+2$ zérus tartozik. Ha az időt \unit{ms}-ban mérjük, a körfrekvencia egysége \unit{krad/s}, így a számok közvetlenül beírhatók:
+\[ H(s)=K\,\frac{s-2}{s+2}. \]
+\lepes{2. A konstans, előjelével együtt.} Az $f=0$ frekvencián, vagyis $s=0$-nál az átviteli tényező $+2$:
+\[ H(0)=K\cdot\frac{-2}{2}=-K=+2\;\Rightarrow\;K=-2,\qquad H(s)=2\,\frac{2-s}{2+s}. \]
+\lepes{3. A fázis $\omega=\qty{2}{krad/s}$-nál.} Az $s=j2$ helyettesítéssel
+\[ H(j2)=2\,\frac{2-j2}{2+j2},\qquad \varphi=\underbrace{-\frac{\pi}{4}}_{\text{számláló}}-\underbrace{\frac{\pi}{4}}_{\text{nevező}}=-\frac{\pi}{2}. \]
+A két abszolút érték azonos, ezért $H(j2)=-j2$, a nagysága 2, ugyanannyi, mint $\omega=0$-nál.
+
+Általában $\varphi(\omega)=-2\arctan\dfrac{\omega}{2}$. Ez $\omega=0$-nál 0 (a), nagyon nagy frekvencián $-\pi$ felé tart (d).
+\csapda{A $+\pi/2$ (b) akkor jön ki, ha a konstans előjelével nem foglalkozunk, és pozitív $K$-val számolunk: $\frac{j2-2}{j2+2}=j$. Ennek a rendszernek viszont $\omega=0$-nál negatív volna az átviteli tényezője. A $\pi/4$ (e) csak a nevező szöge.}
+\end{megoldas}
+\end{feladat}

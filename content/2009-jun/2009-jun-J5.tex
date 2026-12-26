@@ -1,0 +1,21 @@
+% META {"id":"2009-jun-J5","section":"laplace","answer":"c","key":"ok"}
+\begin{feladat}{2009-jun}{Jelek és rendszerek 5.}{2}
+Határozza meg a $H(s)=\dfrac{s}{s+10}$ átviteli függvényű rendszer impulzusválaszát!
+\begin{tasks}(2)
+\task $\delta(t)+10\varepsilon(t)e^{-10t}$
+\task $10\varepsilon(t)e^{-10t}$
+\task $\delta(t)-10\varepsilon(t)e^{-10t}$
+\task $\delta(t)+\varepsilon(t)e^{-10t}$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$h(t)$ & impulzusválasz: a $\delta(t)$ gerjesztésre adott válasz &
+\end{jelolesek}
+\lepes{1. Az állandó rész leválasztása.} Az impulzusválasz az átviteli függvény inverz Laplace-transzformáltja. A számláló és a nevező fokszáma egyenlő, ezért a tört így nem visszatranszformálható a szokásos $\frac{1}{s+\alpha}$ alakkal. Előbb leválasztjuk az állandót: a számlálóban kialakítjuk a nevezőt.
+\[ H(s)=\frac{s}{s+10}=\frac{(s+10)-10}{s+10}=1-\frac{10}{s+10}. \]
+\lepes{2. Visszatranszformálás tagonként.} Az 1 időfüggvénye $\delta(t)$, az $\dfrac{1}{s+10}$ időfüggvénye $\varepsilon(t)e^{-10t}$:
+\[ h(t)=\delta(t)-10\varepsilon(t)e^{-10t}. \]
+\lepes{3. Ellenőrzés.} $H(0)=0$, tehát a rendszer állandó jelet tartósan nem visz át. Ehhez az impulzusválasz teljes integráljának nullának kell lennie. Valóban: a $\delta(t)$ integrálja 1, a második tagé $-10\cdot\frac{1}{10}=-1$.
+\csapda{Az a) válaszban rossz az előjel, a b)-ből a $\delta(t)$ is hiányzik: az a $\frac{10}{s+10}$ aluláteresztő impulzusválasza. A d)-ben nem $-10$, hanem $+1$ az exponenciális együtthatója.}
+\end{megoldas}
+\end{feladat}

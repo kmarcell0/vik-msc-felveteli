@@ -1,0 +1,17 @@
+% META {"id":"2009-jun-J6","section":"laplace","answer":"d","key":"ok"}
+\begin{feladat}{2009-jun}{Jelek és rendszerek 6.}{2}
+Adja meg a $H(s)=\dfrac{s^2+1}{s^2+4s+3}$ átviteli függvényű rendszer zérusait!
+\begin{tasks}(4)
+\task $\pm1$\task $1$\task $0$\task $\pm j$
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Mi a zérus?} Az átviteli függvény zérusai azok az $s$ értékek, ahol $H(s)=0$. Ezek a számláló gyökei, feltéve, hogy ott a nevező nem nulla. (A nevező gyökei a pólusok.)
+
+\lepes{2. A számláló gyökei.}
+\[ s^2+1=0\;\Rightarrow\;s^2=-1\;\Rightarrow\;s_{1,2}=\pm j. \]
+\lepes{3. Van-e egyszerűsítés?} A nevező $s^2+4s+3=(s+1)(s+3)$, a pólusok $-1$ és $-3$. Ezek nem esnek egybe a zérusokkal, így mindkét zérus megmarad.
+
+\lepes{4. Mit jelent ez?} A zérusok a képzetes tengelyen vannak, $s=j\omega$ alakúak $\omega=1$-gyel. Ezen a körfrekvencián $H(j1)=0$: a rendszer az ilyen szinuszos jelet állandósult állapotban teljesen elnyomja.
+\csapda{A $\pm1$ (a) az $s^2-1$ polinom gyökpárja volna, itt viszont a négyzet $-1$. Az $s=0$ (c) sem zérus, mert $H(0)=1/3$.}
+\end{megoldas}
+\end{feladat}

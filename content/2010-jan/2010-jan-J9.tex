@@ -1,0 +1,21 @@
+% META {"id":"2010-jan-J9","section":"laplace","answer":"b","key":"none"}
+\begin{feladat}{2010-jan}{Jelek és rendszerek 9.}{2}
+Határozza meg a $H(s)=\dfrac{3s-2}{s^2+5s+7}$ átviteli függvényű, folytonos idejű rendszer impulzusválaszának kezdeti értékét (helyettesítési értékét a $t=+0$ időpillanatban)!
+\begin{tasks}(5)
+\task $-2/7$\task 3\task 0\task 2\task 5
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$h(t)$ & impulzusválasz, transzformáltja maga a $H(s)$ &\\
+$g(t)$ & ugrásválasz: az $\varepsilon(t)$ gerjesztésre adott válasz &
+\end{jelolesek}
+\lepes{1. Melyik tétel kell?} A kezdeti értéket az időfüggvény kiszámítása nélkül, közvetlenül a transzformáltból is megkaphatjuk. A kezdetiérték-tétel:
+\[ h(+0)=\lim_{s\to\infty}s\,H(s). \]
+Akkor használható így, ha a számláló fokszáma kisebb a nevezőénél, vagyis $h(t)$-ben nincs Dirac-impulzus. Itt a fokszámok 1 és 2, a feltétel teljesül.
+
+\lepes{2. A határérték.} Nagy $s$-nél csak a legmagasabb hatványok számítanak:
+\[ h(+0)=\lim_{s\to\infty}\frac{s(3s-2)}{s^2+5s+7}=\lim_{s\to\infty}\frac{3s^2-2s}{s^2+5s+7}=3. \]
+\lepes{3. Szemléletes ellenőrzés.} Nagy $s$-nél $H(s)\approx\dfrac{3}{s}$. Ez a $3\varepsilon(t)$ jel transzformáltja, a jel tehát 3-ról indul.
+\csapda{A $-2/7$ (a) a $H(0)$, ez az \emph{ugrásválasz} állandósult értéke, $g(\infty)$. A 0 (c) az impulzusválasz \emph{végértéke}: a pólusok valós része $-2{,}5$, így $h(t)$ lecseng.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,26 @@
+% META {"id":"2009-jun-J7","section":"laplace","answer":"b","key":"ok"}
+\begin{feladat}{2009-jun}{Jelek és rendszerek 7.}{2}
+Adja meg a $H(s)=\dfrac{N(s)}{(s+2)(s+5)}$ átviteli függvény számlálójának $N(s)$ polinomját oly módon, hogy $H$ egy mindentáteresztő, folytonos idejű rendszert írjon le!
+\begin{tasks}(4)
+\task $(s-2)(s+5)$\task $s^2-7s+10$\task $s-5$\task $s^2+7s+10$
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. A mindentáteresztő rendszer feltétele.} Az ilyen rendszer amplitúdókarakterisztikája állandó: $|H(j\omega)|$ nem függ a frekvenciától. Ezt úgy érjük el, hogy minden pólushoz tartozik egy zérus, amely annak a képzetes tengelyre vett tükörképe. Ekkor a képzetes tengely minden $j\omega$ pontja ugyanolyan messze van a pólustól, mint a zérustól, és a távolságok hányadosa 1.
+
+\lepes{2. A zérusok helye.} A pólusok $-2$ és $-5$, a tükörképük $+2$ és $+5$:
+\begin{center}
+\polzer[xmin=-6,xmax=6,ymin=-1.2,ymax=1.6,egyseg=6mm,rajz={\foreach \x in {-5,-2,2,5}{\node[above=1mm,felirat] at (\x,0){$\x$};}}]{-5/0,-2/0}{2/0,5/0}
+\end{center}
+\lepes{3. A számláló.}
+\[ N(s)=(s-2)(s-5)=s^2-7s+10. \]
+Ellenőrzés: $|j\omega-2|=\sqrt{\omega^2+4}=|j\omega+2|$, és ugyanígy $|j\omega-5|=|j\omega+5|$, ezért $|H(j\omega)|=1$ minden $\omega$-ra.
+
+\lepes{4. A többi válasz.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) Csak a $-2$ pólusnak van tükörképe. A $-5$ zérus a $-5$ pólussal egyszerűsödik, és egy elsőrendű rendszer marad.
+\item c) Egyetlen zérus van, ezért $|H(j\omega)|=1/|j\omega+2|$, ez a frekvenciával csökken.
+\item d) Ez maga a nevező. Teljes egyszerűsítés után $H(s)=1$ marad.
+\end{itemize}
+Szigorúan nézve az a) és a d) amplitúdókarakterisztikája is állandó az egyszerűsítés után. A kérdés azonban a megadott két pólusú rendszerről szól, és mindkét pólust csak a b) tartja meg. Ezt várja a hivatalos kulcs is.
+\end{megoldas}
+\end{feladat}

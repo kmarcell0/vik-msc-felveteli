@@ -1,0 +1,21 @@
+% META {"id":"2010-jun-J9","section":"laplace","answer":"c","key":"ok"}
+\begin{feladat}{2010-jun}{Jelek és rendszerek 9.}{2}
+Határozza meg a $H(s)=\dfrac{3s-2}{s^2+5s+7}$ átviteli függvényű, folytonos idejű rendszer ugrásválaszának állandósult értékét, azaz $g(t)$ értékét $t\to\infty$ esetén!
+\begin{tasks}(5)
+\task 0\task 3\task $-0{,}29$\task $0{,}15$\task $-0{,}33$
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$G(s)$ & az ugrásválasz Laplace-transzformáltja &\\
+$h(t)$ & impulzusválasz: a $\delta(t)$ gerjesztésre adott válasz &
+\end{jelolesek}
+\lepes{1. Stabilis-e a rendszer?} Állandósult érték csak akkor van, ha minden pólus a bal félsíkon van. A nevező gyökei
+\[ s_{1,2}=\frac{-5\pm\sqrt{25-28}}{2}=-2{,}5\pm j\,0{,}87, \]
+a valós részük negatív, tehát a tranziens lecseng.
+
+\lepes{2. Végértéktétel.} Az ugrásválasz az $\varepsilon(t)$ gerjesztésre adott válasz, ennek transzformáltja $1/s$, így $G(s)=H(s)/s$, és
+\[ g(\infty)=\lim_{s\to0}s\,G(s)=H(0)=\frac{-2}{7}=-0{,}286\approx-0{,}29. \]
+Hosszú idő múlva a gerjesztés már állandó jel, ezt a rendszer a nulla frekvencián érvényes $H(0)$ tényezővel viszi át. A negatív érték nem hiba: egyenáramon a rendszer fordít az előjelen.
+\csapda{A 3 (b) az \emph{impulzusválasz kezdeti értéke}, $h(+0)=\lim_{s\to\infty}sH(s)$. A 0 (a) az impulzusválasz végértéke, illetve az ugrásválasz kezdeti értéke, $g(+0)=\lim_{s\to\infty}H(s)$.}
+\end{megoldas}
+\end{feladat}

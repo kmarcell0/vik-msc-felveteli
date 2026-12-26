@@ -1,0 +1,18 @@
+% META {"id":"2014-jan-J9","section":"laplace","answer":"c","key":"ok"}
+\begin{feladat}{2014-jan}{Jelek és rendszerek 9.}{1}
+Egy folytonos idejű, másodrendű, mindentáteresztő rendszer átviteli függvényének két zérusa konjugált komplex párt alkot: $z_{1,2}=3\pm j4$. Adja meg a pólusok értékét!
+\begin{tasks}(5)
+\task $3$ és $4$\task $3\mp j4$\task $-3\pm j4$\task $5$ (kétszeres)\task $-3$ és $-4$
+\end{tasks}
+\begin{megoldas}{c)}
+\lepes{1. A mindentáteresztő rendszer feltétele.} Az ilyen rendszer minden frekvenciát ugyanakkora erősítéssel visz át, csak a fázist változtatja. Ehhez a pólusok és a zérusok a képzetes tengelyre nézve egymás tükörképei. Ekkor a tengely bármelyik $j\omega$ pontja ugyanolyan messze van egy zérustól, mint a hozzá tartozó pólustól, így $|H(j\omega)|$-ban a távolságok kiesnek.
+
+\lepes{2. Tükrözés.} A képzetes tengelyre tükrözve a valós rész előjelet vált, a képzetes rész megmarad:
+\[ z_{1,2}=3\pm j4\quad\Rightarrow\quad p_{1,2}=-3\pm j4. \]
+\begin{center}
+\polzer[egyseg=4.6mm,xmin=-5.4,xmax=5.6,ymin=-4.8,ymax=5.4,xt={-3,3},yt={-4,4},rajz={\draw[densely dashed,jo] (-2.7,4)--(2.7,4) (-2.7,-4)--(2.7,-4);}]{-3/4,-3/-4}{3/4,3/-4}
+\end{center}
+A pólusok a bal félsíkra kerültek, a rendszer tehát stabilis.
+\csapda{A b) ugyanaz a két szám, mint a zérusok, csak fordított sorrendben felírva: a konjugálás a valós tengelyre tükröz, nem a képzetesre. Ilyen pólusokkal minden kiesne, és nem maradna másodrendű rendszer. A d) a zérusok abszolút értéke, $\sqrt{3^2+4^2}=5$. Az a) és az e) a valós és a képzetes részt külön pólusnak veszi.}
+\end{megoldas}
+\end{feladat}

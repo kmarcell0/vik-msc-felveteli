@@ -1,0 +1,25 @@
+% META {"id":"2008-szept-J7","section":"laplace","answer":"a","key":"ok"}
+\begin{feladat}{2008-szept}{Jelek és rendszerek 7.}{2}
+Adja meg a $H(s)=\dfrac{1}{3+s}$ átviteli függvényű rendszer impulzusválaszát!
+\begin{tasks}(5)
+\task $\varepsilon(t)e^{-3t}$\task $2\varepsilon(t)e^{-3t}$\task $\varepsilon(t)e^{+3t}$\task $\varepsilon(t+3)e^{-3t}$\task $\varepsilon(t-3)e^{-3t}$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$h(t)$ & impulzusválasz: a $\delta(t)$ gerjesztésre adott válasz &
+\end{jelolesek}
+\lepes{1. A kapcsolat.} A válasz Laplace-transzformáltja $Y(s)=H(s)U(s)$. Dirac-impulzus gerjesztésnél $U(s)=1$, ezért az impulzusválasz transzformáltja maga az átviteli függvény. Azt az időfüggvényt keressük tehát, amelynek $\dfrac{1}{s+3}$ a transzformáltja.
+
+\lepes{2. Visszatranszformálás.} Az alapösszefüggés
+\[ \varepsilon(t)e^{-\alpha t}\;\longleftrightarrow\;\int_0^\infty e^{-\alpha t}e^{-st}\,\mathrm{d}t=\frac{1}{s+\alpha}. \]
+Itt $\alpha=3$, így $h(t)=\varepsilon(t)e^{-3t}$. A pólus $s=-3$, és éppen ez áll a kitevőben $t$ szorzójaként. A negatív pólus lecsengő választ, vagyis stabil rendszert jelent.
+
+\lepes{3. A többi válasz.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item b) A kétszeres szorzó $2/(s+3)$-hoz tartozna.
+\item c) A pozitív kitevő $+3$ pólust, azaz $1/(s-3)$-at jelentene, ez elszálló válasz.
+\item d) Már $t=-3$-tól nem nulla, tehát a rendszer a $t=0$-beli impulzus előtt válaszolna.
+\item e) A $t=3$-nál induló jel transzformáltjában megjelenne az eltolás $e^{-3s}$ tényezője.
+\end{itemize}
+\end{megoldas}
+\end{feladat}

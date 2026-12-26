@@ -1,0 +1,31 @@
+% META {"id":"2012-maj-J8","section":"laplace","answer":"a","key":"ok"}
+\begin{feladat}{2012-maj}{Jelek és rendszerek 8.}{1}
+Adja meg az $x(t)=\bigl[\varepsilon(t)-\varepsilon(t-T)\bigr]\,\dfrac{A\cdot t}{T}+A\cdot\varepsilon(t-T)$ folytonos idejű jel Laplace-transzformáltját az $A$ és $T$ paraméterekkel!
+\begin{tasks}[after-item-skip=7pt](3)
+\task $\dfrac{A}{Ts^2}\left(1-e^{-sT}\right)$
+\task $\dfrac{A}{Ts^2}+\dfrac{A}{s}$
+\task nem értelmezhető
+\task $\dfrac{A}{Ts^2}\left(1+e^{sT}\right)$
+\task $\dfrac{A}{Ts^2+s}e^{-sT}$
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. Rajzoljuk fel a jelet.} A szögletes zárójel csak $0<t<T$ között 1, ott a jel az $At/T$ egyenes szerint nő 0-ról $A$-ra. Az $A\varepsilon(t-T)$ tag $T$ után tartja az $A$ értéket.
+\begin{center}
+\begin{tengely}[xmin=-.6,xmax=4.6,ymin=-1.3,ymax=2.4,egyseg=9mm,yegyseg=6.5mm,ycim={}]
+\draw[densely dashed,szurke] (0,1)--(2,1) (2,0)--(2,1);
+\draw[densely dashed,jo,line width=.9pt] (0,0)--(4,2) node[right,felirat]{$\frac AT t\,\varepsilon(t)$};
+\draw[densely dashed,baj,line width=.9pt] (2,0)--(4.2,-1.1) node[right,felirat]{$-\frac AT(t-T)\,\varepsilon(t-T)$};
+\draw[fo,line width=1.2pt] (-.6,0)--(0,0)--(2,1)--(4.2,1) node[right,felirat]{$x(t)$};
+\node[left,felirat] at (0,1){$A$};\node[below left,felirat,inner sep=2pt] at (2,0){$T$};
+\end{tengely}
+\end{center}
+\lepes{2. Felbontás két egyenesre.} Az ábra szerint a jel egy $t=0$-ban induló, $A/T$ meredekségű egyenes, amelyhez $T$-ben egy ugyanekkora meredekségű, csökkenő egyenest adunk. A kettő összege $T$ után állandó. Képlettel, a zárójelet felbontva:
+\[ x(t)=\frac AT\,t\,\varepsilon(t)-\frac AT\,t\,\varepsilon(t-T)+A\varepsilon(t-T)=\frac AT\,t\,\varepsilon(t)-\frac AT\,(t-T)\,\varepsilon(t-T). \]
+Azért kellett $(t-T)$-t kialakítani, mert az eltolási tétel csak akkor használható, ha az ugrásban és a szorzójában is ugyanaz az eltolt idő áll.
+
+\lepes{3. Transzformálás.} $t\,\varepsilon(t)$ transzformáltja $1/s^2$, a $T$-vel késleltetett jelé ennek $e^{-sT}$-szerese:
+\[ X(s)=\frac AT\cdot\frac1{s^2}-\frac AT\cdot\frac{1}{s^2}\,e^{-sT}=\frac{A}{Ts^2}\left(1-e^{-sT}\right). \]
+Ellenőrzés: a jel végértéke $\lim\limits_{s\to0}sX(s)=\lim\limits_{s\to0}\dfrac{A\left(1-e^{-sT}\right)}{Ts}=A$, ahogy az ábrán is.
+\csapda{A b) az $\frac AT t\varepsilon(t)+A\varepsilon(t)$ jelé: ott $T$ után is nő az egyenes, és az ugrás $t=0$-ban van. A d)-ben az $e^{+sT}$ siettetést jelentene, a pozitív előjel pedig nem állítaná meg a növekedést.}
+\end{megoldas}
+\end{feladat}

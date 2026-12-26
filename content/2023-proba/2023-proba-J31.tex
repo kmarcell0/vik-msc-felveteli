@@ -1,0 +1,15 @@
+% META {"id":"2023-proba-J31","section":"atvkar","answer":"b","key":"ok"}
+\begin{feladat}{2023-proba}{Jelek és rendszerek, 31. kérdés}{1}
+Egy folytonos idejű rendszer $K(\omega)$ amplitúdókarakterisztikája \qty{40}{dB/dekád} meredekséggel csökken egy adott $\Omega$ körfrekvencia fölött. Ismert, hogy $K(5\Omega)=1$. Mekkora $K(10\Omega)$?
+\begin{tasks}(5)
+\task 0,4\task 0,25\task 0,5\task 0,1\task 0,125
+\end{tasks}
+\begin{megoldas}{b)}
+\lepes{1. Mit jelent a \qty{40}{dB/dekád}?} A dekád tízszeres frekvenciát jelent. Ennyi alatt a karakterisztika \qty{40}{dB}-lel, vagyis századrészére csökken, mert $10^{40/20}=100=10^2$. A $K(\omega)$ tehát az $\Omega$ fölötti szakaszon a frekvencia négyzetével fordítottan arányos:
+\[ K(\omega)=\frac{\text{állandó}}{\omega^2}. \]
+\lepes{2. A két frekvencia aránya.} Az $5\Omega$ és a $10\Omega$ is $\Omega$ fölött van, így mindkettőre ez a szabály érvényes. A frekvencia kétszeresére nő, ezért $K$ a négyzetével, negyedére csökken:
+\[ K(10\Omega)=K(5\Omega)\left(\frac{5\Omega}{10\Omega}\right)^2=1\cdot\frac14=0{,}25. \]
+\lepes{3. Ugyanez decibelben.} A két frekvencia távolsága $\lg2=0{,}301$ dekád. A csökkenés $0{,}301\cdot\qty{40}{dB}=\qty{12}{dB}$, ez $10^{-12/20}\approx0{,}25$.
+\csapda{A 0,5 (c) \qty{20}{dB/dekád}, a 0,125 (e) \qty{60}{dB/dekád} meredekséghez tartozna. A 0,1 (d) \qty{20}{dB/dekád} mellett egy teljes dekádnyi csökkenés, itt viszont a frekvencia csak a kétszeresére nő.}
+\end{megoldas}
+\end{feladat}

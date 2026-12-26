@@ -1,0 +1,26 @@
+% META {"id":"2012-maj-J10","section":"laplace","answer":"b","key":"ok"}
+\begin{feladat}{2012-maj}{Jelek és rendszerek 10.}{1}
+Egy folytonos idejű, másodrendű, lineáris, invariáns rendszer átviteli függvényének két konjugált komplex pólusa $p_{12}=(-0{,}5\pm j2)\,\frac{1}{\unit{\micro s}}$. Tudvalévő, hogy a rendszer impulzusválasza ilyen esetben exponenciális burkológörbéjű, oszcilláló jel. Adja meg az exponenciális változás időállandóját, valamint az oszcillálás frekvenciáját!
+\begin{tasks}(5)
+\task $\begin{aligned}\tau&=\qty{0,5}{\micro s}\\f&=\qty{2}{MHz}\end{aligned}$
+\task $\begin{aligned}\tau&=\qty{2}{\micro s}\\f&=\qty{318}{kHz}\end{aligned}$
+\task $\begin{aligned}\tau&=\qty{-0,5}{\micro s}\\f&=\qty{2}{MHz}\end{aligned}$
+\task $\begin{aligned}\tau&=\qty{2}{\micro s}\\f&=\qty{0,5}{MHz}\end{aligned}$
+\task $\begin{aligned}\tau&=\qty{1,5}{\micro s}\\f&=\qty{628}{kHz}\end{aligned}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$\sigma,\ \omega_0$ & a pólus valós része és képzetes részének abszolút értéke & $[\unit{\micro s^{-1}}],\ [\unit{Mrad/s}]$\\
+$h(t)$ & impulzusválasz &
+\end{jelolesek}
+\lepes{1. Mit jelent a pólus az időtartományban?} Egy $p$ pólushoz $e^{pt}$ alakú tag tartozik. A két konjugált pólus tagjai együtt valós jelet adnak:
+\[ e^{(\sigma\pm j\omega_0)t}=e^{\sigma t}\,e^{\pm j\omega_0t}\quad\Rightarrow\quad h(t)=\varepsilon(t)\,M\,e^{\sigma t}\cos(\omega_0t+\varphi), \]
+ahol $M$ és $\varphi$ a számlálótól függő állandó. A valós rész tehát a burkoló csillapodását, a képzetes rész az oszcillálás \emph{körfrekvenciáját} adja.
+
+\lepes{2. Időállandó.} A burkolót $e^{-t/\tau}$ alakba írva $-1/\tau=\sigma$:
+\[ \tau=\frac{1}{|\sigma|}=\frac{1}{\qty{0,5}{\micro s^{-1}}}=\qty{2}{\micro s}. \]
+\lepes{3. Frekvencia.} $\omega_0=\qty{2}{rad/\micro s}=\qty{2}{Mrad/s}$, ebből
+\[ f=\frac{\omega_0}{2\pi}=\frac{\qty{2}{Mrad/s}}{2\pi}=\qty{0,318}{MHz}=\qty{318}{kHz}. \]
+\csapda{Az a) mindkét számot átalakítás nélkül olvassa le: az időállandó a valós rész \emph{reciproka}, a képzetes rész pedig körfrekvencia, amelyet $2\pi$-vel osztani kell. A c)-ben az előjel is megmaradt, pedig csillapodó jel időállandója pozitív. A d)-ben az időállandó jó, a frekvencia viszont a képzetes rész reciproka.}
+\end{megoldas}
+\end{feladat}

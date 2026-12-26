@@ -1,0 +1,30 @@
+% META {"id":"2013-maj-J9","section":"laplace","answer":"b","key":"ok"}
+\begin{feladat}{2013-maj}{Jelek és rendszerek 9.}{1}
+Egy folytonos idejű, másodrendű, mindentáteresztő rendszer pólusai: $p_1=-2+j$ és $p_2=-2-j$, az amplitúdókarakterisztika értéke 0 frekvencián 5. Adja meg a rendszer átviteli függvényét!
+\begin{tasks}(5)
+\task $\dfrac{s^2-4s+5}{s^2+4s+5}$
+\task $\dfrac{5s^2-20s+25}{s^2+4s+5}$
+\task $\dfrac{5s^2-4s+5}{s^2+4s+5}$
+\task $\dfrac{5s^2+4s+25}{s^2+4s+5}$
+\task $\dfrac{s+2-j}{s+2+j}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$z_1,\ z_2$ & az átviteli függvény zérusai &\\
+$C$ & egyelőre ismeretlen konstans szorzó & $[-]$
+\end{jelolesek}
+\lepes{1. A nevező a pólusokból.}
+\[ (s-p_1)(s-p_2)=(s+2-j)(s+2+j)=(s+2)^2+1=s^2+4s+5. \]
+\lepes{2. A számláló a tükörképekből.} A mindentáteresztő rendszer amplitúdókarakterisztikája állandó. Ez úgy teljesül, ha minden pólushoz tartozik egy zérus, amely annak a képzetes tengelyre vett tükörképe. Tükrözéskor csak a valós rész előjele változik: $z_1=2+j$, $z_2=2-j$.
+\[ (s-2-j)(s-2+j)=(s-2)^2+1=s^2-4s+5. \]
+\lepes{3. A konstans.} A két polinom $s=0$-nál egyaránt 5, a hányadosuk 1. Az amplitúdókarakterisztika értéke itt 5, ezért $C=5$ (a felsoroltak között $C=-5$ nem szerepel):
+\[ H(s)=5\cdot\frac{s^2-4s+5}{s^2+4s+5}=\frac{5s^2-20s+25}{s^2+4s+5}. \]
+\lepes{4. A többi válasz.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) Mindentáteresztő, de $H(0)=1$, kimaradt az 5-ös szorzó.
+\item c) Az 5-tel csak az $s^2$ együtthatóját szorozták meg, így $H(0)=1$, nagy frekvencián viszont 5.
+\item d) A $H(0)=5$ teljesül, de a zérusok nem tükörképek, ezért az amplitúdókarakterisztika nem állandó. Például $\omega=\sqrt5$-nél a számláló és a nevező is $j4\sqrt5$, a hányados 1.
+\item e) Csak elsőrendű, zérusa ($-2+j$) nem a pólus ($-2-j$) tükörképe, és $|H(0)|=1$.
+\end{itemize}
+\end{megoldas}
+\end{feladat}

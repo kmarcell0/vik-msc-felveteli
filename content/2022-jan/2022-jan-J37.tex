@@ -1,0 +1,28 @@
+% META {"id":"2022-jan-J37","section":"atvkar","answer":"b","key":"ok"}
+\begin{feladat}{2022-jan}{Jelek és rendszerek, 37. kérdés}{1}
+Az ábrán egy másodrendű rendszer Bode-diagramjának törtvonalas közelítése látható. Adja meg az amplitúdókarakterisztika értékét természetes egységben $10\omega_{\mathrm{h}}$ körfrekvencián. ($K(10\omega_{\mathrm{h}})=?$)
+\begin{abra}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[-{Stealth[length=2mm]}] (-.4,0) -- (3.6,0) node[above]{$\omega$};
+\draw[-{Stealth[length=2mm]}] (0,-.6) -- (0,3) node[right]{$k(\omega)$};
+\draw[dashed] (1,2) -- (1,-.2) node[below]{$\omega_{\mathrm{h}}$};
+\draw[fo,line width=1.2pt] (-.4,1.5) node[left,black]{\qty{10}{dB}} -- (1,1.5) -- (2,-.6);
+\node[right] at (1.55,.65){\qty{-40}{dB/D}};
+\end{tikzpicture}
+\end{abra}
+\begin{tasks}(5)
+\task 0,0052\task 0,0316\task 0,2405\task 0,0110\task 0,4031
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$K(\omega)$ & amplitúdókarakterisztika természetes egységben, $|H(j\omega)|$ & $[-]$\\
+$k(\omega)$ & ugyanez decibelben: $k(\omega)=20\lg K(\omega)$ & $[\unit{dB}]$
+\end{jelolesek}
+\lepes{1. Leolvasás decibelben.} Az ábrán $\omega_{\mathrm{h}}$-ig \qty{10}{dB} a szint. Onnan dekádonként \qty{40}{dB}-lel csökken, ezt jelenti a \qty{-40}{dB/D} meredekség. Az $\omega_{\mathrm{h}}$ és a $10\omega_{\mathrm{h}}$ közötti távolság éppen egy dekád (tízszeres frekvencia), ezért
+\[ k(10\omega_{\mathrm{h}})=\qty{10}{dB}-\qty{40}{dB}=\qty{-30}{dB}. \]
+\lepes{2. Átváltás természetes egységre.} A $k=20\lg K$ összefüggést megfordítva
+\[ K(10\omega_{\mathrm{h}})=10^{-30/20}=10^{-1{,}5}=0{,}0316. \]
+Ellenőrzés szorzótényezőkkel: \qty{10}{dB} erősítés $10^{10/20}=3{,}162$-szeres szorzó, \qty{-40}{dB} pedig századrészre csökkenés, és $3{,}162/100=0{,}0316$.
+\csapda{Átviteli tényezőnél 20-szal kell osztani a kitevőben, nem 10-zel: a $10^{-30/10}=0{,}001$ teljesítményarány volna. A \qty{10}{dB}-es kiindulási szintet sem szabad elhagyni, nélküle 0,01 jönne ki.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,21 @@
+% META {"id":"2014-jan-J10","section":"laplace","answer":"d","key":"ok"}
+\begin{feladat}{2014-jan}{Jelek és rendszerek 10.}{1}
+Az $u(t)$, $v(t)$ és $w(t)$ időfüggvények kapcsolatát a $w(t)=u(t)*v(t)$ összefüggés írja le, amelyben a $(*)$ a konvolúció műveletét jelöli. Milyen összefüggés érvényes a függvények Laplace-transzformáltjára?
+\begin{tasks}(3)
+\task $W(s)=V(s)*U(s)$
+\task $V(s)=\dfrac{U(s)}{W(s)}$
+\task $W(s)=U(s)*V(s)$
+\task $W(s)=U(s)\cdot V(s)$
+\task $W(s)=\dfrac{V(s)}{U(s)}$
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. A konvolúciótétel.} Az időtartománybeli konvolúciónak a transzformáltak \emph{szorzata} felel meg. Belépő jelekre
+\[ w(t)=u(t)*v(t)=\int_0^t u(\tau)\,v(t-\tau)\,\mathrm{d}\tau\quad\longleftrightarrow\quad W(s)=U(s)\cdot V(s). \]
+\lepes{2. Ellenőrzés egy példán.} Legyen $u(t)=v(t)=\varepsilon(t)$, ekkor $U(s)=V(s)=1/s$. A konvolúció az időtartományban
+\[ w(t)=\int_0^t1\cdot1\,\mathrm{d}\tau=t,\quad\text{ha } t>0. \]
+Ennek transzformáltja $W(s)=1/s^2=(1/s)\cdot(1/s)$, vagyis valóban a szorzat. Az e) képlete ugyanerre a példára 1-et adna, a b)-ből pedig $V(s)=s$ következne, tehát ezek hibásak.
+
+\lepes{3. Mire jó ez?} Egy rendszer válasza ${y(t)=u(t)*h(t)}$, vagyis a gerjesztés és az impulzusválasz konvolúciója. A tétel szerint ebből $Y(s)=U(s)H(s)$ lesz, tehát integrálás helyett csak szorozni kell.
+\csapda{Az a) és a c) megtartja a konvolúciót a transzformáltak között is. A két válasz ugyanazt állítja, mert a konvolúció felcserélhető, így egyik sem lehet az egyetlen jó válasz. A b) fordítva oszt: a helyes képletből $V(s)=W(s)/U(s)$ következik.}
+\end{megoldas}
+\end{feladat}

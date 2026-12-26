@@ -1,0 +1,22 @@
+% META {"id":"2012-maj-J9","section":"laplace","answer":"d","key":"ok"}
+\begin{feladat}{2012-maj}{Jelek és rendszerek 9.}{1}
+A folytonos idejű, \emph{páros} $x(t)$ jel Laplace-transzformáltja $X(s)=1/s$. Melyik jelről van szó?
+\begin{tasks}(5)
+\task $x(t)=|t|$\task $x(t)=\varepsilon(t)$\task $x(t)=|\varepsilon(t)|$\task $x(t)=1$\task $x(t)=0$
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Mit mond meg a Laplace-transzformált?} Az (egyoldalas) Laplace-transzformáció csak a pozitív időket látja:
+\[ X(s)=\int_{-0}^{\infty}x(t)e^{-st}\,\mathrm{d}t. \]
+A jel negatív idejű részéről tehát semmit sem árul el. Az $1/s$ az $\varepsilon(t)$ transzformáltja, ebből annyi következik, hogy $x(t)=1$, ha $t>0$.
+
+\lepes{2. A párosság pótolja a hiányzó felet.} Páros jelre $x(-t)=x(t)$, ezért negatív időkre is $x(t)=1$. A jel így minden időpontban 1, vagyis $x(t)=1$.
+
+\lepes{3. A többi válasz.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item a) Páros, de a transzformáltja $1/s^2$, mert $t>0$-ra $|t|=t$.
+\item b) A transzformáltja jó, de nem páros: $t<0$-ra 0, $t>0$-ra 1.
+\item c) Ugyanaz a jel, mint a b), mert $\varepsilon(t)$ sosem negatív. Az abszolút érték nem teszi párossá.
+\item e) Páros, de a transzformáltja 0.
+\end{itemize}
+\end{megoldas}
+\end{feladat}

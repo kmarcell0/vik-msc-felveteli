@@ -1,0 +1,27 @@
+% META {"id":"2008-szept-J8","section":"laplace","answer":"a","key":"ok"}
+\begin{feladat}{2008-szept}{Jelek és rendszerek 8.}{2}
+Minimálfázisú-e az a rendszer, amelynek átviteli függvénye: $H(s)=\dfrac{1-2s}{1+3s}$ ?
+\begin{tasks}(2)
+\task Nem, mert zérusa pozitív
+\task Igen, mert zérusa pozitív
+\task Nem, mert pólusa pozitív
+\task Igen, mert pólusa negatív
+\task Nem, mert nincs zérusa
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{1. Mit jelent a minimálfázisú?} Egy folytonos idejű rendszer akkor minimálfázisú, ha stabilis (minden pólusa a bal félsíkon van), és egyetlen zérusa sincs a jobb félsíkon. A név onnan ered, hogy az azonos amplitúdókarakterisztikájú stabilis rendszerek közül ennek a legkisebb a fáziskésése.
+
+\lepes{2. A pólus és a zérus.} A zérus a számláló, a pólus a nevező gyöke:
+\[ 1-2s=0\;\Rightarrow\;s=+\frac12,\qquad 1+3s=0\;\Rightarrow\;s=-\frac13. \]
+A pólus negatív, a rendszer tehát stabilis. A zérus viszont pozitív, vagyis a jobb félsíkra esik, ezért a rendszer nem minimálfázisú.
+
+\lepes{3. A többi válasz.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item b) A pozitív zérus éppen kizárja a minimálfázisú tulajdonságot.
+\item c) A pólus $-1/3$, nem pozitív.
+\item d) A pólus valóban negatív, de ez csak a stabilitáshoz elég, a zérust is vizsgálni kell.
+\item e) Van zérusa, $s=1/2$. Ha nem volna, az nem is lenne akadály.
+\end{itemize}
+\csapda{A számlálóban $s$ előtt negatív szám áll, ezért a zérus \emph{pozitív}. Ne az együttható előjelét nézzük, hanem a gyököt.}
+\end{megoldas}
+\end{feladat}

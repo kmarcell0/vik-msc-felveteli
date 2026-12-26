@@ -1,0 +1,37 @@
+% META {"id":"2017-maj-J9","section":"atvkar","answer":"1. d, 2. c","key":"ok"}
+\begin{feladat}{2017-maj}{Jelek és rendszerek 9.}{2}
+\resz{1} Egy folytonos idejű rendszer átviteli karakterisztikája $H(j\omega)=\dfrac{16}{j\omega+8}$, amelyben $[\omega]=\unit{krad/s}$. Adja meg a hálózat sávszélességét, ha az áteresztő sávban az amplitúdókarakterisztika legfeljebb $\sqrt2$-ed része lehet a maximumának!
+\begin{tasks}(5)
+\task \qty{2}{krad/s}\task \qty{4}{krad/s}\task \qty{6}{krad/s}\task \qty{8}{krad/s}\task \qty{10}{krad/s}
+\end{tasks}
+\resz{2} Adja meg a rendszer válaszát az $u(t)=10\varepsilon(t)e^{-4t}$ gerjesztésre!
+\begin{tasks}(3)
+\task $40\varepsilon(t)\left(e^{-8t}-e^{-4t}\right)$
+\task $-4\varepsilon(t)\left(e^{-8t}-e^{-4t}\right)$
+\task $40\varepsilon(t)\left(e^{-4t}-e^{-8t}\right)$
+\task $-40\varepsilon(t)\left(e^{-4t}-e^{-8t}\right)$
+\task $40\varepsilon(t)e^{-4t}$
+\end{tasks}
+\begin{megoldas}{1. d), 2. c)}
+\begin{jelolesek}
+$K(\omega)$ & amplitúdókarakterisztika, $K(\omega)=|H(j\omega)|$ & $[-]$\\
+$\omega_{\mathrm{h}}$ & az áteresztő sáv felső határa & $[\unit{krad/s}]$\\
+$U(s),\ Y(s)$ & a gerjesztés és az $y(t)$ válasz Laplace-transzformáltja &
+\end{jelolesek}
+\resz{1} Az amplitúdókarakterisztika
+\[ K(\omega)=\frac{16}{\sqrt{\omega^2+8^2}}. \]
+Ez $\omega=0$-nál a legnagyobb, $K(0)=16/8=2$, és onnan folyamatosan csökken. Az áteresztő sáv ezért 0-tól addig tart, ahol az érték a maximum $\sqrt2$-ed részére csökken (kb. \qty{-3}{dB}):
+\[ \frac{16}{\sqrt{\omega_{\mathrm{h}}^2+8^2}}=\frac{2}{\sqrt2}\;\Rightarrow\;\omega_{\mathrm{h}}^2+8^2=2\cdot8^2\;\Rightarrow\;\omega_{\mathrm{h}}=8. \]
+A sáv 0-tól indul, így a sávszélesség \qty{8}{krad/s}. Egytárolós aluláteresztő rendszernél ez éppen a pólus abszolút értéke.
+\csapda{A 2 (a) nem sávszélesség, hanem a karakterisztika maximuma, $K(0)$.}
+
+\resz{2} A gerjesztés belépő, ezért a választ Laplace-transzformációval kényelmes számolni: a transzformáltak szorzódnak. Az átviteli függvény $j\omega\to s$ cserével adódik. (A körfrekvencia \unit{krad/s}-ban van, ezért $t$-t \unit{ms}-ban értjük.)
+\[ U(s)=\frac{10}{s+4},\qquad Y(s)=H(s)U(s)=\frac{160}{(s+8)(s+4)}. \]
+Parciális törtekre bontva az együtthatókat letakarással kapjuk: az egyik gyöktényezőt elhagyjuk, a másikba a gyököt írjuk be.
+\[ Y(s)=\frac{A}{s+4}+\frac{B}{s+8},\qquad A=\frac{160}{-4+8}=40,\quad B=\frac{160}{-8+4}=-40. \]
+Visszatranszformálva
+\[ y(t)=40\varepsilon(t)\left(e^{-4t}-e^{-8t}\right). \]
+Ellenőrzés: $t=0$-ban a válasz 0. Ennek így is kell lennie, mert $H(s)\to0$, ha $s\to\infty$, tehát a rendszer a gerjesztés ugrását nem viszi át azonnal. Később $e^{-4t}>e^{-8t}$, a válasz pozitív.
+\csapda{Az a) és a d) ugyanaz a függvény, a helyes válasz $-1$-szerese. A b) tizedakkora: ott a gerjesztés 10-es szorzója maradt ki. Az e)-ből hiányzik a rendszer saját pólusához tartozó $e^{-8t}$ tag.}
+\end{megoldas}
+\end{feladat}

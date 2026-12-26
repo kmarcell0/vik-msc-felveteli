@@ -1,0 +1,23 @@
+% META {"id":"2009-jun-J8","section":"laplace","answer":"d","key":"ok"}
+\begin{feladat}{2009-jun}{Jelek és rendszerek 8.}{2}
+Egy folytonos idejű rendszer átviteli függvénye $H(s)=\dfrac{12s^2+2}{5s^2+41s+80}$. Adja meg a rendszer ugrásválaszának állandósult értékét!
+\begin{tasks}(4)
+\task 2,4\task 0\task 1\task 0,025
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$g(t)$ & ugrásválasz: az $\varepsilon(t)$ gerjesztésre adott válasz &\\
+$G(s)$ & az ugrásválasz Laplace-transzformáltja &
+\end{jelolesek}
+\lepes{1. Az ugrásválasz transzformáltja.} Az $\varepsilon(t)$ transzformáltja $1/s$, ezért $G(s)=H(s)\cdot\dfrac1s$.
+
+\lepes{2. Létezik-e állandósult érték?} Csak akkor, ha a rendszer stabilis, vagyis minden pólus a bal félsíkon van. A nevező gyökei
+\[ s_{1,2}=\frac{-41\pm\sqrt{41^2-4\cdot5\cdot80}}{2\cdot5}=\frac{-41\pm9}{10}\;\Rightarrow\;s_1=-3{,}2,\quad s_2=-5. \]
+Mindkettő negatív, a tranziens tehát lecseng.
+
+\lepes{3. Végértéktétel.}
+\[ g(\infty)=\lim_{s\to0}s\,G(s)=\lim_{s\to0}H(s)=H(0)=\frac{2}{80}=0{,}025. \]
+Szemléletesen: hosszú idő múlva a gerjesztés már állandó jel, azaz nulla frekvenciájú, és ezt a rendszer $H(0)$-szorosan viszi át.
+\csapda{A 2,4 (a) az ugrásválasz \emph{kezdeti} értéke: $g(+0)=\lim_{s\to\infty}H(s)=12/5$. A két határértéket könnyű felcserélni: a kis $s$ a nagy $t$-hez tartozik, a nagy $s$ a kis $t$-hez.}
+\end{megoldas}
+\end{feladat}

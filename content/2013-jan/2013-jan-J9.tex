@@ -1,0 +1,21 @@
+% META {"id":"2013-jan-J9","section":"laplace","answer":"d","key":"ok"}
+\begin{feladat}{2013-jan}{Jelek és rendszerek 9.}{1}
+Határozza meg a $h(t)=2\delta(t)-3\varepsilon(t)e^{-0{,}5t}$ impulzusválaszú, folytonos idejű rendszer $H(s)$ átviteli függvényét!
+\begin{tasks}[after-item-skip=7pt](3)
+\task $\dfrac{5}{s+0{,}5}$
+\task $2-\dfrac3s e^{-0{,}5s}$
+\task $2+\dfrac{3}{s-0{,}5}$
+\task $\dfrac{2s-2}{s+0{,}5}$
+\task \raggedright Nem lehet, mert a rendszer nem kauzális.
+\end{tasks}
+\begin{megoldas}{d)}
+\lepes{1. Transzformálás tagonként.} Az átviteli függvény az impulzusválasz Laplace-transzformáltja. A transzformáció lineáris, ezért elég két alapösszefüggés:
+\[ \delta(t)\;\longleftrightarrow\;1,\qquad \varepsilon(t)e^{-\alpha t}\;\longleftrightarrow\;\frac{1}{s+\alpha}. \]
+Itt $\alpha=0{,}5$, így
+\[ H(s)=2-\frac{3}{s+0{,}5}. \]
+\lepes{2. Közös nevező.}
+\[ H(s)=\frac{2(s+0{,}5)-3}{s+0{,}5}=\frac{2s+1-3}{s+0{,}5}=\frac{2s-2}{s+0{,}5}. \]
+\lepes{3. Ellenőrzés.} Nagy $s$-nél $H(s)\to2$, ez a $\delta(t)$ súlya. A pólus $-0{,}5$, ez az exponenciális kitevője.
+\csapda{Az a)-nak nagy $s$-nél 0 a határértéke, tehát Dirac-impulzus nélküli jelhez, $5\varepsilon(t)e^{-0{,}5t}$-hez tartozik. A b) az eltolási tételt használja rosszul: az $e^{-0{,}5s}$ szorzó 0,5-del \emph{késleltetett} ugrást jelentene, nem lecsengő exponenciálist. A c)-ben mindkét előjel fordított. Az e) sem igaz: $h(t)=0$, ha $t<0$, a rendszer tehát kauzális.}
+\end{megoldas}
+\end{feladat}

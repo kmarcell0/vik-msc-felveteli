@@ -1,0 +1,23 @@
+% META {"id":"2018-jan-J4","section":"atvkar","answer":"b","key":"ok"}
+\begin{feladat}{2018-jan}{Jelek és rendszerek 4.}{1}
+Egy folytonos idejű rendszer átviteli karakterisztikája $H(j\omega)=\dfrac{50}{j\omega+4}$, ahol $[\omega]=\unit{Mrad/s}$. Határozza meg a rendszer sávszélességét, ha az áteresztő tartományban az átviteli tényező abszolút értéke legfeljebb \qty{1}{dB}-lel térhet el a maximumától.
+\begin{tasks}(5)
+\task \qty{20,35}{krad/s}\task \qty{2,035}{Mrad/s}\task \qty{1,297}{Mrad/s}\task \qty{12,97}{krad/s}\task \qty{2,594}{Mrad/s}
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$K(\omega)$ & amplitúdókarakterisztika, $K(\omega)=|H(j\omega)|$ & $[-]$\\
+$\omega_{\mathrm{h}}$ & az áteresztő tartomány felső határa & $[\unit{Mrad/s}]$
+\end{jelolesek}
+\lepes{1. Hol van a maximum?} Az amplitúdókarakterisztika
+\[ K(\omega)=\frac{50}{\sqrt{\omega^2+4^2}}, \]
+ez $\omega=0$-nál a legnagyobb, $K(0)=50/4=12{,}5$, és onnan folyamatosan csökken. Az áteresztő tartomány tehát 0-tól addig az $\omega_{\mathrm{h}}$-ig tart, ahol a csökkenés eléri az \qty{1}{dB}-t.
+
+\lepes{2. Az \qty{1}{dB} arányként.} Az átviteli tényező decibelben $20\lg K$, ezért \qty{1}{dB} eltérés $10^{1/20}=1{,}122$-szeres arány:
+\[ \frac{K(0)}{K(\omega_{\mathrm{h}})}=\frac{\sqrt{\omega_{\mathrm{h}}^2+4^2}}{4}=10^{1/20}. \]
+\lepes{3. A határ kifejezése.} Négyzetre emelve
+\[ 1+\left(\frac{\omega_{\mathrm{h}}}{4}\right)^2=10^{1/10}=1{,}2589\;\Rightarrow\;\omega_{\mathrm{h}}=4\cdot\sqrt{0{,}2589}=2{,}035. \]
+A körfrekvencia egysége \unit{Mrad/s}, így a sávszélesség \qty{2,035}{Mrad/s}. A számláló (50) kiesett: a sávszélesség csak a pólustól és a megengedett eltéréstől függ.
+\csapda{A pólushoz tartozó \qty{4}{Mrad/s} a szokásos, \qty{3}{dB}-es sávszélesség. Itt szigorúbb a feltétel, ezért kisebb értéket kell kapnunk. Az a) válasz számjegyei jók, de a nagyságrendje nem, hiszen $\qty{2,035}{Mrad/s}=\qty{2035}{krad/s}$.}
+\end{megoldas}
+\end{feladat}

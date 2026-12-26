@@ -1,0 +1,20 @@
+% META {"id":"2009-jan-J6","section":"laplace","answer":"e","key":"ok"}
+\begin{feladat}{2009-jan}{Jelek és rendszerek 6.}{2}
+Határozza meg a $h(t)=\delta(t)-2\varepsilon(t)e^{-0{,}1t}$ impulzusválaszú rendszer átviteli függvényét!
+\begin{tasks}(5)
+\task $1+0{,}1s$\task $\dfrac{-2}{s-0{,}1}$\task $\dfrac{0{,}1s-1}{0{,}1s+1}$\task $2s+0{,}1$\task $\dfrac{s-1{,}9}{s+0{,}1}$
+\end{tasks}
+\begin{megoldas}{e)}
+\begin{jelolesek}
+$H(s)$ & átviteli függvény, az impulzusválasz Laplace-transzformáltja &
+\end{jelolesek}
+\lepes{1. Transzformálás tagonként.} A Laplace-transzformáció lineáris, ezért a két tagot külön transzformálhatjuk. Két alapösszefüggés kell hozzá:
+\[ \delta(t)\;\longleftrightarrow\;1,\qquad \varepsilon(t)e^{-\alpha t}\;\longleftrightarrow\;\frac{1}{s+\alpha}. \]
+Itt $\alpha=0{,}1$, így
+\[ H(s)=1-\frac{2}{s+0{,}1}. \]
+\lepes{2. Közös nevező.}
+\[ H(s)=\frac{s+0{,}1-2}{s+0{,}1}=\frac{s-1{,}9}{s+0{,}1}. \]
+\lepes{3. Gyors ellenőrzés.} Az impulzusválaszban van $\delta(t)$, ezért a számláló és a nevező fokszámának egyeznie kell, és $s\to\infty$ esetén $H(s)$-nek a $\delta(t)$ súlyához, 1-hez kell tartania. A lecsengő $e^{-0{,}1t}$ taghoz pedig $-0{,}1$ pólus tartozik. Ezt a két feltételt csak az e) teljesíti.
+\csapda{A b) válaszból kimaradt a $\delta(t)$ transzformáltja, és a pólus előjele is rossz: $+0{,}1$ pólus növekvő $e^{+0{,}1t}$ tagot jelentene. A c) pólusa $s=-10$, ott az exponenciális $e^{-10t}$ volna. Az a) és a d) csak polinom, nincs pólusa, így nem tartozhat hozzá exponenciális tag.}
+\end{megoldas}
+\end{feladat}

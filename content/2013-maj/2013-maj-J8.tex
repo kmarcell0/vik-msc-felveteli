@@ -1,0 +1,23 @@
+% META {"id":"2013-maj-J8","section":"laplace","answer":"b","key":"ok"}
+\begin{feladat}{2013-maj}{Jelek és rendszerek 8.}{1}
+{\raggedright Egy folytonos idejű rendszer ugrásválasza (az $\varepsilon(t)$ gerjesztőjelhez tartozó válaszjele) ${y(t)=\varepsilon(t)\left(10+5e^{-2t}\right)}$. Adja meg a rendszer átviteli függvényét!\par}
+\begin{tasks}(5)
+\task $\dfrac{5s+20}{s^2+2s}$
+\task $\dfrac{15s+20}{s+2}$
+\task $\dfrac{15s+20}{s(s+2)}$
+\task $\dfrac{2s+10}{s+5}$
+\task $\dfrac{2s+5}{s(s+10)}$
+\end{tasks}
+\begin{megoldas}{b)}
+\begin{jelolesek}
+$U(s),\ Y(s)$ & a gerjesztés és a válasz Laplace-transzformáltja &\\
+$H(s)$ & átviteli függvény, $H(s)=Y(s)/U(s)$ &
+\end{jelolesek}
+\lepes{1. A két jel transzformáltja.} A gerjesztés $\varepsilon(t)$, ezért $U(s)=1/s$. A válasz tagonként transzformálható:
+\[ Y(s)=\frac{10}{s}+\frac{5}{s+2}=\frac{10(s+2)+5s}{s(s+2)}=\frac{15s+20}{s(s+2)}. \]
+\lepes{2. Az átviteli függvény.} Az $1/s$-sel osztás ugyanaz, mint az $s$-sel szorzás:
+\[ H(s)=\frac{Y(s)}{U(s)}=s\,Y(s)=\frac{15s+20}{s+2}. \]
+\lepes{3. Ellenőrzés a két szélső értékkel.} A kezdeti érték $y(+0)=\lim\limits_{s\to\infty}H(s)=15$, és valóban $10+5=15$. A végérték $y(\infty)=H(0)=20/2=10$, ez is egyezik.
+\csapda{A c) maga az $Y(s)$, ott elmaradt az $1/s$-sel való osztás. Az a) ugyanígy egy válaszjel transzformáltja, ráadásul előjelhibás: a $10-5e^{-2t}$ jelé.}
+\end{megoldas}
+\end{feladat}

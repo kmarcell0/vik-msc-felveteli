@@ -1,0 +1,29 @@
+% META {"id":"2014-maj-J9","section":"laplace","answer":"d","key":"ok"}
+\begin{feladat}{2014-maj}{Jelek és rendszerek 9.}{1}
+Egy folytonos idejű rendszer átviteli függvénye $H(s)=P+\dfrac{Q}{s+R}$, ahol $P$, $Q$ és $R$ véges valós paraméterek. Az alábbiak közül melyik fejezi ki a rendszer gerjesztés-válasz stabilitásának \emph{szükséges és elegendő} feltételét?
+\begin{tasks}(3)
+\task $P=0$ és $R<0$
+\task $P=0$ és $Q=R$
+\task $Q=0$ vagy $P=0$
+\task $Q=0$ vagy $R>0$
+\task $P=0$
+\end{tasks}
+\begin{megoldas}{d)}
+\begin{jelolesek}
+$h(t)$ & impulzusválasz: a $\delta(t)$ gerjesztésre adott válasz &
+\end{jelolesek}
+\lepes{1. Mikor gerjesztés-válasz stabilis egy rendszer?} Ha minden korlátos gerjesztésre korlátos a válasza. Ez akkor teljesül, ha az átviteli függvény minden pólusa a bal félsíkon van, vagyis az impulzusválasz exponenciális tagjai lecsengenek.
+
+\lepes{2. Az impulzusválasz.} Tagonként visszatranszformálva
+\[ h(t)=P\,\delta(t)+Q\,\varepsilon(t)e^{-Rt}. \]
+A $P\delta(t)$ tag csak a gerjesztés $P$-szeresét adja a kimenetre. Ez véges $P$-vel mindig korlátos, ezért $P$ értéke nem számít. A második tagot kell vizsgálni.
+
+\lepes{3. Két eset.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Ha $Q=0$, a második tag eltűnik, nincs pólus. A rendszer egy egyszerű erősítő, $H(s)=P$, tehát $R$-től függetlenül stabilis.
+\item Ha $Q\ne0$, a pólus $s=-R$. Ez akkor esik a bal félsíkra, ha $R>0$. Ha $R=0$, a rendszer integrátort tartalmaz, és állandó gerjesztésre a válasza minden határon túl nő. Ha $R<0$, már az impulzusválasza is elszáll.
+\end{itemize}
+A rendszer tehát pontosan akkor stabilis, ha $Q=0$ \emph{vagy} $R>0$.
+\csapda{Az $R>0$ önmagában elegendő, de nem szükséges, mert $Q=0$ mellett bármilyen $R$ megfelel. A többi válasz $P=0$-t említi, pedig $P$-nek nincs szerepe. Ellenpélda a b), c) és e) válaszra: $P=0$, $Q=R=-1$ esetén $H(s)=\frac{-1}{s-1}$, a pólus $+1$, a rendszer nem stabilis. Az a) éppen az instabil esetet írja le, ha $Q\ne0$.}
+\end{megoldas}
+\end{feladat}
