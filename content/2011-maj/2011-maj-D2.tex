@@ -1,0 +1,56 @@
+% META {"id":"2011-maj-D2","section":"allapottabla","answer":"A: A,0 | A,1 | B,0 | A,1; B: A,1 | B,0 | B,1 | B,0","key":"ok"}
+\begin{feladat}{2011-maj}{Digitális technika 2.}{2}
+Adja meg annak a \emph{Mealy-modell szerint működő} szinkron sorrendi hálózatnak az állapottábláját, amelynek 2 bemenete ($X_1$, $X_2$) és 1 kimenete ($Z$) van! Az áramkör egy soros összeadó áramkört valósítson meg. A két összeadandó szám az $X_1$ és $X_2$ bemeneten érkezik (elsőként a legkisebb helyiérték), az eredmény a $Z$ kimeneten jelenik meg.
+\begin{abra}
+\begin{allapottabla}{4}
+$y\backslash X_1X_2$ & 00 & 01 & 11 & 10\\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & &
+\end{allapottabla}
+\end{abra}
+\begin{megoldas}{A: A,0; A,1; B,0; A,1 \enspace B: A,1; B,0; B,1; B,0}
+\lepes{1. Mit kell megjegyeznie a hálózatnak?} A soros összeadó úgy dolgozik, mint mi papíron: helyiértékenként halad, a legkisebbtől kezdve. Minden lépésben összeadja a két számjegyet és az előző helyiértékről hozott átvitelt. A múltból csak az \emph{átvitelre} kell emlékeznie, ezért két állapot elég:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item A: nincs átvitel (0), ez a kezdőállapot;
+\item B: van átvitel (1).
+\end{itemize}
+\lepes{2. Egy lépés.} Az összeg $S=X_1+X_2+\text{átvitel}$, értéke 0 és 3 között van. Kettes számrendszerben két jegy: az alsó a kimenet ($Z$), a felső az új átvitel, vagyis a következő állapot.
+\begin{center}
+\begin{igazsagtabla}{c|cccc}
+$S$ & 0 & 1 & 2 & 3\\\hline
+kettes számrendszerben & 00 & 01 & 10 & 11\\
+következő állapot (átvitel) & A & A & B & B\\
+$Z$ & 0 & 1 & 0 & 1
+\end{igazsagtabla}
+\end{center}
+\lepes{3. A tábla.} Az A sorban $S=X_1+X_2$, a B sorban eggyel több. A cellákban „következő állapot, kimenet” áll. Mealy-modellnél a kimenet a bemenettől is függ, ezért egy soron belül változhat:
+\begin{center}
+\begin{allapottabla}{4}
+$y\backslash X_1X_2$ & 00 & 01 & 11 & 10\\\hline
+A & A,0 & A,1 & B,0 & A,1\\\hline
+B & A,1 & B,0 & B,1 & B,0
+\end{allapottabla}
+\end{center}
+A megadott táblázat többi sora üresen marad.
+
+\lepes{4. Próba.} $3+6=9$, vagyis $0011+0110=1001$. A jegyek a legkisebb helyiértéktől érkeznek:
+\begin{center}
+\begin{igazsagtabla}{l|cccc}
+lépés & 1. & 2. & 3. & 4.\\\hline
+$X_1$ (3) & 1 & 1 & 0 & 0\\
+$X_2$ (6) & 0 & 1 & 1 & 0\\
+jelenlegi állapot & A & A & B & B\\
+$Z$ & 1 & 0 & 0 & 1
+\end{igazsagtabla}
+\end{center}
+A kimenet hátulról olvasva 1001, azaz 9.
+\csapda{A 11 oszlop a harmadik, nem a negyedik. Aki 00, 01, 10, 11 sorrendben tölti ki a táblát, a két utolsó oszlopot felcseréli.}
+\end{megoldas}
+\end{feladat}

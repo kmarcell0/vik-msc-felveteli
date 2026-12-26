@@ -1,0 +1,33 @@
+% META {"id":"2023-proba-D6","section":"allapottabla","answer":"a","key":"ok"}
+\begin{feladat}{2023-proba}{Digitális technika, 6. kérdés}{1}
+Egy szinkron sorrendi hálózat állapottáblája az alábbi:
+\begin{abra}
+\begin{allapottabla}{4}
+$y\backslash X_1X_2$ & 00 & 01 & 11 & 10\\\hline
+A & C,0 & A,0 & A,0 & A,0\\\hline
+B & B,0 & D,0 & D,0 & C,0\\\hline
+C & C,1 & A,1 & A,1 & B,1\\\hline
+D & B,1 & D,1 & D,1 & A,1
+\end{allapottabla}
+\end{abra}
+Mi lesz a hálózat állapotsorozata ($y$), ha pillanatnyilag a hálózat az A állapotban van, és a bemenetére az $X_1X_2=01,00,10,11,01$ jelsorozat érkezik?
+\begin{tasks}(4)
+\task A, C, B, D, D
+\task C, C, B, D, D
+\task 0, 1, 0, 1, 1
+\task 1, 1, 0, 0, 1
+\end{tasks}
+\begin{megoldas}{a)}
+\lepes{Hogyan olvassuk a táblát?} A sor a jelenlegi állapot, az oszlop a bemenet, a cellában „következő állapot, kimenet” áll. Minden órajelélnél megkeressük a jelenlegi állapot sorát és a bemenet oszlopát, és a cella első betűje lesz az új állapot. A következő lépésben már ebből a sorból indulunk:
+\begin{center}
+\begin{igazsagtabla}{l|ccccc}
+órajelél & 1. & 2. & 3. & 4. & 5.\\\hline
+jelenlegi állapot & A & A & C & B & D\\
+$X_1X_2$ & 01 & 00 & 10 & 11 & 01\\\hline
+következő állapot & \textbf{A} & \textbf{C} & \textbf{B} & \textbf{D} & \textbf{D}
+\end{igazsagtabla}
+\end{center}
+Az állapotok sorozata A, C, B, D, D: ez az \textbf{a)} válasz.
+\csapda{Az oszlopok sorrendje 00, 01, 11, 10, vagyis a 10 a \emph{negyedik} oszlop. A b) akkor jön ki, ha az első lépésben a 00 oszlopot nézzük a 01 helyett. A c) és a d) nem állapotokat, hanem kimeneti értékeket sorol fel: a c) éppen az A, C, B, D, D állapotokhoz tartozó kimenet, a kérdés viszont $y$-ra vonatkozik.}
+\end{megoldas}
+\end{feladat}

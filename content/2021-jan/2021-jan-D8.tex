@@ -1,0 +1,29 @@
+% META {"id":"2021-jan-D8","section":"allapottabla","answer":"Moore-modell, mert Z=F(y)","key":"ok"}
+\begin{feladat}{2021-jan}{Digitális technika, 8. kérdés}{1}
+Adott az alábbi állapottábla.
+\begin{abra}
+\begin{allapottabla}{4}
+$X_1,X_2$ & 00 & 01 & 11 & 10\\\hline
+A & A,1 & D,1 & A,1 & B,1\\\hline
+B & A,0 & B,0 & C,0 & B,0\\\hline
+C & C,1 & C,1 & C,1 & D,1\\\hline
+D & C,0 & B,0 & D,0 & D,0
+\end{allapottabla}
+\end{abra}
+Milyen modell szerint működik? (indoklással)
+
+(A választ legördülő listából kellett kiválasztani, a lista elemei a forrásban nem látszanak.)
+\begin{megoldas}{Moore-modell, mert $Z=F(y)$}
+\begin{jelolesek}
+$y$ & a hálózat jelenlegi állapota (itt A, B, C vagy D) & \\
+$Z$ & a kimenet, a cellákban a vessző utáni szám &
+\end{jelolesek}
+\lepes{1. A két modell.} A különbség az, hogy mitől függ a kimenet:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \emph{Moore-modell}: csak a jelenlegi állapottól, $Z=F(y)$.
+\item \emph{Mealy-modell}: az állapottól és a bemenettől is, $Z=F(X,y)$.
+\end{itemize}
+\lepes{2. Hogyan látszik ez a táblában?} Egy soron belül az állapot rögzített, és csak a bemenet változik. Ha tehát egy soron belül a kimenet mindenhol azonos, akkor a bemenettől nem függ. Itt az A sorban végig 1, a B sorban 0, a C sorban 1, a D sorban 0 a kimenet. Minden sorban állandó, ezért a hálózat \textbf{Moore-modell} szerint működik, $Z=F(y)$.
+\csapda{A következő állapot függ a bemenettől (például A-ból 00-ra A, 01-re D következik), de ez mindkét modellnél így van. A modellt csak a kimenet dönti el. Már egyetlen eltérő kimenet egy soron belül Mealy-modellt jelentene.}
+\end{megoldas}
+\end{feladat}

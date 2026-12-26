@@ -1,0 +1,45 @@
+% META {"id":"2014-jan-D3","section":"allapottabla","answer":"A..H = 000..111; R=0: B C D E F G H A; R=1: A","key":"ok"}
+\begin{feladat}{2014-jan}{Digitális technika 3.}{1}
+Adja meg annak a Moore-modell szerint működő szinkron sorrendi hálózatnak az előzetes állapottábláját, amelynek 1 bemenete ($R$) és 3 kimenete ($z_2,z_1,z_0$) van. Az áramkör működése a következő:
+
+$R=1$ bemenet esetén álljon alaphelyzetbe ($z_2\,z_1\,z_0=000$).
+
+$R=0$ esetén az áramkör 3 bites bináris számlálóként működik, felfelé számol. A $z_2$ kimenet a legmagasabb helyiértéket jeleníti meg.
+\begin{abra}
+\begin{allapottabla}{2}
+$y\backslash R$ & \makebox[3em]{0} & \makebox[3em]{1}\\\hline
+ & & \\\hline
+ & & \\\hline
+ & & \\\hline
+ & & \\\hline
+ & & \\\hline
+ & & \\\hline
+ & & \\\hline
+ & & \\\hline
+ & & \\\hline
+ & &
+\end{allapottabla}
+\end{abra}
+\begin{megoldas}{állapottábla a 3. lépésben}
+\lepes{1. Hány állapot kell?} Moore-modellnél a kimenet csak az állapottól függ. A 3 bites számláló nyolcféle kimenetet ad, ezért nyolc állapot kell: A = 000, B = 001, C = 010, D = 011, E = 100, F = 101, G = 110, H = 111.
+
+\lepes{2. Az átmenetek.} $R=0$ esetén minden órajelélnél a következő szám jön, a 7 (H) után újra a 0 (A). $R=1$ esetén bármelyik állapotból az A alaphelyzetbe lép.
+
+\lepes{3. A tábla.} A sor a jelenlegi állapot, az oszlop a bemenet. A cellákban „következő állapot, $z_2z_1z_0$” áll. A kimenet a sor \emph{jelenlegi} állapotáé, ezért a két oszlopban azonos:
+\begin{center}
+\begin{allapottabla}{2}
+$y\backslash R$ & 0 & 1\\\hline
+A & B,000 & A,000\\\hline
+B & C,001 & A,001\\\hline
+C & D,010 & A,010\\\hline
+D & E,011 & A,011\\\hline
+E & F,100 & A,100\\\hline
+F & G,101 & A,101\\\hline
+G & H,110 & A,110\\\hline
+H & A,111 & A,111
+\end{allapottabla}
+\end{center}
+A megadott táblázat két utolsó sora üresen marad.
+\csapda{Az $R=1$ oszlopba nem 000 kerül kimenetként minden sorban. A hálózat csak az órajelélnél lép A-ba, addig a kimenete a jelenlegi állapoté. Ha a kimenet $R$-től azonnal függne, az már Mealy-modell lenne.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,63 @@
+% META {"id":"2009-jun-D2","section":"allapottabla","answer":"a: 00 -,0; 10 b,1 | b: 10 -,1; 01 c,1 | c: 01 -,1; 00 d,0 | d: 00 -,0; 10 e,0 | e: 10 -,0; 11 f,1 | f: 11 -,1; 00 a,0 (a többi cella -,-)","key":"ok"}
+\begin{feladat}{2009-jun}{Digitális technika 2.}{4}
+Írja fel annak a kétbemenetű ($X_1$, $X_2$) egykimenetű ($Z$) szinkron sorrendi hálózatnak az előzetes állapottábláját, amelynek működését az alábbi idődiagram definiálja. A megadott bemeneti változás sorozat ciklikusan ismétlődik és feltételezhetjük, hogy más bemeneti változások fizikailag nem fordulhatnak elő.
+\begin{abra}
+\begin{idodiagram}[egyseg=5mm,racs={1,2,...,13}]
+\jelalak{Órajel}{01010101010101}
+\jelalak{$X_1$}{00110000111100}
+\jelalak{$X_2$}{00001100001100}
+\jelalak{$Z$}{00111100001100}
+\draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (1,-4.9) -- (13,-4.9) node[midway,below,font=\footnotesize]{ciklus};
+\end{idodiagram}
+\end{abra}
+\begin{abra}
+\begin{allapottabla}{4}
+$y\backslash x_1x_2$ & 00 & 01 & 11 & 10\\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & &
+\end{allapottabla}
+\end{abra}
+\begin{megoldas}{állapottábla a 4. lépésben}
+\lepes{1. Mit jelent az előzetes állapottábla?} A sorok a jelenlegi állapotok ($y$), az oszlopok a bemeneti kombinációk. Egy cellában „következő állapot, kimenet” áll. „Előzetes”, mert egyelőre minden megkülönböztetendő helyzethez külön állapotot veszünk fel, összevonás nélkül. Ahol valami nem fordulhat elő, oda „--” kerül.
+
+\lepes{2. Mealy vagy Moore?} $X_1$, $X_2$ mindig az órajel \emph{lefutó} élénél változik, tehát két felfutó él között félúton. $Z$ ugyanekkor, a bemenettel együtt vált. Ha az állapot a \emph{felfutó} élnél lép, akkor $Z$ olyankor is változik, amikor az állapot nem. A kimenet tehát közvetlenül a bemenettől is függ: ez Mealy-modell. A cellákba így az adott állapothoz \emph{és} bemenethez tartozó kimenet kerül.
+
+\lepes{3. Az állapotok kijelölése.} Egy ciklus 6 órajelperiódus, ezért 6 állapotot veszünk fel (a, b, \ldots, f). Mindegyik egy felfutó éltől a következőig tart:
+\begin{center}
+\begin{idodiagram}[egyseg=6mm,racs={1,3,...,13}]
+\jelalak{Órajel}{01010101010101}
+\jelalak{$X_1$}{00110000111100}
+\jelalak{$X_2$}{00001100001100}
+\busz{$y$}{1/f,2/a,2/b,2/c,2/d,2/e,2/f,1/a}
+\jelalak[jo]{$Z$}{00111100001100}
+\end{idodiagram}
+\end{center}
+(A függőleges vonalak itt a felfutó éleket jelölik.) Minden állapot alatt egyszer változik a bemenet: az állapot első felében még a régi, a második felében már az új kombináció látszik.
+
+\lepes{4. A tábla kitöltése.} Nézzük az „a” állapotot:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Első fele: $X_1X_2=00$, $Z=0$. A 00 oszlopban a kimenet 0. Felfutó él viszont sosem jön úgy, hogy a hálózat az „a” állapotban van és a bemenet 00, ezért a következő állapot közömbös: „--,0”.
+\item Második fele: $X_1X_2=10$, $Z=1$. Ennek a végén jön a felfutó él, és a hálózat „b”-be lép: „b,1”.
+\item A 01 és a 11 az „a” állapotban nem fordul elő: „--,--”.
+\end{itemize}
+A többi sor ugyanígy olvasható le az ábráról, az „f” után újra az „a” következik:
+\begin{center}
+\begin{allapottabla}{4}
+$y\backslash x_1x_2$ & 00 & 01 & 11 & 10\\\hline
+a & --,0 & --,-- & --,-- & b,1\\\hline
+b & --,-- & c,1 & --,-- & --,1\\\hline
+c & d,0 & --,1 & --,-- & --,--\\\hline
+d & --,0 & --,-- & --,-- & e,0\\\hline
+e & --,-- & --,-- & f,1 & --,0\\\hline
+f & a,0 & --,-- & --,1 & --,--
+\end{allapottabla}
+\end{center}
+\csapda{Bemeneti kombinációnként egy állapot nem elég. Az $X_1X_2=10$ egy ciklusban kétszer fordul elő: először $Z=1$ (az „a” és a „b” állapot alatt), másodszor $Z=0$ (a „d” és az „e” alatt). A kimenet tehát nem írható fel pusztán a bemenetből, a hálózatnak emlékeznie kell arra, hol tart a ciklusban.}
+\end{megoldas}
+\end{feladat}

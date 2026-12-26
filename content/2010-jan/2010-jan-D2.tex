@@ -1,0 +1,52 @@
+% META {"id":"2010-jan-D2","section":"allapottabla","answer":"A..H = 000..111; RD=00: B C D E F G H A; RD=01: H A B C D E F G; R=1: A","key":"none"}
+\begin{feladat}{2010-jan}{Digitális technika 2.}{4}
+Adja meg annak a \emph{Moore-modell} szerint működő szinkron sorrendi hálózatnak az előzetes állapottábláját, amelynek 2 bemenete ($R$ és $D$) és 3 kimenete ($z_2,z_1,z_0$) van.
+
+Az áramkör működése a következő:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $R=1$ bemenet esetén álljon alaphelyzetbe ($z_2,z_1,z_0=000$).
+\item $R=0$ esetén az áramkör 3 bites kétirányú bináris számlálóként működik. $D=1$ esetén lefelé, $D=0$ esetén felfelé számol. A $z_2$ kimenet a legmagasabb helyiértéket jeleníti meg.
+\end{itemize}
+\begin{abra}
+\begin{allapottabla}{4}
+$y/RD$ & 00 & 01 & 11 & 10\\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & &
+\end{allapottabla}
+\end{abra}
+\begin{megoldas}{állapottábla a 3. lépésben}
+\lepes{1. Hány állapot kell?} Moore-modellnél a kimenet \emph{csak} az állapottól függ. A 3 bites számláló nyolcféle kimenetet ad ($000\ldots111$), ezért legalább nyolc állapot kell, és ennyi elég is, mert a következő szám csak a jelenlegitől és a bemenettől függ. Legyen A = 000, B = 001, \ldots, H = 111, vagyis az állapotok sorban a $0,1,\ldots,7$ számot jelentik.
+
+\lepes{2. Mi történik egy oszlopban?} Az oszlopok sorrendje $RD=00,\,01,\,11,\,10$.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item 00: $R=0$, $D=0$, felfelé számol: a következő betű jön. H (7) után átfordul A-ra (0).
+\item 01: $R=0$, $D=1$, lefelé számol: az előző betű jön. A (0) után átfordul H-ra (7).
+\item 11 és 10: $R=1$, alaphelyzet: minden állapotból A. Ilyenkor $D$ értéke nem számít.
+\end{itemize}
+\lepes{3. A tábla.} A cellákban „következő állapot, $z_2z_1z_0$” áll. A kimenet a sor \emph{jelenlegi} állapotához tartozik, ezért egy soron belül végig ugyanaz:
+\begin{center}
+\begin{allapottabla}{4}
+$y/RD$ & 00 & 01 & 11 & 10\\\hline
+A & B,000 & H,000 & A,000 & A,000\\\hline
+B & C,001 & A,001 & A,001 & A,001\\\hline
+C & D,010 & B,010 & A,010 & A,010\\\hline
+D & E,011 & C,011 & A,011 & A,011\\\hline
+E & F,100 & D,100 & A,100 & A,100\\\hline
+F & G,101 & E,101 & A,101 & A,101\\\hline
+G & H,110 & F,110 & A,110 & A,110\\\hline
+H & A,111 & G,111 & A,111 & A,111
+\end{allapottabla}
+\end{center}
+A kimenetet a tábla mellé, külön oszlopba is lehet írni, Moore-modellnél ez ugyanazt jelenti.
+\csapda{$R=1$-nél a cellába a következő állapotot (A) írjuk, a kimenet viszont még a jelenlegi állapoté. A $z_2z_1z_0=000$ csak a következő órajelél után jelenik meg. Az is gyakori hiba, hogy a 3. és a 4. oszlopot felcseréljük, mert a sorrend 11, 10. Itt ez véletlenül nem okoz eltérést, mert $R=1$ mellett $D$ mindegy.}
+
+\emph{Megjegyzés.} Ehhez a feladatsorhoz csak nem hivatalos megoldás létezik, az ugyanezt a táblát adja.
+\end{megoldas}
+\end{feladat}

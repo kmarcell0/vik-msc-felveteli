@@ -1,0 +1,38 @@
+% META {"id":"2016-maj-D3","section":"allapottabla","answer":"A: B,00 | A,00; B: C,01 | A,01; C: D,10 | A,10; D: A,11 | A,11","key":"ok"}
+\begin{feladat}{2016-maj}{Digitális technika 3.}{1}
+Adja meg annak a Moore-modell szerint működő szinkron sorrendi hálózatnak az előzetes állapottábláját, amelynek egy bemenete ($R$) és két kimenete ($z_1$, $z_0$) van! Az áramkör működése a következő:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $R=1$ esetén $z_1,z_0=00$.
+\item $R=0$ esetén az áramkör 2 bites bináris felfelé számlálóként működik. A $z_1$ kimenet a legmagasabb helyiértéket jeleníti meg.
+\end{itemize}
+\begin{abra}
+\begin{allapottabla}{2}
+$y\backslash R$ & \makebox[3em]{0} & \makebox[3em]{1}\\\hline
+ & & \\\hline
+ & & \\\hline
+ & & \\\hline
+ & & \\\hline
+ & & \\\hline
+ & & \\\hline
+ & &
+\end{allapottabla}
+\end{abra}
+\begin{megoldas}{A: B,00; A,00 \enspace B: C,01; A,01 \enspace C: D,10; A,10 \enspace D: A,11; A,11}
+\lepes{1. Az állapotok.} Moore-modellnél a kimenet csak az állapottól függ. A 2 bites számláló négyféle kimenetet ad, ezért négy állapot kell: A = 00, B = 01, C = 10, D = 11.
+
+\lepes{2. Az átmenetek.} $R=0$ esetén minden órajelélnél a következő szám jön: A$\,\to\,$B$\,\to\,$C$\,\to\,$D$\,\to\,$A. $R=1$ esetén bármelyik állapotból A következik, mert ennek a kimenete 00.
+
+\lepes{3. A tábla.} A sor a jelenlegi állapot, az oszlop a bemenet. A cellákban „következő állapot, $z_1z_0$” áll:
+\begin{center}
+\begin{allapottabla}{2}
+$y\backslash R$ & 0 & 1\\\hline
+A & B,00 & A,00\\\hline
+B & C,01 & A,01\\\hline
+C & D,10 & A,10\\\hline
+D & A,11 & A,11
+\end{allapottabla}
+\end{center}
+A megadott táblázat többi sora üresen marad.
+\csapda{Az $R=1$ oszlop kimenete nem mindenhol 00. Moore-modellnél a kimenet a sor \emph{jelenlegi} állapotáé, ezért egy sorban végig azonos. A 00 a következő órajelél után, az A állapotban jelenik meg.}
+\end{megoldas}
+\end{feladat}

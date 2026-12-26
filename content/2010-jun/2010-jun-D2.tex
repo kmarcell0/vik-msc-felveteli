@@ -1,0 +1,45 @@
+% META {"id":"2010-jun-D2","section":"allapottabla","answer":"A..H = 000..111; D=0: A A B B C C D D; D=1: E E F F G G H H","key":"ok"}
+\begin{feladat}{2010-jun}{Digitális technika 2.}{2}
+Adja meg annak a Moore-modell szerint működő szinkron sorrendi hálózatnak az előzetes állapottábláját, amelynek 1 bemenete ($D$) és 3 kimenete ($Z_2,Z_1,Z_0$) van. Az áramkör 3 bites léptető regisztert valósít meg, a $D$ bemeneten érkező érték először a $Z_2$ kimeneten jelenik meg.
+\begin{abra}
+\begin{allapottabla}{4}
+$y\backslash D$ & \makebox[2em]{0} & \makebox[2em]{1} & \makebox[2em]{} & \makebox[2em]{}\\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & & \\\hline
+ & & & &
+\end{allapottabla}
+\end{abra}
+\begin{megoldas}{állapottábla a 3. lépésben}
+\lepes{1. Merre lép a regiszter?} Léptető regiszternél minden órajelélnél az új bit belép az első tárolóba, a többi pedig eggyel továbblép. $D$ először $Z_2$-n jelenik meg, ezért a léptetés iránya \mbox{$D\to Z_2\to Z_1\to Z_0$}:
+\[ Z_2^{n+1}=D,\qquad Z_1^{n+1}=Z_2^{n},\qquad Z_0^{n+1}=Z_1^{n}. \]
+A régi $Z_0$ elvész.
+
+\lepes{2. Az állapotok.} Moore-modellnél a kimenet csak az állapottól függ. Három bit nyolcféle értéket vehet fel, tehát nyolc állapot kell: A = 000, B = 001, \ldots, H = 111 ($Z_2Z_1Z_0$ sorrendben).
+
+Egy példa: a C állapotban $Z_2Z_1Z_0=010$. Az él után a felső két bit (01) jobbra lép, elé pedig $D$ kerül:
+\[ D=0:\ \mathbf{0}01=\text{B},\qquad D=1:\ \mathbf{1}01=\text{F}. \]
+\lepes{3. A tábla.} A cellákban „következő állapot, $Z_2Z_1Z_0$” áll, a kimenet a sor jelenlegi állapotáé. Elég két oszlop, mert egyetlen bemenet van, a megadott táblázat többi oszlopa üresen marad.
+\begin{center}
+\begin{allapottabla}{2}
+$y\backslash D$ & 0 & 1\\\hline
+A & A,000 & E,000\\\hline
+B & A,001 & E,001\\\hline
+C & B,010 & F,010\\\hline
+D & B,011 & F,011\\\hline
+E & C,100 & G,100\\\hline
+F & C,101 & G,101\\\hline
+G & D,110 & H,110\\\hline
+H & D,111 & H,111
+\end{allapottabla}
+\end{center}
+Ellenőrzés: a $D=0$ oszlopban csak 0-val kezdődő kódú állapot (A--D), a $D=1$ oszlopban csak 1-gyel kezdődő (E--H) állhat, mert az új $Z_2$ maga $D$.
+\csapda{Ha fordítva léptetünk ($D\to Z_0\to Z_1\to Z_2$), a C (010) sorba E és F kerül. A feladat szerint viszont $D$ először a $Z_2$ kimeneten jelenik meg.}
+\end{megoldas}
+\end{feladat}
