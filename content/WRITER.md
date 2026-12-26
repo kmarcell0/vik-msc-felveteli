@@ -31,3 +31,6 @@ missing macros. Nothing else.
 - `jelolesek`: only symbols the question did not define, and all new ones the solution uses.
 - Explain every wrong option that has an easy cause. Mind a/az before numbers. Keep printed italics.
 - The source label (second argument of `feladat`) is exactly the catalogue's `label`.
+- Keep the original picture only if the question calls it an instrument reading. Redraw computed or spreadsheet curves in TikZ, and
+  say which curve is which if there is no legend.
+- Carry enough digits that the printed steps reproduce the option. Check that reused phrases fit this exercise's numbers.
