@@ -1,0 +1,18 @@
+% META {"id":"2012-jan-MT2","section":"feszultseg","answer":"c","key":"ok"}
+\begin{feladat}{2012-jan}{Méréstechnika 2.}{1}
+$u(t)=6\cdot\sin(\omega t)$ V időfüggvényű jelet egyenirányítunk. Az egyenirányító ideális, a kimenetén a jel abszolút értéke jelenik meg. Az egyenirányított jelet egy állandó mágnesű (Deprez-) műszerrel, DC állásban mérjük. Milyen értéket mutat a műszer?
+\begin{tasks}(4)
+\task \qty{0}{V}\task \qty{6}{V}\task \qty{3,82}{V}\task \qty{4,71}{V}
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm p}$ & a szinuszos jel csúcsértéke, \qty{6}{V} & $[\unit{V}]$\\
+$U_{\mathrm{ka}}$ & az egyenirányított jel középértéke & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Mit mutat a Deprez-műszer?} A kitérés a tekercsen átfolyó áram \emph{időbeli átlagával} arányos, mert a mutató a gyors változásokat nem követi. DC állásban tehát a mért jel számtani középértékét jelzi ki, nem az effektív értékét.
+
+\lepes{2. Az átlag kiszámítása.} Az egyenirányított jel $|6\sin\omega t|$, periódusa a szinusz fél periódusa. Egy félperiódus átlaga:
+\[ U_{\mathrm{ka}}=\frac1\pi\int_0^\pi U_{\mathrm p}\sin x\,\mathrm dx=\frac{2}{\pi}U_{\mathrm p}=\frac{2}{\pi}\cdot\qty{6}{V}\approx\qty{3,82}{V}. \]
+\csapda{A \qty{0}{V} (a) a nem egyenirányított szinusz átlaga volna, a \qty{6}{V} (b) a csúcsérték.}
+\end{megoldas}
+\end{feladat}

@@ -1,0 +1,27 @@
+% META {"id":"2011-maj-MT2","section":"feszultseg","answer":"c","key":"wrong"}
+\begin{feladat}{2011-maj}{Méréstechnika 2.}{2}
+\qty{1}{V} csúcsértékű szinuszos jel effektív értékét mérjük olyan műszerekkel, amelyek fizikailag a jel csúcsértékét, abszolút középértékét, valamint valódi effektív értékét mérik. A műszerek azonos értéket mutatnak. Melyik műszer fogja egy \qty{1}{V} csúcsértékű szimmetrikus háromszögjel effektív értékét helyesen mutatni?
+\begin{tasks}(2)
+\task az abszolútközépérték-mérő
+\task a csúcsértékmérő
+\task az effektívérték-mérő
+\task mindegyik
+\end{tasks}
+\begin{megoldas}{c)}
+\begin{jelolesek}
+$U_{\mathrm p}$ & a jel csúcsértéke, \qty{1}{V} & $[\unit{V}]$\\
+$U_{\mathrm{ka}}$ & az abszolút középérték (a jel abszolút értékének átlaga) & $[\unit{V}]$\\
+$U_{\mathrm{eff}}$ & valódi effektív érték & $[\unit{V}]$
+\end{jelolesek}
+\lepes{1. Mit jelent az „azonos értéket mutatnak”?} Szinuszos jelnél a három fizikai mennyiség különböző ($U_{\mathrm p}=\qty{1}{V}$, $U_{\mathrm{ka}}=\frac2\pi U_{\mathrm p}\approx\qty{0,637}{V}$, $U_{\mathrm{eff}}=U_{\mathrm p}/\sqrt2\approx\qty{0,707}{V}$), a műszerek mégis ugyanazt mutatják. Ez azt jelenti, hogy a skálájukat szinuszra hitelesítették: a csúcsértékmérő a csúcsértéket $\sqrt2$-vel osztva, az abszolútközépérték-mérő a középértéket $\frac{\pi}{2\sqrt2}\approx1{,}11$-gyel szorozva jelzi ki. Az effektívérték-mérő az igazi effektív értéket mutatja.
+
+\lepes{2. Háromszögjel.} Szimmetrikus háromszögjelnél $U_{\mathrm p}=\qty{1}{V}$ mellett az effektív érték $U_{\mathrm p}/\sqrt3\approx\qty{0,577}{V}$, az abszolút középérték $U_{\mathrm p}/2=\qty{0,5}{V}$. A kijelzések:
+\begin{align*}
+\text{csúcsértékmérő:}&\quad \frac{1}{\sqrt2}\approx\qty{0,707}{V},\\
+\text{abszolútközépérték-mérő:}&\quad 0{,}5\cdot1{,}11\approx\qty{0,555}{V},\\
+\text{effektívérték-mérő:}&\quad \frac1{\sqrt3}\approx\qty{0,577}{V}.
+\end{align*}
+Csak a valódi effektívérték-mérő mutatja az igazi $\qty{0,577}{V}$-ot, mert az nem függ a jelalaktól. A másik kettő a szinuszra feltételezett arányt használja, ami háromszögre hibás.
+\kulcshiba{A közzétett megoldókulcs b)-t, a csúcsértékmérőt jelöli. A számítás szerint ez \qty{0,707}{V}-ot mutat a helyes \qty{0,577}{V} helyett (kb. $22\,\%$-os hiba), tehát a helyes válasz c).}
+\end{megoldas}
+\end{feladat}

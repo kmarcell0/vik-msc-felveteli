@@ -1,0 +1,18 @@
+% META {"id":"2011-jan-MT2","section":"feszultseg","answer":"a","key":"ok"}
+\begin{feladat}{2011-jan}{Méréstechnika 2.}{2}
+Egy digitális árammérő $I_m=\qty{200}{mA}$-es állásban $I=\qty{125,0}{mA}$-t mutat. A műszer pontosan ezeket a számjegyeket jelzi ki. Mekkorának feltételezhetjük a mérés hibáját, ha nem áll rendelkezésünkre a műszer gépkönyve?
+\begin{tasks}(4)
+\task $0{,}08\,\%$\task $0{,}5\,\%$\task $0{,}8\,\%$\task $0{,}01\,\%$
+\end{tasks}
+\begin{megoldas}{a)}
+\begin{jelolesek}
+$\Delta I$ & a mérés abszolút hibája, itt az utolsó helyiértékű számjegy értéke & $[\unit{mA}]$\\
+$\Delta I/I$ & relatív hiba & $[\%]$
+\end{jelolesek}
+\lepes{1. Mit tudunk gépkönyv nélkül?} Ha nincs adatlap, a legkisebb biztosan feltételezhető hiba a kvantálás: a kijelző utolsó számjegyének egy egysége (egy digit). A kijelzett \qty{125,0}{mA}-en az utolsó számjegy a tized milliamper helyén áll, tehát $\Delta I=\qty{0,1}{mA}$. (A \qty{200}{mA} a méréshatár, a kijelzés \qty{199,9}{mA}-ig tart, ezért a felbontás \qty{0,1}{mA}.)
+
+\lepes{2. Relatív hiba.} A hibát a mért értékre vonatkoztatjuk:
+\[ \frac{\Delta I}{I}=\frac{\qty{0,1}{mA}}{\qty{125,0}{mA}}=0{,}0008=0{,}08\,\%. \]
+\csapda{A $0{,}8\,\%$ (c) tízszer nagyobb: ez az eredmény akkor jönne ki, ha az utolsó számjegy \qty{1}{mA} lenne, vagyis ha a kijelzés \qty{125}{mA} volna a tizedes nélkül.}
+\end{megoldas}
+\end{feladat}
