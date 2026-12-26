@@ -1,0 +1,30 @@
+% META {"id":"2016-maj-D2","section":"minimal","answer":"F = NOR(NOR(A,B), /C) = (A+B) C","key":"ok"}
+\begin{feladat}{2016-maj}{Digitális technika 2.}{1}
+Karnaugh-táblájával adott az alábbi háromváltozós $F(A,B,C)$ logikai függvény. Rajzolja fel a legegyszerűbb kétszintű konjunktív hazárdmentes realizációját kizárólag NOR kapuk felhasználásával! A megvalósított hálózat nem tartalmazhat statikus hazárdot!
+\begin{abra}\kmaph{F}{--,0,1,--,0,1,1,0}\end{abra}
+\begin{megoldas}{$F=(A+B)\,C$, két NOR kapuval (lásd a rajzot)}
+\lepes{1. A hurkok a 0-k körül.} A konjunktív alak összegek szorzata, minden tényező egy hurok a \emph{nullák} körül. A tényezőbe a hurkon belül állandó változók kerülnek: egyenesen, ha értékük ott 0, negálva, ha 1. A közömbös („--”) cellákat 0-nak vehetjük, ha így nagyobb hurok adódik. Az oszlopok sorrendje $BC=00,\,01,\,11,\,10$.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item A két szélső oszlop, mind a négy cella: itt $C=0$, a tényező $C$. Ez lefedi az alsó sor két 0-ját.
+\item A felső sor első két cellája: itt $A=0$ és $B=0$, a tényező $(A+B)$. Ez fedi le az $ABC=001$ cella 0-ját.
+\end{itemize}
+\begin{center}
+\kmaph[\hurok{1-2}{4-1}\hurok[jo]{1}{1-2}]{F}{--,0,1,--,0,1,1,0}
+\end{center}
+\[ F=(A+B)\,C. \]
+\lepes{2. Hazárdmentes?} Statikus hazárd akkor lép fel, ha két szomszédos 0 nincs közös hurokban: váltáskor a kimenet egy pillanatra 1-re ugorhat. A közömbös cellák itt mind 0-k lettek, ezért ezeket is nézni kell. A szélső oszlopok négy cellája egymás közt rendben van. A 001 cella egyetlen 0 szomszédja a 000, és ez a pár benne van az $(A+B)$ hurokban. Nincs szükség további tényezőre.
+
+\lepes{3. Átírás NOR kapukra.} Kétszer negáljuk a kifejezést, és a belső negálásra a De~Morgan-szabályt alkalmazzuk:
+\[ F=\overline{\overline{(A+B)\,C}}=\overline{\,\overline{A+B}+\overline{C}\,}. \]
+Az első NOR az $A+B$ összeget állítja elő negálva, a második ezt és $\overline{C}$-t fogja össze:
+\begin{center}
+\begin{tikzpicture}
+\kapu{nor}{G1}{1.2,.6}{2}
+\kapu{nor}{G2}{3.4,0}{2}
+\draw (0,.8) node[left]{$A$} -- (G1-1) (0,.4) node[left]{$B$} -- (G1-2) (0,-.2) node[left]{$\overline{C}$} -- (G2-2);
+\draw (G1-o) -| (2.4,.2) -- (G2-1) (G2-o) -- +(.4,0) node[right]{$F$};
+\end{tikzpicture}
+\end{center}
+\csapda{Az egyváltozós $C$ tényező közvetlenül a kimeneti kapura megy, és ott \emph{negálva}, $\overline{C}$-ként kell bekötni, mert a kimeneti NOR maga is negál. A rajz szokás szerint feltételezi, hogy a bemenetek negáltja is rendelkezésre áll.}
+\end{megoldas}
+\end{feladat}

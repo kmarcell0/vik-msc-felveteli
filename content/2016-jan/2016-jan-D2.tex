@@ -1,0 +1,31 @@
+% META {"id":"2016-jan-D2","section":"minimal","answer":"F = NAND(NAND(/A,/B), C) = /A /B + /C","key":"ok"}
+\begin{feladat}{2016-jan}{Digitális technika 2.}{1}
+Karnaugh-táblájával adott az alábbi háromváltozós $F(A,B,C)$ logikai függvény. Rajzolja fel a legegyszerűbb kétszintű diszjunktív hazárdmentes realizációját kizárólag NAND kapuk felhasználásával! A megvalósított hálózat nem tartalmazhat statikus hazárdot.
+\begin{abra}\kmaph{F}{--,1,0,--,1,0,0,1}\end{abra}
+\begin{megoldas}{$F=\overline{A}\,\overline{B}+\overline{C}$, két NAND kapuval (lásd a rajzot)}
+\lepes{1. A hurkok.} A diszjunktív alak szorzatok összege, minden szorzat egy hurok az 1-esek körül. A közömbös („--”) cellákat 1-nek vehetjük, ha így nagyobb hurok adódik. Az oszlopok sorrendje $BC=00,\,01,\,11,\,10$.
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $\overline{C}$: a két szélső oszlop, mind a négy cella, köztük az alsó sor két 1-ese.
+\item $\overline{A}\,\overline{B}$: a felső sor első két cellája. Ez fedi le az $ABC=001$ cella 1-esét.
+\end{itemize}
+\begin{center}
+\kmaph[\hurok{1-2}{4-1}\hurok[jo]{1}{1-2}]{F}{--,1,0,--,1,0,0,1}
+\end{center}
+\[ F=\overline{A}\,\overline{B}+\overline{C}. \]
+\lepes{2. Hazárdmentes?} Statikus hazárd akkor lép fel, ha két szomszédos 1-es nincs közös hurokban: váltáskor az egyik szorzat már 0, a másik még nem 1, és a kimenet egy pillanatra 0-ra esik. A közömbös cellák itt mind 1-ek lettek, ezért ezeket is nézni kell. A $\overline{C}$ hurok négy cellája egymás közt rendben van. A 001 cella egyetlen 1-es szomszédja a 000, és ez a pár benne van az $\overline{A}\,\overline{B}$ hurokban. Nincs szükség további tagra.
+
+\lepes{3. Átírás NAND kapukra.} Kétszer negáljuk a kifejezést, és a belső negálásra a De~Morgan-szabályt alkalmazzuk:
+\[ F=\overline{\overline{\,\overline{A}\,\overline{B}+\overline{C}\,}}=\overline{\,\overline{\overline{A}\,\overline{B}}\cdot C\,}. \]
+Az első NAND az $\overline{A}\,\overline{B}$ szorzatot állítja elő negálva, a második ezt és $C$-t fogja össze:
+\begin{center}
+\begin{tikzpicture}
+\kapu{nand}{G1}{1.2,.6}{2}
+\kapu{nand}{G2}{3.4,0}{2}
+\draw (0,.8) node[left]{$\overline{A}$} -- (G1-1) (0,.4) node[left]{$\overline{B}$} -- (G1-2) (0,-.2) node[left]{$C$} -- (G2-2);
+\draw (G1-o) -| (2.4,.2) -- (G2-1) (G2-o) -- +(.4,0) node[right]{$F$};
+\end{tikzpicture}
+\end{center}
+\csapda{Az egyváltozós $\overline{C}$ tag közvetlenül a kimeneti kapura megy, és ott \emph{ponáltan}, $C$-ként kell bekötni, mert a kimeneti NAND maga is negál. A rajz szokás szerint feltételezi, hogy a bemenetek negáltja is rendelkezésre áll.}
+\csapda{Az $\overline{A}\,\overline{B}C$ tag a $\overline{C}$ mellé téve ugyanezt a függvényt adja, de a 000--001 átmenetnél statikus hazárdos, és több bemenetet is igényel.}
+\end{megoldas}
+\end{feladat}

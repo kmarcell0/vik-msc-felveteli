@@ -1,0 +1,27 @@
+% META {"id":"2014-maj-D1","section":"minimal","answer":"F = (A + /D)(/A + B + D)","key":"ok"}
+\begin{feladat}{2014-maj}{Digitális technika 1.}{2}
+Karnaugh-táblájával adott a mellékelt logikai függvény. Grafikus minimalizálással határozza meg a függvény legegyszerűbb (legkevesebb kapubemenetet alkalmazó) kétszintű konjunktív hazárdmentes algebrai alakját! A megvalósított hálózat nem tartalmazhat statikus hazárdot.
+\begin{abra}\kmap{F}{--,0,0,--,--,0,--,1,1,1,1,1,0,1,--,--}\end{abra}
+\begin{megoldas}{$F=(A+\overline{D})(\overline{A}+B+D)$}
+\lepes{1. Konjunktív alak: a 0-kat fogjuk össze.} A konjunktív alak összegek szorzata. Minden zárójel egy hurok a \emph{nullák} körül. A zárójelbe azok a változók kerülnek, amelyek a hurkon belül állandók: egyenesen, ha értékük ott 0, negálva, ha 1. Így a zárójel éppen a hurokban ad 0-t.
+
+\lepes{2. Mit jelent a hazárdmentesség?} Ha egy bemenet változásakor két szomszédos 0 között lépünk, a kimenetnek végig 0-nak kell maradnia. Ha a két cella \emph{külön} hurokban van, rövid 1 impulzus jelenhet meg: ez a \emph{statikus hazárd}. Nem lép fel, ha minden szomszédos 0-pár benne van egy közös hurokban. A feladat az egész hálózatra tiltja a hazárdot, ezért a hurokba vett közömbös („--”) cellákat is valódi 0-nak kell tekinteni, hiszen ott a megépített hálózat 0-t ad.
+
+\lepes{3. Az első hurok.} A felső két sor két középső oszlopa (0001, 0011, 0101 és a közömbös 0111). Itt $A=0$ és $D=1$ állandó, a zárójel $(A+\overline{D})$. Ez a felső három 0-t egy hurokkal lefedi.
+
+\lepes{4. A magányos 0 ($ABCD=1000$).} A lehetőségek:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item Négy sarok, $(B+D)$: csak két változó, de a 0000 és a 0010 cella is 0 lesz. Ezek szomszédosak a 0001 és a 0011 nullájával, az új párokat egy harmadik hurok, $(A+B)$ fedné le.
+\item Az utolsó sor két széle, $(\overline{A}+B+D)$: az 1000 és a közömbös 1010. Az első hurokkal nincs szomszédos cellájuk, új pár nem keletkezik.
+\item Az első oszlop két széle, $(B+C+D)$: a 0000 is 0 lesz, és ez szomszédos a 0001-gyel, vagyis hazárdos.
+\end{itemize}
+Kapubemenetekben számolva (a zárójelek változói, plusz zárójelenként egy bemenet az ÉS kapun):
+\[ (A+\overline{D})(B+D)(A+B):\ 2+2+2+3=9,\qquad (A+\overline{D})(\overline{A}+B+D):\ 2+3+2=7. \]
+A második az egyszerűbb:
+\begin{center}
+\kmap[\hurok{1-2}{2-3}\hurok[jo]{4}{4-1}]{F}{--,0,0,--,--,0,--,1,1,1,1,1,0,1,--,--}
+\end{center}
+\[ F=(A+\overline{D})(\overline{A}+B+D). \]
+\csapda{Az $(A+\overline{D})(B+D)$ alak csak $2+2+2=6$ bemenet, de hazárdos: $ABCD=0000\leftrightarrow0001$ átmenetnél a két 0-t két különböző zárójel adja. Itt tehát nem a legnagyobb hurok a legjobb választás.}
+\end{megoldas}
+\end{feladat}

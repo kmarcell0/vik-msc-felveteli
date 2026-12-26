@@ -1,0 +1,28 @@
+% META {"id":"2012-jan-D1","section":"minimal","answer":"F = /A D + B C D + A B C + A /B /C /D","key":"ok"}
+\begin{feladat}{2012-jan}{Digitális technika 1.}{1}
+Karnaugh-táblájával adott az $F(A,B,C,D)$ logikai függvény. Adja meg a legegyszerűbb kétszintű diszjunktív hazárdmentes algebrai alakját, ha a megvalósított hálózat egyáltalán nem tartalmazhat statikus hazárdot!
+\begin{abra}\kmap{F}{--,1,1,--,0,1,1,0,0,0,1,1,1,0,0,--}\end{abra}
+\begin{megoldas}{$F=\overline{A}D+BCD+ABC+A\overline{B}\,\overline{C}\,\overline{D}$}
+\lepes{1. Mit jelent a hazárdmentesség?} A diszjunktív alak szorzatok összege, a táblában minden szorzat egy hurok az 1-esek körül. Ha egy bemenet változásakor két szomszédos 1-es között lépünk, a kimenetnek végig 1-nek kell maradnia. Ha a két cella \emph{külön} hurokban van, az egyik szorzat már 0 lehet, amikor a másik még nem lett 1, és a kimeneten rövid 0 impulzus jelenik meg: ez a \emph{statikus hazárd}. Nem lép fel, ha minden szomszédos 1-es pár benne van legalább egy közös hurokban.
+
+\lepes{2. Mit jelent az „egyáltalán nem”?} A közömbös („--”) kombinációk is előfordulhatnak a bemeneten. Ha egy közömbös cellát hurokba veszünk, ott a megépített hálózat 1-et ad, és ettől kezdve a szomszédos 1-esekkel alkotott párjait is közös hurokkal kell lefedni.
+
+\lepes{3. A közömbös cellák nélkül is kellő hurkok.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $\overline{A}D$: a felső két sor két középső oszlopa, négy 1-es.
+\item $ABC$: a harmadik sor két jobb oldali 1-ese (1111 és 1110).
+\item $BCD$: a 0111 és az 1111 szomszédos, de az előző két hurok közül egyik sem tartalmazza mindkettőt. A hurok a függvényértékhez fölösleges, a hazárdmentességhez viszont kell.
+\end{itemize}
+\lepes{4. A magányos 1-es ($ABCD=1000$).} Ennek minden szomszédja 0 vagy közömbös. Két lehetőség van:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item A négy sarok, $\overline{B}\,\overline{D}$: csak két változó, de a 0000, 0010 és 1010 cella is 1 lesz. Ezek szomszédosak a 0001, 0011 és 1110 cellák 1-eseivel, ezért még két hurok kellene: $\overline{A}\,\overline{B}$ és $AC\overline{D}$.
+\item Egyedül hagyjuk: $A\overline{B}\,\overline{C}\,\overline{D}$. Négy változó, de nem keletkezik új szomszédos pár.
+\end{itemize}
+Kapubemenetekben számolva (a tagok változói, plusz tagonként egy bemenet a VAGY kapun) az első változat $2+3+3+2+2+3+6=21$, a második $2+3+3+4+4=16$ bemenet. A második az egyszerűbb:
+\begin{center}
+\kmap[\hurok{1-2}{2-3}\hurok[baj]{2-3}{3}\hurok[jo]{3}{3-4}\hurok[szurke]{4}{1}]{F}{--,1,1,--,0,1,1,0,0,0,1,1,1,0,0,--}
+\end{center}
+\[ F=\overline{A}D+BCD+ABC+A\overline{B}\,\overline{C}\,\overline{D}. \]
+\csapda{Ha a közömbös kombinációk biztosan nem fordulnának elő, az $\overline{A}D+BCD+ABC+\overline{B}\,\overline{D}$ is megfelelne. Itt viszont a 0000--0001 átmenetnél hazárdos lenne, mert nincs hurok, amely mindkettőt tartalmazza.}
+\end{megoldas}
+\end{feladat}

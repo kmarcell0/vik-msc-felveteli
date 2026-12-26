@@ -1,0 +1,24 @@
+% META {"id":"2013-maj-D1","section":"minimal","answer":"F = B C + A B D + A /C D + /B /D","key":"ok"}
+\begin{feladat}{2013-maj}{Digitális technika 1.}{1}
+Karnaugh-táblájával adott az $F(A,B,C,D)$ logikai függvény. Adja meg a függvény legegyszerűbb kétszintű diszjunktív hazárdmentes \emph{algebrai alakját}, ha a közömbös bejegyzésekhez tartozó bemeneti kombinációk fizikailag nem fordulhatnak elő a bemeneten!
+\begin{abra}\kmap{F}{1,0,0,--,0,0,1,1,0,1,1,1,--,1,0,--}\end{abra}
+\begin{megoldas}{$F=BC+ABD+A\overline{C}D+\overline{B}\,\overline{D}$}
+\lepes{1. Mit jelent a hazárdmentesség?} A diszjunktív alak szorzatok összege, a táblában minden szorzat egy hurok az 1-esek körül. Ha egy bemenet változásakor két szomszédos 1-es között lépünk, a kimenetnek végig 1-nek kell maradnia. Ha a két cella \emph{külön} hurokban van, az egyik szorzat már 0 lehet, amikor a másik még nem lett 1, és a kimeneten rövid 0 impulzus jelenik meg: ez a \emph{statikus hazárd}. Nem lép fel, ha minden szomszédos 1-es pár benne van legalább egy közös hurokban.
+
+\lepes{2. A közömbös cellák.} Ezek a kombinációk sosem jelennek meg a bemeneten, ezért szabadon 1-nek vehetők, ha így nagyobb hurok rajzolható. Rájuk vagy róluk nem lehet átlépni, ezért hazárd szempontjából sem kell velük törődni.
+
+\lepes{3. A hurkok.}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item $BC$: a két középső sor két jobb oldali oszlopa, négy 1-es.
+\item $\overline{B}\,\overline{D}$: a négy sarok. A 0000 cella 1-ese a három közömbös sarokkal együtt két változóval lefedhető.
+\item $A\overline{C}D$: a második oszlop alsó két 1-ese (1101 és 1001). Az 1001 cella máshogy nem fedhető le úgy, hogy az 1101-gyel közös hurokban legyen.
+\item $ABD$: az 1101 és az 1111 szomszédos, de az előző hurkok közül egyik sem tartalmazza mindkettőt. A hurok a függvényértékhez fölösleges, a hazárdmentességhez viszont kell.
+\end{itemize}
+\begin{center}
+\kmap[\hurok{2-3}{3-4}\hurok[szurke]{4-1}{4-1}\hurok[jo]{3-4}{2}\hurok[baj]{3}{2-3}]{F}{1,0,0,--,0,0,1,1,0,1,1,1,--,1,0,--}
+\end{center}
+\[ F=BC+ABD+A\overline{C}D+\overline{B}\,\overline{D}. \]
+\lepes{4. Ellenőrzés.} A szomszédos 1-es párok: a $BC$ hurkon belüli négy pár, az 1101--1111 ($ABD$) és az 1101--1001 ($A\overline{C}D$). A 0000 mellett csak 0 és közömbös cella van. Minden pár közös hurokban van.
+\csapda{Az $ABD$ nélküli alak ugyanazt a függvényt adja és egyszerűbb, de az $ABCD=1101\leftrightarrow1111$ átmenetnél ($C$ változik) statikus hazárdos. Nem jó $A\overline{C}D$ helyett az $A\overline{B}\,\overline{C}$ sem: ez lefedi az 1001-et, de az 1101--1001 pár közös hurok nélkül marad.}
+\end{megoldas}
+\end{feladat}
