@@ -1,0 +1,40 @@
+% META {"id":"2015-maj-D4","section":"szamlalo","answer":"7, 9, 11, 13","key":"ok"}
+\begin{feladat}{2015-maj}{Digitális technika 4.}{1}
+Egy négybites bináris felfele számlálóból (szinkron törlés és szinkron betöltés) a mellékelt áramkört építették meg. Adja meg decimális formában (sorolja fel a ciklus értékeit), hogy milyen számsort állít elő ciklikusan az áramkör az $N_3\ldots N_0$ kimenetén ($N_0$ a legkisebb helyiérték) az indulási tranziensek lejátszódása után!
+\begin{abra}
+\begin{tikzpicture}
+\blokk{U}{0,0}{A=$A\,(2^0)$,B=$B$,C=$C$,D=$D$,LD=/LD,CL=/CL,EP,ET,>CLK={~}}{QA,QB,QC,QD,-,RCO}
+\foreach \p/\n in {QA/1,QB/2,QC/3}{\draw[nyil] (U-\p) -- (3.9,0 |- U-\p) node[right]{$N_{\n}$};}
+\kapu{nand}{G}{3,-1}{2}
+\draw (2.2,0 |- U-QB) |- (G-1) (1.8,0 |- U-QC) |- (G-2);\pont{2.2,0 |- U-QB}\pont{1.8,0 |- U-QC}
+\draw (G-o) -- ++(.15,0) |- (0,-2.4) -| (-2.2,0 |- U-LD) -- (U-LD);
+\draw (U-A) -- (-1.75,0 |- U-A) node[left,felirat]{1};\pont{-1.45,0 |- U-A}
+\draw[nyil] (-1.45,0 |- U-A) -- (-1.45,2.5) -- (3.9,2.5) node[right]{$N_0$};
+\foreach \p/\v in {B/1,C/0,D/0,CL/1,EP/1,ET/1,CLK/CLK}{\node[left,felirat] at (U-\p){\v};}
+\end{tikzpicture}
+\end{abra}
+\begin{megoldas}{7, 9, 11, 13}
+\begin{jelolesek}
+/LD & betöltés, 0-ra aktív: a következő órajelélnél $D,C,B,A$ értéke kerül a számlálóba & \\
+/CL & törlés, 0-ra aktív; itt állandó 1, tehát soha nem töröl & \\
+EP, ET & a számlálás két engedélyező bemenete; itt mindkettő 1, tehát a számlálás engedélyezett & \\
+RCO & átviteli kimenet (a végérték jelzése), itt nincs bekötve & \\
+$Q$ & a számláló értéke, bitjei $Q_DQ_CQ_BQ_A$ &
+\end{jelolesek}
+\lepes{1. Mit számol a számláló?} A /LD bemenetre a NAND kapu kimenete jut: /LD $=\overline{Q_B\cdot Q_C}$. Ez akkor 0, ha $Q_B=1$ (2) és $Q_C=1$ (4), vagyis felfelé számolva először a $2+4=6$-nál. A betöltött érték $DCBA=0011$, azaz 3. A betöltés szinkron, ezért a 6 még egy teljes periódusig látszik, és csak a következő élnél lesz belőle 3. A számláló tehát a $3,4,5,6$ értékeket ismétli.
+
+\lepes{2. Mi jut a kimenetre?} A kimenetek nem egyenesen a számláló bitjei. $N_0$ az $A$ bemenettel közös, állandó 1, a számláló bitjei pedig egy helyiértékkel feljebb kerülnek: $N_1=Q_A$, $N_2=Q_B$, $N_3=Q_C$. Egy helyiértékkel feljebb tolni annyi, mint 2-vel szorozni, ezért (amíg $Q\le7$)
+\[ N=2Q+1. \]
+\begin{center}
+\begin{igazsagtabla}{c|c|c|c|c}
+$Q$ & $Q_CQ_BQ_A$ & /LD & $N_3N_2N_1N_0$ & $N$\\\hline
+3 & 011 & 1 & 0111 & 7\\
+4 & 100 & 1 & 1001 & 9\\
+5 & 101 & 1 & 1011 & 11\\
+6 & 110 & 0 & 1101 & 13
+\end{igazsagtabla}
+\end{center}
+A ciklus tehát $7,9,11,13$, utána újra 7.
+\csapda{A $3,4,5,6$ a számláló belső értéke, nem az $N_3\ldots N_0$ kimenet. Aki a szinkron betöltést aszinkronnak veszi, kihagyja a 13-at.}
+\end{megoldas}
+\end{feladat}

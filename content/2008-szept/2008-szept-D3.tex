@@ -1,0 +1,42 @@
+% META {"id":"2008-szept-D3","section":"szamlalo","answer":"NAND(QA,QD) a /CL-re (vagy a /LD-re, 0000 betoltessel)","key":"ok"}
+\begin{feladat}{2008-szept}{Digitális technika 3.}{2}
+\textbf{Alakítson ki} a mellékelt 4 bites \textbf{bináris} számlálóból (bináris, 4 bites, szinkron /LD, szinkron /CL, felfele számláló) \textbf{BCD} számlálót minimális kiegészítő hálózat felhasználásával.
+\begin{abra}
+\begin{tikzpicture}
+\blokk{U}{0,0}{A=$A\,(2^0)$,B=$B$,C=$C$,D=$D$,LD=/LD,CL=/CL,EN,-,>CLK={~}}{QA,QB,QC,QD,-,RCO}
+\end{tikzpicture}
+\end{abra}
+\begin{megoldas}{egy NAND kapu: $Q_A$ és $Q_D$ együttes 1-ese (9) törli a számlálót}
+\begin{jelolesek}
+/LD & betöltés (load), 0-ra aktív: a következő órajelélnél $D,C,B,A$ értéke kerül a számlálóba & \\
+/CL & törlés (clear), 0-ra aktív: a következő órajelélnél a számláló 0 lesz & \\
+EN & számlálás engedélyezése, 1-re aktív & \\
+RCO & átviteli kimenet (a végérték jelzése), itt nem kell &
+\end{jelolesek}
+\lepes{1. Miben más a BCD-számláló?} A bináris számláló a $0,1,\ldots,15$ sorozatot ismétli. A BCD-számláló egy decimális számjegyet ír le, ezért 9 után újra 0-nak kell következnie. A 9-et tehát fel kell ismerni, és akkor a számlálót 0-ba kell vinni.
+
+\lepes{2. A 9 felismerése.} A 9 binárisan $Q_DQ_CQ_BQ_A=1001$. A $0\ldots9$ értékek közül egyedül a 9-nél igaz, hogy $Q_D$ \emph{és} $Q_A$ is 1 (a 8-nál $Q_A=0$, a kisebbeknél $Q_D=0$). Elég tehát ezt a kettőt figyelni, $Q_B$ és $Q_C$ nem kell. A 10 és 15 közötti értékek a működő számlálóban nem fordulnak elő, ezért ott a kapu kimenete közömbös.
+
+\lepes{3. A nullázás.} A /CL és a /LD is 0-ra aktív, ezért ÉS helyett NAND kapu kell: a kimenete pontosan a 9-nél lesz 0. Két egyenértékű bekötés van:
+\begin{center}
+\begin{tikzpicture}
+\blokk{U}{0,0}{A=$A\,(2^0)$,B=$B$,C=$C$,D=$D$,LD=/LD,CL=/CL,EN,-,>CLK={~}}{QA,QB,QC,QD,-,RCO}
+\kapu[osztas=1.35]{nand}{G}{2.2,1.125}{2}
+\draw (U-QA) -- (G-1) (U-QD) -- (G-2) (G-o) -- ++(.15,0) |- (0,2.85) -| (-1.9,0 |- U-CL) -- (U-CL);
+\foreach \p/\v in {A/--,B/--,C/--,D/--,LD/1,EN/1,CLK/CLK}{\node[left,felirat] at (U-\p){\v};}
+\node at (.4,-2.6){törlés a /CL bemenettel};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}
+\blokk{U}{0,0}{A=$A\,(2^0)$,B=$B$,C=$C$,D=$D$,LD=/LD,CL=/CL,EN,-,>CLK={~}}{QA,QB,QC,QD,-,RCO}
+\kapu[osztas=1.35]{nand}{G}{2.2,1.125}{2}
+\draw (U-QA) -- (G-1) (U-QD) -- (G-2) (G-o) -- ++(.15,0) |- (0,2.85) -| (-1.9,0 |- U-LD) -- (U-LD);
+\foreach \p/\v in {A/0,B/0,C/0,D/0,CL/1,EN/1,CLK/CLK}{\node[left,felirat] at (U-\p){\v};}
+\node at (.4,-2.6){0 betöltése a /LD bemenettel};
+\end{tikzpicture}
+\end{center}
+A bal oldalon az $A\ldots D$ adatbemenet közömbös („--”), mert soha nem tölt be. A jobb oldalon a betöltött érték $DCBA=0000$. EN mindkét esetben 1, hogy a számláló folyamatosan számoljon.
+
+\lepes{4. Ellenőrzés.} Mindkét bemenet \emph{szinkron}: 9-nél a NAND kimenete azonnal 0 lesz, de a törlés csak a következő órajelélnél történik meg. A 9 így egy teljes periódusig látszik, a sorozat $0,1,\ldots,8,9,0,1,\ldots$, vagyis tíz állapotból áll.
+\csapda{Aki a 10-et ($1010$, tehát $Q_D$ és $Q_B$) ismeri fel, \emph{aszinkron} törlésű számlálóra gondol. Szinkron törlésnél ekkor a 10 is egy teljes periódusig megjelenne, és a sorozat $0,1,\ldots,10$ lenne, tizenegy állapottal.}
+\end{megoldas}
+\end{feladat}

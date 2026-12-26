@@ -1,0 +1,39 @@
+% META {"id":"2009-jan-D3","section":"szamlalo","answer":"0,1,...,9,2,3,...,9,2,...","key":"ok"}
+\begin{feladat}{2009-jan}{Digitális technika 3.}{2}
+Adja meg \emph{decimális} formában, milyen számsorozatot állít elő a mellékelt 4 bites \emph{bináris} számlálóból (bináris, 4 bites, szinkron /LD, szinkron /CL, felfele számláló) felépített áramkör, ha a QA, QB, QC, QD kimenetek kezdeti értéke 0000.
+\begin{abra}
+\begin{tikzpicture}
+\blokk{U}{0,0}{A=$A\,(2^0)$,B=$B$,C=$C$,D=$D$,LD=$\overline{\mathrm{LD}}$,CL=$\overline{\mathrm{CL}}$,EN,-,>CLK={~}}{QA,QB,QC,QD,-,RCO}
+\kapu[osztas=1.35]{nand}{G}{2.2,1.125}{2}
+\draw (U-QA) -- (G-1) (U-QD) -- (G-2) (G-o) -- ++(.15,0) |- (0,2.85) -| (-1.9,0 |- U-LD) -- (U-LD);
+\foreach \p/\v in {A/0,B/1,C/0,D/0,CL/1,EN/1,CLK/CLK}{\node[left,felirat] at (U-\p){\v};}
+\end{tikzpicture}
+\end{abra}
+Az előállított \emph{decimális} számsorozat:
+\begin{megoldas}{$0,1,2,\ldots,9,\;2,3,\ldots,9,\;2,3,\ldots$}
+\begin{jelolesek}
+/LD & az ábrán $\overline{\mathrm{LD}}$: betöltés (load), 0-ra aktív; a következő órajelélnél $D,C,B,A$ értéke kerül a számlálóba & \\
+/CL & az ábrán $\overline{\mathrm{CL}}$: törlés (clear), 0-ra aktív; itt állandó 1 & \\
+EN & számlálás engedélyezése, itt állandó 1 & \\
+RCO & átviteli kimenet (a végérték jelzése), itt nincs bekötve &
+\end{jelolesek}
+\lepes{1. Mikor tölt be?} A /LD bemenetre egy NAND kapu kimenete jut: /LD $=\overline{Q_A\cdot Q_D}$. Ez akkor 0, ha $Q_A=1$ (az 1-es helyiérték) és $Q_D=1$ (a 8-as helyiérték). Felfelé számolva a 0-tól ez először a $8+1=9$-nél teljesül. A /CL állandó 1, tehát törlés soha nincs.
+
+\lepes{2. Mit tölt be?} Az adatbemeneteken $D=0,\ C=0,\ B=1,\ A=0$ áll, tehát $DCBA=0010$, azaz 2.
+
+\lepes{3. A sorozat.} A betöltés \emph{szinkron}: 9-nél a /LD 0 lesz, de a 2 csak a következő órajelélnél kerül a számlálóba. A 9 tehát egy teljes periódusig látszik:
+\begin{center}
+\begin{igazsagtabla}{c|c|c|l}
+érték & $Q_DQ_CQ_BQ_A$ & /LD & a következő órajelélnél\\\hline
+0 & 0\,0\,0\,0 & 1 & számlál: 0 $\to$ 1\\
+$\vdots$ & & 1 & számlál\\
+8 & 1\,0\,0\,0 & 1 & számlál: 8 $\to$ 9\\
+9 & 1\,0\,0\,1 & 0 & betölt: 9 $\to$ 2\\
+2 & 0\,0\,1\,0 & 1 & számlál: 2 $\to$ 3
+\end{igazsagtabla}
+\end{center}
+Az előállított sorozat:
+\[ 0,1,2,3,4,5,6,7,8,9,\ \underbrace{2,3,4,5,6,7,8,9}_{\text{ez ismétlődik}},\ 2,3,\ldots \]
+\csapda{A 0 és az 1 csak egyszer, az induláskor fordul elő, mert a visszatérés nem 0-ra, hanem a betöltött 2-re történik. A 9 benne van a sorozatban: ha a betöltés aszinkron lenne, akkor hiányozna.}
+\end{megoldas}
+\end{feladat}

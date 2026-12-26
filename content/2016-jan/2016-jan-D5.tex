@@ -1,0 +1,40 @@
+% META {"id":"2016-jan-D5","section":"szamlalo","answer":"3, 4, 5","key":"ok"}
+\begin{feladat}{2016-jan}{Digitális technika 5.}{1}
+Egy négybites bináris felfele számlálóból (szinkron törlés és szinkron betöltés) a mellékelt áramkört építették meg. Adja meg decimális formában (sorolja fel a ciklus értékeit), hogy milyen számsort állít elő ciklikusan az áramkör az $N_2\ldots N_0$ kimenetén ($N_0$ a legkisebb helyiérték) az indulási tranziensek lejátszódása után!
+\begin{abra}
+\begin{tikzpicture}
+\blokk{U}{0,0}{A=$A\,(2^0)$,B=$B$,C=$C$,D=$D$,LD=/LD,CL=/CL,EP,ET,>CLK={~}}{QA,QB,QC,QD,-,RCO}
+\foreach \p/\n in {QA/0,QB/1,QC/2}{\draw[nyil] (U-\p) -- (3.9,0 |- U-\p) node[right]{$N_{\n}$};}
+\kapu{nand}{G}{3,-1}{2}
+\draw (2.2,0 |- U-QA) |- (G-1) (1.8,0 |- U-QC) |- (G-2);\pont{2.2,0 |- U-QA}\pont{1.8,0 |- U-QC}
+\draw (G-o) -- ++(.15,0) |- (0,-2.4) -| (-2.2,0 |- U-LD) -- (U-LD);
+\foreach \p/\v in {A/1,B/1,C/0,D/1,CL/1,EP/1,ET/1,CLK/CLK}{\node[left,felirat] at (U-\p){\v};}
+\end{tikzpicture}
+\end{abra}
+\begin{megoldas}{3, 4, 5}
+\begin{jelolesek}
+/LD & betöltés, 0-ra aktív: a következő órajelélnél $D,C,B,A$ értéke kerül a számlálóba & \\
+/CL & törlés, 0-ra aktív; itt állandó 1, tehát soha nem töröl & \\
+EP, ET & a számlálás két engedélyező bemenete; itt mindkettő 1, tehát a számlálás engedélyezett & \\
+RCO & átviteli kimenet (a végérték jelzése), itt nincs bekötve & \\
+$Q$ & a számláló értéke, bitjei $Q_DQ_CQ_BQ_A$ &
+\end{jelolesek}
+\lepes{1. Mikor tölt be?} A /LD bemenetre a NAND kapu kimenete jut: /LD $=\overline{Q_A\cdot Q_C}$. Betöltés akkor következik, ha $Q_A=1$ (1) és $Q_C=1$ (4). $Q_D$ nincs bekötve, ezért nem számít.
+
+\lepes{2. Mit tölt be?} $DCBA=1011$, azaz 11. A kimenetre ebből csak az alsó három bit jut: $011$, vagyis $N=3$.
+
+\lepes{3. A ciklus.} A betöltött 11-től indulunk, és addig számolunk, amíg $Q_A$ és $Q_C$ egyszerre 1 nem lesz:
+\begin{center}
+\begin{igazsagtabla}{c|c|c|c|l}
+$Q$ & $Q_DQ_CQ_BQ_A$ & $N=N_2N_1N_0$ & /LD & a következő órajelélnél\\\hline
+11 & 1\,011 & $011$ = 3 & 1 & számlál: 11 $\to$ 12\\
+12 & 1\,100 & $100$ = 4 & 1 & számlál: 12 $\to$ 13\\
+13 & 1\,101 & $101$ = 5 & 0 & betölt: 13 $\to$ 11
+\end{igazsagtabla}
+\end{center}
+A betöltés szinkron, ezért az $N=5$ is egy teljes periódusig látszik. A kimeneten a $3,4,5$ ciklus ismétlődik.
+
+\emph{Az indulás.} Ha a számláló például 0-ról indul, a kimenet $0,1,2,3,4,5$, majd az 5-nél jön az első betöltés, és onnantól a ciklus fut. Ezért kérdezi a feladat a tranziensek utáni értékeket.
+\csapda{A $11,12,13$ a számláló négybites értéke. A kérdés a hárombites $N_2\ldots N_0$ kimenetre vonatkozik, amelyből $Q_D$ (a 8-as helyiérték) hiányzik.}
+\end{megoldas}
+\end{feladat}

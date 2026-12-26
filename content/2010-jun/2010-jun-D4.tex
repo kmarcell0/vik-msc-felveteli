@@ -1,0 +1,44 @@
+% META {"id":"2010-jun-D4","section":"szamlalo","answer":"N_i = Q_i negalt, DCBA=0011, N3 a /LD-re, /CL=EN=1","key":"ok"}
+\begin{feladat}{2010-jun}{Digitális technika 4.}{2}
+Minimális kiegészítő hálózat felhasználásával alakítson ki a mellékelt 4 bites bináris számlálóból (bináris, 4 bites, szinkron /LD, szinkron /CL, felfele számláló) olyan számlálót, amely 12-től 7-ig számlál ciklikusan, visszafelé.
+\begin{abra}
+\begin{tikzpicture}
+\blokk{U}{0,0}{A=$A\,(2^0)$,B=$B$,C=$C$,D=$D$,LD=/LD,CL=/CL,EN,-,>CLK={~}}{QA,QB,QC,QD,-,RCO}
+\end{tikzpicture}
+\end{abra}
+\begin{megoldas}{invertált kimenetek, $DCBA=0011$, $N_3=\overline{Q}_D$ a /LD bemenetre}
+\begin{jelolesek}
+/LD & betöltés (load), 0-ra aktív: a következő órajelélnél $D,C,B,A$ értéke kerül a számlálóba & \\
+/CL & törlés (clear), 0-ra aktív: a következő órajelélnél a számláló 0 lesz & \\
+EN & számlálás engedélyezése, 1-re aktív & \\
+$Q$ & a számláló értéke, bitjei $Q_DQ_CQ_BQ_A$ & \\
+$N$ & az új áramkör kimenete, bitjei $N_3N_2N_1N_0$ &
+\end{jelolesek}
+\lepes{1. Hogyan számol visszafelé egy felfelé számláló?} Négy biten a bitenkénti negálás a számot 15-re egészíti ki, például $\overline{0011}=1100$, azaz $15-3=12$. Ha tehát a kimeneteket invertáljuk, akkor $N=15-Q$: amikor $Q$ eggyel nő, $N$ eggyel csökken.
+
+\lepes{2. Melyik $Q$ értékek kellenek?} $N=12\ldots7$-hez $Q=15-N=3\ldots8$ tartozik:
+\begin{center}
+\begin{igazsagtabla}{c|cccccc}
+$N$ (ezt kérik) & 12 & 11 & 10 & 9 & 8 & 7\\\hline
+$Q=15-N$ & 3 & 4 & 5 & 6 & 7 & 8\\
+$Q_DQ_CQ_BQ_A$ & 0011 & 0100 & 0101 & 0110 & 0111 & 1000\\
+$N_3=\overline{Q}_D$ & 1 & 1 & 1 & 1 & 1 & 0
+\end{igazsagtabla}
+\end{center}
+A számlálónak 3-tól 8-ig kell számolnia, majd 8 után a 3-at kell betöltenie.
+
+\lepes{3. A betöltés.} A betöltendő érték 3, ezért $DCBA=0011$. A 8-at fel kell ismerni: a ciklusban $Q_D$ csak itt 1. A /LD 0-ra aktív, tehát pont $\overline{Q}_D$-re van szükség. Ez azonban már megvan, hiszen $N_3=\overline{Q}_D$. Külön kapu nem kell, elég a négy inverter:
+\begin{center}
+\begin{tikzpicture}
+\blokk[osztas=.75]{U}{0,0}{A=$A\,(2^0)$,B=$B$,C=$C$,D=$D$,LD=/LD,CL=/CL,EN,>CLK={~}}{QA,QB,QC,QD,-,RCO}
+\foreach \p/\n in {QA/0,QB/1,QC/2,QD/3}{\kapu{not}{I\n}{2,0 |- U-\p}{1}\draw (U-\p) -- (I\n-1);\draw[nyil] (I\n-o) -- (4,0 |- U-\p) node[right]{$N_{\n}$};}
+\draw (3.4,0 |- U-QD) -- (3.4,3.35) -| (-1.9,0 |- U-LD) -- (U-LD);\pont{3.4,0 |- U-QD}
+\foreach \p/\v in {A/1,B/1,C/0,D/0,CL/1,EN/1,CLK/CLK}{\node[left,felirat] at (U-\p){\v};}
+\end{tikzpicture}
+\end{center}
+A /CL és az EN állandó 1, hogy ne töröljön és mindig számoljon.
+
+\lepes{4. Ellenőrzés.} A betöltés szinkron: $Q=8$ egy teljes periódusig megmarad ($N=7$ megjelenik), a következő élnél lesz belőle $Q=3$ ($N=12$). A sorozat $12,11,10,9,8,7,12,\ldots$ Bekapcsoláskor $Q$ bármi lehet. Ha 3-nál kisebb, a számlálás beviszi a ciklusba. Ha 8-nál nagyobb, akkor $Q_D=1$ miatt a következő élnél betölti a 3-at. Az áramkör tehát magától beáll.
+\csapda{Az adatbemenetekre nem a 12-t, hanem a számláló belső értékét, a $15-12=3$-at kell kötni. $DCBA=1100$ esetén $Q=12$, itt $Q_D=1$, ezért minden élnél újra a 12 töltődne be, és a kimenet $N=3$-on ragadna.}
+\end{megoldas}
+\end{feladat}

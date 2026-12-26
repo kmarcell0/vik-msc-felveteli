@@ -1,0 +1,29 @@
+% META {"id":"2009-jun-D3","section":"szamlalo","answer":"0,1,...,9,0,1,...,9,0,...","key":"ok"}
+\begin{feladat}{2009-jun}{Digitális technika 3.}{2}
+Adja meg \emph{decimális} formában, milyen számsorozatot állít elő a mellékelt 4 bites BCD számlálóból (BCD, 4 bites, szinkron $\overline{LD}$, szinkron $\overline{CL}$, felfele számláló) felépített áramkör, ha a QA, QB, QC, QD kimenetek kezdeti értéke 0000.
+\begin{abra}
+\begin{tikzpicture}
+\blokk{U}{0,0}{A=$A\,(2^0)$,B=$B$,C=$C$,D=$D$,LD=$\overline{\mathrm{LD}}$,CL=$\overline{\mathrm{CL}}$,EN,-,>CLK={~}}{QA,QB,QC,QD,-,RCO}
+\kapu{nand}{G}{2.4,1.05}{3}
+\draw (U-QA) -- (1.6,0 |- U-QA) |- (G-1) (U-QC) -- (1.6,0 |- U-QC) |- (G-2) (U-QD) -- (1.75,0 |- U-QD) |- (G-3);
+\draw (G-o) -- ++(.15,0) |- (0,2.5) -| (-1.9,0 |- U-LD) -- (U-LD);
+\foreach \p/\v in {A/0,B/1,C/0,D/0,CL/1,EN/1,CLK/CLK}{\node[left,felirat] at (U-\p){\v};}
+\end{tikzpicture}
+\end{abra}
+Az előállított \emph{decimális} számsorozat:
+\begin{megoldas}{$0,1,2,\ldots,9,\;0,1,\ldots,9,\;0,\ldots$}
+\begin{jelolesek}
+$\overline{LD}$ & betöltés (load), 0-ra aktív: a következő órajelélnél $D,C,B,A$ értéke kerül a számlálóba & \\
+$\overline{CL}$ & törlés (clear), 0-ra aktív; itt állandó 1, tehát soha nem töröl & \\
+EN & számlálás engedélyezése, itt állandó 1 & \\
+RCO & átviteli kimenet (a végérték jelzése), itt nincs bekötve &
+\end{jelolesek}
+\lepes{1. Mikor töltene be?} Az $\overline{LD}$ bemenetre a hárombemenetű NAND kapu kimenete jut: $\overline{LD}=\overline{Q_A\cdot Q_C\cdot Q_D}$. Ez akkor 0, ha $Q_D=1$ (8), $Q_C=1$ (4) és $Q_A=1$ (1). A legkisebb ilyen szám a $8+4+1=13$, a másik a 15.
+
+\lepes{2. Előfordul-e ez?} A számláló \emph{BCD}, tehát 0-tól indulva csak a $0\ldots9$ értékeket veszi fel, és 9 után magától 0 következik. A 13-at soha nem éri el. A 0 és a 9 között $Q_D$ csak a 8-nál és a 9-nél 1, ott viszont $Q_C=0$. Ezért $\overline{LD}$ végig 1, betöltés nincs, a $DCBA=0010$ adat sosem kerül be.
+
+\lepes{3. A sorozat.} Az áramkör közönséges BCD-számlálóként működik:
+\[ 0,1,2,3,4,5,6,7,8,9,\ 0,1,2,\ldots,9,\ 0,\ldots \]
+\csapda{Bináris számlálóval 13-ig számolna, majd a 2-t töltené be, és onnantól a \mbox{$2,3,\ldots,13$} ciklus ismétlődne. A feladat kulcsszava a BCD. A NAND kapu csak megtévesztés.}
+\end{megoldas}
+\end{feladat}

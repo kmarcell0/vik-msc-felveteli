@@ -1,0 +1,48 @@
+% META {"id":"2012-maj-D4","section":"szamlalo","answer":"N0=0, N1..N3 = QA,QB,QC negalt, DCBA=0011, NAND(QB,QC) a /LD-re","key":"ok"}
+\begin{feladat}{2012-maj}{Digitális technika 4.}{2}
+Alakítson ki a mellékelt 4 bites bináris felfele számlálóból (szinkron-törlés (CL) és szinkron-betöltés (LD)), minimális kiegészítő hálózat felhasználásával, olyan áramkört, amely az $\mathrm{N}_3\ldots\mathrm{N}_0$ kimenetén ($\mathrm{N}_0$ a legkisebb helyi érték) ciklikusan párosával számol visszafelé 8 és 2 között: 8, 6, 4, 2, 8, 6, \ldots
+\begin{abra}
+\begin{tikzpicture}
+\blokk{U}{0,0}{A=$A\,(2^0)$,B=$B$,C=$C$,D=$D$,LD=$\overline{\mathrm{LD}}$,CL=$\overline{\mathrm{CL}}$,EP,ET,>CLK={~}}{QA,QB,QC,QD,-,RCO}
+\node[left,felirat] at (U-CLK){CLK};
+\foreach \p/\n in {QA/0,QB/1,QC/2,QD/3}{\draw[nyil] (2.8,0 |- U-\p) -- +(.6,0) node[right]{$\mathrm{N}_{\n}$};}
+\end{tikzpicture}
+\end{abra}
+\begin{megoldas}{$\mathrm{N}_0=0$, a többi kimenet invertált; $DCBA=0011$; NAND($Q_B,Q_C$) a $\overline{\mathrm{LD}}$-re}
+\begin{jelolesek}
+$\overline{\mathrm{LD}}$ & betöltés, 0-ra aktív: a következő órajelélnél $D,C,B,A$ értéke kerül a számlálóba & \\
+$\overline{\mathrm{CL}}$ & törlés, 0-ra aktív: a következő órajelélnél a számláló 0 lesz & \\
+EP, ET & a számlálás két engedélyező bemenete; számláláshoz mindkettő 1 & \\
+RCO & átviteli kimenet (a végérték jelzése), itt nem kell &
+\end{jelolesek}
+\lepes{1. A párosával lépés.} A 8, 6, 4, 2 mind páros, tehát $\mathrm{N}_0$ állandó 0. A felső három bit a szám fele: $\mathrm{N}_3\mathrm{N}_2\mathrm{N}_1=4,3,2,1$. Ha ez eggyel csökken, $\mathrm{N}$ kettővel csökken. Elég tehát egy hárombites, visszafelé lépő számláló.
+
+\lepes{2. Visszafelé egy felfelé számlálóval.} Három biten a bitenkénti negálás 7-re egészít ki. Ha a kimeneteket invertáljuk, akkor a számláló értéke nő, a kimenet pedig csökken:
+\begin{center}
+\begin{igazsagtabla}{c|cccc}
+$\mathrm{N}$ (ezt kérik) & 8 & 6 & 4 & 2\\\hline
+$\mathrm{N}_3\mathrm{N}_2\mathrm{N}_1$ & 100 & 011 & 010 & 001\\
+$Q_CQ_BQ_A$ (ennek negáltja) & 011 & 100 & 101 & 110\\
+a számláló értéke & 3 & 4 & 5 & 6
+\end{igazsagtabla}
+\end{center}
+A bekötés $\mathrm{N}_1=\overline{Q}_A$, $\mathrm{N}_2=\overline{Q}_B$, $\mathrm{N}_3=\overline{Q}_C$. $Q_D$ nem kell.
+
+\lepes{3. A betöltés.} A számlálónak a $3,4,5,6$ értékeket kell ismételnie: 6 után 3 töltődjön be, vagyis $DCBA=0011$. A 6-nál $Q_C=Q_B=1$, a ciklus többi értékénél ez nem teljesül. Az $\overline{\mathrm{LD}}$ 0-ra aktív, ezért egy kétbemenetű NAND kapu kell: $\overline{\mathrm{LD}}=\overline{Q_B\cdot Q_C}$.
+\begin{center}
+\begin{tikzpicture}
+\blokk[osztas=.75]{U}{0,0}{A=$A\,(2^0)$,B=$B$,C=$C$,D=$D$,LD=$\overline{\mathrm{LD}}$,CL=$\overline{\mathrm{CL}}$,EP,ET,>CLK={~}}{QA,QB,QC,QD,-,RCO}
+\foreach \p/\n in {QA/1,QB/2,QC/3}{\kapu{not}{I\n}{3.2,0 |- U-\p}{1}\draw (U-\p) -- (I\n-1);\draw[nyil] (I\n-o) -- (4.5,0 |- U-\p) node[right]{$\mathrm{N}_{\n}$};}
+\draw[nyil] (3.9,3.7) node[left]{0} -- (4.5,3.7) node[right]{$\mathrm{N}_0$};
+\kapu{nand}{G}{3.2,-1.2}{2}
+\draw (2.3,0 |- U-QB) |- (G-1) (1.8,0 |- U-QC) |- (G-2);\pont{2.3,0 |- U-QB}\pont{1.8,0 |- U-QC}
+\draw (G-o) -- ++(.15,0) |- (0,-3.7) -| (-2.1,0 |- U-LD) -- (U-LD);
+\foreach \p/\v in {A/1,B/1,C/0,D/0,CL/1,EP/1,ET/1,CLK/CLK}{\node[left,felirat] at (U-\p){\v};}
+\end{tikzpicture}
+\end{center}
+Az $\overline{\mathrm{CL}}$, az EP és az ET állandó 1, hogy ne töröljön és mindig számoljon.
+
+\lepes{4. Ellenőrzés.} A betöltés szinkron, ezért a 6-os belső érték egy teljes periódusig látszik ($\mathrm{N}=2$), utána jön a 3 ($\mathrm{N}=8$). A kimeneten tehát $8,6,4,2,8,6,\ldots$ jelenik meg.
+\csapda{Az adatbemenetekre nem a kimeneten várt 8-at kell kötni. $DCBA=1000$ esetén $Q_CQ_BQ_A=000$ töltődne be, ennek negáltja 111, és a sorozat $14,12,10,8,6,4,2,14,\ldots$ lenne.}
+\end{megoldas}
+\end{feladat}
