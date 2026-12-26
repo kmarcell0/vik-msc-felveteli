@@ -30,12 +30,12 @@ Az alábbi kapcsolással PLL-t valósítunk meg. Adatok: PD egy $+2$ és 0 köz�
 \coordinate (w) at ($(s)+(-.55,-1.75)$);
 \draw (s) -- ($(s)+(0,-.9)$) -- ++(-.15,0) node[ocirc](jo1){};
 \draw ($(s)+(-1.1,-.9)$) node[ocirc]{} -- ++(-.45,0) node[ground]{};
-\draw[thick] (w) -- ($(s)+(-1,-.72)$);
+\draw[thick] (w) -- ($(s)+(-1.16,-.7)$);
 \draw (w) to[R,l_=$R_4$] ++(0,-1.5) node[ocirc]{} node[below left]{$-U_{\mathrm{ref}}$};
 \coordinate (z) at (0,-3.4);
 \draw ($(m)+(1.5,-.45)$) -- ++(.4,0) coordinate(v) -- (v |- z) -- (-.5,-3.4) |- (0,.6);
 \node[left] at (-.5,.6) {$U_2$};
-\draw[-{Stealth}] (s |- z) -- ($(s)+(0,-1.35)$) -- ($(s)+(-.72,-1.35)$);
+\draw[-{Stealth}] (s |- z) -- ($(s)+(0,-1.35)$) -- ($(s)+(-.77,-1.35)$);
 \pont{s |- z}
 \end{circuitikz}
 \end{abra}
@@ -43,14 +43,22 @@ Az alábbi kapcsolással PLL-t valósítunk meg. Adatok: PD egy $+2$ és 0 köz�
 \task skalár\task élvezérelt\task szintvezérelt\task vektoros
 \end{tasks}
 \begin{megoldas}{b)}
-\lepes{1. Mit jelent a „jelhordozó”?} Azt, hogy a jel melyik tulajdonsága viszi a fázisra vonatkozó információt a fázisdetektorba. Két eset van:
+\lepes{1. Mit jelent a „jelhordozó”?} Azt, hogy milyen jel, és annak melyik tulajdonsága viszi a fázisra vonatkozó információt a fázisdetektorba. A négy válasz ennek a csoportosításnak a négy típusa:
 \begin{itemize}[nosep,leftmargin=1.4em]
-\item \textbf{szintvezérelt} PLL: a detektor a jelek pillanatnyi szintjét dolgozza fel (például analóg szorzó vagy XOR kapu);
-\item \textbf{élvezérelt} PLL: a detektor csak azt nézi, mikor érkezik a jelek éle, a két él közötti szint közömbös.
+\item \textbf{Analóg jel}, vagyis közel szinuszos feszültség:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{skalár:} egyetlen feszültség (például analóg szorzós fázisdetektornál);
+\item \textbf{vektoros:} két vagy három összetartozó feszültség, amelyek együtt egy forgó vektort adnak (például a háromfázisú hálózat feszültségei). Ebből a fázis bármikor kiszámítható.
 \end{itemize}
-\lepes{2. Melyik van a rajzon?} A PD számláló: mindkét bemenetén az órajelbemenet háromszöge és a felfutó él nyila látható. Az $U_1$ felfutó éle felfelé, az $U_2$ felfutó éle lefelé lépteti, a D/A átalakító pedig a számláló állását alakítja feszültséggé. A fázisinformációt tehát a két él időbeli távolsága hordozza, ezért a kapcsolás \textbf{élvezérelt}.
+\item \textbf{Kétállapotú (logikai) jel:}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{élvezérelt:} csak az egyik kitüntetett él, például a felfutó él időpontja számít (például számlálós fázisdetektornál);
+\item \textbf{szintvezérelt:} a detektor a két jel szintjét hasonlítja össze, így a fel- és a lefutó él helye is számít (például XOR kapunál).
+\end{itemize}
+\end{itemize}
+\lepes{2. Melyik van a rajzon?} Az $U_2$ jelet monostabil multivibrátor adja, tehát kétállapotú, a skalár és a vektoros típus ezért kiesik. A PD számláló: mindkét bemenetén az órajelbemenet háromszöge és a felfutó él nyila látható. Az $U_1$ felfutó éle felfelé, az $U_2$ felfutó éle lefelé lépteti, a D/A átalakító pedig a számláló állását alakítja feszültséggé. A fázisinformációt tehát a két felfutó él időbeli távolsága hordozza, ezért a kapcsolás \textbf{élvezérelt}.
 
 Ennek gyakorlati következménye is van: a jelek kitöltési tényezője nem befolyásolja a fázisdetektort. Itt $U_2$ úgyis csak rövid, \qty{5}{\micro s}-os impulzusokból áll.
-\csapda{A skalár (a) és a vektoros (d) más szempont szerinti csoportosítás: azt mondja meg, hogy a kör egyetlen jel vagy egy jelpár (vektor, például egy szinusz--koszinusz pár) fázisát követi. A feladat adatai a válaszhoz nem kellenek, elég a rajz.}
+\csapda{A szintvezérelt (c) is kétállapotú jelekkel dolgozik, de ahhoz XOR kapu kellene a számláló helyett, és közel \qty{50}{\percent}-os kitöltésű jelek. A feladat számadatai a válaszhoz nem kellenek, elég a rajz.}
 \end{megoldas}
 \end{feladat}

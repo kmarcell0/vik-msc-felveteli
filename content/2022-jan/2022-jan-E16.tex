@@ -28,7 +28,7 @@ Az alábbi kapcsolással PLL-t valósítunk meg. Adatok: IC1 XOR kapu, IC2 és I
 \coordinate (n1) at ($(n0)+(0,-.8)$);
 \draw (o) -- ++(0,-2.5) coordinate(q) -- ($(k |- q)$) to[R,l=$R_7$] (n0 |- q) -- (n1) node[ocirc]{} node[left]{1};
 \coordinate (w) at ($(n0)+(.8,-.15)$);
-\draw[thick] (w) -- ($(n1)+(.02,.12)$);
+\draw[thick] (w) -- ($(n1)+(.02,.05)$);
 \node[op amp,anchor=-](C) at ($(w)+(.75,0)$){};
 \coordinate (c) at ($(w)+(.45,0)$);
 \draw (w) -- (C.-);\draw (C.+) -- ++(-.15,0) node[ground]{};
@@ -51,12 +51,20 @@ Az alábbi kapcsolással PLL-t valósítunk meg. Adatok: IC1 XOR kapu, IC2 és I
 \task skalár\task vektoros\task szintvezérelt\task élvezérelt
 \end{tasks}
 \begin{megoldas}{c)}
-\lepes{1. Mit jelent a „jelhordozó”?} Azt, hogy a jel melyik tulajdonsága viszi a fázisra vonatkozó információt a fázisdetektorba. Két eset van:
+\lepes{1. Mit jelent a „jelhordozó”?} Azt, hogy milyen jel, és annak melyik tulajdonsága viszi a fázisra vonatkozó információt a fázisdetektorba. A négy válasz ennek a csoportosításnak a négy típusa:
 \begin{itemize}[nosep,leftmargin=1.4em]
-\item \textbf{szintvezérelt} PLL: a detektor a jelek pillanatnyi szintjét dolgozza fel (például analóg szorzó vagy XOR kapu);
-\item \textbf{élvezérelt} PLL: a detektor csak azt nézi, mikor érkezik a jelek éle (például számláló, tároló), a két él közötti szint közömbös.
+\item \textbf{Analóg jel}, vagyis közel szinuszos feszültség:
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{skalár:} egyetlen feszültség (például analóg szorzós fázisdetektornál);
+\item \textbf{vektoros:} két vagy három összetartozó feszültség, amelyek együtt egy forgó vektort adnak (például a háromfázisú hálózat feszültségei). Ebből a fázis bármikor kiszámítható.
 \end{itemize}
-\lepes{2. Melyik van a rajzon?} A fázisdetektor az IC1 XOR kapu. Kimenete végig a két bemenet pillanatnyi szintjétől függ: 1, amikor $U_1$ és $U_2$ különböző, 0, amikor egyforma. Órajelbemenet, élre reagáló elem nincs benne, ezért a kapcsolás \textbf{szintvezérelt}.
+\item \textbf{Kétállapotú (logikai) jel:}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{élvezérelt:} csak az egyik kitüntetett él, például a felfutó él időpontja számít (például számlálós fázisdetektornál);
+\item \textbf{szintvezérelt:} a detektor a két jel szintjét hasonlítja össze, így a fel- és a lefutó él helye is számít (például XOR kapunál).
+\end{itemize}
+\end{itemize}
+\lepes{2. Melyik van a rajzon?} A fázisdetektor az IC1 XOR kapu, ez logikai áramkör: a bemenő jelei kétállapotúak, a skalár és a vektoros típus ezért kiesik. A kimenete végig a két bemenet pillanatnyi szintjétől függ: 1, amikor $U_1$ és $U_2$ különböző, 0, amikor egyforma. Órajelbemenet, élre reagáló elem nincs benne, ezért a kapcsolás \textbf{szintvezérelt}.
 \begin{center}
 \begin{idodiagram}[egyseg=5mm,sormag=5mm]
 \jelalak{$U_1$}{11110000111100001111}
@@ -64,9 +72,11 @@ Az alábbi kapcsolással PLL-t valósítunk meg. Adatok: IC1 XOR kapu, IC2 és I
 \jelalak[jo]{$Q$}{10001000100010001000}
 \end{idodiagram}
 \end{center}
-A $Q$ impulzusai annál szélesebbek, minél nagyobb a két jel fáziskülönbsége, a középértékük tehát a fázist méri. Ez az összefüggés csak akkor érvényes a teljes $0\ldots180^\circ$ tartományban, ha mindkét jel \qty{50}{\percent} kitöltésű: a szintek teljes ideje számít, nem csak az élek helye.
+A $Q$ impulzusai annál szélesebbek, minél nagyobb a két jel fáziskülönbsége, a középértékük tehát a fázist méri. Ez az összefüggés csak akkor érvényes a teljes $0\ldots180^\circ$ tartományban, ha mindkét jel \qty{50}{\percent} kitöltésű: itt a lefutó élek helye is számít, nem csak a felfutóké.
 
-\lepes{3. A többi rész szerepe.} Az összegző $U_{\mathrm{DD}}/2$-t von le, így $90^\circ$ fáziskülönbségnél nulla a hibajel. $R_1$--$C_1$ kisimítja a $Q$ jelet. IC2 a PI szabályozó, IC3 invertálja a vezérlőfeszültséget. IC4 és IC5 a kapcsolóval együtt háromszög--négyszög jelgenerátor, ez a VCO. (IC4 a rajz szerint a $C_3$-mal integrátorként működik, bár a szöveg komparátornak nevezi. A választ ez nem érinti.)
-\csapda{A skalár (a) és a vektoros (b) más szempont szerinti csoportosítás: azt mondja meg, hogy a kör egyetlen jel vagy egy jelpár (vektor, például egy szinusz--koszinusz pár) fázisát követi.}
+\lepes{3. A többi rész szerepe.} Az összegző $U_{\mathrm{DD}}/2$-t von le, így $90^\circ$ fáziskülönbségnél nulla a hibajel. $R_1$--$C_1$ kisimítja a $Q$ jelet. IC2 a PI szabályozó. A többi a VCO: IC3 előállítja a vezérlőfeszültség ellentettjét, a kapcsoló a kettő közül választ, IC4 ezt integrálja, így $U_{\mathrm{S}}$ felváltva nő és csökken. IC5 a hiszterézises sáv két szélén átbillen, és átkapcsolja a kapcsolót. $U_{\mathrm{S}}$ háromszögjel, IC5 kimenete közel \qty{50}{\percent}-os négyszögjel.
+
+A szöveg IC4-et komparátornak nevezi, de a rajzon a $C_3$ kondenzátor a kimenetéről az invertáló bemenetére csatol vissza, tehát IC4 integrátor. Ez a feladatlap pontatlansága, a választ nem érinti.
+\csapda{Az élvezérelt (d) is kétállapotú jelekkel dolgozik, de ahhoz élre működő fázisdetektor kellene, például számláló D/A átalakítóval. A fázist mindig a fázisdetektor hasonlítja össze, ezért a besoroláshoz csak IC1-et kell nézni.}
 \end{megoldas}
 \end{feladat}

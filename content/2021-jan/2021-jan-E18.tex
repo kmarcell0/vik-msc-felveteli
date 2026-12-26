@@ -34,12 +34,12 @@ Az alábbi kapcsolási rajzon látható PLL kapcsolás nem működik. Az alábbi
 \coordinate (w) at ($(s)+(-.55,-1.75)$);
 \draw (s) -- ($(s)+(0,-.9)$) -- ++(-.15,0) node[ocirc](jo1){};
 \draw ($(s)+(-1.1,-.9)$) node[ocirc]{} -- ++(-.45,0) node[ground]{};
-\draw[thick] (w) -- ($(s)+(-1,-.72)$);
+\draw[thick] (w) -- ($(s)+(-1.16,-.7)$);
 \draw (w) to[R,l_=$R_4$] ++(0,-1.5) node[ocirc]{} node[below left]{$-U_{\mathrm{ref}}$};
 \coordinate (z) at (0,-3.4);
 \draw ($(m)+(1.5,-.45)$) -- ++(.4,0) coordinate(v) -- (v |- z) -- (-.5,-3.4) |- (0,.6);
 \node[left] at (-.5,.6) {$U_2$};
-\draw[-{Stealth}] (s |- z) -- ($(s)+(0,-1.35)$) -- ($(s)+(-.72,-1.35)$);
+\draw[-{Stealth}] (s |- z) -- ($(s)+(0,-1.35)$) -- ($(s)+(-.77,-1.35)$);
 \pont{s |- z}
 \end{circuitikz}
 \end{abra}
@@ -55,7 +55,7 @@ $U_{\mathrm{v}}$ & a VCO vezérlőfeszültsége, IC2 kimenete & $[\unit{V}]$\\
 $u_{\mathrm{int}}$ & az IC3 integrátor kimenő feszültsége & $[\unit{V}]$\\
 $f_1,\ f_2$ & az $U_1$ és az $U_2$ jel frekvenciája & $[\unit{Hz}]$
 \end{jelolesek}
-\lepes{1. Hogyan működik a VCO ($R_3$-tól IC5-ig)?} Pozitív $U_{\mathrm{v}}$ hatására $u_{\mathrm{int}}$ csökken, mert az integrátor invertál. Amikor nulla alá ér, IC4 kimenete felfut, és IC5 egy $t_{\mathrm{MS}}$ hosszú impulzust indít. Az impulzus alatt a kapcsoló $R_4$-en át $-U_{\mathrm{ref}}$-re köti az integrátor bemenetét, ettől $u_{\mathrm{int}}$ visszanő, majd minden kezdődik elölről. Nagyobb $U_{\mathrm{v}}$ gyorsabb csökkenést, tehát nagyobb $f_2$-t ad. Az átalakító csak \emph{pozitív} vezérlőfeszültséggel működik, mert a bemenő áramot csak ellentétes előjelű referencia tudja kiegyenlíteni.
+\lepes{1. Hogyan működik a VCO ($R_3$-tól IC5-ig)?} Pozitív $U_{\mathrm{v}}$ hatására $u_{\mathrm{int}}$ csökken, mert az integrátor invertál. Amikor nulla alá ér, IC4 kimenete felfut, és IC5 egy $t_{\mathrm{MS}}$ hosszú impulzust indít. Az impulzus alatt a kapcsoló $R_4$-en át $-U_{\mathrm{ref}}$-re köti az integrátor bemenetét, ettől $u_{\mathrm{int}}$ visszanő (ehhez $R_4$ áramának nagyobbnak kell lennie $R_3$ áramánál), majd minden kezdődik elölről. Nagyobb $U_{\mathrm{v}}$ gyorsabb csökkenést, tehát nagyobb $f_2$-t ad. Az átalakító csak \emph{pozitív} vezérlőfeszültséggel működik, mert a bemenő áramot csak ellentétes előjelű referencia tudja kiegyenlíteni.
 
 \lepes{2. Mi a hiba?} Tegyük fel, hogy $U_2$ lassabb a kelleténél: $f_2<f_1$. Több él jön az Up bemenetre, a PD kimenete nő. IC2 azonban \emph{invertáló} PI szabályozó, ezért $U_{\mathrm{v}}$ csökken, és $f_2$ még kisebb lesz. A körben eggyel több az előjelfordítás, mint kellene: a visszacsatolás negatív helyett pozitív.
 

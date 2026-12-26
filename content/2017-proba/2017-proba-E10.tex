@@ -30,12 +30,12 @@ Az alábbi kapcsolásban az $U_1$ jel frekvenciája \qty{50}{kHz}, kitöltési t
 \coordinate (w) at ($(s)+(-.55,-1.75)$);
 \draw (s) -- ($(s)+(0,-.9)$) -- ++(-.15,0) node[ocirc](jo1){};
 \draw ($(s)+(-1.1,-.9)$) node[ocirc]{} -- ++(-.45,0) node[ground]{};
-\draw[thick] (w) -- ($(s)+(-1,-.72)$);
+\draw[thick] (w) -- ($(s)+(-1.16,-.7)$);
 \draw (w) to[R,l_=$R_4$] ++(0,-1.5) node[ocirc]{} node[below left]{$-U_{\mathrm{ref}}$};
 \coordinate (z) at (0,-3.4);
 \draw ($(m)+(1.5,-.45)$) -- ++(.4,0) coordinate(v) -- (v |- z) -- (-.5,-3.4) |- (0,.6);
 \node[left] at (-.5,.6) {$U_2$};
-\draw[-{Stealth}] (s |- z) -- ($(s)+(0,-1.35)$) -- ($(s)+(-.72,-1.35)$);
+\draw[-{Stealth}] (s |- z) -- ($(s)+(0,-1.35)$) -- ($(s)+(-.77,-1.35)$);
 \pont{s |- z}
 \end{circuitikz}
 \end{abra}
